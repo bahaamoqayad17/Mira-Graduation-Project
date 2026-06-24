@@ -1,0 +1,120 @@
+name: docker-image
+
+on:
+  push:
+    branches:
+      - dev
+      - stg
+      - main
+  workflow_dispatch:
+    inputs:
+      release_channel:
+        description: "Tag channel for this image build"
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - stg
+          - prod
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve tags
+        id: vars
+        shell: bash
+        run: |
+          OWNER_LC="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          REPO_LC="$(echo "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')"
+          echo "image_name=ghcr.io/${OWNER_LC}/${REPO_LC}" >> "$GITHUB_OUTPUT"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CHANNEL="${{ inputs.release_channel }}"
+          else
+            BRANCH="${GITHUB_REF#refs/heads/}"
+            case "$BRANCH" in
+              dev) CHANNEL="dev" ;;
+              stg) CHANNEL="stg" ;;
+              main) CHANNEL="prod" ;;
+              *) CHANNEL="dev" ;;
+            esac
+          fi
+
+          case "$CHANNEL" in
+            dev)
+              API_URL="https://dev-api.textmira.com/api/v1"
+              IMAGE_URL="https://dev-api.textmira.com"
+              SITE_URL="https://dev.textmira.com"
+              INDEX_SITE="false"
+              STRIPE_PUBLISHABLE_KEY="pk_test_51SpF8jIHUS9orPBMfVO1vxzYgJI9HVBMcJfZVTPmvpZXlsVOtz217xPMNsKvWYzXWpoy6MlMljFOgjnzY8vzszkz00vpOwWYXa"
+              ;;
+            stg)
+              API_URL="https://stg-api.textmira.com/api/v1"
+              IMAGE_URL="https://stg-api.textmira.com"
+              SITE_URL="https://stg.textmira.com"
+              INDEX_SITE="false"
+              STRIPE_PUBLISHABLE_KEY="pk_test_51SpF8jIHUS9orPBMfVO1vxzYgJI9HVBMcJfZVTPmvpZXlsVOtz217xPMNsKvWYzXWpoy6MlMljFOgjnzY8vzszkz00vpOwWYXa"
+              ;;
+            prod)
+              API_URL="https://api.textmira.com/api/v1"
+              IMAGE_URL="https://api.textmira.com"
+              SITE_URL="https://textmira.com"
+              INDEX_SITE="true"
+              STRIPE_PUBLISHABLE_KEY="pk_live_51SpF8XEqvIZOrG69K6uMZ1SUA7WC37WY26NEpAzuKPbi4isAT63SREr5wa34qlVgV65nlLUSEhy0hIrHHDvkuxjz006YmkxDED"
+              ;;
+            *)
+              API_URL="https://dev-api.textmira.com/api/v1"
+              IMAGE_URL="https://dev-api.textmira.com"
+              SITE_URL="https://dev.textmira.com"
+              INDEX_SITE="false"
+              STRIPE_PUBLISHABLE_KEY="pk_test_51SpF8jIHUS9orPBMfVO1vxzYgJI9HVBMcJfZVTPmvpZXlsVOtz217xPMNsKvWYzXWpoy6MlMljFOgjnzY8vzszkz00vpOwWYXa"
+              ;;
+          esac
+
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
+          echo "sha_tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+          echo "api_url=$API_URL" >> "$GITHUB_OUTPUT"
+          echo "image_url=$IMAGE_URL" >> "$GITHUB_OUTPUT"
+          echo "site_url=$SITE_URL" >> "$GITHUB_OUTPUT"
+          echo "index_site=$INDEX_SITE" >> "$GITHUB_OUTPUT"
+          echo "stripe_publishable_key=$STRIPE_PUBLISHABLE_KEY" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ steps.vars.outputs.image_name }}:${{ steps.vars.outputs.channel }}
+            ${{ steps.vars.outputs.image_name }}:${{ steps.vars.outputs.sha_tag }}
+          build-args: |
+            APP_ENV=${{ steps.vars.outputs.channel }}
+            API_URL=${{ steps.vars.outputs.api_url }}
+            IMAGE_URL=${{ steps.vars.outputs.image_url }}
+            NEXT_PUBLIC_SITE_URL=${{ steps.vars.outputs.site_url }}
+            NEXT_PUBLIC_INDEX_SITE=${{ steps.vars.outputs.index_site }}
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ steps.vars.outputs.stripe_publishable_key }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

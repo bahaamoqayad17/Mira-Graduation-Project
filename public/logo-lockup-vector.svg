@@ -1,0 +1,47 @@
+<svg
+  width="1200"
+  height="320"
+  viewBox="0 0 420 120"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <radialGradient
+      id="orbFill"
+      cx="0"
+      cy="0"
+      r="1"
+      gradientUnits="objectBoundingBox"
+      gradientTransform="translate(0.32 0.28) scale(1)"
+    >
+      <stop offset="0%" stop-color="#59C0C0" />
+      <stop offset="62%" stop-color="#B37ECE" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#B37ECE" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient
+      id="orbCore"
+      cx="0"
+      cy="0"
+      r="1"
+      gradientUnits="objectBoundingBox"
+      gradientTransform="translate(0.28 0.24) scale(0.55)"
+    >
+      <stop offset="0%" stop-color="#E4EDF1" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#E4EDF1" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#E4EDF1" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g>
+    <circle cx="60" cy="60" r="25" fill="url(#orbFill)" />
+    <circle cx="56" cy="53" r="14" fill="url(#orbCore)" />
+  </g>
+
+  <g fill="#181D25">
+    <path d="M120 84V36H128L137 55L146 36H154V84H146V52L137 70L128 52V84H120Z" />
+    <path d="M176 84V36H184V84H176Z" />
+    <path d="M206 84V36H223C233 36 240 43 240 53C240 61 236 67 228 70L241 84H230L219 72H214V84H206ZM214 64H222C228 64 232 60 232 53C232 46 228 44 222 44H214V64Z" />
+    <path d="M274 36L293 84H284.5L280.8 74H267.2L263.5 84H255L274 36ZM274 50.5L270.2 66H277.8L274 50.5Z" />
+  </g>
+</svg>

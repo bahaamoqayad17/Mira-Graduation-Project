@@ -1,0 +1,5169 @@
+{
+  "Metadata": {
+    "defaultTitle": "Lucien AI | Powered by Mira",
+    "titleTemplate": "%s | Lucien AI",
+    "applicationName": "Lucien AI",
+    "description": "Lucien AI, powered by Mira, is an AI-powered SMS concierge for service businesses. Automate booking, customer conversations, payments, and follow-ups with human oversight.",
+    "keywords": "Lucien AI, Mira AI, Powered by Mira, AI SMS concierge, AI booking assistant, service business automation"
+  },
+  "DashboardLayout": {
+    "navigation": {
+      "overview": "Overview",
+      "conversations": "Conversations",
+      "bookings": "Bookings",
+      "waitlist": "Waitlist",
+      "customers": "Customers",
+      "team": "Team",
+      "performance": "Performance",
+      "reviews": "Reviews",
+      "services": "Services",
+      "payments": "Payments",
+      "reports": "Reports"
+    },
+    "secondaryNavigation": {
+      "aiTraining": "AI Training",
+      "myAvailability": "My Availability",
+      "feedback": "Feedback",
+      "supportTickets": "Support Tickets",
+      "settings": "Settings",
+      "help": "Help",
+      "exploreMira": "Explore MIRA"
+    },
+    "business": {
+      "fallbackName": "Acme Barbershop"
+    },
+    "status": {
+      "aiMobileNumber": "Your AI Texting Mobile Number is: {number}",
+      "lucienActive": "Lucien Active"
+    },
+    "brand": {
+      "poweredBy": "Powered by Mira"
+    },
+    "profile": {
+      "fallbackInitial": "U"
+    }
+  },
+  "DashboardOverview": {
+    "heading": "Overview",
+    "description": "Here's what's happening with your business today.",
+    "stats": {
+      "todaysBookings": "Today's Bookings",
+      "activeConversations": "Active Conversations",
+      "pendingConfirmations": "Pending Confirmations",
+      "todaysRevenue": "Today's Revenue",
+      "fromYesterday": "{value} from yesterday",
+      "fromLastWeek": "{value} from last week",
+      "activeRightNow": "{count, plural, =0 {0 active right now} one {# active right now} other {# active right now}}",
+      "awaitingConfirmation": "Awaiting customer confirmation",
+      "noComparison": "No comparison data"
+    },
+    "recent": {
+      "title": "Recent Activity",
+      "emptyTitle": "No recent activity yet",
+      "emptyDescription": "New bookings, payments, and inquiries will appear here.",
+      "fallbackActivity": "Activity",
+      "types": {
+        "booking_confirmed": "Confirmed booking",
+        "booking_cancelled": "Cancelled booking",
+        "booking_rescheduled": "Rescheduled booking",
+        "payment_received": "Payment received",
+        "payment_failed": "Payment failed",
+        "new_inquiry": "New conversation",
+        "appointment_completed": "Appointment completed"
+      }
+    },
+    "errors": {
+      "failedToLoad": "Failed to fetch dashboard information. Please try again."
+    },
+    "upcoming": {
+      "title": "Upcoming Today",
+      "emptyTitle": "No upcoming bookings today",
+      "emptyDescription": "Your upcoming bookings for today will show here.",
+      "duration": "{count, plural, one {# min} other {# min}}"
+    },
+    "week": {
+      "title": "This Week",
+      "bookings": "Bookings",
+      "messagesHandled": "Messages handled",
+      "aiResolutionRate": "AI resolution rate",
+      "revenue": "Revenue"
+    },
+    "time": {
+      "minutesAgo": "{count, plural, one {# min ago} other {# min ago}}",
+      "hoursAgo": "{count, plural, one {# hour ago} other {# hours ago}}",
+      "daysAgo": "{count, plural, one {# day ago} other {# days ago}}"
+    },
+    "setup": {
+      "title": "Finish your live booking setup",
+      "description": "Your dashboard is active, but MIRA still needs a few business settings before live booking is fully ready.",
+      "status": {
+        "complete": "Complete"
+      },
+      "actions": {
+        "services": "Add services",
+        "providers": "Set up team",
+        "settings": "Open settings"
+      },
+      "tasks": {
+        "billing": {
+          "label": "Billing",
+          "pending": "Save billing and confirm charging readiness"
+        },
+        "availability": {
+          "label": "Availability",
+          "pending": "Confirm working hours and bookable time"
+        },
+        "services": {
+          "label": "Services",
+          "pending": "Add the services MIRA can book"
+        },
+        "providers": {
+          "label": "Providers",
+          "pending": "Add providers or assign bookable staff"
+        },
+        "calendar": {
+          "label": "Calendar",
+          "pending": "Connect your scheduling source if needed"
+        },
+        "phoneNumber": {
+          "label": "Phone number",
+          "pending": "Finish phone or channel readiness"
+        }
+      }
+    },
+    "billing": {
+      "title": "Billing snapshot",
+      "seats": "Billable provider seats",
+      "usage": "Billable bookings this cycle",
+      "status": "Billing status",
+      "estimatedInvoice": "Estimated next invoice",
+      "providerCharge": "Provider seat charges",
+      "usageCharge": "Booking usage charges",
+      "paymentMethod": "Saved payment method",
+      "noPaymentMethod": "No saved card yet",
+      "nextBilling": "Next billing date: {date}",
+      "nextBillingUnavailable": "Next billing date is not available yet.",
+      "openPayments": "Open payments",
+      "notAvailable": "N/A"
+    }
+  },
+  "DashboardConversations": {
+    "searchPlaceholder": "Search conversations...",
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "resolved": "Resolved"
+    },
+    "fallback": {
+      "unknown": "Unknown",
+      "noPhone": "No phone"
+    },
+    "badges": {
+      "manual": "Manual"
+    },
+    "tooltips": {
+      "aiDisabled": "AI is disabled for this conversation"
+    },
+    "empty": {
+      "noMessages": "No messages yet",
+      "selectConversation": "Select a conversation"
+    },
+    "ai": {
+      "active": "AI Active",
+      "manualMode": "Manual Mode",
+      "disabledBanner": "AI is disabled. You're responding manually to this conversation."
+    },
+    "menu": {
+      "callCustomer": "Call customer",
+      "videoCall": "Video call",
+      "feedbackLink": "Feedback link",
+      "disableAi": "Disable AI",
+      "enableAi": "Enable AI",
+      "markSpam": "Mark as spam"
+    },
+    "sender": {
+      "staff": "Staff",
+      "aiWithSeparator": "Lucien AI • ",
+      "youWithSeparator": "You • "
+    },
+    "input": {
+      "takeOverPlaceholder": "Type to take over this conversation...",
+      "responsePlaceholder": "Type your response...",
+      "aiEnabledHelp": "Sending a message will temporarily disable AI for this conversation",
+      "manualHelp": "You're in manual mode. Toggle AI above to re-enable automatic responses"
+    },
+    "feedback": {
+      "title": "Customer Feedback Link",
+      "description": "Customer-specific feedback link for this conversation.",
+      "missingCustomer": "This conversation does not have a customer ID."
+    },
+    "errors": {
+      "failedToLoad": "Failed to load conversations. Please try again."
+    }
+  },
+  "FeedbackLinkModal": {
+    "generating": "Generating link...",
+    "copied": "Copied",
+    "copyLink": "Copy Link",
+    "openLink": "Open Link"
+  },
+  "DashboardBookings": {
+    "heading": "Bookings",
+    "description": "Manage your appointments and schedule.",
+    "closed": "Closed",
+    "errors": {
+      "failedToLoad": "Failed to load bookings. Please try again."
+    },
+    "actions": {
+      "addBooking": "Add Booking"
+    },
+    "dateNav": {
+      "appointmentCount": "{count, plural, one {# appointment} other {# appointments}}",
+      "weekAppointmentCount": "{count, plural, one {# appointment this week} other {# appointments this week}}",
+      "bookingCount": "{count, plural, one {# booking} other {# bookings}}"
+    },
+    "views": {
+      "list": "List View",
+      "calendar": "Calendar View",
+      "dayPreview": "Day Preview",
+      "weekPreview": "Week Preview"
+    },
+    "empty": {
+      "noBookingsForDate": "No bookings for this date",
+      "noAvailabilityForDay": "No availability configured for this day",
+      "noOpeningHoursForWeek": "No opening hours configured for this week"
+    },
+    "calendar": {
+      "time": "Time"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# min} other {# min}}",
+      "hoursMinutes": "{hours}h {minutes}m"
+    },
+    "status": {
+      "completed": "Completed",
+      "confirmed": "Confirmed",
+      "pending": "Pending"
+    },
+    "summary": {
+      "totalBookings": "Total bookings",
+      "bookedTime": "Booked time",
+      "expectedRevenue": "Expected revenue"
+    }
+  },
+  "BookingModal": {
+    "title": "Add New Booking",
+    "description": "Create a new appointment for a customer.",
+    "loading": "Loading booking data...",
+    "selectedDate": "Selected: {date}",
+    "vipSuffix": "(VIP)",
+    "providerSlots": "{count, plural, one {(# slot)} other {(# slots)}}",
+    "fields": {
+      "date": "Date *",
+      "customer": "Customer *",
+      "provider": "Provider (Optional)",
+      "services": "Services *",
+      "availableSlots": "Available Time Slots *",
+      "notes": "Notes (Optional)"
+    },
+    "placeholders": {
+      "customer": "Select a customer",
+      "provider": "Any available provider",
+      "notes": "Add any special instructions or notes..."
+    },
+    "totals": {
+      "total": "Total:",
+      "duration": "Duration:"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# min} other {# min}}"
+    },
+    "slots": {
+      "loading": "Loading available slots...",
+      "empty": "{count, plural, one {No available slots for this date and service} other {No available slots for this date and services}}",
+      "businessHours": "Business hours: {open} - {close}",
+      "totalDuration": "Total duration: {duration}",
+      "selectServiceAndDate": "Select a service and date to see available time slots"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "createBooking": "Create Booking"
+    },
+    "errors": {
+      "loadData": "Failed to load booking data",
+      "availableSlots": "Failed to fetch available slots",
+      "maxServices": "Maximum 2 services allowed",
+      "requiredFields": "Please fill in all required fields",
+      "createBooking": "Failed to create booking"
+    },
+    "success": {
+      "createdSingle": "Booking created successfully",
+      "createdMultiple": "{count, plural, one {Successfully created # booking} other {Successfully created # bookings}}"
+    }
+  },
+  "DashboardCustomers": {
+    "heading": "Customers",
+    "description": "Manage customer profiles and preferences.",
+    "searchPlaceholder": "Search by name, phone, or email...",
+    "confirmDelete": "Are you sure you want to delete this customer?",
+    "vip": "VIP",
+    "notAvailable": "N/A",
+    "never": "Never",
+    "memberSince": "Member since {date}",
+    "errors": {
+      "failedToLoad": "Failed to load customers. Please try again.",
+      "requiredFields": "Please fill in all required fields.",
+      "unexpected": "An unexpected error occurred. Please try again.",
+      "deleteFailed": "Failed to delete customer. Please try again."
+    },
+    "stats": {
+      "totalCustomers": "Total customers",
+      "active30Days": "Active (30 days)",
+      "avgVisits": "Avg visits",
+      "avgLifetimeValue": "Avg lifetime value"
+    },
+    "table": {
+      "customer": "Customer",
+      "contact": "Contact",
+      "visits": "Visits",
+      "lastVisit": "Last Visit",
+      "totalSpent": "Total Spent"
+    },
+    "actions": {
+      "viewDetails": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "pagination": {
+      "showing": "Showing {start} to {end} of {total} customers"
+    }
+  },
+  "CustomerFormModal": {
+    "title": {
+      "add": "Add New Customer",
+      "edit": "Edit Customer"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "mobileNumber": "Mobile Number",
+      "email": "Email",
+      "vipCustomer": "VIP Customer"
+    },
+    "placeholders": {
+      "fullName": "e.g., John Doe",
+      "mobileNumber": "e.g., +15551234567",
+      "email": "e.g., john@example.com"
+    },
+    "vipDescription": "Mark this customer as VIP",
+    "actions": {
+      "addCustomer": "Add Customer",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "creating": "Creating...",
+      "saveChanges": "Save Changes"
+    }
+  },
+  "CustomerDetailModal": {
+    "vip": "VIP",
+    "notAvailable": "N/A",
+    "customerSince": "Customer since {date}",
+    "contact": {
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "stats": {
+      "totalVisits": "Total Visits",
+      "totalSpent": "Total Spent",
+      "avgPerVisit": "Avg per Visit"
+    },
+    "sections": {
+      "preferences": "Preferences",
+      "tags": "Tags",
+      "hospitalityNotes": "Hospitality Notes",
+      "recentBookings": "Recent Bookings"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "saving": "Saving...",
+      "saveNotes": "Save Notes"
+    },
+    "notesPlaceholder": "Add notes about customer preferences, important details, etc.",
+    "noNotes": "No notes yet.",
+    "fallbackService": "Service"
+  },
+  "DashboardWaitlist": {
+    "heading": "Waitlist",
+    "description": "Manage walk-in customers and queue.",
+    "searchPlaceholder": "Search by name or phone...",
+    "fallback": {
+      "unknown": "Unknown"
+    },
+    "errors": {
+      "failedToLoad": "Failed to load waitlist. Please try again."
+    },
+    "withProvider": " • with {provider}",
+    "addedAt": "Added at {time}",
+    "note": "Note: {note}",
+    "toast": {
+      "orderUpdated": "Order updated",
+      "statusUpdated": "Status updated",
+      "selectCustomerAndService": "Please select customer and service.",
+      "added": "Added to waitlist"
+    },
+    "stats": {
+      "currentlyWaiting": "Currently waiting",
+      "notified": "Notified",
+      "booked": "Booked",
+      "expired": "Expired / No-show"
+    },
+    "status": {
+      "waiting": "Waiting",
+      "notified": "Notified",
+      "booked": "Booked",
+      "expired": "Expired"
+    },
+    "empty": {
+      "title": "No one waiting",
+      "description": "Add customers to the waitlist as they arrive."
+    },
+    "titles": {
+      "notifyCustomer": "Notify customer",
+      "markBooked": "Mark booked"
+    },
+    "actions": {
+      "addToWaitlist": "Add to Waitlist",
+      "call": "Call",
+      "text": "Text",
+      "markExpired": "Mark Expired / No-Show",
+      "cancel": "Cancel",
+      "adding": "Adding..."
+    },
+    "dialog": {
+      "title": "Add to Waitlist",
+      "customer": "Customer",
+      "service": "Service",
+      "provider": "Provider (optional)",
+      "selectCustomer": "Select customer",
+      "selectService": "Select service",
+      "anyProvider": "Any provider"
+    }
+  },
+  "DashboardPayments": {
+    "heading": "Payments",
+    "description": "Track revenue, transactions, and payouts.",
+    "errors": {
+      "failedToLoad": "Failed to load payments. Please try again."
+    },
+    "notAvailable": "N/A",
+    "cardFallback": "Card",
+    "date": {
+      "today": "Today, {time}",
+      "yesterday": "Yesterday, {time}",
+      "withTime": "{date}, {time}"
+    },
+    "actions": {
+      "openStripe": "Open Stripe Dashboard",
+      "refresh": "Refresh",
+      "update": "Update"
+    },
+    "stripe": {
+      "connected": "Stripe Connected",
+      "deposited": "Payments are being deposited to your account",
+      "nextPayout": "Next payout",
+      "nextPayoutValue": "{amount} • {date}"
+    },
+    "stats": {
+      "todaysRevenue": "Today's Revenue",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month",
+      "pending": "Pending",
+      "pendingPayments": "{count, plural, one {# payment} other {# payments}}"
+    },
+    "tabs": {
+      "transactions": "Transactions",
+      "payouts": "Payouts",
+      "cards": "Saved Cards"
+    },
+    "filters": {
+      "all": "All",
+      "payments": "Payments",
+      "refunds": "Refunds",
+      "failed": "Failed"
+    },
+    "fallback": {
+      "service": "Service",
+      "customer": "Customer"
+    },
+    "status": {
+      "completed": "Completed",
+      "pending": "Pending",
+      "failed": "Failed",
+      "paid": "Paid",
+      "in_transit": "In transit"
+    },
+    "transactions": {
+      "title": "Recent Transactions",
+      "empty": "No transactions found."
+    },
+    "payouts": {
+      "scheduleTitle": "Payout Schedule",
+      "scheduleDescription": "Automatic daily payouts to your bank account",
+      "empty": "No payouts found."
+    },
+    "bank": {
+      "title": "Bank Account",
+      "defaultName": "Chase Business Checking"
+    },
+    "cards": {
+      "title": "Customer Payment Methods",
+      "description": "Securely stored for faster checkout",
+      "expires": "Expires {expiry}",
+      "tokenized": "All payment methods are securely tokenized via Stripe"
+    }
+  },
+  "DashboardTeam": {
+    "heading": "Team",
+    "description": "Manage your barbers, stylists, and staff members",
+    "searchPlaceholder": "Search team members...",
+    "yes": "Yes",
+    "no": "No",
+    "days": {
+      "Mon": "Mon",
+      "Tue": "Tue",
+      "Wed": "Wed",
+      "Thu": "Thu",
+      "Fri": "Fri",
+      "Sat": "Sat",
+      "Sun": "Sun"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# min} other {# min}}"
+    },
+    "categories": {
+      "uncategorized": "Uncategorized",
+      "category": "Category"
+    },
+    "roles": {
+      "barber": "Barber",
+      "stylist": "Stylist",
+      "manager": "Manager",
+      "receptionist": "Receptionist",
+      "owner": "Owner",
+      "admin": "Admin",
+      "staff": "Staff"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "onLeave": "On Leave"
+    },
+    "feedback": {
+      "defaultTitle": "Provider Feedback Link",
+      "memberTitle": "{name}'s Provider Feedback Link",
+      "description": "Provider-specific feedback link for this team member."
+    },
+    "toasts": {
+      "requiredFields": "Please fill in name, email, and phone",
+      "bookingPriorityPositive": "Booking priority must be a positive number",
+      "memberUpdated": "Team member updated",
+      "memberAdded": "Team member added",
+      "memberRemoved": "Team member removed",
+      "removeFailed": "Failed to remove team member",
+      "loadAvailabilityFailed": "Failed to load availability",
+      "availabilityUpdated": "{name}'s availability updated",
+      "saveAvailabilityFailed": "Failed to save availability"
+    },
+    "actions": {
+      "addTeamMember": "Add Team Member",
+      "editProfile": "Edit Profile",
+      "viewSchedule": "View Schedule",
+      "providerFeedbackLink": "Provider Feedback Link",
+      "remove": "Remove",
+      "edit": "Edit",
+      "clearSelection": "Clear selection",
+      "clearCategory": "Clear Category",
+      "selectAll": "Select All",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "saveChanges": "Save Changes",
+      "addMember": "Add Member",
+      "add": "Add",
+      "saveAvailability": "Save Availability"
+    },
+    "stats": {
+      "totalMembers": "Total Members",
+      "activeNow": "Active Now",
+      "avgRating": "Avg. Rating",
+      "teamRevenue": "Team Revenue"
+    },
+    "tabs": {
+      "members": "Members",
+      "schedule": "Schedule",
+      "availability": "Availability"
+    },
+    "filters": {
+      "rolePlaceholder": "Filter by role",
+      "allRoles": "All Roles",
+      "barbers": "Barbers",
+      "stylists": "Stylists",
+      "managers": "Managers",
+      "receptionists": "Receptionists"
+    },
+    "services": {
+      "selectedServices": "{count, plural, one {# selected service} other {# selected services}}",
+      "allServices": "All services",
+      "notBookable": "Not bookable",
+      "selectedCount": "{selected} of {total} selected",
+      "noneInCategory": "No services in this category yet.",
+      "noneFound": "No services found. Add services before assigning providers."
+    },
+    "detail": {
+      "about": "About",
+      "contactInformation": "Contact Information",
+      "totalBookings": "Total Bookings",
+      "revenue": "Revenue",
+      "rating": "Rating",
+      "workSchedule": "Work Schedule",
+      "workingHours": "Working hours: {start} - {end}",
+      "providerSettings": "Provider Settings",
+      "bookable": "Bookable",
+      "displayName": "Display name",
+      "priority": "Priority",
+      "services": "Services"
+    },
+    "form": {
+      "addTitle": "Add Team Member",
+      "editTitle": "Edit Provider",
+      "description": "Set profile details and the services this provider can perform.",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Enter full name",
+      "providerDisplayName": "Provider Display Name",
+      "providerDisplayNamePlaceholder": "Guest-facing name",
+      "email": "Email",
+      "emailPlaceholder": "Enter email address",
+      "phone": "Phone",
+      "phonePlaceholder": "Enter phone number",
+      "role": "Role",
+      "selectRole": "Select role",
+      "status": "Status",
+      "selectStatus": "Select status",
+      "bookingPriority": "Booking Priority",
+      "bookableProvider": "Bookable Provider",
+      "bookableProviderDescription": "Bookable providers appear in booking and availability flows.",
+      "providerServices": "Provider Services",
+      "providerServicesDescription": "Leave empty for unrestricted provider access to all services."
+    },
+    "availability": {
+      "breakDefaultName": "Break",
+      "memberTitle": "{name}'s Availability",
+      "memberDescription": "Set working hours for each day of the week",
+      "to": "to",
+      "notWorking": "Not working",
+      "breaks": "Breaks",
+      "noBreaks": "No breaks",
+      "breakNamePlaceholder": "Name"
+    }
+  },
+  "TeamAvailabilityTab": {
+    "days": {
+      "Mon": "Mon",
+      "Tue": "Tue",
+      "Wed": "Wed",
+      "Thu": "Thu",
+      "Fri": "Fri",
+      "Sat": "Sat",
+      "Sun": "Sun"
+    },
+    "roles": {
+      "barber": "Barber",
+      "stylist": "Stylist",
+      "manager": "Manager",
+      "receptionist": "Receptionist",
+      "owner": "Owner",
+      "admin": "Admin",
+      "staff": "Staff"
+    },
+    "businessHours": {
+      "title": "Business Hours",
+      "description": "Set your shop's opening hours",
+      "saved": "Business hours saved",
+      "open": "Open",
+      "close": "Close",
+      "closed": "Closed"
+    },
+    "staff": {
+      "title": "Staff Availability",
+      "description": "Set individual working hours for each team member"
+    },
+    "actions": {
+      "saveChanges": "Save Changes",
+      "editAvailability": "Edit Availability"
+    }
+  },
+  "TeamCalendarView": {
+    "today": "Today",
+    "teamMembers": "Team Members",
+    "off": "Off",
+    "bookingDetails": "Booking Details",
+    "mockServices": {
+      "haircut": "Haircut",
+      "beardTrim": "Beard Trim",
+      "color": "Color",
+      "styling": "Styling",
+      "hotTowelShave": "Hot Towel Shave"
+    },
+    "fields": {
+      "customer": "Customer",
+      "service": "Service",
+      "date": "Date",
+      "time": "Time",
+      "status": "Status",
+      "provider": "Barber"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Pending",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "actions": {
+      "close": "Close",
+      "editBooking": "Edit Booking"
+    }
+  },
+  "NotificationCenter": {
+    "title": "Notifications",
+    "actions": {
+      "markAllRead": "Mark all read"
+    },
+    "tabs": {
+      "all": "All",
+      "unread": "Unread",
+      "bookings": "Bookings",
+      "alerts": "Alerts"
+    },
+    "empty": {
+      "title": "No notifications",
+      "description": "You're all caught up! New notifications will appear here."
+    },
+    "settings": {
+      "sound": "Sound notifications",
+      "push": "Push notifications"
+    },
+    "time": {
+      "minutesAgo": "{count, plural, one {# min ago} other {# min ago}}",
+      "hoursAgo": "{count, plural, one {# hour ago} other {# hours ago}}"
+    },
+    "mock": {
+      "newBooking": {
+        "title": "New Booking",
+        "message": "Marcus Johnson booked a Haircut + Beard for tomorrow at 2:30 PM"
+      },
+      "newReview": {
+        "title": "New 5-Star Review",
+        "message": "Sarah Lee left a 5-star review: Amazing service, will definitely come back!"
+      },
+      "lowRating": {
+        "title": "Low Rating Alert",
+        "message": "David Kim left a 2-star review. Consider reaching out to address concerns."
+      },
+      "paymentReceived": {
+        "title": "Payment Received",
+        "message": "Payment of {amount} received from Emily Chen"
+      },
+      "bookingCancelled": {
+        "title": "Booking Cancelled",
+        "message": "Alex Rivera cancelled their appointment for today at 4:00 PM"
+      },
+      "weeklyReport": {
+        "title": "Weekly Report Ready",
+        "message": "Your weekly performance report is now available to view."
+      },
+      "busyDay": {
+        "title": "Reminder: Busy Day Tomorrow",
+        "message": "You have 12 appointments scheduled for tomorrow. Make sure the team is prepared."
+      },
+      "aiHandoff": {
+        "title": "AI Handoff Required",
+        "message": "Lucien AI flagged a conversation with John Smith for human review."
+      }
+    }
+  },
+  "DashboardServices": {
+    "heading": "Services",
+    "description": "Manage categories and services from a single view.",
+    "confirmDelete": "Are you sure you want to delete this service?",
+    "fallback": {
+      "unnamedCategory": "Unnamed Category",
+      "uncategorized": "Uncategorized",
+      "category": "Category"
+    },
+    "errors": {
+      "failedToLoad": "Failed to load services. Please try again.",
+      "selectCategory": "Please select a category for this service.",
+      "requiredFields": "Please fill in all required fields with valid values.",
+      "unexpected": "An unexpected error occurred. Please try again.",
+      "categoryName": "Please enter a category name.",
+      "categoryUpdateUnexpected": "Category was updated but response format is unexpected. Please refresh.",
+      "categoryCreateUnexpected": "Category was created but response format is unexpected. Please refresh.",
+      "categoryUpdateFailed": "Failed to update category. Please try again.",
+      "categoryCreateFailed": "Failed to create category. Please try again.",
+      "toggleFailed": "Failed to toggle service status. Please try again.",
+      "deleteFailed": "Failed to delete service. Please try again."
+    },
+    "stats": {
+      "activeServices": "Active services",
+      "activeCategories": "Active Categories",
+      "bookingsThisMonth": "Bookings this month"
+    },
+    "actions": {
+      "edit": "Edit",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "delete": "Delete"
+    },
+    "status": {
+      "inactive": "Inactive"
+    },
+    "categoryServiceCount": "{count, plural, one {# service} other {# services}}",
+    "duration": "{count, plural, one {# min} other {# min}}",
+    "bookings": "{count, plural, one {booking} other {bookings}}",
+    "empty": {
+      "noServicesInCategory": "No services in this category yet.",
+      "noCategories": "No categories found. Add a category to get started."
+    }
+  },
+  "ServiceModal": {
+    "title": {
+      "add": "Add New Service",
+      "edit": "Edit Service"
+    },
+    "fields": {
+      "name": "Service Name",
+      "category": "Category",
+      "description": "Description (Optional)",
+      "duration": "Duration (minutes)",
+      "price": "Price ($)",
+      "bufferBefore": "Buffer Before (minutes)",
+      "bufferAfter": "Buffer After (minutes)",
+      "activeStatus": "Active Status"
+    },
+    "placeholders": {
+      "name": "e.g., Haircut",
+      "category": "Select category",
+      "noCategory": "No category yet. Add one first.",
+      "description": "Brief description of the service"
+    },
+    "activeDescription": "Enable or disable this service",
+    "actions": {
+      "addService": "Add Service",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "creating": "Creating...",
+      "saveChanges": "Save Changes"
+    }
+  },
+  "CategoryModal": {
+    "title": {
+      "add": "Add New Category",
+      "edit": "Edit {name}"
+    },
+    "fields": {
+      "name": "Category Name",
+      "description": "Description (optional)"
+    },
+    "placeholders": {
+      "name": "e.g., Hair Services",
+      "description": "Brief description for this category"
+    },
+    "actions": {
+      "addCategory": "Add Category",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "creating": "Creating...",
+      "saveChanges": "Save Changes",
+      "createCategory": "Create Category"
+    }
+  },
+  "DashboardSettings": {
+    "heading": "Settings",
+    "description": "Manage your business settings and integrations",
+    "saveChanges": "Save Changes",
+    "saving": "Saving...",
+    "errors": {
+      "failedToLoad": "Failed to load settings. Please try again.",
+      "saveFailed": "Failed to update business information"
+    },
+    "tabs": {
+      "business": "Business Info",
+      "integrations": "Integrations",
+      "notifications": "Notifications",
+      "knowledgeBase": "Knowledge Base"
+    },
+    "business": {
+      "title": "Business Information",
+      "description": "This information will be used by Lucien AI when communicating with your customers",
+      "fields": {
+        "name": "Business Name",
+        "email": "Contact Email",
+        "phone": "Mobile Number",
+        "registeredPhone": "SMS Registered Mobile Number",
+        "registeredPhoneNote": "(Use it for Customers to send out Messages to Your AI)",
+        "type": "Business Type",
+        "selectType": "Select business type",
+        "address": "Business Address",
+        "street": "Street Address",
+        "city": "City",
+        "state": "State/Province",
+        "zip": "ZIP/Postal Code",
+        "country": "Country",
+        "businessDescription": "Business Description",
+        "businessDescriptionNote": "This helps Lucien AI understand your business better"
+      },
+      "placeholders": {
+        "street": "123 Main Street",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10001",
+        "country": "United States",
+        "description": "Describe your business..."
+      },
+      "types": {
+        "Barbershop": "Barbershop",
+        "Salon": "Salon",
+        "Spa": "Spa",
+        "Massage Therapy": "Massage Therapy",
+        "Nail Salon": "Nail Salon",
+        "Tattoo Studio": "Tattoo Studio",
+        "Fitness Studio": "Fitness Studio",
+        "Yoga Studio": "Yoga Studio",
+        "Dental Clinic": "Dental Clinic",
+        "Law Firm": "Law Firm",
+        "Consulting": "Consulting",
+        "Other": "Other"
+      }
+    },
+    "integrations": {
+      "calendar": {
+        "title": "Calendar Provider",
+        "description": "Choose how you want to manage your bookings and appointments",
+        "recommended": "Recommended",
+        "square": {
+          "name": "Square",
+          "description": "Connect your Square account for appointments",
+          "connect": "Connect Square"
+        },
+        "native": {
+          "name": "Native Calendar",
+          "description": "Sync with Google Calendar or Apple Calendar"
+        }
+      },
+      "payments": {
+        "title": "Payment Processing",
+        "description": "Connect your Stripe account to accept payments",
+        "status": {
+          "notConnected": "Not connected",
+          "connected": "Connected",
+          "setupIncomplete": "Setup incomplete",
+          "checking": "Checking status..."
+        },
+        "actions": {
+          "connect": "Connect Stripe",
+          "manage": "Manage"
+        }
+      }
+    },
+    "knowledgeBase": {
+      "heading": "Knowledge Base",
+      "description": "Manage FAQs, policies, service info, and custom knowledge items",
+      "addItem": "Add Item",
+      "editItem": "Edit Knowledge Base Item",
+      "addTitle": "Add Knowledge Base Item",
+      "searchPlaceholder": "Search by title, content, or tags...",
+      "allTypes": "All Types",
+      "empty": {
+        "title": "No items found",
+        "adjustFilters": "Try adjusting your search or filters",
+        "addFirst": "Add your first knowledge base item to get started"
+      },
+      "fields": {
+        "type": "Type",
+        "title": "Title",
+        "question": "Question",
+        "content": "Content",
+        "answer": "Answer",
+        "tags": "Tags",
+        "tagPlaceholder": "Add a tag and press Enter",
+        "active": "Active",
+        "activeDescription": "Only active items are used by Lucien AI"
+      },
+      "placeholders": {
+        "faqQuestion": "What question do customers often ask?",
+        "title": "Enter a title...",
+        "faqAnswer": "How should Lucien AI respond?",
+        "content": "Enter the content..."
+      },
+      "types": {
+        "faq": "FAQ",
+        "policy": "Business Policy",
+        "service_info": "Service Information",
+        "custom": "Custom Knowledge"
+      },
+      "typeDescriptions": {
+        "faq": "General questions and answers about your business",
+        "policy": "Cancellation policies, booking rules, etc.",
+        "service_info": "Detailed info about specific services or techniques",
+        "custom": "Any other information the AI should know"
+      },
+      "actions": {
+        "addTag": "Add",
+        "cancel": "Cancel",
+        "create": "Create",
+        "update": "Update",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "confirmDelete": "Are you sure you want to delete this item?",
+      "toasts": {
+        "created": "Knowledge base item created",
+        "updated": "Knowledge base item updated",
+        "deleted": "Knowledge base item deleted",
+        "fillRequired": "Please fill in both title and content",
+        "saveFailed": "Failed to save knowledge base item",
+        "deleteFailed": "Failed to delete knowledge base item",
+        "toggleFailed": "Failed to toggle item status"
+      },
+      "inactive": "Inactive"
+    },
+    "toasts": {
+      "updateSuccess": "Business information updated successfully"
+    },
+    "notifications": {
+      "title": "Notification Preferences",
+      "description": "Configure how you and your customers receive notifications",
+      "email": {
+        "title": "Email Notifications",
+        "description": "Receive email notifications for new bookings"
+      },
+      "sms": {
+        "title": "SMS Reminders",
+        "description": "Send reminder SMS to customers before appointments"
+      },
+      "timing": {
+        "title": "Reminder Timing",
+        "options": {
+          "oneHour": "1 hour before",
+          "twoHours": "2 hours before",
+          "oneDay": "1 day before",
+          "twoDays": "2 days before"
+        }
+      }
+    }
+  },
+  "Header": {
+    "navigation": {
+      "home": "Home",
+      "exploreMira": "Explore MIRA",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "actions": {
+      "signIn": "Sign in",
+      "requestAccess": "Set Up MIRA",
+      "dashboard": "Dashboard",
+      "profile": "Profile",
+      "logout": "Logout",
+      "toggleMenu": "Toggle menu"
+    }
+  },
+  "Footer": {
+    "description": "AI-powered SMS concierge for service businesses. Human oversight, premium experience.",
+    "productOf": "MIRA is a product of Lucien AI LLC.",
+    "sections": {
+      "product": "Product",
+      "company": "Company",
+      "legal": "Legal"
+    },
+    "links": {
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy"
+    },
+    "status": "All systems operational",
+    "copyright": "Lucien AI LLC"
+  },
+  "LoginPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Powered by Mira"
+    },
+    "form": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your account to continue.",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "unexpectedError": "An unexpected error occurred. Please try again."
+    },
+    "access": {
+      "prompt": "Need access for the private release?",
+      "link": "Set Up MIRA"
+    },
+    "visual": {
+      "title": "Your AI concierge awaits",
+      "description": "Manage bookings, conversations, and payments from one calm, focused dashboard.",
+      "features": {
+        "smartScheduling": "Smart Scheduling",
+        "smsPayments": "SMS Payments",
+        "aiConversations": "AI Conversations"
+      }
+    }
+  },
+  "RegisterPage": {
+    "brand": {
+      "name": "MIRA"
+    },
+    "badge": "Private Release",
+    "title": "Set Up MIRA",
+    "subtitle": "Set up MIRA for your business and receive onboarding, account setup, and service-related updates.",
+    "validation": {
+      "fullNameRequired": "Full Name is required.",
+      "businessNameRequired": "Business Name is required.",
+      "emailRequired": "Email Address is required.",
+      "phoneRequired": "Business Phone Number is required.",
+      "termsRequired": "You must agree to the Terms of Service and Privacy Policy.",
+      "submitFailed": "Failed to submit request. Please try again."
+    },
+    "success": {
+      "title": "Setup request received",
+      "description": "We'll review your details and reach out with next steps for onboarding and account setup. If you checked SMS consent, service and setup updates may also be sent by text.",
+      "backHome": "Back to Home"
+    },
+    "form": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Michael Torres",
+      "businessName": "Business Name",
+      "businessNamePlaceholder": "Lucien Faber",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Business Phone Number",
+      "phonePlaceholder": "Enter phone number",
+      "website": "Website",
+      "websitePlaceholder": "https://yourbusiness.com",
+      "socialLink": "Instagram / Social Link",
+      "socialLinkPlaceholder": "https://instagram.com/yourbusiness",
+      "notes": "Optional Notes / Tell us about your business",
+      "notesPlaceholder": "Tell us about your business, team size, booking volume, or what you want MIRA to handle first.",
+      "submitting": "Sending...",
+      "submit": "Set Up MIRA"
+    },
+    "terms": {
+      "prefix": "By submitting this form, you agree to the",
+      "terms": "Terms of Service",
+      "and": "and",
+      "privacy": "Privacy Policy"
+    },
+    "smsConsent": {
+      "text": "I agree to receive transactional SMS messages from Lucien AI LLC through Mira regarding account access, onboarding, account setup, booking setup, and service-related updates. Message frequency varies. Message and data rates may apply. Reply STOP to cancel. Reply HELP for help.",
+      "seeOur": "See our",
+      "terms": "Terms & Conditions",
+      "and": "and",
+      "privacy": "Privacy Policy",
+      "notice": "By requesting access, you understand that messaging may be handled by Mira on behalf of Lucien AI LLC."
+    },
+    "visual": {
+      "badge": "Visible Public Opt-In Flow",
+      "title": "MIRA setup starts here",
+      "description": "This page is the public setup flow for MIRA. It shows the form, policy links, and optional SMS consent in one visible place.",
+      "details": {
+        "access": "Private release access only - not a live public signup.",
+        "onboarding": "Onboarding, account setup, booking setup, and service updates happen from this request flow.",
+        "sms": "SMS consent is separate and optional, with links to Terms and Privacy visible on this page."
+      },
+      "afterTitle": "What happens after setup starts",
+      "afterDescription": "We review your business details, reach out with next steps, and guide onboarding, account setup, and booking setup before activation."
+    }
+  },
+  "ForgetPasswordPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Powered by Mira"
+    },
+    "title": "Reset your password",
+    "subtitle": "Enter your email address and we'll send you a link to reset your password.",
+    "form": {
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "submit": "Send reset link"
+    },
+    "backToSignIn": "Back to sign in",
+    "success": {
+      "title": "Check your email",
+      "descriptionPrefix": "We've sent a password reset link to",
+      "didNotReceive": "Didn't receive the email? Check your spam folder or",
+      "tryAgain": "try again"
+    },
+    "visual": {
+      "title": "Secure account recovery",
+      "description": "We take your security seriously. Password reset links expire after 24 hours for your protection."
+    }
+  },
+  "ResetPasswordPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Powered by Mira"
+    },
+    "validation": {
+      "passwordsMismatch": "Passwords do not match",
+      "passwordTooShort": "Password must be at least 8 characters"
+    },
+    "title": "Create new password",
+    "subtitle": "Your new password must be at least 8 characters long.",
+    "form": {
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "passwordPlaceholder": "********",
+      "submit": "Reset password"
+    },
+    "success": {
+      "title": "Password reset successful",
+      "description": "Your password has been updated. You can now sign in with your new password.",
+      "signIn": "Sign in"
+    },
+    "visual": {
+      "title": "Almost there!",
+      "description": "Create a strong password to keep your account secure. Use a mix of letters, numbers, and symbols."
+    }
+  },
+  "PricingPage": {
+    "hero": {
+      "titlePrefix": "Simple pricing,",
+      "titleHighlight": "no surprises",
+      "subtitle": "Pay for active provider seats, then add usage only when bookings are confirmed or completed."
+    },
+    "actions": {
+      "requestAccess": "Set Up MIRA"
+    },
+    "model": {
+      "badge": "Provider-seat billing",
+      "name": "Mira Essential",
+      "description": "A simple billing model for the MIRA booking assistant: one monthly charge for each active bookable provider, plus usage only when MIRA helps create real booking outcomes.",
+      "base": {
+        "label": "Active provider seat",
+        "value": "$50 / provider"
+      },
+      "usage": {
+        "label": "Confirmed/completed booking",
+        "value": "$0.75 each"
+      },
+      "features": [
+        "Appointment booking, rescheduling, cancellations, waitlists, and preferred times",
+        "Natural client conversations through text",
+        "Business setup, service context, and availability preferences",
+        "Saved payment method for automatic monthly billing",
+        "Card details handled securely through Stripe"
+      ]
+    },
+    "billing": {
+      "title": "How monthly billing works",
+      "description": "During setup, your card is saved through Stripe so MIRA can automatically charge for active provider seats plus booking usage each month.",
+      "steps": {
+        "card": {
+          "title": "Save a card securely",
+          "description": "Stripe stores the payment method. MIRA only keeps the customer and payment method references."
+        },
+        "usage": {
+          "title": "Track booking usage",
+          "description": "Only bookings that are confirmed or completed count toward the $0.75 usage fee."
+        },
+        "charge": {
+          "title": "Charge monthly",
+          "description": "The monthly invoice combines provider-seat charges and confirmed/completed booking usage."
+        }
+      },
+      "note": "This keeps onboarding simple: no plan picker, no manual invoice step, and no card data stored directly by MIRA."
+    },
+    "enterprise": {
+      "note": "Need custom features or have multiple locations?",
+      "cta": "Contact Sales"
+    },
+    "faqs": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "question": "How does MIRA pricing work?",
+          "answer": "MIRA bills $50/month for each active bookable provider seat, plus $0.75 for each confirmed or completed booking."
+        },
+        {
+          "question": "How is my card saved?",
+          "answer": "Card details are saved securely through Stripe. MIRA stores the Stripe customer and payment method references, not raw card data."
+        },
+        {
+          "question": "Can I cancel anytime?",
+          "answer": "Yes. There are no long-term contracts. Cancel anytime from your dashboard and you won't be charged for the next period."
+        },
+        {
+          "question": "Do SMS messages cost extra?",
+          "answer": "No. The usage fee is tied to confirmed or completed bookings, not every message."
+        },
+        {
+          "question": "When will I be charged?",
+          "answer": "Your saved card is charged monthly for active provider seats plus booking usage from the billing period."
+        }
+      ]
+    }
+  },
+  "FaqPage": {
+    "hero": {
+      "title": "Frequently asked questions",
+      "subtitle": "Everything you need to know about Lucien AI. Can't find what you're looking for? Reach out to our team."
+    },
+    "categories": [
+      {
+        "title": "General",
+        "questions": [
+          {
+            "q": "What is Lucien AI?",
+            "a": "Lucien AI is an AI-powered SMS concierge for service-based businesses. It handles booking, payments, and customer conversations over text message - while you maintain full oversight and control."
+          },
+          {
+            "q": "Who is Lucien AI for?",
+            "a": "Lucien AI is designed for barbers, salons, wellness centers, med spas, and other service businesses that want to provide a premium booking experience without requiring customers to download an app."
+          },
+          {
+            "q": "Do my customers need to download an app?",
+            "a": "No. That's the point. Customers simply text your business number. No apps, no accounts, no friction."
+          },
+          {
+            "q": "How quickly can I get started?",
+            "a": "Most businesses are up and running in under 10 minutes. Connect your calendar, add your services, and you're ready to go."
+          }
+        ]
+      },
+      {
+        "title": "Payments",
+        "questions": [
+          {
+            "q": "How do payments work?",
+            "a": "Lucien AI integrates with Stripe. Customers can pay deposits or full amounts via secure SMS payment links. Funds go directly to your Stripe account."
+          },
+          {
+            "q": "What are the payment processing fees?",
+            "a": "Stripe's standard processing fees apply (2.9% + $0.30 per transaction). Lucien AI doesn't add any additional payment fees."
+          },
+          {
+            "q": "Can I require deposits for bookings?",
+            "a": "Yes. You can set deposit requirements per service type. Lucien will automatically request and process deposits during booking."
+          }
+        ]
+      },
+      {
+        "title": "AI Behavior",
+        "questions": [
+          {
+            "q": "What does the AI actually do?",
+            "a": "Lucien handles routine conversations: checking availability, confirming bookings, sending reminders, processing payments, and answering common questions about your services."
+          },
+          {
+            "q": "Can I customize how the AI responds?",
+            "a": "Yes. You can set the tone, customize responses for common questions, and define your business policies that Lucien will follow."
+          },
+          {
+            "q": "What if the AI makes a mistake?",
+            "a": "You have full visibility into every conversation. You can intervene at any time, correct bookings, or take over the conversation manually."
+          },
+          {
+            "q": "Is my customer data used to train the AI?",
+            "a": "No. Your customer conversations and data are never used to train our AI models. Your data stays yours."
+          }
+        ]
+      },
+      {
+        "title": "Control & Safety",
+        "questions": [
+          {
+            "q": "Can I pause the AI?",
+            "a": "Yes. You can pause Lucien at any time from your dashboard. During paused periods, you'll receive messages but Lucien won't auto-respond."
+          },
+          {
+            "q": "What happens with complex requests?",
+            "a": "When Lucien encounters something outside its training - like a complaint or unusual request - it flags the conversation for human review instead of guessing."
+          },
+          {
+            "q": "Who can access my dashboard?",
+            "a": "You control access. Invite team members and set permissions for who can view conversations, manage bookings, or adjust settings."
+          }
+        ]
+      },
+      {
+        "title": "SMS Compliance",
+        "questions": [
+          {
+            "q": "Is Lucien AI compliant with SMS regulations?",
+            "a": "Yes. We follow TCPA and carrier guidelines. Customers can opt out at any time by texting STOP, and we maintain proper consent records."
+          },
+          {
+            "q": "Do customers need to consent to SMS?",
+            "a": "Yes. Initial consent is captured when customers first text your business or when they book through other channels and provide their number."
+          },
+          {
+            "q": "What about HIPAA compliance?",
+            "a": "Lucien AI is designed with healthcare privacy in mind. Contact us for details about our HIPAA-ready configuration for medical and wellness businesses."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Still have questions?",
+      "description": "We're here to help. Reach out anytime.",
+      "button": "Contact us"
+    }
+  },
+  "ContactPage": {
+    "toast": {
+      "title": "Message sent!",
+      "description": "We'll get back to you within 24 hours."
+    },
+    "success": {
+      "title": "Thank you for reaching out!",
+      "description": "We've received your message and will get back to you within 24 hours.",
+      "backHome": "Back to Home"
+    },
+    "hero": {
+      "title": "Get in Touch",
+      "subtitle": "Have questions about Lucien AI? We're here to help. Reach out and our team will respond within 24 hours."
+    },
+    "info": {
+      "email": {
+        "title": "Email Us",
+        "description": "For general inquiries and support"
+      },
+      "phone": {
+        "title": "Call Us",
+        "description": "Mon-Fri from 9am to 6pm EST"
+      },
+      "address": {
+        "title": "Visit Us",
+        "line1": "123 Innovation Drive",
+        "line2": "San Francisco, CA 94102",
+        "line3": "United States"
+      },
+      "response": {
+        "title": "Response Time",
+        "description": "We typically respond within 24 hours during business days."
+      }
+    },
+    "form": {
+      "title": "Send us a message",
+      "name": "Full Name",
+      "namePlaceholder": "John Smith",
+      "email": "Email Address",
+      "emailPlaceholder": "john@example.com",
+      "company": "Company/Business",
+      "companyPlaceholder": "Your business name",
+      "subject": "Subject",
+      "subjectPlaceholder": "Select a topic",
+      "subjects": {
+        "sales": "Sales Inquiry",
+        "support": "Technical Support",
+        "demo": "Request a Demo",
+        "partnership": "Partnership",
+        "other": "Other"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Tell us how we can help...",
+      "submitting": "Sending...",
+      "submit": "Send Message"
+    }
+  },
+  "TermsPage": {
+    "title": "Terms & Conditions",
+    "lastUpdated": "Last updated: April 6, 2026",
+    "sections": [
+      {
+        "title": "1. Agreement to Terms",
+        "paragraphs": [
+          "These Terms & Conditions govern your access to and use of the Lucien AI website, services, and the Mira product operated by Lucien AI LLC. We may also use \"Powered by Mira\" as a branded marketing line in connection with Mira. By using the service, you agree to these Terms & Conditions and to our related policies."
+        ]
+      },
+      {
+        "title": "2. SMS Program Name and Description",
+        "paragraphs": [
+          "Lucien AI LLC offers the Mira SMS Program. In branded materials, this experience may also be presented as \"Powered by Mira.\" This program sends conversational, transactional, and customer-care messages that may include onboarding updates, account notifications, booking coordination, appointment reminders, payment confirmations, and support follow-ups.",
+          "Message content depends on your relationship with Lucien AI LLC or with a business using Mira to communicate with you."
+        ]
+      },
+      {
+        "title": "3. Message Frequency and Charges",
+        "paragraphs": [
+          "Message frequency varies based on your activity and requests."
+        ],
+        "emphasis": [
+          "Message and data rates may apply."
+        ]
+      },
+      {
+        "title": "4. Consent to Receive SMS Messages",
+        "paragraphs": [
+          "By checking an optional consent box, submitting a form with clear SMS disclosure, texting a business first, or otherwise providing express consent, you agree to receive messages covered by the Mira SMS Program.",
+          "SMS consent is not a condition of purchase, registration, or use of non-SMS portions of the service unless messaging is strictly required to complete a requested service.",
+          "You are responsible for providing accurate contact information and for ensuring that you have authority to consent to messages sent to your number."
+        ]
+      },
+      {
+        "title": "5. Opt-Out and Help",
+        "emphasis": [
+          "Reply STOP to cancel.",
+          "Reply HELP for help."
+        ],
+        "paragraphs": [
+          "After you send STOP, you may receive a final confirmation message confirming that you have been unsubscribed."
+        ],
+        "contact": {
+          "prefix": "If you need help, you may also contact us at",
+          "email": "lucien@lucienfaber.ai"
+        }
+      },
+      {
+        "title": "6. Carrier Liability",
+        "emphasis": [
+          "Carriers are not liable for delayed or undelivered messages."
+        ]
+      },
+      {
+        "title": "7. Privacy and Data Handling",
+        "paragraphs": [
+          "Your use of the Mira SMS Program is also governed by our Privacy Policy, which explains how Lucien AI LLC collects, uses, stores, and protects personal data, including mobile numbers and SMS consent records.",
+          "Additional SMS-specific disclosures are available in our SMS Consent Policy."
+        ],
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "Privacy Policy"
+          },
+          {
+            "href": "/sms-consent",
+            "label": "SMS Consent Policy"
+          }
+        ]
+      },
+      {
+        "title": "8. Acceptable Use and Compliance",
+        "paragraphs": [
+          "You agree not to use the service to:"
+        ],
+        "list": [
+          "Send unsolicited, unlawful, deceptive, or abusive messages",
+          "Use the service for prohibited marketing, affiliate spam, or unauthorized campaigns",
+          "Interfere with or disrupt the service or messaging infrastructure",
+          "Violate the TCPA, carrier rules, privacy laws, or other applicable laws"
+        ]
+      },
+      {
+        "title": "9. Changes to Terms",
+        "paragraphs": [
+          "We may update these Terms & Conditions from time to time. Any updates will be posted on this public page with a revised Last updated date."
+        ]
+      },
+      {
+        "title": "10. Contact Us",
+        "paragraphs": [
+          "For questions about these Terms & Conditions or the Mira SMS Program, contact Lucien AI LLC."
+        ],
+        "contact": {
+          "prefix": "Email us at",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "PrivacyPage": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: April 6, 2026",
+    "sections": [
+      {
+        "title": "1. Who We Are",
+        "paragraphs": [
+          "Lucien AI LLC (\"Lucien AI LLC,\" \"we,\" \"our,\" or \"us\") operates Lucien AI and the Mira product. We may also use \"Powered by Mira\" as a branded marketing line in connection with Mira. This Privacy Policy explains how we collect, use, store, protect, and disclose personal data when you visit our website, create an account, request access, or use our AI-powered messaging and booking tools.",
+          "This page is publicly accessible and applies to website visitors, businesses using our services, and consumers who interact with a business through Mira."
+        ]
+      },
+      {
+        "title": "2. Information We Collect",
+        "list": [
+          "Contact details such as name, email address, business name, and mobile number",
+          "Account, onboarding, and customer support information",
+          "Booking, appointment, payment, and transaction-related details",
+          "SMS and communication data, including message content, message logs, and support inquiries",
+          "SMS consent records, including opt-in status, opt-out status, timestamps, and source of consent",
+          "Technical information such as device, browser, IP address, and usage logs"
+        ],
+        "paragraphs": [
+          "We may collect the following categories of information:",
+          "Payment data is processed by authorized payment providers such as Stripe. We do not store full payment card numbers on our own systems."
+        ]
+      },
+      {
+        "title": "3. How We Collect Information",
+        "paragraphs": [
+          "We collect information directly from you when you:"
+        ],
+        "list": [
+          "Submit a request-access, contact, booking, or onboarding form",
+          "Create or manage a Lucien AI account",
+          "Opt in to receive SMS messages",
+          "Send a message to a business using Mira",
+          "Communicate with our support or operations team"
+        ],
+        "emphasis": [
+          "We also collect limited technical and analytics information automatically when you use our website or services."
+        ]
+      },
+      {
+        "title": "4. How We Use Information",
+        "paragraphs": [
+          "We use personal data to:"
+        ],
+        "list": [
+          "Provide, operate, maintain, and improve Lucien AI and Mira",
+          "Deliver appointment reminders, booking updates, operational notifications, and customer support messages",
+          "Process onboarding, account setup, scheduling, and payments",
+          "Maintain records of SMS consent, opt-outs, and compliance activity",
+          "Protect the security and integrity of our platform",
+          "Detect, investigate, and prevent fraud, abuse, or unlawful activity",
+          "Comply with legal obligations and carrier messaging requirements"
+        ]
+      },
+      {
+        "title": "5. Mobile Numbers and SMS Consent",
+        "paragraphs": [
+          "If you provide a mobile number or opt in to SMS messages, we use that information only to deliver the messages you requested or that are necessary to operate the service, such as onboarding updates, booking coordination, appointment reminders, account notifications, and customer support.",
+          "We do not sell, rent, or transfer mobile numbers or SMS consent data to third parties or affiliates for their own marketing or promotional use."
+        ],
+        "emphasis": [
+          "No mobile information will be shared with third parties/affiliates for marketing/promotional purposes at any time."
+        ]
+      },
+      {
+        "title": "6. When We Share Information",
+        "paragraphs": [
+          "We do not sell personal information. We may disclose information to trusted service providers only as needed to operate the service, such as:",
+          "If we share data with a service provider to deliver the service, that sharing is solely for operational purposes and not for marketing or promotional use by that provider.",
+          "Where required, we disclose this service-provider sharing at the point of collection or opt-in and in this Privacy Policy."
+        ],
+        "list": [
+          "Twilio and related messaging providers for SMS delivery and compliance",
+          "Stripe and other payment processors for billing and payments",
+          "Cloud hosting, infrastructure, analytics, and security vendors",
+          "Professional advisers or authorities when required by law"
+        ]
+      },
+      {
+        "title": "7. Data Storage, Security, and Retention",
+        "paragraphs": [
+          "We use reasonable administrative, technical, and physical safeguards to protect personal data, including encryption in transit, access controls, credential protections, logging, and vendor security controls.",
+          "We retain data only for as long as needed to provide our services, maintain business records, satisfy compliance requirements, resolve disputes, and enforce our agreements.",
+          "No system can guarantee absolute security, but we continually work to protect the information entrusted to us."
+        ]
+      },
+      {
+        "title": "8. Your Choices and Rights",
+        "paragraphs": [
+          "You may:"
+        ],
+        "list": [
+          "Request access to, correction of, or deletion of your personal data, subject to applicable law",
+          "Opt out of SMS messages at any time by replying STOP",
+          "Reply HELP for assistance with an SMS program",
+          "Contact us to ask how your information is being used"
+        ],
+        "links": [
+          {
+            "href": "/terms",
+            "label": "Terms & Conditions"
+          },
+          {
+            "href": "/sms-consent",
+            "label": "SMS Consent Policy"
+          }
+        ]
+      },
+      {
+        "title": "9. Changes to This Policy",
+        "paragraphs": [
+          "We may update this Privacy Policy from time to time. When we do, we will post the updated version on this public page and revise the Last updated date below."
+        ]
+      },
+      {
+        "title": "10. Contact Us",
+        "paragraphs": [
+          "If you have questions about this Privacy Policy or our data handling practices, contact Lucien AI LLC."
+        ],
+        "contact": {
+          "prefix": "Email us at",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "SmsConsentPage": {
+    "title": "SMS Consent Policy",
+    "lastUpdated": "Last updated: April 6, 2026",
+    "sections": [
+      {
+        "title": "1. Overview",
+        "paragraphs": [
+          "This SMS Consent Policy explains how Lucien AI LLC collects and manages consent for the Mira SMS Program. Mira is the Lucien AI LLC product used to send conversational, transactional, and customer-care SMS messages for onboarding, account updates, appointment reminders, booking coordination, payment confirmations, and support communications. We may also use \"Powered by Mira\" as a branded marketing line in connection with Mira."
+        ]
+      },
+      {
+        "title": "2. How Opt-In Works",
+        "paragraphs": [
+          "SMS consent must be actively given. Consent may be collected through an unchecked checkbox, a text message sent first by the consumer, a digital or paper intake form, or another clear affirmative action that documents the consumer's agreement to receive messages."
+        ],
+        "list": [
+          "Consent cannot be bundled into unrelated terms or preselected by default",
+          "Consumers must be able to complete registration or purchases without being forced to opt in to SMS, unless SMS is required to deliver the requested service",
+          "The opt-in disclosure must clearly identify Lucien AI LLC and the Mira program; branded materials may also reference Powered by Mira"
+        ]
+      },
+      {
+        "title": "3. Program Details",
+        "paragraphs": [
+          "Consumers who opt in may receive messages about onboarding, account access, appointment reminders, booking updates, payment confirmations, operational notifications, and support."
+        ],
+        "emphasis": [
+          "Message frequency varies. Message and data rates may apply."
+        ]
+      },
+      {
+        "title": "4. Required Opt-In Disclosure",
+        "paragraphs": [
+          "A compliant opt-in form should state the brand or program name, the types of messages that will be sent, message frequency, applicable rates, opt-out instructions, help instructions, and links to the Terms & Conditions and Privacy Policy."
+        ],
+        "callout": "[ ] I agree to receive onboarding updates, appointment reminders, booking updates, and service notifications via SMS from Lucien AI LLC through Mira. Powered by Mira is a branded descriptor for this messaging experience. Message frequency varies. Message and data rates may apply. Reply STOP to cancel. Reply HELP for help. See our Terms & Conditions and Privacy Policy.",
+        "links": [
+          {
+            "href": "/terms",
+            "label": "Terms & Conditions"
+          },
+          {
+            "href": "/privacy",
+            "label": "Privacy Policy"
+          }
+        ]
+      },
+      {
+        "title": "5. Opt-Out and Help",
+        "emphasis": [
+          "Reply STOP to cancel.",
+          "Reply HELP for help."
+        ],
+        "paragraphs": [
+          "Once a STOP request is processed, the consumer will no longer receive SMS messages from that program unless they opt in again."
+        ]
+      },
+      {
+        "title": "6. Mobile Data Handling and Sharing",
+        "paragraphs": [
+          "Lucien AI LLC collects and stores mobile numbers, message content, consent status, opt-in records, and opt-out records only as needed to operate the Mira SMS Program and to satisfy compliance and support obligations.",
+          "We may share mobile numbers and message data with service providers such as Twilio only to send and support the messages you requested. That operational sharing is disclosed in our Privacy Policy and, where required, at the point of opt-in."
+        ],
+        "emphasis": [
+          "No mobile information will be shared with third parties/affiliates for marketing/promotional purposes at any time."
+        ],
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "Privacy Policy"
+          }
+        ]
+      },
+      {
+        "title": "7. Carrier Liability",
+        "emphasis": [
+          "Carriers are not liable for delayed or undelivered messages."
+        ]
+      },
+      {
+        "title": "8. Related Policies and Contact",
+        "paragraphs": [
+          "Review our Terms & Conditions and Privacy Policy for additional details about the Mira SMS Program and data handling."
+        ],
+        "links": [
+          {
+            "href": "/terms",
+            "label": "Terms & Conditions"
+          },
+          {
+            "href": "/privacy",
+            "label": "Privacy Policy"
+          }
+        ],
+        "contact": {
+          "prefix": "For SMS consent questions, contact Lucien AI LLC at",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "RegisterOldPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Powered by Mira"
+    },
+    "title": "Start your free trial",
+    "subtitle": "No credit card required. Get started in minutes.",
+    "validation": {
+      "passwordsMismatch": "Passwords do not match",
+      "termsRequired": "You must accept the Terms and Privacy Policy to continue",
+      "smsRequired": "You must accept SMS consent to continue",
+      "unexpected": "An unexpected error occurred. Please try again."
+    },
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "John Doe",
+      "email": "Your email",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "Used for login and account notifications",
+      "mobile": "Your mobile number",
+      "mobilePlaceholder": "Enter phone number",
+      "mobileHelp": "Optional: Your personal mobile number",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "passwordPlaceholder": "********",
+      "passwordHelp": "At least 8 characters",
+      "submitting": "Creating account...",
+      "submit": "Create account"
+    },
+    "terms": {
+      "prefix": "I agree to the",
+      "terms": "Terms",
+      "and": "and",
+      "privacy": "Privacy Policy"
+    },
+    "smsConsent": "I authorize Lucien AI to use my business phone number for transactional SMS messaging with my customers. I understand this number will be provisioned through Twilio and must comply with carrier messaging regulations, including required opt-out functionality (STOP/HELP).",
+    "signin": {
+      "prompt": "Already have an account?",
+      "link": "Sign in"
+    },
+    "visual": {
+      "badge": "14-day free trial",
+      "title": "Everything you need to transform customer bookings",
+      "description": "Join hundreds of service businesses already using Lucien AI to save time and delight customers."
+    },
+    "benefits": {
+      "sms": "Unlimited SMS conversations",
+      "booking": "AI-powered booking",
+      "payments": "Payment processing",
+      "trial": "14-day free trial"
+    }
+  },
+  "OnboardingPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Powered by Mira"
+    },
+    "steps": {
+      "1": "Business Setup",
+      "2": "AI Personality",
+      "3": "Payments",
+      "4": "Calendar",
+      "5": "Plan Selection"
+    },
+    "stepLabel": "Step {step}",
+    "mobileProgress": "Step {current} of {total}",
+    "errors": {
+      "unexpected": "An unexpected error occurred. Please try again."
+    },
+    "help": {
+      "title": "Need help?",
+      "contact": "Contact support"
+    },
+    "actions": {
+      "back": "Back",
+      "saving": "Saving...",
+      "complete": "Complete Setup",
+      "continue": "Continue"
+    },
+    "business": {
+      "title": "Set up your business",
+      "subtitle": "Tell us about your business so Lucien AI can communicate effectively with your customers",
+      "name": "Business Name",
+      "namePlaceholder": "Acme Barbershop",
+      "email": "Business Email",
+      "emailPlaceholder": "contact@business.com",
+      "phone": "Business Phone Number",
+      "phonePlaceholder": "Enter phone number",
+      "phoneHelp": "This number will be used for SMS communications with customers",
+      "type": "Business Type",
+      "typePlaceholder": "Select business type",
+      "address": "Business Address",
+      "street": "Street Address",
+      "streetPlaceholder": "123 Main Street",
+      "city": "City",
+      "cityPlaceholder": "New York",
+      "state": "State/Province",
+      "statePlaceholder": "NY",
+      "zip": "ZIP/Postal Code",
+      "zipPlaceholder": "10001",
+      "country": "Country",
+      "countryPlaceholder": "United States",
+      "description": "Business Description",
+      "descriptionPlaceholder": "Tell us about your business, services, and what makes you unique...",
+      "descriptionHelp": "This helps Lucien AI understand your business better",
+      "types": [
+        {
+          "value": "Barbershop",
+          "label": "Barbershop"
+        },
+        {
+          "value": "Salon",
+          "label": "Salon"
+        },
+        {
+          "value": "Spa",
+          "label": "Spa"
+        },
+        {
+          "value": "Massage Therapy",
+          "label": "Massage Therapy"
+        },
+        {
+          "value": "Nail Salon",
+          "label": "Nail Salon"
+        },
+        {
+          "value": "Tattoo Studio",
+          "label": "Tattoo Studio"
+        },
+        {
+          "value": "Fitness Studio",
+          "label": "Fitness Studio"
+        },
+        {
+          "value": "Yoga Studio",
+          "label": "Yoga Studio"
+        },
+        {
+          "value": "Dental Clinic",
+          "label": "Dental Clinic"
+        },
+        {
+          "value": "Medical Clinic",
+          "label": "Medical Clinic"
+        },
+        {
+          "value": "Law Firm",
+          "label": "Law Firm"
+        },
+        {
+          "value": "Consulting",
+          "label": "Consulting"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ]
+    },
+    "ai": {
+      "title": "How should Lucien communicate?",
+      "subtitle": "Choose a personality that matches your brand's voice",
+      "defaultGreeting": "Hey there! Welcome! How can I help you today?",
+      "defaultFallback": "I'm sorry, I didn't catch that. Could you try saying it a different way?",
+      "example": "Example:",
+      "greetingPreview": "Greeting:",
+      "fallbackPreview": "Fallback:",
+      "greeting": "Greeting Message",
+      "greetingPlaceholder": "Enter the greeting message Lucien will use when customers first contact you. E.g., 'Hey there! Welcome! How can I help you today?'",
+      "greetingHelp": "This is the first message customers will see when they contact you",
+      "fallback": "Fallback Message",
+      "fallbackPlaceholder": "Enter the message Lucien will use when it doesn't understand a request. E.g., 'I'm sorry, I didn't catch that. Could you try saying it a different way?'",
+      "fallbackHelp": "This message will be shown when Lucien doesn't understand what the customer is asking",
+      "customPrompt": "Custom AI Prompt (Optional)",
+      "customPromptPlaceholder": "Describe how you want Lucien to communicate. E.g., 'Be friendly but professional, use emojis sparingly, always greet customers by name...'",
+      "tones": {
+        "professional": {
+          "name": "Professional",
+          "description": "Formal and business-like communication",
+          "example": "Good afternoon! I'd be happy to assist you with scheduling your appointment."
+        },
+        "friendly": {
+          "name": "Friendly",
+          "description": "Warm and approachable conversation style",
+          "example": "Hey there! Absolutely, I'd love to help you book an appointment!"
+        },
+        "casual": {
+          "name": "Casual",
+          "description": "Relaxed and conversational",
+          "example": "Hey! Sure thing, let me get you set up real quick."
+        },
+        "empathetic": {
+          "name": "Empathetic",
+          "description": "Caring and understanding",
+          "example": "I'm here to help and I want to make sure we get this right for you."
+        },
+        "confident": {
+          "name": "Confident",
+          "description": "Assured and capable",
+          "example": "I'm here to help you with confidence. How can I assist you today?"
+        },
+        "playful": {
+          "name": "Playful",
+          "description": "Light and fun",
+          "example": "Hey there! Ready to help - what's on your mind today?"
+        },
+        "direct": {
+          "name": "Direct",
+          "description": "Clear and to the point",
+          "example": "Hello. How can I help you?"
+        },
+        "persuasive": {
+          "name": "Persuasive",
+          "description": "Encouraging and action-oriented",
+          "example": "Great to hear from you. How can I help you get started today?"
+        },
+        "neutral": {
+          "name": "Neutral",
+          "description": "Balanced and neutral",
+          "example": "Hello. How may I assist you?"
+        },
+        "custom": {
+          "name": "Custom",
+          "description": "Define your own personality",
+          "example": "Write your own style..."
+        }
+      }
+    },
+    "payments": {
+      "title": "Connect your payment account",
+      "subtitle": "Accept deposits and payments directly through SMS",
+      "stripeDescription": "Secure payment processing with Stripe",
+      "connect": "Connect with Stripe",
+      "connecting": "Connecting with Stripe...",
+      "connectError": "Failed to connect Stripe. Please try again.",
+      "featuresTitle": "With Stripe, you can:",
+      "features": {
+        "deposits": "Collect deposits when booking",
+        "cards": "Charge saved cards on file",
+        "links": "Send payment links via SMS",
+        "refunds": "Automatic refunds for cancellations"
+      },
+      "skip": "Skip for now ->"
+    },
+    "calendar": {
+      "title": "Choose your calendar system",
+      "subtitle": "Select how you want to manage your bookings",
+      "recommended": "Recommended",
+      "connectSquare": "Connect Square Account",
+      "providers": {
+        "squareDescription": "Connect your existing Square account",
+        "nativeName": "Native Calendar",
+        "nativeDescription": "Sync with Google Calendar or Apple Calendar"
+      }
+    },
+    "plan": {
+      "title": "Choose your subscription plan",
+      "subtitle": "Select a plan and complete payment to activate your account.",
+      "paymentSuccess": "Payment successful. Subscription activated.",
+      "checkoutCancelled": "Checkout cancelled. Select a plan to try again.",
+      "selectPlanFirst": "Please select a plan first.",
+      "checkoutError": "Failed to start checkout.",
+      "loading": "Loading available plans...",
+      "unavailable": "Unavailable",
+      "empty": "No active plans are available right now.",
+      "confirmed": "Subscription payment confirmed. You can now complete setup.",
+      "checkoutNote": "You will be redirected to Stripe checkout to complete your subscription.",
+      "redirecting": "Redirecting to checkout...",
+      "pay": "Pay and subscribe"
+    }
+  },
+  "HomePage": {
+    "common": {
+      "brand": "MIRA",
+      "assistant": "Personal Assistant",
+      "phoneTitle": "MIRA Personal Assistant",
+      "requestAccess": "Set Up MIRA",
+      "privateRelease": "Private Release"
+    },
+    "hero": {
+      "flow": "Returning Client Flow",
+      "inputPlaceholder": "Message...",
+      "badge": "Private Release",
+      "title": "An AI concierge that books, remembers, and protects your time",
+      "description": "Guests book by text. Mira runs your schedule like a system - confirmations, changes, and filled cancellations - without the back-and-forth.",
+      "supporting": "An operational system for you. Easy as a text for your guests.",
+      "contact": "Get in Touch",
+      "phoneCaption": "No more calls, back-and-forth texts, or checking your calendar between clients.",
+      "conversation": {
+        "customerRequest": "Haircut tomorrow morning?",
+        "aiOptions": "Of course, Michael.\nTomorrow morning I have:\n9:00\n10:30\nWhich works best?",
+        "customerChoice": "9:00",
+        "aiConfirmation": "Perfect - you're confirmed.\nSignature Experience - $95\nTue, Mar 11 - 9:00 AM\nLucien Faber - Clifton, NJ\nPaid - $95"
+      }
+    },
+    "howItWorks": {
+      "headingPrefix": "See it in",
+      "headingHighlight": "action",
+      "description": "Watch a real booking happen in seconds - entirely through text.",
+      "phoneFlow": "Reschedule Demo",
+      "steps": {
+        "guestTexts": {
+          "title": "Guest Texts Mira",
+          "description": "No apps. No logins. Just a text.",
+          "customerMessage": "Hey Mira, can we move my appointment tomorrow?"
+        },
+        "understands": {
+          "title": "Mira Understands the Request",
+          "description": "Service, timing, preferences - handled conversationally.",
+          "aiResponse": "Of course, Michael.\nYou're currently booked for Tue, Mar 11 - 9:00 AM.\nHere are the next available times:\n11:30\n1:00\n4:00\nWhich works best?"
+        },
+        "secured": {
+          "title": "Appointment Secured",
+          "description": "Mira confirms the time and sends a receipt-style confirmation.",
+          "customerMessage": "1:00",
+          "aiResponse": "Perfect - I've moved it.\nSignature Experience - $95\nTue, Mar 11 - 1:00 PM\nLucien Faber - Clifton, NJ\nPaid - $95"
+        },
+        "automatic": {
+          "title": "Changes Handled Automatically",
+          "description": "Reschedule requests are handled in the same thread - instantly."
+        },
+        "control": {
+          "title": "You Stay in Control",
+          "description": "Full visibility. Override anytime."
+        }
+      },
+      "stats": {
+        "bookingValue": "under 60s",
+        "bookingLabel": "Typical booking",
+        "appsValue": "0",
+        "appsLabel": "Apps needed",
+        "availabilityValue": "24/7",
+        "availabilityLabel": "Availability"
+      }
+    },
+    "features": {
+      "headingPrefix": "Why choose",
+      "headingHighlight": "MIRA",
+      "description": "Built to reduce back-and-forth, fill gaps fast, and keep guests consistent.",
+      "items": {
+        "sms": {
+          "title": "Text-first booking",
+          "description": "Guests book the same way they already communicate - by text. No apps. No logins. Just handled."
+        },
+        "brain": {
+          "title": "Remembers your guests",
+          "description": "Mira recognizes returning guests, preferences, and habits so every booking gets faster - and more personal."
+        },
+        "payment": {
+          "title": "Appointments are secured",
+          "description": "Bookings are confirmed with a receipt-style confirmation, so time is protected and no-shows drop."
+        },
+        "humans": {
+          "title": "You stay in control",
+          "description": "Mira handles the routine. You can override anything at any time - without breaking the flow."
+        },
+        "shield": {
+          "title": "Waitlist that fills",
+          "description": "When the week is full, guests can join the waitlist - and Mira automatically reserves openings the moment they appear."
+        },
+        "zap": {
+          "title": "Preferred times automation",
+          "description": "Mira can lock guests into a consistent cadence automatically - so your best clients don't drift."
+        }
+      }
+    },
+    "preferredTimes": {
+      "heading": "Preferred Times + Waitlist",
+      "description": "Two automated flows working side by side to keep your schedule consistent and your week full.",
+      "preferredDemo": "Preferred Times Demo",
+      "waitlistDemo": "Waitlist Demo",
+      "preferredTitle": "Preferred Times (Locked In Automatically)",
+      "preferredDescription": "When Mira recognizes your cadence, she can secure your next two visits instantly - so your schedule stays consistent without you thinking about it.",
+      "waitlistTitle": "Waitlist (That Actually Works)",
+      "waitlistDescription": "When the week is full, guests can join the waitlist - and the moment an opening appears, Mira reserves it automatically so your schedule stays tight.",
+      "preferredConversation": {
+        "aiQuestion": "Hi Michael - quick question.\nI noticed you've been booking around 1:00 PM every two weeks.\nWould you like me to lock that in and secure your next two visits?",
+        "customerYes": "Yes, please.",
+        "aiBooked": "Perfect - I've got you booked.\nSignature Experience - $95\nTue, Mar 25 - 1:00 PM\nLucien Faber - Clifton, NJ\nPaid - $95\nSignature Experience - $95\nTue, Apr 8 - 1:00 PM\nLucien Faber - Clifton, NJ\nPaid - $95\nIf you ever need to adjust either one, just tell me here."
+      },
+      "waitlistConversation": {
+        "customerRequest": "I'm looking to book a haircut this week anytime after 2 PM.",
+        "aiWaitlist": "I just checked the schedule and we're currently fully booked for the rest of the week.\nHowever, I can add you to the waitlist and automatically reserve a spot for you if something opens after 2 PM.\nHow does that sound?",
+        "customerAccept": "That sounds good.",
+        "later": "Later that day...",
+        "aiOpening": "Good news, Michael.\nAn opening just became available after 2 PM, so I reserved it for you.\nSignature Experience - $95\nThu, Mar 13 - 3:30 PM\nLucien Faber - Clifton, NJ\nPaid - $95\nJust confirm when you have a moment and you're all set.\nIf you need anything else, don't hesitate to reach out."
+      }
+    },
+    "testimonials": {
+      "headingPrefix": "Loved by",
+      "headingHighlight": "service businesses",
+      "description": "See how businesses like yours are saving time and delighting customers.",
+      "stats": {
+        "noShows": "Reduction in no-shows",
+        "saved": "Saved daily on booking",
+        "satisfaction": "Customer satisfaction"
+      },
+      "items": {
+        "sarah": {
+          "quote": "Lucien has completely transformed how we handle bookings. Our no-show rate dropped by 60% and customers love the instant responses.",
+          "author": "Sarah Chen",
+          "role": "Owner, Bloom Salon"
+        },
+        "marcus": {
+          "quote": "The AI remembers every customer's preferences. It's like having a full-time receptionist who never forgets a face - or a favorite haircut.",
+          "author": "Marcus Rivera",
+          "role": "Founder, The Gentleman's Cut"
+        },
+        "emma": {
+          "quote": "We went from spending 3 hours a day on booking calls to zero. Lucien handles everything, and I can focus on what I love - my clients.",
+          "author": "Emma Thompson",
+          "role": "Owner, Serenity Spa"
+        }
+      }
+    },
+    "dashboardPreview": {
+      "headingPrefix": "Everything in",
+      "headingHighlight": "one place",
+      "description": "Conversations, bookings, payments, and customer insights - all in a calm, focused dashboard.",
+      "businessName": "Acme Barbershop",
+      "overview": "Overview",
+      "overviewDescription": "Here's what's happening with your business today.",
+      "lucienActive": "MIRA Active",
+      "recentActivity": "Recent Activity",
+      "viewAll": "View all",
+      "upcomingToday": "Upcoming Today",
+      "viewCalendar": "View calendar",
+      "thisWeek": "This Week",
+      "navigation": {
+        "overview": "Overview",
+        "conversations": "Conversations",
+        "bookings": "Bookings",
+        "waitlist": "Waitlist",
+        "customers": "Customers",
+        "team": "Team",
+        "performance": "Performance",
+        "reviews": "Reviews",
+        "services": "Services",
+        "payments": "Payments",
+        "reports": "Reports",
+        "aiTraining": "AI Training",
+        "settings": "Settings",
+        "help": "Help"
+      },
+      "stats": {
+        "bookings": "Today's Bookings",
+        "bookingsChange": "+2 from yesterday",
+        "conversations": "Active Conversations",
+        "conversationsChange": "2 pending response",
+        "confirmations": "Pending Confirmations",
+        "confirmationsChange": "Awaiting customer",
+        "revenue": "Today's Revenue",
+        "revenueChange": "+12% from last week"
+      },
+      "activity": {
+        "confirmed": "Confirmed booking for 2:30 PM",
+        "reschedule": "Requesting to reschedule",
+        "payment": "Payment received - $45",
+        "inquiry": "New booking inquiry",
+        "completed": "Appointment completed",
+        "fiveMin": "5 min ago",
+        "twelveMin": "12 min ago",
+        "twentyEightMin": "28 min ago",
+        "fortyFiveMin": "45 min ago",
+        "oneHour": "1 hour ago"
+      },
+      "bookings": {
+        "haircutBeard": "Haircut + Beard",
+        "haircut": "Haircut",
+        "fullService": "Full Service",
+        "beardTrim": "Beard Trim",
+        "fortyFiveMin": "45 min",
+        "thirtyMin": "30 min",
+        "oneHour": "1 hour",
+        "twentyMin": "20 min"
+      },
+      "weekly": {
+        "appointments": "Appointments",
+        "messages": "Messages handled",
+        "resolution": "AI resolution rate",
+        "revenue": "Revenue"
+      }
+    },
+    "pricing": {
+      "headingPrefix": "Clear,",
+      "headingHighlight": "simple",
+      "headingSuffix": "pricing",
+      "description": "One monthly charge per active provider seat, with usage only for confirmed or completed bookings.",
+      "planName": "Mira Essential",
+      "planDescription": "Booking, rescheduling, cancellations, waitlist, and preferred times - handled through text.",
+      "baseLabel": "Active provider seat",
+      "baseValue": "$50 / provider",
+      "usageLabel": "Confirmed/completed booking",
+      "usageValue": "$0.75 each",
+      "nextSteps": "Your card is saved securely through Stripe during setup.",
+      "bullets": {
+        "access": "Full MIRA system access",
+        "scales": "No plan picker, just provider-seat billing plus booking usage",
+        "square": "Automatic monthly billing with a saved card"
+      }
+    },
+    "trust": {
+      "headingPrefix": "Security",
+      "headingHighlight": "& trust",
+      "description": "Built to protect your schedule, your revenue, and your guest data - without adding friction.",
+      "support": "If you ever need support, you can reach a real person.",
+      "points": {
+        "payments": "Secure payment processing (card data never stored by us)",
+        "encryption": "Encrypted data in transit and at rest",
+        "access": "Access controls for staff and admins",
+        "logs": "Clear logs for bookings, changes, and confirmations",
+        "operations": "Built for real service operations - not experimental demos"
+      }
+    },
+    "cta": {
+      "title": "Let Mira run the front desk.",
+      "description": "Stop losing time to calls, texts, and checking your calendar. Guests book through text - Mira handles the rest.",
+      "note": "Private Release - we'll reach out with next steps."
+    }
+  },
+  "AdminLayout": {
+    "navigation": {
+      "overview": "Overview",
+      "revenue": "Revenue",
+      "businesses": "Businesses",
+      "conversations": "Conversations",
+      "support": "Support Tickets",
+      "contacts": "Contacts",
+      "billing": "Billing",
+      "auditLogs": "Audit Logs",
+      "systemHealth": "System Health",
+      "settings": "Settings",
+      "globalSearch": "Global Search",
+      "providers": "Providers",
+      "guests": "Guests",
+      "bookings": "Bookings",
+      "waitlist": "Waitlist",
+      "miraOps": "Mira Ops",
+      "intelligenceCenter": "Intelligence Center",
+      "feedback": "Feedback",
+      "messaging": "Messaging",
+      "planned": "Soon"
+    },
+    "brand": {
+      "poweredBy": "Powered by Mira",
+      "admin": "Admin"
+    },
+    "user": {
+      "name": "Admin User",
+      "role": "Super Admin"
+    },
+    "topbar": {
+      "search": "Search system...",
+      "environment": "Production"
+    },
+    "sections": {
+      "platform": "Platform",
+      "operations": "Operations",
+      "mira": "Mira",
+      "business": "Business",
+      "system": "System"
+    }
+  },
+  "AdminOverview": {
+    "title": "Admin Overview",
+    "subtitle": "System-wide metrics and monitoring.",
+    "stats": {
+      "totalBusinesses": "Total Businesses",
+      "activeSms": "Active SMS Today",
+      "aiResolution": "AI Resolution Rate",
+      "mrr": "MRR",
+      "bookings": "Bookings This Month",
+      "aiCost": "AI Cost"
+    },
+    "alerts": {
+      "title": "Active Alerts",
+      "activeCount": "{count} active"
+    },
+    "recentBusinesses": {
+      "title": "Recent Businesses",
+      "viewAll": "View all",
+      "columns": {
+        "business": "Business",
+        "status": "Status",
+        "plan": "Plan",
+        "smsToday": "SMS Today",
+        "mrr": "MRR"
+      },
+      "status": {
+        "active": "active",
+        "trial": "trial",
+        "paused": "paused"
+      }
+    },
+    "systemMetrics": {
+      "title": "System Metrics",
+      "apiLatency": "API Latency (avg)",
+      "smsDelivery": "SMS Delivery Rate",
+      "aiResponse": "AI Response Time",
+      "errorRate": "Error Rate"
+    },
+    "miraHealth": {
+      "title": "Mira Health Snapshot",
+      "aiCost": "AI cost this month",
+      "toolFailures": "Tool failure rate",
+      "fallback": "Fallback responses",
+      "languageMix": "Active languages"
+    },
+    "failedPayments": {
+      "title": "Failed Payments",
+      "attempts": "{count} attempts"
+    },
+    "businessRisk": {
+      "title": "Businesses Needing Attention",
+      "openTicket": "Open support ticket",
+      "failedBooking": "Failed booking spike",
+      "trialEnding": "Trial ending soon"
+    },
+    "integrations": {
+      "title": "Integration Health",
+      "api": "API",
+      "database": "Database",
+      "mira": "Mira",
+      "sms": "SMS",
+      "billing": "Billing",
+      "square": "Square",
+      "status": {
+        "healthy": "Healthy",
+        "degraded": "Degraded",
+        "unknown": "Unknown"
+      }
+    }
+  },
+  "AdminBilling": {
+    "title": "Billing & Payments",
+    "subtitle": "Revenue analytics and payment management.",
+    "stats": {
+      "mrr": "MRR",
+      "activeSubscriptions": "Active Subscriptions",
+      "churnRate": "Churn Rate",
+      "failedPayments": "Failed Payments"
+    },
+    "tabs": {
+      "transactions": "Transactions",
+      "failed": "Failed Payments",
+      "refunds": "Refunds"
+    },
+    "transactions": {
+      "title": "Recent Transactions",
+      "search": "Search transactions...",
+      "columns": {
+        "business": "Business",
+        "type": "Type",
+        "amount": "Amount",
+        "status": "Status",
+        "date": "Date"
+      }
+    },
+    "failedTable": {
+      "title": "Failed Payments",
+      "pending": "{count} pending",
+      "attempts": "{count} attempts",
+      "lastAttempt": "Last: {time}",
+      "actions": {
+        "retry": "Retry",
+        "contact": "Contact"
+      }
+    },
+    "refunds": {
+      "title": "No pending refunds",
+      "description": "All refund requests have been processed."
+    }
+  },
+  "AdminRevenue": {
+    "title": "Revenue Analytics",
+    "subtitle": "Comprehensive revenue metrics and forecasting",
+    "periods": {
+      "1m": "Last Month",
+      "3m": "3 Months",
+      "6m": "6 Months",
+      "1y": "1 Year"
+    },
+    "actions": {
+      "export": "Export"
+    },
+    "metrics": {
+      "currentMrr": "Current MRR",
+      "arr": "ARR",
+      "ltvCac": "LTV:CAC Ratio",
+      "churnRate": "Churn Rate"
+    },
+    "tabs": {
+      "mrr": "MRR Growth",
+      "cohort": "Cohort Analysis",
+      "ltv": "LTV/CAC",
+      "forecast": "Forecast"
+    },
+    "mrr": {
+      "title": "MRR Growth Trend",
+      "breakdown": "MRR Breakdown",
+      "new": "New MRR",
+      "expansion": "Expansion MRR",
+      "churned": "Churned MRR",
+      "netNew": "Net New MRR"
+    },
+    "planRevenue": {
+      "title": "Revenue by Plan"
+    },
+    "cohort": {
+      "title": "Retention Cohort Analysis",
+      "description": "Percentage of customers retained over time by signup month"
+    },
+    "ltvCac": {
+      "title": "LTV vs CAC Trend",
+      "ratioTitle": "LTV:CAC Ratio",
+      "avgLtv": "Average LTV",
+      "avgCac": "Average CAC",
+      "payback": "Payback Period",
+      "months": "{count} months"
+    },
+    "forecast": {
+      "title": "Revenue Forecast",
+      "description": "6-month projection based on current trends",
+      "badge": "ML Model v2.1",
+      "projectedMrr": "Projected MRR (Jun)",
+      "expectedCustomers": "Expected New Customers",
+      "confidence": "Confidence Interval",
+      "growth": "{percent}% growth",
+      "avgMonth": "~{count}/month avg"
+    },
+    "miraImpact": {
+      "title": "MIRA Revenue Impact",
+      "bookingRevenue": "MIRA booking revenue",
+      "aiCost": "AI cost",
+      "margin": "Revenue after AI cost",
+      "influenced": "Influenced revenue"
+    },
+    "topGrowth": {
+      "title": "Top Growing Businesses",
+      "mrr": "MRR",
+      "growth": "Growth",
+      "reasons": {
+        "bookingVolume": "Higher booking volume",
+        "planUpgrade": "Plan upgrade",
+        "automation": "More automated conversations"
+      }
+    },
+    "churnRisk": {
+      "title": "Churn-risk Revenue",
+      "mrr": "MRR",
+      "risk": {
+        "high": "High",
+        "medium": "Medium"
+      },
+      "reasons": {
+        "lowUsage": "Low MIRA usage",
+        "failedPayment": "Failed payment",
+        "support": "Open support issue"
+      }
+    }
+  },
+  "AdminBusinesses": {
+    "title": "Businesses",
+    "subtitle": "Manage all registered businesses.",
+    "count": "{count} businesses",
+    "searchPlaceholder": "Search businesses, owners, emails...",
+    "filters": {
+      "all": "all",
+      "active": "active",
+      "trial": "trial",
+      "churned": "churned"
+    },
+    "table": {
+      "columns": {
+        "business": "Business",
+        "owner": "Owner",
+        "status": "Status",
+        "lucien": "Lucien",
+        "smsMonth": "SMS/Month",
+        "mrr": "MRR",
+        "joined": "Joined",
+        "health": "Health",
+        "aiResolution": "AI Resolution",
+        "bookings": "Bookings",
+        "lastActivity": "Last Activity"
+      }
+    },
+    "actions": {
+      "viewDashboard": "View Dashboard",
+      "pauseLucien": "Pause Lucien",
+      "resumeLucien": "Resume Lucien",
+      "deleteBusiness": "Delete Business",
+      "viewBusiness": "View Business"
+    },
+    "lucienStatus": {
+      "active": "Active",
+      "paused": "Paused",
+      "inactive": "Inactive"
+    },
+    "risk": {
+      "low": "Low risk",
+      "medium": "Medium risk",
+      "high": "High risk"
+    }
+  },
+  "AdminHealth": {
+    "title": "System Health",
+    "subtitle": "AI performance, infrastructure, and cost monitoring.",
+    "operational": "All Systems Operational",
+    "metrics": {
+      "apiUptime": "API Uptime",
+      "avgResponse": "Avg Response Time",
+      "errorRate": "Error Rate",
+      "smsDelivery": "SMS Delivery",
+      "target": "Target: {value}"
+    },
+    "aiPerformance": {
+      "title": "AI Performance",
+      "resolution": "Resolution Rate",
+      "avgResponse": "Avg AI Response",
+      "escalation": "Escalation Rate",
+      "sentiment": "Sentiment Score"
+    },
+    "errors": {
+      "title": "Recent Errors",
+      "types": "{count} types",
+      "occurrences": "{count} occurrences"
+    },
+    "modelUsage": {
+      "title": "Model Usage (Last 24h)",
+      "total": "Total: {amount}",
+      "columns": {
+        "model": "Model",
+        "requests": "Requests",
+        "cost": "Cost",
+        "latency": "Avg Latency"
+      }
+    },
+    "prompts": {
+      "title": "Prompt Versions",
+      "columns": {
+        "version": "Version",
+        "status": "Status",
+        "deployed": "Deployed",
+        "success": "Success Rate"
+      }
+    },
+    "serviceMatrix": {
+      "title": "Service Status Matrix",
+      "columns": {
+        "service": "Service",
+        "status": "Status",
+        "latency": "Latency",
+        "checked": "Last checked"
+      },
+      "services": {
+        "api": "API",
+        "database": "Database",
+        "aiProvider": "AI provider",
+        "smsProvider": "SMS provider",
+        "billingProvider": "Billing provider",
+        "square": "Square integration"
+      },
+      "status": {
+        "healthy": "Healthy",
+        "degraded": "Degraded",
+        "failed": "Failed",
+        "running": "Running",
+        "unknown": "Unknown",
+        "retry_ready": "Retry ready",
+        "investigating": "Investigating"
+      }
+    },
+    "jobs": {
+      "title": "Background Jobs",
+      "attempts": "{count} attempts",
+      "status": {
+        "healthy": "Healthy",
+        "failed": "Failed",
+        "running": "Running"
+      }
+    },
+    "webhooks": {
+      "title": "Webhook Failures",
+      "failures": "{count} failures",
+      "status": {
+        "retry_ready": "Retry ready",
+        "investigating": "Investigating",
+        "unknown": "Unknown"
+      }
+    }
+  },
+  "AdminConversations": {
+    "title": "Conversations Monitor",
+    "subtitle": "Read-only view of all business conversations.",
+    "list": {
+      "search": "Search conversations...",
+      "filters": {
+        "all": "All",
+        "escalated": "Escalated",
+        "errors": "Errors",
+        "active": "Active"
+      },
+      "aiLabel": "AI"
+    },
+    "detail": {
+      "escalatedBadge": "Escalated",
+      "readonly": "Read-only view",
+      "aiName": "Lucien AI",
+      "escalationTriggered": "Escalation triggered",
+      "footer": {
+        "resolution": "AI Resolution:",
+        "escalated": "Escalated to human",
+        "responseTime": "Response Time:",
+        "convId": "Conversation ID:",
+        "booking": "Booking:",
+        "created": "Created",
+        "notCreated": "Not created"
+      },
+      "openDetail": "Open detail",
+      "intent": "Intent: {intent}",
+      "aiCost": "AI cost: {cost}"
+    },
+    "status": {
+      "resolved": "resolved",
+      "escalated": "escalated",
+      "error": "error",
+      "active": "active"
+    },
+    "intent": {
+      "book_appointment": "Booking",
+      "complaint": "Complaint",
+      "payment_issue": "Payment issue",
+      "confirm_booking": "Confirmation",
+      "service_question": "Service question"
+    },
+    "review": {
+      "unreviewed": "Unreviewed",
+      "reviewed": "Reviewed",
+      "needs_follow_up": "Needs follow-up"
+    }
+  },
+  "AdminSupport": {
+    "title": "Support Tickets",
+    "subtitle": "Manage business support requests",
+    "newTicket": "New Ticket",
+    "createDialog": {
+      "title": "Create Support Ticket",
+      "subject": "Subject",
+      "subjectPlaceholder": "Brief description of the issue",
+      "business": "Business",
+      "selectBusiness": "Select business",
+      "priority": "Priority",
+      "category": "Category",
+      "description": "Description",
+      "descriptionPlaceholder": "Detailed description...",
+      "submit": "Create Ticket"
+    },
+    "stats": {
+      "open": "Open",
+      "inProgress": "In Progress",
+      "urgent": "Urgent",
+      "resolved": "Resolved"
+    },
+    "filters": {
+      "searchPlaceholder": "Search tickets...",
+      "status": "Status",
+      "allStatus": "All Status",
+      "priority": "Priority",
+      "allPriority": "All Priority"
+    },
+    "table": {
+      "columns": {
+        "ticket": "Ticket",
+        "business": "Business",
+        "priority": "Priority",
+        "status": "Status",
+        "assignee": "Assignee",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "unassigned": "Unassigned"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In Progress",
+      "waiting": "Waiting",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "categories": {
+      "technical": "Technical",
+      "billing": "Billing",
+      "feature": "Feature Request",
+      "other": "Other"
+    }
+  },
+  "AdminContacts": {
+    "title": "Contact Messages",
+    "subtitle": "Manage incoming contact form submissions",
+    "stats": {
+      "total": "Total Messages",
+      "new": "New",
+      "pending": "Pending Reply",
+      "replied": "Replied"
+    },
+    "filters": {
+      "searchPlaceholder": "Search messages...",
+      "status": "Status",
+      "allStatus": "All Status",
+      "subject": "Subject",
+      "allSubjects": "All Subjects"
+    },
+    "table": {
+      "columns": {
+        "from": "From",
+        "subject": "Subject",
+        "message": "Message",
+        "status": "Status",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "view": "View"
+    },
+    "detail": {
+      "title": "Message Details",
+      "replyLabel": "Reply",
+      "replyPlaceholder": "Type your reply...",
+      "archive": "Archive",
+      "send": "Send Reply",
+      "repliedOn": "Replied on {date}"
+    },
+    "status": {
+      "new": "New",
+      "read": "Read",
+      "replied": "Replied",
+      "archived": "Archived"
+    },
+    "subjects": {
+      "sales": "Sales",
+      "support": "Support",
+      "demo": "Demo",
+      "partnership": "Partnership",
+      "other": "Other"
+    }
+  },
+  "AdminLogs": {
+    "title": "Audit Logs",
+    "subtitle": "Track all system activities and changes",
+    "exportCsv": "Export CSV",
+    "stats": {
+      "total": "Total Events",
+      "critical": "Critical",
+      "warnings": "Warnings",
+      "security": "Security Events"
+    },
+    "filters": {
+      "searchPlaceholder": "Search logs...",
+      "date": "Date",
+      "dates": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "7days": "Last 7 days",
+        "30days": "Last 30 days",
+        "custom": "Custom"
+      },
+      "category": "Category",
+      "allCategories": "All Categories",
+      "severity": "Severity",
+      "allSeverity": "All Severity"
+    },
+    "table": {
+      "columns": {
+        "timestamp": "Timestamp",
+        "actor": "Actor",
+        "action": "Action",
+        "category": "Category",
+        "resource": "Resource",
+        "severity": "Severity",
+        "ipAddress": "IP Address"
+      },
+      "pagination": "Showing {count} of {total} logs",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "severity": {
+      "info": "Info",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "categories": {
+      "auth": "Auth",
+      "business": "Business",
+      "billing": "Billing",
+      "settings": "Settings",
+      "security": "Security",
+      "system": "System"
+    }
+  },
+  "AdminSettings": {
+    "title": "Settings",
+    "subtitle": "System configuration and feature management.",
+    "tabs": {
+      "pricing": "Pricing Plans",
+      "features": "Feature Flags",
+      "system": "System Config",
+      "roles": "Roles & Permissions"
+    },
+    "pricing": {
+      "title": "Active Plans",
+      "addPlan": "Add Plan",
+      "edit": "Edit",
+      "smsLimit": "{limit} SMS",
+      "unlimited": "Unlimited"
+    },
+    "features": {
+      "title": "Feature Flags"
+    },
+    "system": {
+      "title": "System Configuration",
+      "aiModel": "Default AI Model",
+      "smsProvider": "SMS Provider",
+      "maxAiResponse": "Max AI Response Time (seconds)",
+      "escalationThreshold": "Escalation Threshold (%)",
+      "escalationHint": "Alert when escalation rate exceeds this value",
+      "save": "Save Changes"
+    },
+    "roles": {
+      "title": "Admin Roles",
+      "addRole": "Add Role",
+      "users": "{count} users",
+      "edit": "Edit",
+      "usersTitle": "Admin Users",
+      "invite": "Invite User"
+    }
+  },
+  "DashboardSupportTickets": {
+    "heading": "Support Tickets",
+    "description": "Report and track issues that need Lucien AI support.",
+    "searchPlaceholder": "Search tickets...",
+    "empty": "No support tickets found.",
+    "stats": {
+      "total": "Total",
+      "open": "Open",
+      "reviewing": "Reviewing",
+      "critical": "Critical"
+    },
+    "actions": {
+      "newTicket": "New Ticket",
+      "openThread": "Open Thread",
+      "back": "Back",
+      "backToTickets": "Back to tickets",
+      "add": "Add",
+      "cancel": "Cancel",
+      "creating": "Creating...",
+      "createTicket": "Create Ticket"
+    },
+    "table": {
+      "title": "Tickets",
+      "columns": {
+        "title": "Title",
+        "reporter": "Reporter",
+        "issue": "Issue",
+        "severity": "Severity",
+        "status": "Status",
+        "tags": "Tags",
+        "source": "Source",
+        "created": "Created",
+        "updated": "Updated",
+        "action": "Action"
+      }
+    },
+    "labels": {
+      "reportedByType": {
+        "business": "Business",
+        "provider": "Provider",
+        "internal": "Internal",
+        "unknown": "Unknown"
+      },
+      "issueType": {
+        "wrong_service": "Wrong service",
+        "wrong_time": "Wrong time",
+        "wrong_provider": "Wrong provider",
+        "bad_response": "Bad response",
+        "booking_failed": "Booking failed",
+        "payment_issue": "Payment issue",
+        "calendar_sync": "Calendar sync",
+        "dashboard_issue": "Dashboard issue",
+        "other": "Other"
+      },
+      "severity": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+      },
+      "status": {
+        "open": "Open",
+        "reviewing": "Reviewing",
+        "resolved": "Resolved",
+        "closed": "Closed"
+      },
+      "sender": {
+        "business": "Business",
+        "provider": "Provider",
+        "support": "Support",
+        "system": "System",
+        "unknown": "Unknown"
+      }
+    },
+    "new": {
+      "heading": "New Support Ticket",
+      "description": "Share the issue clearly. Attachments are optional.",
+      "tagsDescription": "Tags are auto-added from the issue type. Add short labels if useful.",
+      "source": "Source: {source}",
+      "removeTag": "Remove {tag}",
+      "attachmentsDescription": "Optional. Up to 5 files, 10MB each. JPG, PNG, WEBP, or PDF.",
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "reporterType": "Reporter type",
+        "issueType": "Issue type",
+        "severity": "Severity",
+        "tags": "Tags",
+        "customerNameOrPhone": "Customer name or phone",
+        "bookingDateTime": "Booking date/time",
+        "service": "Service",
+        "providerStaff": "Provider/staff",
+        "approximateConversationTime": "Approximate conversation time",
+        "whatMiraSaidWrong": "What did Mira say wrong?",
+        "pageOrScreen": "Page or screen",
+        "browserOrDevice": "Browser/device",
+        "failedAction": "Button or action that failed",
+        "paymentContextCustomer": "Customer, provider, or rough time",
+        "paymentContextAction": "Action or integration",
+        "attachments": "Attachments"
+      },
+      "placeholders": {
+        "title": "Mira booked the wrong provider",
+        "description": "What happened, what the customer expected, and any useful timing/context.",
+        "tag": "Add tag, e.g. square",
+        "customerNameOrPhone": "Jennifer or +15555555555",
+        "bookingDateTime": "May 21 at 4:00 PM",
+        "service": "Haircut",
+        "providerStaff": "Lucien",
+        "approximateConversationTime": "Yesterday afternoon",
+        "whatMiraSaidWrong": "Mira offered the wrong time or misunderstood the request.",
+        "pageOrScreen": "Dashboard bookings",
+        "browserOrDevice": "Chrome on desktop",
+        "failedAction": "Saving availability",
+        "paymentContextCustomer": "Optional detail",
+        "paymentContextAction": "Square sync, Stripe payment, calendar update"
+      },
+      "optionalContext": {
+        "title": "Optional context",
+        "description": "Add what you know. These details are sent as flexible context, not internal IDs."
+      }
+    },
+    "detail": {
+      "created": "Created {date}",
+      "internal": "Internal",
+      "noMessages": "No messages yet.",
+      "replyPlaceholder": "Write a reply...",
+      "sections": {
+        "ticketDetails": "Ticket Details",
+        "messageThread": "Message Thread"
+      },
+      "fields": {
+        "description": "Description",
+        "reporterType": "Reporter type",
+        "issueType": "Issue type",
+        "customerContext": "Customer context",
+        "conversation": "Conversation",
+        "created": "Created",
+        "updated": "Updated",
+        "tags": "Tags",
+        "ticketAttachments": "Ticket attachments",
+        "context": "Context"
+      },
+      "closed": {
+        "title": "This ticket is closed",
+        "description": "The message thread is read-only. New replies and attachments are disabled for closed tickets."
+      },
+      "actions": {
+        "addAttachments": "Add attachments",
+        "sendReply": "Send reply"
+      },
+      "toasts": {
+        "closedReply": "This ticket is closed. New replies are disabled.",
+        "replySent": "Reply sent"
+      }
+    }
+  },
+  "DashboardFeedback": {
+    "heading": "Feedback",
+    "description": "Review customer and provider feedback submitted through public links, QR codes, and Mira follow-ups.",
+    "modal": {
+      "defaultTitle": "Feedback Link",
+      "customerTitle": "Customer Feedback Link",
+      "customerDescription": "Business-level customer feedback link. The form will collect customer contact details.",
+      "providerTitle": "Provider Feedback Link",
+      "providerDescription": "Business-level provider feedback link. The form will collect shop and contact details."
+    },
+    "actions": {
+      "customerPublicLink": "Customer Public Link",
+      "providerPublicLink": "Provider Public Link",
+      "back": "Back",
+      "backToFeedback": "Back to feedback"
+    },
+    "stats": {
+      "customerFeedback": "Customer feedback",
+      "providerFeedback": "Provider feedback",
+      "greatExperiences": "Great experiences",
+      "definitelyUse": "Definitely use"
+    },
+    "tabs": {
+      "customer": "Customer",
+      "provider": "Provider"
+    },
+    "customerTable": {
+      "title": "Customer Feedback",
+      "empty": "No customer feedback yet.",
+      "columns": {
+        "customer": "Customer",
+        "experience": "Experience",
+        "source": "Source",
+        "wouldUseAgain": "Would use again",
+        "attachments": "Attachments",
+        "submitted": "Submitted"
+      }
+    },
+    "providerTable": {
+      "title": "Provider Feedback",
+      "empty": "No provider feedback yet.",
+      "columns": {
+        "provider": "Provider",
+        "shop": "Shop",
+        "likelihood": "Likelihood",
+        "source": "Source",
+        "wouldPay": "Would pay",
+        "submitted": "Submitted"
+      }
+    },
+    "labels": {
+      "anonymous": "Anonymous",
+      "source": {
+        "mira_followup": "Mira follow-up",
+        "qr_code": "QR code",
+        "manual_link": "Manual link",
+        "public_link": "Public link",
+        "dashboard": "Dashboard"
+      },
+      "bookingExperience": {
+        "great": "Great",
+        "okay": "Okay",
+        "confusing": "Confusing"
+      },
+      "yesMostlyNo": {
+        "yes": "Yes",
+        "mostly": "Mostly",
+        "no": "No"
+      },
+      "yesMaybeNo": {
+        "yes": "Yes",
+        "maybe": "Maybe",
+        "no": "No"
+      },
+      "likelihood": {
+        "definitely_use": "Definitely use",
+        "like_needs_small_improvements": "Likes it, needs improvements",
+        "interested_not_convinced": "Interested, not convinced",
+        "unsure": "Unsure",
+        "would_not_use": "Would not use"
+      },
+      "miraClarity": {
+        "yes": "Yes",
+        "mostly": "Mostly",
+        "sometimes_confusing": "Sometimes confusing"
+      }
+    },
+    "detail": {
+      "customerSubmitted": "Customer feedback submitted {date}",
+      "providerSubmitted": "Provider feedback submitted {date}",
+      "feedback": "Feedback",
+      "notes": "Notes",
+      "attachments": "Attachments",
+      "noAttachments": "No attachments.",
+      "fields": {
+        "source": "Source",
+        "email": "Email",
+        "phone": "Phone",
+        "understoodRequest": "Understood request",
+        "wouldUseAgain": "Would use again",
+        "completedFlows": "Completed flows",
+        "business": "Business",
+        "customer": "Customer",
+        "conversation": "Conversation",
+        "likedMost": "What they liked most",
+        "confusingOrNeedsImprovement": "Confusing or needs improvement",
+        "shop": "Shop",
+        "instagram": "Instagram",
+        "city": "City",
+        "savesTime": "Saves time",
+        "miraClarity": "Mira clarity",
+        "bookingAccuracy": "Booking accuracy",
+        "wouldPay": "Would pay",
+        "providerUser": "Provider user",
+        "providerMember": "Provider member",
+        "oneThingForYes": "One thing for yes"
+      }
+    }
+  },
+  "CustomerFeedbackPage": {
+    "badge": {
+      "followUp": "Mira Follow-Up",
+      "public": "Public Feedback"
+    },
+    "heading": "How did Mira do?",
+    "description": "A quick note from you helps us make booking feel clearer, faster, and more natural for every customer.",
+    "connected": {
+      "before": "This link is connected to your recent booking conversation after",
+      "after": "completed booking flows."
+    },
+    "invalidToken": "This feedback link looks invalid or expired. You can still share feedback below, but it may not be tied to your booking conversation."
+  },
+  "ProviderFeedbackPage": {
+    "badge": {
+      "valid": "Provider Feedback Link",
+      "public": "Public Provider Feedback"
+    },
+    "heading": "Tell us if Mira would work in your shop",
+    "description": "A short provider note helps us understand where Mira saves time, where it needs polish, and what would make it a clear yes.",
+    "connected": {
+      "before": "This link is connected to",
+      "provider": "a specific provider",
+      "business": "a business",
+      "campaign": "a feedback campaign",
+      "after": ". We will attach your feedback to that context automatically."
+    },
+    "invalidToken": "This provider feedback link looks invalid or expired. You can still share feedback below, but it may not be tied to a specific business or provider."
+  },
+  "CustomerFeedbackForm": {
+    "success": {
+      "title": "Thank you",
+      "description": "Your feedback was submitted. We appreciate the signal and will use it to make Mira better."
+    },
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phoneNumber": "Phone number",
+      "email": "Email",
+      "bookingExperience": "Booking experience",
+      "understoodRequest": "Did Mira understand clearly?",
+      "wouldUseAgain": "Would you use Mira again?",
+      "likedMost": "What did you like most?",
+      "confusingOrNeedsImprovement": "What felt confusing or needs improvement?",
+      "attachments": "Attachments"
+    },
+    "placeholders": {
+      "likedMost": "It was fast and natural.",
+      "confusingOrNeedsImprovement": "Anything that would make the flow smoother."
+    },
+    "options": {
+      "chooseOne": "Choose one",
+      "optional": "Optional",
+      "bookingExperience": {
+        "great": "Great",
+        "okay": "Okay",
+        "confusing": "Confusing"
+      },
+      "yesMostlyNo": {
+        "yes": "Yes",
+        "mostly": "Mostly",
+        "no": "No"
+      },
+      "yesMaybeNo": {
+        "yes": "Yes",
+        "maybe": "Maybe",
+        "no": "No"
+      }
+    },
+    "attachmentsDescription": "Optional. Up to 5 files, 10MB each. JPG, PNG, WEBP, or PDF.",
+    "actions": {
+      "sending": "Sending...",
+      "submit": "Submit Feedback"
+    },
+    "errors": {
+      "maxFiles": "You can upload up to {count} files.",
+      "fileTooLarge": "{file} is larger than 10MB.",
+      "unsupportedFile": "{file} is not supported. Please upload JPG, PNG, WEBP, or PDF files."
+    }
+  },
+  "ProviderFeedbackForm": {
+    "success": {
+      "title": "Thank you",
+      "description": "Your provider feedback was submitted. That helps us focus the next round of Mira improvements."
+    },
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "shopName": "Shop name",
+      "instagram": "Instagram",
+      "city": "City",
+      "phoneNumber": "Phone number",
+      "email": "Email",
+      "likelihoodOfUse": "Likelihood of use",
+      "savesTime": "Would this save time?",
+      "miraClarity": "Did Mira respond naturally?",
+      "bookingAccuracy": "Booking accuracy",
+      "wouldPay": "Would pay?",
+      "likedMost": "What did you like most?",
+      "confusingOrNeedsImprovement": "What felt confusing or needs improvement?",
+      "oneThingForYes": "One thing that would make this a 100% yes",
+      "attachments": "Attachments"
+    },
+    "placeholders": {
+      "likedMost": "It handled the booking flow without needing staff.",
+      "confusingOrNeedsImprovement": "Anything that needs polish.",
+      "oneThingForYes": "Better multi-provider scheduling."
+    },
+    "options": {
+      "chooseOne": "Choose one",
+      "optional": "Optional",
+      "likelihood": {
+        "definitely_use": "Definitely use",
+        "like_needs_small_improvements": "Like it, needs small improvements",
+        "interested_not_convinced": "Interested, not convinced",
+        "unsure": "Unsure",
+        "would_not_use": "Would not use"
+      },
+      "yesMaybeNo": {
+        "yes": "Yes",
+        "maybe": "Maybe",
+        "no": "No"
+      },
+      "yesMostlyNo": {
+        "yes": "Yes",
+        "mostly": "Mostly",
+        "no": "No"
+      },
+      "miraClarity": {
+        "yes": "Yes",
+        "mostly": "Mostly",
+        "sometimes_confusing": "Sometimes confusing"
+      }
+    },
+    "attachmentsDescription": "Optional. Up to 5 files, 10MB each. JPG, PNG, WEBP, or PDF.",
+    "actions": {
+      "sending": "Sending...",
+      "submit": "Submit Provider Feedback"
+    },
+    "errors": {
+      "maxFiles": "You can upload up to {count} files.",
+      "fileTooLarge": "{file} is larger than 10MB.",
+      "unsupportedFile": "{file} is not supported. Please upload JPG, PNG, WEBP, or PDF files."
+    }
+  },
+  "Common": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "DashboardAiTraining": {
+    "heading": "AI Training",
+    "description": "Test and train Lucien AI for your business",
+    "tabs": {
+      "playground": "Playground",
+      "settings": "AI Settings",
+      "training": "Training Data"
+    },
+    "actions": {
+      "saveChanges": "Save Changes",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "addToTraining": "Add to Training"
+    },
+    "toasts": {
+      "aiResponseFailed": "Failed to get AI response",
+      "preferredSaved": "Preferred response saved for training.",
+      "fillTrainingRequired": "Fill in both customer message and preferred response.",
+      "trainingAdded": "Training example added.",
+      "trainingUpdated": "Training example updated.",
+      "trainingRemoved": "Training example removed.",
+      "trainingRemoveFailed": "Failed to remove training example.",
+      "conversationReset": "Conversation reset.",
+      "conversationResetFailed": "Failed to reset conversation.",
+      "settingsSaved": "AI settings saved."
+    },
+    "playground": {
+      "title": "Lucien AI Playground",
+      "testModeActive": "Test Mode Active",
+      "restartConversation": "Restart AI Conversation",
+      "feedbackHint": "Click on any AI response to provide feedback and add expected response for training",
+      "inputPlaceholder": "Type a test message...",
+      "selectCustomerPlaceholder": "Select a customer to send messages",
+      "initialMessage": "Select a customer to start the conversation.",
+      "readyMessage": "Ready to chat with {name}. How can I help you?",
+      "responseErrorWithReason": "Sorry, I couldn't get a response. ({reason})",
+      "noResponse": "No response",
+      "genericResponseError": "Sorry, something went wrong. Please try again.",
+      "customers": {
+        "title": "Customers",
+        "description": "Select a customer to simulate a conversation. Messages are sent with their ID to the AI.",
+        "empty": "No customers yet"
+      },
+      "currentSettings": {
+        "title": "Current Settings",
+        "tone": "Tone",
+        "responseLength": "Response Length",
+        "useEmojis": "Use Emojis"
+      }
+    },
+    "feedbackDialog": {
+      "title": "Improve AI Response",
+      "description": "Provide the expected response for this message. It will be added to training data.",
+      "customerMessage": "Customer Message",
+      "currentAiResponse": "Current AI Response (Not Ideal)",
+      "expectedResponse": "Expected Response",
+      "expectedPlaceholder": "Write the ideal response Lucien should give..."
+    },
+    "settings": {
+      "customPrompt": {
+        "title": "Custom Prompt",
+        "description": "Define how Lucien should behave and what context it should have.",
+        "placeholder": "Enter your custom prompt (or leave empty)...",
+        "characters": "{count, plural, one {# character} other {# characters}}"
+      },
+      "greeting": {
+        "title": "Greeting Message",
+        "description": "Shown when a conversation starts. Defaults by tone; editable.",
+        "placeholder": "Enter greeting..."
+      },
+      "fallback": {
+        "title": "Fallback Message",
+        "description": "Shown when the AI cannot handle the request. Defaults by tone; editable.",
+        "placeholder": "Enter fallback message..."
+      },
+      "behavior": {
+        "title": "Response Behavior",
+        "description": "Customize how Lucien responds to customers",
+        "tone": "Communication Tone",
+        "responseLength": "Response Length",
+        "useEmojis": "Use Emojis",
+        "useEmojisDescription": "Add occasional emojis to responses",
+        "greetByName": "Greet by Name",
+        "greetByNameDescription": "Address returning customers by name",
+        "askForPayment": "Ask for Payment Before Confirm",
+        "askForPaymentDescription": "Ask for payment before confirming the booking"
+      },
+      "tones": {
+        "professional": "Professional",
+        "friendly": "Friendly",
+        "casual": "Casual",
+        "custom": "Custom",
+        "empathetic": "Empathetic",
+        "confident": "Confident",
+        "playful": "Playful",
+        "direct": "Direct",
+        "persuasive": "Persuasive",
+        "neutral": "Neutral"
+      },
+      "length": {
+        "short": "Short & Concise",
+        "medium": "Balanced",
+        "long": "Detailed"
+      }
+    },
+    "training": {
+      "title": "Training Examples",
+      "description": "Add example conversations to improve Lucien's responses. Click Edit to change a message, or Add Example to create one and Save.",
+      "newExample": "New Example",
+      "trainingExample": "Training Example",
+      "status": {
+        "vectorized": "Vectorized",
+        "notVectorized": "Not Vectorized"
+      },
+      "actions": {
+        "addExample": "Add Example",
+        "save": "Save",
+        "cancel": "Cancel",
+        "edit": "Edit"
+      },
+      "fields": {
+        "customerMessage": "Customer Message",
+        "preferredResponse": "Preferred Response"
+      },
+      "placeholders": {
+        "customerMessage": "What the customer might say...",
+        "preferredResponse": "How Lucien should respond..."
+      },
+      "original": "Original: {response}",
+      "empty": {
+        "title": "No training examples yet",
+        "description": "Add examples to improve how Lucien responds, or use \"Improve AI Response\" in the Playground when a reply is not ideal."
+      }
+    }
+  },
+  "DashboardAvailability": {
+    "heading": "My Availability",
+    "description": "Set your working hours and break times",
+    "actions": {
+      "saveChanges": "Save Changes",
+      "addBreak": "Add Break",
+      "addLunchToAll": "Add Lunch to All Days",
+      "clearAllBreaks": "Clear All Breaks"
+    },
+    "stats": {
+      "workingDays": "Working Days",
+      "weeklyHours": "Weekly Hours",
+      "totalBreaks": "Total Breaks",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "notWorking": "Not working"
+    },
+    "banner": {
+      "title": "Your availability affects booking slots",
+      "description": "Customers can only book during your working hours. Break times will be blocked for appointments."
+    },
+    "schedule": {
+      "title": "Weekly Schedule",
+      "description": "Click on a day to expand and add breaks",
+      "start": "Start",
+      "end": "End",
+      "to": "to"
+    },
+    "days": {
+      "Mon": "Monday",
+      "Tue": "Tuesday",
+      "Wed": "Wednesday",
+      "Thu": "Thursday",
+      "Fri": "Friday",
+      "Sat": "Saturday",
+      "Sun": "Sunday"
+    },
+    "break": {
+      "defaultName": "Break",
+      "title": "Breaks & Time Off",
+      "empty": "No breaks scheduled. Add a break for lunch or personal time.",
+      "namePlaceholder": "Break name",
+      "lunch": "Lunch",
+      "count": "{count, plural, one {# break} other {# breaks}}"
+    },
+    "toasts": {
+      "saved": "Your availability has been saved",
+      "saveFailed": "Failed to save availability",
+      "lunchAdded": "Lunch breaks added to all working days",
+      "breaksCleared": "All breaks cleared"
+    }
+  },
+  "DashboardProfile": {
+    "heading": "My Profile",
+    "description": "Manage your personal information and preferences",
+    "fallbackUser": "User",
+    "fallbackInitial": "U",
+    "tabs": {
+      "profile": "Profile",
+      "password": "Change Password"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "bio": "Bio",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password"
+    },
+    "passwordHint": "At least 8 characters",
+    "actions": {
+      "saving": "Saving...",
+      "saveChanges": "Save Changes",
+      "updating": "Updating...",
+      "updatePassword": "Update Password",
+      "savePreferences": "Save Preferences"
+    },
+    "notifications": {
+      "emailTitle": "Email Notifications",
+      "bookingUpdates": "Booking Updates",
+      "bookingUpdatesDescription": "Get notified about new and updated bookings",
+      "marketingEmails": "Marketing Emails",
+      "marketingEmailsDescription": "Receive tips and product updates",
+      "otherTitle": "Other Notifications",
+      "smsReminders": "SMS Reminders",
+      "smsRemindersDescription": "Get appointment reminders via SMS",
+      "pushNotifications": "Push Notifications",
+      "pushNotificationsDescription": "Receive push notifications in-app"
+    },
+    "toasts": {
+      "profileUpdated": "Profile updated successfully",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "passwordUpdated": "Password updated successfully",
+      "notificationsSaved": "Notification preferences saved"
+    }
+  },
+  "DashboardReports": {
+    "heading": "Reports",
+    "description": "Analytics and insights for your business.",
+    "periods": {
+      "thisWeek": "This Week",
+      "thisMonth": "This Month",
+      "thisQuarter": "This Quarter",
+      "thisYear": "This Year"
+    },
+    "actions": {
+      "export": "Export",
+      "schedule": "Schedule"
+    },
+    "metrics": {
+      "totalRevenue": "Total Revenue",
+      "appointments": "Appointments",
+      "newCustomers": "New Customers",
+      "avgTicket": "Avg Ticket"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "services": "Services",
+      "trends": "Trends"
+    },
+    "charts": {
+      "revenueOverview": "Revenue Overview",
+      "dailyPerformance": "Daily Performance",
+      "customerGrowth": "Customer Growth",
+      "serviceDistribution": "Service Distribution",
+      "topServices": "Top Services",
+      "appointmentsVsRevenue": "Appointments vs Revenue Trend"
+    },
+    "serviceBookings": "{count, plural, one {# booking} other {# bookings}}",
+    "quickReports": {
+      "dailySummary": {
+        "title": "Daily Summary",
+        "description": "Revenue and bookings breakdown"
+      },
+      "staffPerformance": {
+        "title": "Staff Performance",
+        "description": "Individual metrics report"
+      },
+      "customerInsights": {
+        "title": "Customer Insights",
+        "description": "Retention and behavior"
+      },
+      "serviceAnalysis": {
+        "title": "Service Analysis",
+        "description": "Popular services and trends"
+      },
+      "financialReport": {
+        "title": "Financial Report",
+        "description": "Detailed P&L statement"
+      },
+      "marketingRoi": {
+        "title": "Marketing ROI",
+        "description": "Campaign effectiveness"
+      }
+    },
+    "chartLabels": {
+      "revenue": "Revenue",
+      "appointments": "Appointments",
+      "newCustomers": "New Customers"
+    }
+  },
+  "DashboardPerformance": {
+    "heading": "Staff Performance",
+    "description": "Track individual and team performance metrics.",
+    "periods": {
+      "today": "Today",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month",
+      "thisQuarter": "This Quarter"
+    },
+    "actions": {
+      "filters": "Filters"
+    },
+    "metrics": {
+      "teamRevenue": "Team Revenue",
+      "totalAppointments": "Total Appointments",
+      "avgTeamRating": "Avg Team Rating",
+      "productSales": "Product Sales",
+      "revenue": "Revenue",
+      "appointments": "Appointments",
+      "rating": "Rating",
+      "retention": "Retention",
+      "avgServiceTime": "Avg Service Time",
+      "clientRetention": "Client Retention",
+      "productivity": "Productivity",
+      "avgRating": "Avg Rating"
+    },
+    "leaderboard": {
+      "title": "Staff Leaderboard"
+    },
+    "charts": {
+      "weeklyRevenue": "Weekly Revenue - {name}",
+      "serviceBreakdown": "Service Breakdown"
+    },
+    "details": {
+      "title": "Detailed Metrics"
+    },
+    "serviceSessions": "{count, plural, one {# session} other {# sessions}} - ${revenue}",
+    "chartLabels": {
+      "revenue": "Revenue",
+      "appointments": "Appointments"
+    }
+  },
+  "DashboardReviews": {
+    "heading": "Reviews",
+    "description": "Monitor and respond to customer feedback.",
+    "actions": {
+      "connectPlatforms": "Connect Platforms",
+      "reply": "Reply",
+      "markHelpful": "Mark Helpful",
+      "flagReview": "Flag Review",
+      "cancel": "Cancel",
+      "sendReply": "Send Reply"
+    },
+    "stats": {
+      "averageRating": "Average Rating",
+      "totalReviews": "Total Reviews",
+      "positive": "Positive",
+      "pendingReply": "Pending Reply"
+    },
+    "ratingDistribution": "Rating Distribution",
+    "filters": {
+      "searchPlaceholder": "Search reviews...",
+      "rating": "Rating",
+      "allRatings": "All Ratings",
+      "stars": "{count, plural, one {# Star} other {# Stars}}",
+      "status": "Status",
+      "allStatus": "All Status"
+    },
+    "status": {
+      "pending": "Pending",
+      "responded": "Responded",
+      "flagged": "Flagged"
+    },
+    "withStaff": "with {staff}",
+    "yourResponse": "Your Response:",
+    "foundHelpful": "{count, plural, one {# found helpful} other {# found helpful}}",
+    "replyDialog": {
+      "title": "Reply to Review",
+      "placeholder": "Write your response..."
+    }
+  },
+  "AdminSearch": {
+    "title": "Global Search",
+    "subtitle": "Search across businesses, guests, conversations, bookings, billing, support, and audit activity.",
+    "placeholder": "Search by business, guest, phone, booking, ticket, or payment...",
+    "empty": "No matching records found.",
+    "filters": {
+      "all": "All"
+    },
+    "recent": {
+      "title": "Recent searches"
+    },
+    "entities": {
+      "business": "Businesses",
+      "owner": "Owners",
+      "guest": "Guests",
+      "conversation": "Conversations",
+      "booking": "Bookings",
+      "support": "Support Tickets",
+      "provider": "Providers",
+      "payment": "Payments",
+      "audit": "Audit Logs"
+    }
+  },
+  "AdminBookings": {
+    "title": "Bookings",
+    "subtitle": "Monitor booking outcomes across all businesses.",
+    "actions": {
+      "savedViews": "Saved views"
+    },
+    "metrics": {
+      "total": "Total bookings",
+      "successful": "Successful",
+      "failed": "Failed",
+      "conversion": "Conversion",
+      "noShows": "No-shows",
+      "revenue": "Booking revenue"
+    },
+    "filters": {
+      "search": "Search bookings...",
+      "allStatuses": "All statuses",
+      "allSources": "All sources"
+    },
+    "table": {
+      "booking": "Booking",
+      "business": "Business",
+      "customer": "Customer",
+      "service": "Service",
+      "provider": "Provider",
+      "status": "Status",
+      "source": "Source",
+      "amount": "Amount",
+      "created": "Created"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show"
+    },
+    "source": {
+      "mira": "Mira",
+      "dashboard": "Dashboard",
+      "manual": "Manual",
+      "walk_in": "Walk-in"
+    }
+  },
+  "AdminMiraOps": {
+    "title": "Mira Ops",
+    "subtitle": "Track Mira usage, cost, model behavior, tool calls, failures, and language mix.",
+    "metrics": {
+      "messages": "AI messages",
+      "conversations": "AI conversations",
+      "tokens": "Tokens",
+      "cost": "AI cost",
+      "tools": "Tool calls",
+      "failures": "Failures"
+    },
+    "costTrend": {
+      "title": "AI cost trend",
+      "day": "Day {day}"
+    },
+    "languages": {
+      "title": "Language breakdown",
+      "conversations": "{count} conversations"
+    },
+    "tabs": {
+      "models": "Model usage",
+      "tools": "Tool usage",
+      "expensive": "Expensive conversations",
+      "failures": "Failures"
+    },
+    "models": {
+      "calls": "{count} calls",
+      "cost": "Cost",
+      "latency": "Avg latency",
+      "share": "Usage share"
+    },
+    "tools": {
+      "tool": "Tool",
+      "calls": "Calls",
+      "failureRate": "Failure rate",
+      "latency": "Avg latency"
+    },
+    "expensive": {
+      "turns": "Turns",
+      "tokens": "Tokens",
+      "cost": "Cost"
+    },
+    "outcome": {
+      "resolved": "Resolved",
+      "escalated": "Escalated",
+      "failed": "Failed"
+    },
+    "severity": {
+      "warning": "Warning",
+      "critical": "Critical"
+    }
+  },
+  "AdminFeedback": {
+    "title": "Feedback",
+    "subtitle": "Review customer, provider, and AI quality feedback across the platform.",
+    "metrics": {
+      "total": "Total feedback",
+      "positive": "Positive",
+      "negative": "Negative",
+      "wouldUseAgain": "Would use again",
+      "confusing": "Confusing",
+      "satisfaction": "Satisfaction"
+    },
+    "tabs": {
+      "customer": "Customer feedback",
+      "provider": "Provider feedback",
+      "ai": "AI feedback"
+    },
+    "filters": {
+      "search": "Search feedback..."
+    },
+    "table": {
+      "person": "Person",
+      "business": "Business",
+      "source": "Source",
+      "sentiment": "Sentiment",
+      "rating": "Rating",
+      "wouldUseAgain": "Would use again",
+      "summary": "Summary",
+      "submitted": "Submitted"
+    },
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative"
+    },
+    "empty": "No feedback matches this view."
+  },
+  "AdminBusinessDetail": {
+    "subtitle": "{plan} plan - {mrr} MRR - last activity {lastActivity}",
+    "actions": {
+      "back": "Back to businesses",
+      "pauseMira": "Pause Mira",
+      "resumeMira": "Resume Mira",
+      "manage": "Manage settings"
+    },
+    "status": {
+      "active": "Active",
+      "trial": "Trial",
+      "paused": "Paused",
+      "churned": "Churned"
+    },
+    "miraStatus": {
+      "active": "Mira active",
+      "paused": "Mira paused",
+      "degraded": "Mira degraded",
+      "inactive": "Mira inactive"
+    },
+    "risk": {
+      "low": "Low risk",
+      "medium": "Medium risk",
+      "high": "High risk"
+    },
+    "metrics": {
+      "conversations": "Conversations",
+      "bookings": "Bookings",
+      "resolution": "AI resolution",
+      "tickets": "Open tickets"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "usage": "Usage",
+      "conversations": "Conversations",
+      "bookings": "Bookings",
+      "billing": "Billing",
+      "support": "Support",
+      "settings": "Settings",
+      "audit": "Audit"
+    },
+    "overview": {
+      "healthTitle": "Business health",
+      "ownerTitle": "Owner",
+      "healthScore": "Health score",
+      "risk": "Risk",
+      "mira": "Mira status"
+    },
+    "fields": {
+      "owner": "Owner",
+      "email": "Email",
+      "phone": "Phone"
+    },
+    "usage": {
+      "title": "Usage summary",
+      "period": "This month",
+      "revenueTitle": "Usage revenue",
+      "periodLabel": "Period",
+      "fields": {
+        "bookingsThisMonth": "Bookings this month",
+        "confirmedBookingsThisMonth": "Confirmed bookings",
+        "conversationsThisMonth": "Conversations this month",
+        "messagesThisMonth": "Messages this month",
+        "aiTokensThisMonth": "AI tokens this month",
+        "aiResolutionRate": "AI resolution rate",
+        "aiCostThisMonth": "AI cost this month",
+        "providerSeatCharge": "Provider seat charge",
+        "usageRevenueEstimate": "Usage revenue estimate",
+        "totalEstimatedMonthlyRevenue": "Total estimated monthly revenue"
+      }
+    },
+    "billing": {
+      "title": "Billing",
+      "plan": "Plan",
+      "mrr": "MRR",
+      "status": "Status",
+      "current": "Current"
+    },
+    "settings": {
+      "title": "Business settings",
+      "defaultLanguage": "Languages",
+      "miraTone": "Mira tone",
+      "bookingMode": "Booking mode",
+      "channels": "Channels"
+    }
+  },
+  "AdminConversationDetail": {
+    "actions": {
+      "back": "Back to conversations"
+    },
+    "status": {
+      "resolved": "Resolved",
+      "escalated": "Escalated",
+      "failed": "Failed",
+      "active": "Active"
+    },
+    "badges": {
+      "aiResolved": "AI resolved",
+      "escalated": "Escalated"
+    },
+    "review": {
+      "unreviewed": "Unreviewed",
+      "reviewed": "Reviewed",
+      "needs_follow_up": "Needs follow-up"
+    },
+    "thread": {
+      "title": "Message thread"
+    },
+    "sender": {
+      "customer": "Customer",
+      "mira": "Mira",
+      "system": "System"
+    },
+    "notes": {
+      "title": "Internal notes",
+      "placeholder": "Add an internal note for the team...",
+      "add": "Add note"
+    },
+    "context": {
+      "business": "Business",
+      "customer": "Customer",
+      "booking": "Related booking",
+      "support": "Related support ticket",
+      "quality": "Quality"
+    },
+    "ai": {
+      "title": "AI usage",
+      "cost": "Cost",
+      "tokens": "Tokens",
+      "modelCalls": "Model calls",
+      "toolCalls": "Tool calls",
+      "responseTime": "Avg response"
+    },
+    "fields": {
+      "intent": "Intent: {intent}",
+      "fallbackUsed": "Fallback was used",
+      "noFallback": "No fallback used"
+    }
+  },
+  "AdminSupportDetail": {
+    "actions": {
+      "back": "Back to support"
+    },
+    "status": {
+      "open": "Open",
+      "reviewing": "Reviewing",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "severity": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "sender": {
+      "business": "Business",
+      "support": "Support",
+      "system": "System"
+    },
+    "thread": {
+      "title": "Ticket thread"
+    },
+    "reply": {
+      "title": "Reply",
+      "placeholder": "Write a reply to the business...",
+      "send": "Send reply"
+    },
+    "notes": {
+      "title": "Internal note",
+      "placeholder": "Add a private support note...",
+      "add": "Add note"
+    },
+    "controls": {
+      "severity": "Severity"
+    },
+    "linked": {
+      "business": "Linked business",
+      "customer": "Linked customer",
+      "conversation": "Linked conversation",
+      "booking": "Linked booking"
+    },
+    "attachments": {
+      "title": "Attachments"
+    }
+  },
+  "AdminBookingDetail": {
+    "actions": {
+      "back": "Back to bookings",
+      "cancel": "Cancel booking",
+      "reschedule": "Reschedule"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "no_show": "No-show"
+    },
+    "source": {
+      "mira": "Mira",
+      "dashboard": "Dashboard",
+      "manual": "Manual",
+      "walk_in": "Walk-in"
+    },
+    "fields": {
+      "business": "Business",
+      "customer": "Customer",
+      "provider": "Provider",
+      "amount": "Amount"
+    },
+    "timeline": {
+      "title": "Booking timeline",
+      "source": {
+        "mira": "Mira",
+        "system": "System",
+        "business": "Business"
+      }
+    },
+    "details": {
+      "appointment": "Appointment",
+      "conversation": "Related conversation",
+      "support": "Related support",
+      "payment": "Payment"
+    }
+  },
+  "AdminProviders": {
+    "title": "Providers",
+    "subtitle": "Monitor providers, services, availability, and performance across all businesses.",
+    "search": "Search providers, businesses, services...",
+    "actions": {
+      "export": "Export"
+    },
+    "metrics": {
+      "total": "Total providers",
+      "active": "Active providers",
+      "bookings": "Bookings this month",
+      "rating": "Average rating"
+    },
+    "table": {
+      "provider": "Provider",
+      "business": "Business",
+      "services": "Services",
+      "status": "Status",
+      "bookings": "Bookings",
+      "rating": "Rating",
+      "utilization": "Utilization",
+      "nextAvailable": "Next available"
+    },
+    "status": {
+      "active": "Active",
+      "time_off": "Time off",
+      "inactive": "Inactive",
+      "matched": "Matched",
+      "expired": "Expired",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "failed": "Failed"
+    }
+  },
+  "AdminProviderDetail": {
+    "back": "Back to providers",
+    "actions": {
+      "openBusiness": "Open Business"
+    },
+    "metrics": {
+      "bookings": "Bookings this month",
+      "totalBookings": "Total bookings",
+      "completedBookings": "Completed bookings",
+      "cancelledBookings": "Cancelled bookings",
+      "noShowBookings": "No-show bookings",
+      "repeatCustomers": "Repeat customers",
+      "expectedRevenue": "Expected revenue",
+      "actualRevenue": "Actual revenue",
+      "rating": "Rating",
+      "utilization": "Utilization",
+      "revenue": "Revenue influenced"
+    },
+    "profile": {
+      "title": "Provider Profile",
+      "status": "Status",
+      "services": "Assigned services",
+      "nextAvailable": "Next available",
+      "lastBooking": "Last booking"
+    },
+    "timeline": {
+      "title": "Recent Activity"
+    },
+    "status": {
+      "active": "Active",
+      "time_off": "Time off",
+      "inactive": "Inactive",
+      "matched": "Matched",
+      "expired": "Expired",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "failed": "Failed"
+    }
+  },
+  "AdminGuests": {
+    "title": "Guests",
+    "subtitle": "Global customer directory with booking, feedback, and conversation context.",
+    "search": "Search guests, phones, emails, businesses...",
+    "metrics": {
+      "total": "Total guests",
+      "returning": "Returning guests",
+      "bookings": "Guest bookings",
+      "feedback": "Feedback submitted"
+    },
+    "table": {
+      "guest": "Guest",
+      "contact": "Contact",
+      "lastBusiness": "Last business",
+      "bookings": "Bookings",
+      "actualRevenue": "Actual revenue",
+      "expectedRevenue": "Expected revenue",
+      "sentiment": "Sentiment",
+      "lastSeen": "Last seen"
+    },
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "at_risk": "At risk"
+    }
+  },
+  "AdminGuestDetail": {
+    "back": "Back to guests",
+    "metrics": {
+      "bookings": "Bookings",
+      "spend": "Total spend",
+      "conversations": "Conversations"
+    },
+    "profile": {
+      "title": "Guest Profile",
+      "sentiment": "Sentiment",
+      "businesses": "Known businesses",
+      "memory": "Preferences and memory"
+    },
+    "timeline": {
+      "title": "Timeline"
+    },
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "at_risk": "At risk"
+    }
+  },
+  "AdminWaitlist": {
+    "title": "Waitlist",
+    "subtitle": "Track active demand, matched opportunities, conversion, and recovered revenue.",
+    "search": "Search waitlist entries...",
+    "metrics": {
+      "active": "Active entries",
+      "matched": "Matched opportunities",
+      "conversion": "Conversion rate",
+      "recovered": "Recovered revenue"
+    },
+    "table": {
+      "entry": "Entry",
+      "business": "Business",
+      "service": "Service",
+      "preferredTime": "Preferred time",
+      "status": "Status",
+      "value": "Value",
+      "age": "Age"
+    },
+    "status": {
+      "active": "Active",
+      "time_off": "Time off",
+      "inactive": "Inactive",
+      "matched": "Matched",
+      "expired": "Expired",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "failed": "Failed"
+    }
+  },
+  "AdminWaitlistDetail": {
+    "back": "Back to waitlist",
+    "actions": {
+      "convert": "Convert to Booking"
+    },
+    "details": {
+      "title": "Waitlist Details",
+      "status": "Status",
+      "time": "Preferred time",
+      "value": "Value",
+      "created": "Created"
+    },
+    "opportunities": {
+      "title": "Matched Opportunities"
+    },
+    "status": {
+      "active": "Active",
+      "time_off": "Time off",
+      "inactive": "Inactive",
+      "matched": "Matched",
+      "expired": "Expired",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "failed": "Failed"
+    }
+  },
+  "AdminIntelligence": {
+    "title": "Intelligence Center",
+    "subtitle": "Business health, AI quality, revenue opportunities, and risk recommendations.",
+    "actions": {
+      "reviewQueue": "Review Queue"
+    },
+    "metrics": {
+      "health": "Avg business health",
+      "quality": "AI quality score",
+      "opportunities": "Revenue opportunities",
+      "risk": "High-risk accounts"
+    },
+    "risks": {
+      "title": "Risk Patterns",
+      "type": {
+        "churn": "Churn",
+        "support": "Support",
+        "noshow": "No-show"
+      }
+    },
+    "recommendations": {
+      "title": "Recommendations Queue",
+      "owner": "Owner: {owner}",
+      "impact": "Expected impact: {impact}"
+    }
+  },
+  "AdminMessaging": {
+    "title": "Messaging",
+    "subtitle": "SMS delivery, provider status, message volume, failures, and cost visibility.",
+    "metrics": {
+      "sent": "Messages sent",
+      "delivered": "Delivery rate",
+      "failed": "Failed messages",
+      "cost": "Messaging cost"
+    },
+    "providers": {
+      "title": "Provider Summary",
+      "volume": "Volume: {volume}",
+      "failureRate": "Failure rate",
+      "cost": "Cost"
+    },
+    "usage": {
+      "title": "Business Messaging Usage",
+      "table": {
+        "business": "Business",
+        "sent": "Sent",
+        "failed": "Failed",
+        "cost": "Cost"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "time_off": "Time off",
+      "inactive": "Inactive",
+      "matched": "Matched",
+      "expired": "Expired",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "failed": "Failed"
+    }
+  },
+  "FunnelLanding": {
+    "hero": {
+      "badge": "Live multilingual booking assistant",
+      "title": "Less texting. More time behind the chair.",
+      "subtitle": "Clients already text. MIRA reads those messages and turns them into booked appointments.",
+      "statLabel": "Why texting matters",
+      "stats": [
+        {
+          "value": "72%",
+          "label": "of consumers want to receive texts from businesses."
+        },
+        {
+          "value": "40%",
+          "label": "of appointments are booked after business hours."
+        },
+        {
+          "value": "90 seconds",
+          "label": "is the average time customers expect a response when texting a business."
+        },
+        {
+          "value": "75%",
+          "label": "of consumers prefer texting over talking on the phone for quick interactions."
+        }
+      ]
+    },
+    "phone": {
+      "title": "MIRA",
+      "subtitle": "Personal assistant",
+      "input": "Message...",
+      "time": "now",
+      "messages": [
+        {
+          "sender": "client",
+          "name": "Mark",
+          "text": "Yo bro, got anything tomorrow morning?"
+        },
+        {
+          "sender": "mira",
+          "name": "MIRA",
+          "text": "Hey Mark - looking for your usual Haircut ($65)?\nTomorrow morning I have:\n10:00 AM\n11:15 AM"
+        },
+        {
+          "sender": "client",
+          "name": "Mark",
+          "text": "11:15 works"
+        },
+        {
+          "sender": "mira",
+          "name": "MIRA",
+          "text": "Perfect - here's the confirmation.\nHaircut ($65)\nTue, April 21, 2026\n11:15 AM - 12:15 PM\nConfirmed - Pay at Appointment"
+        }
+      ]
+    },
+    "cta": {
+      "items": [
+        {
+          "key": "text",
+          "label": "Text MIRA",
+          "description": "Test a live booking flow and see how MIRA handles the conversation."
+        },
+        {
+          "key": "setup",
+          "label": "Set Up MIRA",
+          "description": "Connect your shop to MIRA for a real booking workflow."
+        },
+        {
+          "key": "explore",
+          "label": "Explore MIRA",
+          "description": "Take a deeper look at MIRA's features, capabilities, and roadmap."
+        }
+      ]
+    },
+    "transition": {
+      "attention": "Now that I have your attention, let me show you where most shops are quietly losing money."
+    },
+    "story": {
+      "sections": [
+        {
+          "eyebrow": "The hidden cost of interruptions",
+          "title": "A few replies here. A few minutes there.",
+          "body": [
+            "Do that enough times in a day, and you can lose the time of a full haircut or more.",
+            "If your average cut is $35-$75, that can become $700-$1,500 per month and $9,100-$19,500 per year.",
+            "That is real money left on the table."
+          ],
+          "stats": [
+            {
+              "value": "275 times/day",
+              "label": "The average person is interrupted or switches tasks around 275 times every day."
+            },
+            {
+              "value": "3.6 hours",
+              "label": "Workers lose an average of 3.6 hours per day to interruptions and context switching."
+            },
+            {
+              "value": "$12,000+",
+              "label": "Small business owners can lose over $12,000 annually in productivity from administrative distractions."
+            },
+            {
+              "value": "67%",
+              "label": "of small business owners say administrative tasks take time away from growing their business."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Waitlists and cancellations",
+          "title": "A cancellation does not have to become an empty chair.",
+          "body": [
+            "We have all had that last-minute cancellation. And just like that, the money is gone.",
+            "MIRA immediately uses your waitlist, places interested clients on a list, and helps fill openings when they become available.",
+            "Your schedule keeps moving. Clients stop constantly checking for openings. You save time and protect revenue."
+          ],
+          "stats": [
+            {
+              "value": "15-30%",
+              "label": "Average no-show rate for salons and appointment-based businesses."
+            },
+            {
+              "value": "30%",
+              "label": "of cancellations happen within 24 hours of the appointment."
+            },
+            {
+              "value": "$26,000+",
+              "label": "Average annual revenue lost due to no-shows and last-minute cancellations."
+            },
+            {
+              "value": "63%",
+              "label": "of customers are willing to join a waitlist to get an earlier appointment."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Missed opportunities",
+          "title": "Opportunities do not stop just because you are busy.",
+          "body": [
+            "Maybe you are cutting. Maybe you are with a client. Maybe you are eating. Maybe you just did not see the message.",
+            "But your clients only know they did not get an answer.",
+            "Every missed conversation is a potential missed booking. MIRA keeps the conversation moving, even when you cannot."
+          ],
+          "stats": [
+            {
+              "value": "78%",
+              "label": "of customers buy from the business that responds first."
+            },
+            {
+              "value": "82%",
+              "label": "of customers expect a response within one hour."
+            },
+            {
+              "value": "30-50%",
+              "label": "of leads go with a competitor simply because they replied faster."
+            },
+            {
+              "value": "391%",
+              "label": "Businesses that respond to leads within one minute can increase conversions by up to 391%."
+            }
+          ]
+        }
+      ]
+    },
+    "final": {
+      "badge": "MIRA Personal Assistant",
+      "title": "Less time texting. More time behind the chair.",
+      "subtitle": "Bring the story full circle: fewer interruptions, fewer empty chairs, fewer missed bookings, and more money reaching the chair.",
+      "points": [
+        "Memory: MIRA remembers returning clients and their usual services.",
+        "Familiarity: messages feel natural, not like a stiff chatbot.",
+        "Continuity: the conversation moves from question to confirmed booking.",
+        "Real workflow: booking, waitlist, confirmation, and follow-up stay connected."
+      ]
+    },
+    "textMiraModal": {
+      "title": "Text MIRA from your phone.",
+      "description": "This is a real SMS demo using one shared testing number. No app, no account, no fake setup flow.",
+      "numberLabel": "Shared testing number",
+      "tryTitle": "Things you can try",
+      "howTitle": "How this demo works",
+      "note": "Tracking happens through the SMS conversation on the backend. After your demo is complete, MIRA sends the secure feedback link automatically.",
+      "actions": {
+        "openSms": "Open SMS",
+        "copy": "Copy",
+        "save": "Save"
+      },
+      "prompts": [
+        {
+          "title": "Booking",
+          "prompt": "Book me a haircut tomorrow."
+        },
+        {
+          "title": "Rescheduling",
+          "prompt": "Can I move my appointment?"
+        },
+        {
+          "title": "Cancellation",
+          "prompt": "I need to cancel."
+        },
+        {
+          "title": "Waitlist",
+          "prompt": "Add me to the waitlist."
+        },
+        {
+          "title": "Preferred Times",
+          "prompt": "I prefer mornings."
+        }
+      ],
+      "steps": [
+        "Text MIRA from your own phone using the shared testing number.",
+        "Interact naturally, just like one of your clients would.",
+        "MIRA tracks the demo through the SMS conversation itself.",
+        "When the demo is ready for feedback, MIRA sends your secure feedback link by SMS."
+      ]
+    }
+  },
+  "TextMiraFlow": {
+    "steps": {
+      "current": "Current step: {step}"
+    },
+    "actions": {
+      "back": "Back"
+    },
+    "intro": {
+      "eyebrow": "Text MIRA demo",
+      "title": "Ready to experience MIRA?",
+      "subtitle": "This demo simulates how your clients would actually interact with your business through SMS.",
+      "testTitle": "During this demo you can test",
+      "receiveTitle": "You will receive",
+      "action": "Start Demo",
+      "features": [
+        {
+          "title": "Booking",
+          "description": "Ask MIRA to find a time and confirm an appointment."
+        },
+        {
+          "title": "Rescheduling",
+          "description": "Move an existing appointment through a natural text flow."
+        },
+        {
+          "title": "Cancellations",
+          "description": "Cancel a booking and see how MIRA keeps the schedule clean."
+        },
+        {
+          "title": "Waitlists",
+          "description": "Join a waitlist and see how MIRA handles open slots."
+        },
+        {
+          "title": "Preferred Times",
+          "description": "Save preferences like mornings, afternoons, or favorite providers."
+        }
+      ],
+      "receives": [
+        "A dedicated demo number",
+        "5 completed demo conversations",
+        "Real SMS interaction",
+        "Personalized feedback afterwards"
+      ]
+    },
+    "register": {
+      "eyebrow": "Demo registration",
+      "title": "Tell us where to send your demo.",
+      "subtitle": "This information prepares your dedicated SMS demo and helps MIRA personalize the first experience.",
+      "fields": {
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "phone": "Phone Number",
+        "email": "Email",
+        "businessType": "Business Type",
+        "providerStatus": "Status"
+      },
+      "placeholders": {
+        "choose": "Choose one"
+      },
+      "businessTypes": {
+        "barber": "Barber",
+        "esthetician": "Esthetician",
+        "massage": "Massage",
+        "wellness": "Wellness",
+        "waxing": "Waxing",
+        "other": "Other"
+      },
+      "providerStatuses": {
+        "independent_provider": "Independent Provider",
+        "business_owner": "Business Owner"
+      },
+      "smsConsent": "I agree to receive SMS messages from MIRA for this demo. Message and data rates may apply.",
+      "submit": "Activate Demo"
+    },
+    "demo": {
+      "eyebrow": "Demo activation",
+      "title": "Your MIRA demo is ready.",
+      "subtitle": "Text the demo number from your phone and interact naturally. You are not limited to the prompts below.",
+      "textThisNumber": "Text this number",
+      "tryTitle": "Things you can try",
+      "actions": {
+        "copy": "Copy Number",
+        "openSms": "Open SMS"
+      },
+      "progress": {
+        "title": "Completed conversations",
+        "description": "After five completed confirmations, MIRA will send your secure feedback link."
+      },
+      "prompts": [
+        {
+          "title": "Booking",
+          "prompt": "Book me a haircut tomorrow."
+        },
+        {
+          "title": "Rescheduling",
+          "prompt": "Can I move my appointment?"
+        },
+        {
+          "title": "Cancellation",
+          "prompt": "I need to cancel."
+        },
+        {
+          "title": "Waitlist",
+          "prompt": "Add me to the waitlist."
+        },
+        {
+          "title": "Preferred Times",
+          "prompt": "I prefer mornings."
+        }
+      ]
+    },
+    "feedback": {
+      "eyebrow": "Demo feedback",
+      "title": "How did MIRA feel?",
+      "subtitle": "This secure feedback page is prepared for demo token {token}. Your answers help shape what we build next.",
+      "fields": {
+        "experience": "Overall experience",
+        "wouldUse": "Would you use MIRA?",
+        "likedMost": "What did you like most?",
+        "improvements": "What felt confusing or missing?"
+      },
+      "options": {
+        "great": "Great experience",
+        "potential": "I see potential",
+        "notFit": "Not the right fit",
+        "yes": "Yes",
+        "maybe": "Maybe",
+        "no": "No"
+      },
+      "submit": "Submit Feedback",
+      "complete": {
+        "eyebrow": "Feedback received"
+      },
+      "outcomes": {
+        "positive": {
+          "title": "Thanks for trying MIRA.",
+          "description": "I am glad you enjoyed the experience. Explore MIRA first, or begin setting up your account when you are ready."
+        },
+        "neutral": {
+          "title": "Thanks for the honest feedback.",
+          "description": "Your responses will be reviewed so we can understand what needs to be clearer, better, or more useful."
+        },
+        "negative": {
+          "title": "Thank you for giving MIRA a real try.",
+          "description": "Your concerns will be stored for product review and future improvements."
+        }
+      },
+      "actions": {
+        "explore": "Explore MIRA",
+        "setup": "Set Up MIRA"
+      }
+    }
+  },
+  "SetupMira": {
+    "badge": "Set Up MIRA",
+    "progress": "Step {current} of {total}",
+    "quote": {
+      "text": "The goal isn't to replace the human experience. It's to protect it.",
+      "author": "Lucien Faber"
+    },
+    "actions": {
+      "back": "Back",
+      "continue": "Continue",
+      "activate": "Activate Account"
+    },
+    "steps": {
+      "welcome": {
+        "title": "Welcome to Set Up MIRA",
+        "subtitle": "Let's get everything ready."
+      },
+      "role": {
+        "title": "Tell us about your business",
+        "subtitle": "This helps MIRA understand how your operation works."
+      },
+      "preferences": {
+        "title": "Choose how MIRA helps",
+        "subtitle": "Select the conversations you want MIRA to support first."
+      },
+      "standard": {
+        "title": "The MIRA Standard",
+        "subtitle": "A hospitality-first communication philosophy."
+      },
+      "ready": {
+        "title": "Almost ready",
+        "subtitle": "MIRA is getting your account ready."
+      },
+      "activated": {
+        "title": "Account activated",
+        "subtitle": "Success. Your MIRA setup is ready to explore."
+      },
+      "availability": {
+        "title": "Set your availability",
+        "subtitle": "Give MIRA a starting schedule for booking conversations."
+      },
+      "billing": {
+        "title": "Save your billing method",
+        "subtitle": "MIRA uses simple monthly billing with a saved card."
+      },
+      "user": {
+        "title": "Create your user account",
+        "subtitle": "Use the same account fields MIRA already expects for registration."
+      },
+      "business": {
+        "title": "Create your business",
+        "subtitle": "Use the same business fields as the current onboarding API."
+      }
+    },
+    "welcome": {
+      "p1": "You're not just setting up an AI assistant. You're building a communication system designed to help you spend less time managing conversations and more time focused on your craft.",
+      "p2": "MIRA is being shaped around your services, your preferences, and the way you care for guests."
+    },
+    "businessTypes": {
+      "barber": "Barber",
+      "esthetician": "Esthetician",
+      "massage": "Massage",
+      "wellness": "Wellness",
+      "waxing": "Waxing",
+      "other": "Other"
+    },
+    "role": {
+      "options": [
+        {
+          "key": "independent_provider",
+          "title": "Independent Provider",
+          "description": "You manage your own schedule and clients."
+        },
+        {
+          "key": "business_owner",
+          "title": "Business Owner",
+          "description": "You own the business and may manage a small team."
+        },
+        {
+          "key": "multi_provider_business",
+          "title": "Multi-Provider Business",
+          "description": "Your business has several providers, rooms, or chairs."
+        }
+      ]
+    },
+    "preferences": {
+      "options": {
+        "book": "Book appointments",
+        "reschedule": "Reschedule appointments",
+        "cancel": "Handle cancellations",
+        "waitlists": "Manage waitlists",
+        "preferred_times": "Save preferred times",
+        "service_questions": "Answer service questions",
+        "client_information": "Collect client information"
+      }
+    },
+    "standard": {
+      "philosophy": "Warm. Attentive. Professional. Hospitality-first. Every conversation should feel natural and welcoming while respecting your clients' time and your business standards.",
+      "points": {
+        "welcome": "Welcome guests warmly",
+        "clarity": "Respond with clarity and confidence",
+        "preferences": "Be attentive to preferences and details",
+        "natural": "Guide conversations naturally",
+        "hospitality": "Preserve the personality and hospitality of your business"
+      },
+      "accept": "I understand the MIRA Standard: the goal is not to replace the human experience. It is to protect it."
+    },
+    "ready": {
+      "body": "From bookings and waitlists to preferred times and client conversations, your assistant is being tailored to fit the way you work.",
+      "items": {
+        "bookings": "Bookings",
+        "waitlists": "Waitlists",
+        "conversations": "Client conversations"
+      },
+      "stripeReady": "Stripe setup is ready. Payment method and customer IDs are prepared."
+    },
+    "activated": {
+      "body": "Now you can explore what is available today, what is launching soon, and what MIRA is building next.",
+      "actions": {
+        "explore": "Explore MIRA",
+        "dashboard": "Go to Dashboard"
+      },
+      "checklistTitle": "Live booking checklist",
+      "readyForLive": "Ready for live booking",
+      "needsMoreSetup": "More setup needed"
+    },
+    "availability": {
+      "timezone": "Timezone",
+      "note": "This is a starting schedule for setup. You can fine-tune days, breaks, providers, and exceptions from the dashboard later.",
+      "presets": {
+        "standard": {
+          "title": "Standard Hours",
+          "description": "Monday to Friday, 9:00 AM to 6:00 PM."
+        },
+        "extended": {
+          "title": "Extended Hours",
+          "description": "Longer weekday availability with a fuller Saturday schedule."
+        },
+        "custom": {
+          "title": "Customize Later",
+          "description": "Start with defaults and adjust after activation."
+        },
+        "weekend_friendly": {
+          "title": "Weekend Friendly",
+          "description": "A later start and stronger weekend coverage for busier weekend-focused shops."
+        }
+      },
+      "preview": {
+        "title": "Schedule preview",
+        "standard": {
+          "monFri": {
+            "label": "Mon - Fri",
+            "value": "9:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "Saturday",
+            "value": "10:00 AM - 3:00 PM"
+          },
+          "sun": {
+            "label": "Sunday",
+            "value": "Closed"
+          }
+        },
+        "extended": {
+          "monThu": {
+            "label": "Mon - Thu",
+            "value": "9:00 AM - 7:00 PM"
+          },
+          "fri": {
+            "label": "Friday",
+            "value": "9:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "Saturday",
+            "value": "9:00 AM - 5:00 PM"
+          },
+          "sun": {
+            "label": "Sunday",
+            "value": "Closed"
+          }
+        },
+        "custom": {
+          "custom": {
+            "label": "Custom schedule",
+            "value": "Adjust in dashboard after activation"
+          }
+        },
+        "weekend_friendly": {
+          "tueFri": {
+            "label": "Tue - Fri",
+            "value": "10:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "Saturday",
+            "value": "10:00 AM - 5:00 PM"
+          },
+          "sun": {
+            "label": "Sunday",
+            "value": "10:00 AM - 3:00 PM"
+          },
+          "mon": {
+            "label": "Monday",
+            "value": "Closed"
+          }
+        }
+      }
+    },
+    "billing": {
+      "summary": {
+        "title": "Simple monthly billing",
+        "description": "No plan selection is needed. Billing is based on active provider seats plus booking usage.",
+        "items": {
+          "base": {
+            "label": "Active provider seat",
+            "value": "$50 / provider"
+          },
+          "usage": {
+            "label": "Confirmed/completed booking",
+            "value": "$0.75 each"
+          },
+          "monthly": {
+            "label": "Charge schedule",
+            "value": "Monthly auto-charge"
+          }
+        }
+      },
+      "card": {
+        "cardholder": "Cardholder name",
+        "cardholderPlaceholder": "Sara Ali",
+        "cardholderHelp": "This name is sent to Stripe with the saved payment method.",
+        "businessId": "Business ID",
+        "businessIdPlaceholder": "business_123",
+        "placeholderTitle": "Stripe payment setup",
+        "placeholderDescription": "Click below to create the Stripe SetupIntent. Then the secure card fields will appear here.",
+        "save": "Load Secure Card Form",
+        "saved": "Stripe Ready",
+        "placeholderEmpty": "Use the button below to load the secure Stripe card form.",
+        "needsBusiness": "Finish the business step first so MIRA can connect this card to the correct business.",
+        "testNeedsBusinessId": "Enter an existing business ID to test the Stripe card setup here.",
+        "needsCardholder": "Enter the cardholder name to load the secure Stripe form.",
+        "preparing": "Preparing secure Stripe form...",
+        "autoLoadHint": "The secure Stripe form will appear automatically when the business ID and cardholder name are ready.",
+        "elementsTitle": "Secure Stripe card form",
+        "missingPublishableKey": "Stripe publishable key is missing. Add NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY to enable card confirmation.",
+        "readyDescription": "Card saved securely with Stripe. MIRA can now activate monthly billing.",
+        "confirm": "Confirm Card",
+        "confirming": "Confirming Card...",
+        "confirmError": "Stripe could not confirm this card. Please check the details and try again.",
+        "testBadge": "Card Test",
+        "testTitle": "Test Stripe card save first",
+        "testDescription": "Use an existing business ID to load the secure Stripe card form here before you reach the billing step.",
+        "incomplete": "Please save and confirm the card before continuing."
+      },
+      "acknowledgement": "I understand MIRA billing: $50/month for each active bookable provider plus $0.75 per confirmed or completed booking, charged monthly to my saved card."
+    },
+    "user": {
+      "fields": {
+        "name": "Full Name",
+        "email": "Email Address",
+        "password": "Password",
+        "mobile_number": "Mobile Number with Country Code",
+        "confirm_password": "Confirm Password"
+      },
+      "placeholders": {
+        "mobile_number": "+1 555 555 5555"
+      },
+      "help": {
+        "phone": "Include the country code, for example +1 555 555 5555."
+      },
+      "errors": {
+        "passwordsMismatch": "Passwords do not match."
+      }
+    },
+    "business": {
+      "fields": {
+        "business_name": "Business Name",
+        "business_type": "Business Type",
+        "description": "Business Description",
+        "business_mobile_number": "Business Phone Number with Country Code",
+        "business_email": "Business Email",
+        "street": "Street",
+        "city": "City",
+        "state": "State",
+        "zip": "ZIP / Postal Code",
+        "country": "Country",
+        "timezone": "Timezone",
+        "instagram": "Instagram (optional)",
+        "website": "Website URL",
+        "social_media_urls": "Social media URLs"
+      },
+      "actions": {
+        "addUrl": "Add URL",
+        "removeUrl": "Remove URL"
+      },
+      "placeholders": {
+        "website": "https://yourbusiness.com",
+        "social": "https://instagram.com/yourbusiness",
+        "business_mobile_number": "+1 555 555 5555"
+      },
+      "help": {
+        "phone": "Include the country code so MIRA can use this number correctly for messaging and business setup."
+      }
+    },
+    "resume": {
+      "inProgress": "We found an existing setup in progress for this account. You can continue updating the details below."
+    },
+    "checklist": {
+      "billing": "Billing",
+      "availability": "Availability",
+      "services": "Services",
+      "providers": "Providers",
+      "calendar": "Calendar",
+      "phoneNumber": "Phone number"
+    }
+  },
+  "ExploreMira": {
+    "badge": "MIRA Timeline",
+    "title": "Explore MIRA",
+    "subtitle": "A living reference for what is available today, what is launching soon, and what is planned for the future.",
+    "available": {
+      "title": "Available Now",
+      "features": [
+        {
+          "title": "Appointment Booking"
+        },
+        {
+          "title": "Rescheduling"
+        },
+        {
+          "title": "Cancellations"
+        },
+        {
+          "title": "Waitlists"
+        },
+        {
+          "title": "Preferred Times"
+        },
+        {
+          "title": "Service & Availability Questions"
+        },
+        {
+          "title": "Natural Client Conversations"
+        }
+      ]
+    },
+    "soon": {
+      "title": "Launching Soon",
+      "features": [
+        {
+          "title": "Time Switching",
+          "description": "Allow clients to move into newly available appointment times automatically."
+        },
+        {
+          "title": "Enhanced Client Memory",
+          "description": "MIRA remembers client preferences and communication history."
+        },
+        {
+          "title": "Business Insights",
+          "description": "Track bookings, cancellations, waitlist conversions, and client activity."
+        },
+        {
+          "title": "LFBER | Barber Essentials",
+          "description": "Wholesale barber essentials designed specifically for professionals.",
+          "items": [
+            "Blades",
+            "Clippers",
+            "Trimmers",
+            "Chairs",
+            "Stations",
+            "Capes",
+            "Combs",
+            "Shop Supplies",
+            "Education"
+          ]
+        }
+      ]
+    },
+    "future": {
+      "title": "The Future",
+      "features": [
+        {
+          "title": "Marketplace Discovery",
+          "description": "Allow guests to discover providers directly through MIRA."
+        },
+        {
+          "title": "Provider Recommendations",
+          "description": "Match guests with businesses based on their needs and preferences."
+        },
+        {
+          "title": "Operational Intelligence",
+          "description": "Insights designed to help businesses make smarter decisions."
+        },
+        {
+          "title": "Growth Systems",
+          "description": "Recommendations and tools focused on helping providers grow efficiently."
+        }
+      ]
+    },
+    "footerNote": "The MIRA Timeline is always available inside your dashboard. As new features are released, the timeline evolves with you."
+  },
+  "ExploreMiraPublic": {
+    "intro": {
+      "title": "Welcome to Explore MIRA",
+      "message": "I'm glad you're here.\nThis is where you'll get a closer look at what features we have today, what's launching next, and where the MIRA ecosystem is headed.\n\nTake your time. Explore freely.\nWhenever you're ready, I'll be here for the next step.",
+      "action": "Begin Exploring"
+    },
+    "inline": {
+      "eyebrow": "Ready when you are",
+      "title": "Want MIRA configured around your business?",
+      "description": "You can keep exploring, or start setting up MIRA with your services, preferences, and communication standard.",
+      "action": "Set Up MIRA"
+    },
+    "closing": {
+      "title": "Thank you for exploring MIRA.",
+      "message": "I hope this gave you a clearer picture of what I'm building and how I can support your business.\n\nWhenever you're ready, I'd love to be part of your journey.",
+      "action": "Set Up MIRA"
+    }
+  }
+}

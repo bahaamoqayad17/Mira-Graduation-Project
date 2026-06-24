@@ -1,0 +1,5169 @@
+{
+  "Metadata": {
+    "defaultTitle": "Lucien AI | Desarrollado por Mira",
+    "titleTemplate": "%s | Lucien AI",
+    "applicationName": "Lucien AI",
+    "description": "Lucien AI, desarrollado por Mira, es un conserje de SMS impulsado por IA para empresas de servicios. Automatice reservas, conversaciones con clientes, pagos y seguimientos con supervisión humana.",
+    "keywords": "Lucien AI, Mira AI, Desarrollado por Mira, conserje de SMS por IA, asistente de reservas por IA, automatización de empresas de servicios"
+  },
+  "DashboardLayout": {
+    "navigation": {
+      "overview": "Resumen",
+      "conversations": "Conversaciones",
+      "bookings": "Reservas",
+      "waitlist": "Lista de espera",
+      "customers": "Clientes",
+      "team": "Equipo",
+      "performance": "Rendimiento",
+      "reviews": "Reseñas",
+      "services": "Servicios",
+      "payments": "Pagos",
+      "reports": "Informes"
+    },
+    "secondaryNavigation": {
+      "aiTraining": "Entrenamiento de IA",
+      "myAvailability": "Mi disponibilidad",
+      "feedback": "Comentarios",
+      "supportTickets": "Tickets de soporte",
+      "settings": "Configuración",
+      "help": "Ayuda",
+      "exploreMira": "Explorar MIRA"
+    },
+    "business": {
+      "fallbackName": "Barbería Acme"
+    },
+    "status": {
+      "aiMobileNumber": "Tu número móvil de mensajes con IA es: {number}",
+      "lucienActive": "Lucien activo"
+    },
+    "brand": {
+      "poweredBy": "Con tecnología de Mira"
+    },
+    "profile": {
+      "fallbackInitial": "U"
+    }
+  },
+  "DashboardOverview": {
+    "heading": "Resumen",
+    "description": "Esto es lo que está pasando hoy en tu negocio.",
+    "stats": {
+      "todaysBookings": "Reservas de hoy",
+      "activeConversations": "Conversaciones activas",
+      "pendingConfirmations": "Confirmaciones pendientes",
+      "todaysRevenue": "Ingresos de hoy",
+      "fromYesterday": "{value} desde ayer",
+      "fromLastWeek": "{value} vs. la semana pasada",
+      "activeRightNow": "{count, plural, =0 {0 activas ahora} one {# activa ahora} other {# activas ahora}}",
+      "awaitingConfirmation": "Esperando confirmación del cliente",
+      "noComparison": "Sin datos de comparación"
+    },
+    "recent": {
+      "title": "Actividad reciente",
+      "emptyTitle": "Aún no hay actividad reciente",
+      "emptyDescription": "Las nuevas reservas, pagos y consultas aparecerán aquí.",
+      "fallbackActivity": "Actividad",
+      "types": {
+        "booking_confirmed": "Reserva confirmada",
+        "booking_cancelled": "Reserva cancelada",
+        "booking_rescheduled": "Reserva reprogramada",
+        "payment_received": "Pago recibido",
+        "payment_failed": "Pago fallido",
+        "new_inquiry": "Nueva conversación",
+        "appointment_completed": "Cita completada"
+      }
+    },
+    "errors": {
+      "failedToLoad": "No se pudo obtener la información del panel. Por favor, inténtalo de nuevo."
+    },
+    "upcoming": {
+      "title": "Próximas citas de hoy",
+      "emptyTitle": "No hay reservas próximas hoy",
+      "emptyDescription": "Tus próximas reservas de hoy aparecerán aquí.",
+      "duration": "{count, plural, one {# min} other {# min}}"
+    },
+    "week": {
+      "title": "Esta semana",
+      "bookings": "Reservas",
+      "messagesHandled": "Mensajes gestionados",
+      "aiResolutionRate": "Tasa de resolución de IA",
+      "revenue": "Ingresos"
+    },
+    "time": {
+      "minutesAgo": "{count, plural, one {hace # min} other {hace # min}}",
+      "hoursAgo": "{count, plural, one {hace # hora} other {hace # horas}}",
+      "daysAgo": "{count, plural, one {hace # día} other {hace # días}}"
+    },
+    "setup": {
+      "title": "Completa la configuracion de reservas en vivo",
+      "description": "Tu panel ya esta activo, pero MIRA todavia necesita algunos ajustes del negocio antes de que las reservas en vivo esten listas por completo.",
+      "status": {
+        "complete": "Completo"
+      },
+      "actions": {
+        "services": "Agregar servicios",
+        "providers": "Configurar equipo",
+        "settings": "Abrir ajustes"
+      },
+      "tasks": {
+        "billing": {
+          "label": "Facturacion",
+          "pending": "Guarda la facturacion y confirma la preparacion de cobro"
+        },
+        "availability": {
+          "label": "Disponibilidad",
+          "pending": "Confirma horarios de trabajo y tiempo reservable"
+        },
+        "services": {
+          "label": "Servicios",
+          "pending": "Agrega los servicios que MIRA puede reservar"
+        },
+        "providers": {
+          "label": "Proveedores",
+          "pending": "Agrega proveedores o asigna personal reservable"
+        },
+        "calendar": {
+          "label": "Calendario",
+          "pending": "Conecta tu fuente de agenda si hace falta"
+        },
+        "phoneNumber": {
+          "label": "Numero de telefono",
+          "pending": "Completa la preparacion del telefono o canal"
+        }
+      }
+    },
+    "billing": {
+      "title": "Resumen de facturacion",
+      "seats": "Asientos facturables de proveedores",
+      "usage": "Reservas facturables en este ciclo",
+      "status": "Estado de facturacion",
+      "estimatedInvoice": "Proxima factura estimada",
+      "providerCharge": "Cargos por asientos de proveedores",
+      "usageCharge": "Cargos por uso de reservas",
+      "paymentMethod": "Metodo de pago guardado",
+      "noPaymentMethod": "Aun no hay tarjeta guardada",
+      "nextBilling": "Proxima fecha de cobro: {date}",
+      "nextBillingUnavailable": "La proxima fecha de cobro aun no esta disponible.",
+      "openPayments": "Abrir pagos",
+      "notAvailable": "N/D"
+    }
+  },
+  "DashboardConversations": {
+    "searchPlaceholder": "Buscar conversaciones...",
+    "filters": {
+      "all": "Todas",
+      "pending": "Pendientes",
+      "resolved": "Resueltas"
+    },
+    "fallback": {
+      "unknown": "Desconocido",
+      "noPhone": "Sin teléfono"
+    },
+    "badges": {
+      "manual": "Manual"
+    },
+    "tooltips": {
+      "aiDisabled": "La IA está desactivada para esta conversación"
+    },
+    "empty": {
+      "noMessages": "Aún no hay mensajes",
+      "selectConversation": "Selecciona una conversación"
+    },
+    "ai": {
+      "active": "IA activa",
+      "manualMode": "Modo manual",
+      "disabledBanner": "La IA está desactivada. Estás respondiendo manualmente a esta conversación."
+    },
+    "menu": {
+      "callCustomer": "Llamar al cliente",
+      "videoCall": "Videollamada",
+      "feedbackLink": "Enlace de comentarios",
+      "disableAi": "Desactivar IA",
+      "enableAi": "Activar IA",
+      "markSpam": "Marcar como spam"
+    },
+    "sender": {
+      "staff": "Equipo",
+      "aiWithSeparator": "Lucien AI • ",
+      "youWithSeparator": "Tú • "
+    },
+    "input": {
+      "takeOverPlaceholder": "Escribe para tomar esta conversación...",
+      "responsePlaceholder": "Escribe tu respuesta...",
+      "aiEnabledHelp": "Enviar un mensaje desactivará temporalmente la IA para esta conversación",
+      "manualHelp": "Estás en modo manual. Activa la IA arriba para volver a las respuestas automáticas"
+    },
+    "feedback": {
+      "title": "Enlace de comentarios del cliente",
+      "description": "Enlace de comentarios específico para el cliente de esta conversación.",
+      "missingCustomer": "Esta conversación no tiene ID de cliente."
+    },
+    "errors": {
+      "failedToLoad": "No se pudieron cargar las conversaciones. Por favor, inténtalo de nuevo."
+    }
+  },
+  "FeedbackLinkModal": {
+    "generating": "Generando enlace...",
+    "copied": "Copiado",
+    "copyLink": "Copiar enlace",
+    "openLink": "Abrir enlace"
+  },
+  "DashboardBookings": {
+    "heading": "Reservas",
+    "description": "Gestiona tus citas y tu agenda.",
+    "closed": "Cerrado",
+    "errors": {
+      "failedToLoad": "No se pudieron cargar las reservas. Por favor, inténtalo de nuevo."
+    },
+    "actions": {
+      "addBooking": "Agregar reserva"
+    },
+    "dateNav": {
+      "appointmentCount": "{count, plural, one {# cita} other {# citas}}",
+      "weekAppointmentCount": "{count, plural, one {# cita esta semana} other {# citas esta semana}}",
+      "bookingCount": "{count, plural, one {# reserva} other {# reservas}}"
+    },
+    "views": {
+      "list": "Vista de lista",
+      "calendar": "Vista de calendario",
+      "dayPreview": "Vista del día",
+      "weekPreview": "Vista de la semana"
+    },
+    "empty": {
+      "noBookingsForDate": "No hay reservas para esta fecha",
+      "noAvailabilityForDay": "No hay disponibilidad configurada para este día",
+      "noOpeningHoursForWeek": "No hay horario de apertura configurado para esta semana"
+    },
+    "calendar": {
+      "time": "Hora"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# min} other {# min}}",
+      "hoursMinutes": "{hours}h {minutes}m"
+    },
+    "status": {
+      "completed": "Completada",
+      "confirmed": "Confirmada",
+      "pending": "Pendiente"
+    },
+    "summary": {
+      "totalBookings": "Reservas totales",
+      "bookedTime": "Tiempo reservado",
+      "expectedRevenue": "Ingresos esperados"
+    }
+  },
+  "BookingModal": {
+    "title": "Agregar nueva reserva",
+    "description": "Crea una nueva cita para un cliente.",
+    "loading": "Cargando datos de la reserva...",
+    "selectedDate": "Seleccionado: {date}",
+    "vipSuffix": "(VIP)",
+    "providerSlots": "{count, plural, one {(# horario)} other {(# horarios)}}",
+    "fields": {
+      "date": "Fecha *",
+      "customer": "Cliente *",
+      "provider": "Proveedor (opcional)",
+      "services": "Servicios *",
+      "availableSlots": "Horarios disponibles *",
+      "notes": "Notas (opcional)"
+    },
+    "placeholders": {
+      "customer": "Selecciona un cliente",
+      "provider": "Cualquier proveedor disponible",
+      "notes": "Agrega instrucciones especiales o notas..."
+    },
+    "totals": {
+      "total": "Total:",
+      "duration": "Duración:"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# min} other {# min}}"
+    },
+    "slots": {
+      "loading": "Cargando horarios disponibles...",
+      "empty": "{count, plural, one {No hay horarios disponibles para esta fecha y servicio} other {No hay horarios disponibles para esta fecha y servicios}}",
+      "businessHours": "Horario comercial: {open} - {close}",
+      "totalDuration": "Duración total: {duration}",
+      "selectServiceAndDate": "Selecciona un servicio y una fecha para ver los horarios disponibles"
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "createBooking": "Crear reserva"
+    },
+    "errors": {
+      "loadData": "No se pudieron cargar los datos de la reserva",
+      "availableSlots": "No se pudieron obtener los horarios disponibles",
+      "maxServices": "Máximo 2 servicios permitidos",
+      "requiredFields": "Completa todos los campos obligatorios",
+      "createBooking": "No se pudo crear la reserva"
+    },
+    "success": {
+      "createdSingle": "Reserva creada correctamente",
+      "createdMultiple": "{count, plural, one {Se creó # reserva correctamente} other {Se crearon # reservas correctamente}}"
+    }
+  },
+  "DashboardCustomers": {
+    "heading": "Clientes",
+    "description": "Gestiona perfiles y preferencias de clientes.",
+    "searchPlaceholder": "Buscar por nombre, teléfono o correo...",
+    "confirmDelete": "¿Seguro que quieres eliminar este cliente?",
+    "vip": "VIP",
+    "notAvailable": "N/D",
+    "never": "Nunca",
+    "memberSince": "Cliente desde {date}",
+    "errors": {
+      "failedToLoad": "No se pudieron cargar los clientes. Por favor, inténtalo de nuevo.",
+      "requiredFields": "Completa todos los campos obligatorios.",
+      "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo.",
+      "deleteFailed": "No se pudo eliminar el cliente. Inténtalo de nuevo."
+    },
+    "stats": {
+      "totalCustomers": "Clientes totales",
+      "active30Days": "Activos (30 días)",
+      "avgVisits": "Promedio de visitas",
+      "avgLifetimeValue": "Valor promedio de vida"
+    },
+    "table": {
+      "customer": "Cliente",
+      "contact": "Contacto",
+      "visits": "Visitas",
+      "lastVisit": "Última visita",
+      "totalSpent": "Total gastado"
+    },
+    "actions": {
+      "viewDetails": "Ver detalles",
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "pagination": {
+      "showing": "Mostrando {start} a {end} de {total} clientes"
+    }
+  },
+  "CustomerFormModal": {
+    "title": {
+      "add": "Agregar nuevo cliente",
+      "edit": "Editar cliente"
+    },
+    "fields": {
+      "fullName": "Nombre completo",
+      "mobileNumber": "Número móvil",
+      "email": "Correo electrónico",
+      "vipCustomer": "Cliente VIP"
+    },
+    "placeholders": {
+      "fullName": "p. ej., John Doe",
+      "mobileNumber": "p. ej., +15551234567",
+      "email": "p. ej., john@example.com"
+    },
+    "vipDescription": "Marcar este cliente como VIP",
+    "actions": {
+      "addCustomer": "Agregar cliente",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "creating": "Creando...",
+      "saveChanges": "Guardar cambios"
+    }
+  },
+  "CustomerDetailModal": {
+    "vip": "VIP",
+    "notAvailable": "N/D",
+    "customerSince": "Cliente desde {date}",
+    "contact": {
+      "phone": "Teléfono",
+      "email": "Correo"
+    },
+    "stats": {
+      "totalVisits": "Visitas totales",
+      "totalSpent": "Total gastado",
+      "avgPerVisit": "Promedio por visita"
+    },
+    "sections": {
+      "preferences": "Preferencias",
+      "tags": "Etiquetas",
+      "hospitalityNotes": "Notas de hospitalidad",
+      "recentBookings": "Reservas recientes"
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "saving": "Guardando...",
+      "saveNotes": "Guardar notas"
+    },
+    "notesPlaceholder": "Agrega notas sobre preferencias del cliente, detalles importantes, etc.",
+    "noNotes": "Aún no hay notas.",
+    "fallbackService": "Servicio"
+  },
+  "DashboardWaitlist": {
+    "heading": "Lista de espera",
+    "description": "Gestiona clientes sin cita y la cola.",
+    "searchPlaceholder": "Buscar por nombre o teléfono...",
+    "fallback": {
+      "unknown": "Desconocido"
+    },
+    "errors": {
+      "failedToLoad": "No se pudo cargar la lista de espera. Por favor, inténtalo de nuevo."
+    },
+    "withProvider": " • con {provider}",
+    "addedAt": "Agregado a las {time}",
+    "note": "Nota: {note}",
+    "toast": {
+      "orderUpdated": "Orden actualizado",
+      "statusUpdated": "Estado actualizado",
+      "selectCustomerAndService": "Selecciona cliente y servicio.",
+      "added": "Agregado a la lista de espera"
+    },
+    "stats": {
+      "currentlyWaiting": "Esperando ahora",
+      "notified": "Notificados",
+      "booked": "Reservados",
+      "expired": "Expirados / no asistió"
+    },
+    "status": {
+      "waiting": "Esperando",
+      "notified": "Notificado",
+      "booked": "Reservado",
+      "expired": "Expirado"
+    },
+    "empty": {
+      "title": "No hay nadie esperando",
+      "description": "Agrega clientes a la lista de espera cuando lleguen."
+    },
+    "titles": {
+      "notifyCustomer": "Notificar cliente",
+      "markBooked": "Marcar reservado"
+    },
+    "actions": {
+      "addToWaitlist": "Agregar a lista",
+      "call": "Llamar",
+      "text": "Mensaje",
+      "markExpired": "Marcar expirado / no asistió",
+      "cancel": "Cancelar",
+      "adding": "Agregando..."
+    },
+    "dialog": {
+      "title": "Agregar a lista de espera",
+      "customer": "Cliente",
+      "service": "Servicio",
+      "provider": "Proveedor (opcional)",
+      "selectCustomer": "Seleccionar cliente",
+      "selectService": "Seleccionar servicio",
+      "anyProvider": "Cualquier proveedor"
+    }
+  },
+  "DashboardPayments": {
+    "heading": "Pagos",
+    "description": "Monitorea ingresos, transacciones y pagos.",
+    "errors": {
+      "failedToLoad": "No se pudieron cargar los pagos. Por favor, inténtalo de nuevo."
+    },
+    "notAvailable": "N/D",
+    "cardFallback": "Tarjeta",
+    "date": {
+      "today": "Hoy, {time}",
+      "yesterday": "Ayer, {time}",
+      "withTime": "{date}, {time}"
+    },
+    "actions": {
+      "openStripe": "Abrir panel de Stripe",
+      "refresh": "Actualizar",
+      "update": "Actualizar"
+    },
+    "stripe": {
+      "connected": "Stripe conectado",
+      "deposited": "Los pagos se están depositando en tu cuenta",
+      "nextPayout": "Próximo pago",
+      "nextPayoutValue": "{amount} • {date}"
+    },
+    "stats": {
+      "todaysRevenue": "Ingresos de hoy",
+      "thisWeek": "Esta semana",
+      "thisMonth": "Este mes",
+      "pending": "Pendiente",
+      "pendingPayments": "{count, plural, one {# pago} other {# pagos}}"
+    },
+    "tabs": {
+      "transactions": "Transacciones",
+      "payouts": "Pagos",
+      "cards": "Tarjetas guardadas"
+    },
+    "filters": {
+      "all": "Todos",
+      "payments": "Pagos",
+      "refunds": "Reembolsos",
+      "failed": "Fallidos"
+    },
+    "fallback": {
+      "service": "Servicio",
+      "customer": "Cliente"
+    },
+    "status": {
+      "completed": "Completado",
+      "pending": "Pendiente",
+      "failed": "Fallido",
+      "paid": "Pagado",
+      "in_transit": "En tránsito"
+    },
+    "transactions": {
+      "title": "Transacciones recientes",
+      "empty": "No se encontraron transacciones."
+    },
+    "payouts": {
+      "scheduleTitle": "Calendario de pagos",
+      "scheduleDescription": "Pagos diarios automáticos a tu cuenta bancaria",
+      "empty": "No se encontraron pagos."
+    },
+    "bank": {
+      "title": "Cuenta bancaria",
+      "defaultName": "Chase Business Checking"
+    },
+    "cards": {
+      "title": "Métodos de pago de clientes",
+      "description": "Guardados de forma segura para pagar más rápido",
+      "expires": "Vence {expiry}",
+      "tokenized": "Todos los métodos de pago están tokenizados de forma segura con Stripe"
+    }
+  },
+  "DashboardTeam": {
+    "heading": "Equipo",
+    "description": "Gestiona barberos, estilistas y miembros del equipo",
+    "searchPlaceholder": "Buscar miembros del equipo...",
+    "yes": "Sí",
+    "no": "No",
+    "days": {
+      "Mon": "Lun",
+      "Tue": "Mar",
+      "Wed": "Mié",
+      "Thu": "Jue",
+      "Fri": "Vie",
+      "Sat": "Sáb",
+      "Sun": "Dom"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# min} other {# min}}"
+    },
+    "categories": {
+      "uncategorized": "Sin categoría",
+      "category": "Categoría"
+    },
+    "roles": {
+      "barber": "Barbero",
+      "stylist": "Estilista",
+      "manager": "Gerente",
+      "receptionist": "Recepción",
+      "owner": "Propietario",
+      "admin": "Admin",
+      "staff": "Personal"
+    },
+    "statuses": {
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "onLeave": "De permiso"
+    },
+    "feedback": {
+      "defaultTitle": "Enlace de comentarios del proveedor",
+      "memberTitle": "Enlace de comentarios de {name}",
+      "description": "Enlace de comentarios específico para este miembro del equipo."
+    },
+    "toasts": {
+      "requiredFields": "Completa nombre, correo y teléfono",
+      "bookingPriorityPositive": "La prioridad de reserva debe ser un número positivo",
+      "memberUpdated": "Miembro del equipo actualizado",
+      "memberAdded": "Miembro del equipo agregado",
+      "memberRemoved": "Miembro del equipo eliminado",
+      "removeFailed": "No se pudo eliminar el miembro del equipo",
+      "loadAvailabilityFailed": "No se pudo cargar la disponibilidad",
+      "availabilityUpdated": "Disponibilidad de {name} actualizada",
+      "saveAvailabilityFailed": "No se pudo guardar la disponibilidad"
+    },
+    "actions": {
+      "addTeamMember": "Agregar miembro",
+      "editProfile": "Editar perfil",
+      "viewSchedule": "Ver horario",
+      "providerFeedbackLink": "Enlace de comentarios del proveedor",
+      "remove": "Eliminar",
+      "edit": "Editar",
+      "clearSelection": "Limpiar selección",
+      "clearCategory": "Limpiar categoría",
+      "selectAll": "Seleccionar todo",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "saveChanges": "Guardar cambios",
+      "addMember": "Agregar miembro",
+      "add": "Agregar",
+      "saveAvailability": "Guardar disponibilidad"
+    },
+    "stats": {
+      "totalMembers": "Miembros totales",
+      "activeNow": "Activos ahora",
+      "avgRating": "Calificación promedio",
+      "teamRevenue": "Ingresos del equipo"
+    },
+    "tabs": {
+      "members": "Miembros",
+      "schedule": "Horario",
+      "availability": "Disponibilidad"
+    },
+    "filters": {
+      "rolePlaceholder": "Filtrar por rol",
+      "allRoles": "Todos los roles",
+      "barbers": "Barberos",
+      "stylists": "Estilistas",
+      "managers": "Gerentes",
+      "receptionists": "Recepción"
+    },
+    "services": {
+      "selectedServices": "{count, plural, one {# servicio seleccionado} other {# servicios seleccionados}}",
+      "allServices": "Todos los servicios",
+      "notBookable": "No reservable",
+      "selectedCount": "{selected} de {total} seleccionados",
+      "noneInCategory": "Aún no hay servicios en esta categoría.",
+      "noneFound": "No se encontraron servicios. Agrega servicios antes de asignar proveedores."
+    },
+    "detail": {
+      "about": "Acerca de",
+      "contactInformation": "Información de contacto",
+      "totalBookings": "Reservas totales",
+      "revenue": "Ingresos",
+      "rating": "Calificación",
+      "workSchedule": "Horario de trabajo",
+      "workingHours": "Horario: {start} - {end}",
+      "providerSettings": "Configuración del proveedor",
+      "bookable": "Reservable",
+      "displayName": "Nombre visible",
+      "priority": "Prioridad",
+      "services": "Servicios"
+    },
+    "form": {
+      "addTitle": "Agregar miembro",
+      "editTitle": "Editar proveedor",
+      "description": "Configura el perfil y los servicios que este proveedor puede realizar.",
+      "fullName": "Nombre completo",
+      "fullNamePlaceholder": "Ingresa el nombre completo",
+      "providerDisplayName": "Nombre visible del proveedor",
+      "providerDisplayNamePlaceholder": "Nombre visible para clientes",
+      "email": "Correo",
+      "emailPlaceholder": "Ingresa el correo",
+      "phone": "Teléfono",
+      "phonePlaceholder": "Ingresa el teléfono",
+      "role": "Rol",
+      "selectRole": "Selecciona un rol",
+      "status": "Estado",
+      "selectStatus": "Selecciona un estado",
+      "bookingPriority": "Prioridad de reserva",
+      "bookableProvider": "Proveedor reservable",
+      "bookableProviderDescription": "Los proveedores reservables aparecen en los flujos de reservas y disponibilidad.",
+      "providerServices": "Servicios del proveedor",
+      "providerServicesDescription": "Déjalo vacío para permitir acceso sin restricciones a todos los servicios."
+    },
+    "availability": {
+      "breakDefaultName": "Descanso",
+      "memberTitle": "Disponibilidad de {name}",
+      "memberDescription": "Define el horario de trabajo para cada día de la semana",
+      "to": "a",
+      "notWorking": "No trabaja",
+      "breaks": "Descansos",
+      "noBreaks": "Sin descansos",
+      "breakNamePlaceholder": "Nombre"
+    }
+  },
+  "TeamAvailabilityTab": {
+    "days": {
+      "Mon": "Lun",
+      "Tue": "Mar",
+      "Wed": "Mié",
+      "Thu": "Jue",
+      "Fri": "Vie",
+      "Sat": "Sáb",
+      "Sun": "Dom"
+    },
+    "roles": {
+      "barber": "Barbero",
+      "stylist": "Estilista",
+      "manager": "Gerente",
+      "receptionist": "Recepción",
+      "owner": "Propietario",
+      "admin": "Admin",
+      "staff": "Personal"
+    },
+    "businessHours": {
+      "title": "Horario comercial",
+      "description": "Define el horario de apertura del negocio",
+      "saved": "Horario comercial guardado",
+      "open": "Abre",
+      "close": "Cierra",
+      "closed": "Cerrado"
+    },
+    "staff": {
+      "title": "Disponibilidad del personal",
+      "description": "Define horarios individuales para cada miembro del equipo"
+    },
+    "actions": {
+      "saveChanges": "Guardar cambios",
+      "editAvailability": "Editar disponibilidad"
+    }
+  },
+  "TeamCalendarView": {
+    "today": "Hoy",
+    "teamMembers": "Miembros del equipo",
+    "off": "Libre",
+    "bookingDetails": "Detalles de la reserva",
+    "mockServices": {
+      "haircut": "Corte de pelo",
+      "beardTrim": "Arreglo de barba",
+      "color": "Color",
+      "styling": "Peinado",
+      "hotTowelShave": "Afeitado con toalla caliente"
+    },
+    "fields": {
+      "customer": "Cliente",
+      "service": "Servicio",
+      "date": "Fecha",
+      "time": "Hora",
+      "status": "Estado",
+      "provider": "Proveedor"
+    },
+    "status": {
+      "confirmed": "Confirmada",
+      "pending": "Pendiente",
+      "completed": "Completada",
+      "cancelled": "Cancelada"
+    },
+    "actions": {
+      "close": "Cerrar",
+      "editBooking": "Editar reserva"
+    }
+  },
+  "NotificationCenter": {
+    "title": "Notificaciones",
+    "actions": {
+      "markAllRead": "Marcar todo leído"
+    },
+    "tabs": {
+      "all": "Todas",
+      "unread": "No leídas",
+      "bookings": "Reservas",
+      "alerts": "Alertas"
+    },
+    "empty": {
+      "title": "Sin notificaciones",
+      "description": "Estás al día. Las nuevas notificaciones aparecerán aquí."
+    },
+    "settings": {
+      "sound": "Notificaciones sonoras",
+      "push": "Notificaciones push"
+    },
+    "time": {
+      "minutesAgo": "{count, plural, one {hace # min} other {hace # min}}",
+      "hoursAgo": "{count, plural, one {hace # hora} other {hace # horas}}"
+    },
+    "mock": {
+      "newBooking": {
+        "title": "Nueva reserva",
+        "message": "Marcus Johnson reservó Corte + Barba para mañana a las 2:30 PM"
+      },
+      "newReview": {
+        "title": "Nueva reseña de 5 estrellas",
+        "message": "Sarah Lee dejó una reseña de 5 estrellas: Servicio increíble, definitivamente volveré."
+      },
+      "lowRating": {
+        "title": "Alerta de baja calificación",
+        "message": "David Kim dejó una reseña de 2 estrellas. Considera contactarlo para atender el problema."
+      },
+      "paymentReceived": {
+        "title": "Pago recibido",
+        "message": "Pago de {amount} recibido de Emily Chen"
+      },
+      "bookingCancelled": {
+        "title": "Reserva cancelada",
+        "message": "Alex Rivera canceló su cita de hoy a las 4:00 PM"
+      },
+      "weeklyReport": {
+        "title": "Reporte semanal listo",
+        "message": "Tu reporte semanal de rendimiento ya está disponible."
+      },
+      "busyDay": {
+        "title": "Recordatorio: día ocupado mañana",
+        "message": "Tienes 12 citas programadas para mañana. Asegúrate de que el equipo esté preparado."
+      },
+      "aiHandoff": {
+        "title": "Intervención humana requerida",
+        "message": "Lucien AI marcó una conversación con John Smith para revisión humana."
+      }
+    }
+  },
+  "DashboardServices": {
+    "heading": "Servicios",
+    "description": "Gestiona categorías y servicios desde una sola vista.",
+    "confirmDelete": "¿Seguro que quieres eliminar este servicio?",
+    "fallback": {
+      "unnamedCategory": "Categoría sin nombre",
+      "uncategorized": "Sin categoría",
+      "category": "Categoría"
+    },
+    "errors": {
+      "failedToLoad": "No se pudieron cargar los servicios. Por favor, inténtalo de nuevo.",
+      "selectCategory": "Selecciona una categoría para este servicio.",
+      "requiredFields": "Completa todos los campos obligatorios con valores válidos.",
+      "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo.",
+      "categoryName": "Ingresa un nombre de categoría.",
+      "categoryUpdateUnexpected": "La categoría se actualizó, pero la respuesta no tiene el formato esperado. Actualiza la página.",
+      "categoryCreateUnexpected": "La categoría se creó, pero la respuesta no tiene el formato esperado. Actualiza la página.",
+      "categoryUpdateFailed": "No se pudo actualizar la categoría. Inténtalo de nuevo.",
+      "categoryCreateFailed": "No se pudo crear la categoría. Inténtalo de nuevo.",
+      "toggleFailed": "No se pudo cambiar el estado del servicio. Inténtalo de nuevo.",
+      "deleteFailed": "No se pudo eliminar el servicio. Inténtalo de nuevo."
+    },
+    "stats": {
+      "activeServices": "Servicios activos",
+      "activeCategories": "Categorías activas",
+      "bookingsThisMonth": "Reservas este mes"
+    },
+    "actions": {
+      "edit": "Editar",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "delete": "Eliminar"
+    },
+    "status": {
+      "inactive": "Inactivo"
+    },
+    "categoryServiceCount": "{count, plural, one {# servicio} other {# servicios}}",
+    "duration": "{count, plural, one {# min} other {# min}}",
+    "bookings": "{count, plural, one {reserva} other {reservas}}",
+    "empty": {
+      "noServicesInCategory": "Aún no hay servicios en esta categoría.",
+      "noCategories": "No se encontraron categorías. Agrega una categoría para comenzar."
+    }
+  },
+  "ServiceModal": {
+    "title": {
+      "add": "Agregar nuevo servicio",
+      "edit": "Editar servicio"
+    },
+    "fields": {
+      "name": "Nombre del servicio",
+      "category": "Categoría",
+      "description": "Descripción (opcional)",
+      "duration": "Duración (minutos)",
+      "price": "Precio ($)",
+      "bufferBefore": "Margen antes (minutos)",
+      "bufferAfter": "Margen después (minutos)",
+      "activeStatus": "Estado activo"
+    },
+    "placeholders": {
+      "name": "p. ej., Corte de cabello",
+      "category": "Seleccionar categoría",
+      "noCategory": "Aún no hay categoría. Agrega una primero.",
+      "description": "Breve descripción del servicio"
+    },
+    "activeDescription": "Activa o desactiva este servicio",
+    "actions": {
+      "addService": "Agregar servicio",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "creating": "Creando...",
+      "saveChanges": "Guardar cambios"
+    }
+  },
+  "CategoryModal": {
+    "title": {
+      "add": "Agregar nueva categoría",
+      "edit": "Editar {name}"
+    },
+    "fields": {
+      "name": "Nombre de categoría",
+      "description": "Descripción (opcional)"
+    },
+    "placeholders": {
+      "name": "p. ej., Servicios de cabello",
+      "description": "Breve descripción de esta categoría"
+    },
+    "actions": {
+      "addCategory": "Agregar categoría",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "creating": "Creando...",
+      "saveChanges": "Guardar cambios",
+      "createCategory": "Crear categoría"
+    }
+  },
+  "DashboardSettings": {
+    "heading": "Ajustes",
+    "description": "Gestiona la configuración e integraciones de tu negocio",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando...",
+    "errors": {
+      "failedToLoad": "Error al cargar los ajustes. Inténtalo de nuevo.",
+      "saveFailed": "Error al actualizar la información del negocio"
+    },
+    "tabs": {
+      "business": "Información",
+      "integrations": "Integraciones",
+      "notifications": "Notificaciones",
+      "knowledgeBase": "Base de conocimientos"
+    },
+    "business": {
+      "title": "Información del negocio",
+      "description": "Esta información será utilizada por Lucien AI al comunicarse con tus clientes",
+      "fields": {
+        "name": "Nombre del negocio",
+        "email": "Correo de contacto",
+        "phone": "Número móvil",
+        "registeredPhone": "Número registrado para SMS",
+        "registeredPhoneNote": "(Úsalo para que los clientes envíen mensajes a tu AI)",
+        "type": "Tipo de negocio",
+        "selectType": "Selecciona el tipo de negocio",
+        "address": "Dirección del negocio",
+        "street": "Calle",
+        "city": "Ciudad",
+        "state": "Estado/Provincia",
+        "zip": "Código postal",
+        "country": "País",
+        "businessDescription": "Descripción del negocio",
+        "businessDescriptionNote": "Esto ayuda a Lucien AI a entender mejor tu negocio"
+      },
+      "placeholders": {
+        "street": "Calle Principal 123",
+        "city": "Nueva York",
+        "state": "NY",
+        "zip": "10001",
+        "country": "Estados Unidos",
+        "description": "Describe tu negocio..."
+      },
+      "types": {
+        "Barbershop": "Barbería",
+        "Salon": "Salón de belleza",
+        "Spa": "Spa",
+        "Massage Therapy": "Terapia de masaje",
+        "Nail Salon": "Salón de uñas",
+        "Tattoo Studio": "Estudio de tatuajes",
+        "Fitness Studio": "Estudio de fitness",
+        "Yoga Studio": "Estudio de yoga",
+        "Dental Clinic": "Clínica dental",
+        "Law Firm": "Bufete de abogados",
+        "Consulting": "Consultoría",
+        "Other": "Otro"
+      }
+    },
+    "integrations": {
+      "calendar": {
+        "title": "Proveedor de calendario",
+        "description": "Elige cómo quieres gestionar tus reservas y citas",
+        "recommended": "Recomendado",
+        "square": {
+          "name": "Square",
+          "description": "Conecta tu cuenta de Square para citas",
+          "connect": "Conectar Square"
+        },
+        "native": {
+          "name": "Calendario nativo",
+          "description": "Sincroniza con Google Calendar o Apple Calendar"
+        }
+      },
+      "payments": {
+        "title": "Procesamiento de pagos",
+        "description": "Conecta tu cuenta de Stripe para aceptar pagos",
+        "status": {
+          "notConnected": "No conectado",
+          "connected": "Conectado",
+          "setupIncomplete": "Configuración incompleta",
+          "checking": "Verificando estado..."
+        },
+        "actions": {
+          "connect": "Conectar Stripe",
+          "manage": "Gestionar"
+        }
+      }
+    },
+    "knowledgeBase": {
+      "heading": "Base de conocimientos",
+      "description": "Gestiona preguntas frecuentes, políticas, información de servicios y temas personalizados",
+      "addItem": "Agregar tema",
+      "editItem": "Editar tema de base de conocimientos",
+      "addTitle": "Agregar tema de base de conocimientos",
+      "searchPlaceholder": "Buscar por título, contenido o etiquetas...",
+      "allTypes": "Todos los tipos",
+      "empty": {
+        "title": "No se encontraron temas",
+        "adjustFilters": "Intenta ajustar tu búsqueda o los filtros",
+        "addFirst": "Agrega tu primer tema de base de conocimientos para comenzar"
+      },
+      "fields": {
+        "type": "Tipo",
+        "title": "Título",
+        "question": "Pregunta",
+        "content": "Contenido",
+        "answer": "Respuesta",
+        "tags": "Etiquetas",
+        "tagPlaceholder": "Agrega una etiqueta y pulsa Enter",
+        "active": "Activo",
+        "activeDescription": "Solo los temas activos son utilizados por Lucien AI"
+      },
+      "placeholders": {
+        "faqQuestion": "¿Qué pregunta suelen hacer los clientes?",
+        "title": "Ingresa un título...",
+        "faqAnswer": "¿Cómo debería responder Lucien AI?",
+        "content": "Ingresa el contenido..."
+      },
+      "types": {
+        "faq": "FAQ",
+        "policy": "Política del negocio",
+        "service_info": "Información de servicio",
+        "custom": "Conocimiento personalizado"
+      },
+      "typeDescriptions": {
+        "faq": "Preguntas y respuestas generales sobre tu negocio",
+        "policy": "Políticas de cancelación, reglas de reserva, etc.",
+        "service_info": "Información detallada sobre servicios o técnicas específicas",
+        "custom": "Cualquier otra información que el AI deba conocer"
+      },
+      "actions": {
+        "addTag": "Agregar",
+        "cancel": "Cancelar",
+        "create": "Crear",
+        "update": "Actualizar",
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "confirmDelete": "¿Estás seguro de que quieres eliminar este tema?",
+      "toasts": {
+        "created": "Tema creado con éxito",
+        "updated": "Tema actualizado con éxito",
+        "deleted": "Tema eliminado con éxito",
+        "fillRequired": "Completa el título y el contenido",
+        "saveFailed": "Error al guardar el tema",
+        "deleteFailed": "Error al eliminar el tema",
+        "toggleFailed": "Error al cambiar el estado del tema"
+      },
+      "inactive": "Inactivo"
+    },
+    "toasts": {
+      "updateSuccess": "Información del negocio actualizada con éxito"
+    },
+    "notifications": {
+      "title": "Preferencias de notificaci?n",
+      "description": "Configura c?mo t? y tus clientes reciben notificaciones",
+      "email": {
+        "title": "Notificaciones por email",
+        "description": "Recibe notificaciones por email para nuevas reservas"
+      },
+      "sms": {
+        "title": "Recordatorios SMS",
+        "description": "Env?a recordatorios SMS a los clientes antes de las citas"
+      },
+      "timing": {
+        "title": "Momento del recordatorio",
+        "options": {
+          "oneHour": "1 hora antes",
+          "twoHours": "2 horas antes",
+          "oneDay": "1 d?a antes",
+          "twoDays": "2 d?as antes"
+        }
+      }
+    }
+  },
+  "Header": {
+    "navigation": {
+      "home": "Inicio",
+      "exploreMira": "Explorar MIRA",
+      "pricing": "Precios",
+      "faq": "FAQ",
+      "contact": "Contacto"
+    },
+    "actions": {
+      "signIn": "Iniciar sesión",
+      "requestAccess": "Configurar MIRA",
+      "dashboard": "Panel",
+      "profile": "Perfil",
+      "logout": "Cerrar sesión",
+      "toggleMenu": "Abrir menú"
+    }
+  },
+  "Footer": {
+    "description": "Concierge por SMS con IA para negocios de servicios. Supervisión humana y experiencia premium.",
+    "productOf": "MIRA es un producto de Lucien AI LLC.",
+    "sections": {
+      "product": "Producto",
+      "company": "Empresa",
+      "legal": "Legal"
+    },
+    "links": {
+      "pricing": "Precios",
+      "faq": "FAQ",
+      "contact": "Contacto",
+      "terms": "Términos del servicio",
+      "privacy": "Política de privacidad"
+    },
+    "status": "Todos los sistemas operativos",
+    "copyright": "Lucien AI LLC"
+  },
+  "LoginPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Con tecnología de Mira"
+    },
+    "form": {
+      "title": "Bienvenido de nuevo",
+      "subtitle": "Inicia sesión en tu cuenta para continuar.",
+      "email": "Correo electrónico",
+      "emailPlaceholder": "you@example.com",
+      "password": "Contraseña",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
+      "unexpectedError": "Ocurrió un error inesperado. Inténtalo de nuevo."
+    },
+    "access": {
+      "prompt": "¿Necesitas acceso a la versión privada?",
+      "link": "Configurar MIRA"
+    },
+    "visual": {
+      "title": "Tu concierge de IA te espera",
+      "description": "Gestiona reservas, conversaciones y pagos desde un panel tranquilo y enfocado.",
+      "features": {
+        "smartScheduling": "Programación inteligente",
+        "smsPayments": "Pagos por SMS",
+        "aiConversations": "Conversaciones con IA"
+      }
+    }
+  },
+  "RegisterPage": {
+    "brand": {
+      "name": "MIRA"
+    },
+    "badge": "Versión privada",
+    "title": "Configurar MIRA",
+    "subtitle": "Configura MIRA para tu negocio y recibe onboarding, configuraci?n de cuenta y actualizaciones relacionadas con el servicio.",
+    "validation": {
+      "fullNameRequired": "El nombre completo es obligatorio.",
+      "businessNameRequired": "El nombre del negocio es obligatorio.",
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "phoneRequired": "El número de teléfono del negocio es obligatorio.",
+      "termsRequired": "Debes aceptar los Términos del servicio y la Política de privacidad.",
+      "submitFailed": "No se pudo enviar la solicitud. Inténtalo de nuevo."
+    },
+    "success": {
+      "title": "Solicitud de configuraci?n recibida",
+      "description": "Revisaremos tus datos y te contactaremos con los pr?ximos pasos de onboarding y configuraci?n de cuenta. Si aceptaste SMS, tambi?n podr?as recibir actualizaciones de servicio y configuraci?n por texto.",
+      "backHome": "Volver al inicio"
+    },
+    "form": {
+      "fullName": "Nombre completo",
+      "fullNamePlaceholder": "Michael Torres",
+      "businessName": "Nombre del negocio",
+      "businessNamePlaceholder": "Lucien Faber",
+      "email": "Correo electrónico",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Teléfono del negocio",
+      "phonePlaceholder": "Ingresa el número de teléfono",
+      "website": "Sitio web",
+      "websitePlaceholder": "https://yourbusiness.com",
+      "socialLink": "Instagram / enlace social",
+      "socialLinkPlaceholder": "https://instagram.com/yourbusiness",
+      "notes": "Notas opcionales / cuéntanos sobre tu negocio",
+      "notesPlaceholder": "Cuéntanos sobre tu negocio, tamaño del equipo, volumen de reservas o qué quieres que MIRA gestione primero.",
+      "submitting": "Enviando...",
+      "submit": "Configurar MIRA"
+    },
+    "terms": {
+      "prefix": "Al enviar este formulario, aceptas los",
+      "terms": "Términos del servicio",
+      "and": "y la",
+      "privacy": "Política de privacidad"
+    },
+    "smsConsent": {
+      "text": "Acepto recibir mensajes SMS transaccionales de Lucien AI LLC a través de Mira sobre acceso a la cuenta, onboarding, configuración de cuenta, configuración de reservas y actualizaciones relacionadas con el servicio. La frecuencia de mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar. Responde HELP para recibir ayuda.",
+      "seeOur": "Consulta nuestros",
+      "terms": "Términos y condiciones",
+      "and": "y la",
+      "privacy": "Política de privacidad",
+      "notice": "Al solicitar acceso, entiendes que Mira puede gestionar los mensajes en nombre de Lucien AI LLC."
+    },
+    "visual": {
+      "badge": "Flujo público visible de consentimiento",
+      "title": "La configuraci?n de MIRA empieza aqu?",
+      "description": "Esta p?gina es el flujo p?blico de configuraci?n de MIRA. Muestra el formulario, enlaces de pol?ticas y consentimiento SMS opcional en un solo lugar claro.",
+      "details": {
+        "access": "Acceso solo para versión privada - no es un registro público activo.",
+        "onboarding": "El onboarding, la configuración de cuenta, la configuración de reservas y las actualizaciones de servicio ocurren desde este flujo de solicitud.",
+        "sms": "El consentimiento por SMS es independiente y opcional, con enlaces a Términos y Privacidad visibles en esta página."
+      },
+      "afterTitle": "Qu? sucede despu?s de iniciar la configuraci?n",
+      "afterDescription": "Revisamos los datos de tu negocio, te contactamos con los pr?ximos pasos y guiamos el onboarding, la configuraci?n de cuenta y la configuraci?n de reservas antes de la activaci?n."
+    }
+  },
+  "ForgetPasswordPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Con tecnología de Mira"
+    },
+    "title": "Restablece tu contraseña",
+    "subtitle": "Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+    "form": {
+      "email": "Correo electrónico",
+      "emailPlaceholder": "you@example.com",
+      "submit": "Enviar enlace"
+    },
+    "backToSignIn": "Volver a iniciar sesión",
+    "success": {
+      "title": "Revisa tu correo",
+      "descriptionPrefix": "Enviamos un enlace para restablecer la contraseña a",
+      "didNotReceive": "¿No recibiste el correo? Revisa tu carpeta de spam o",
+      "tryAgain": "inténtalo de nuevo"
+    },
+    "visual": {
+      "title": "Recuperación segura de cuenta",
+      "description": "Nos tomamos tu seguridad en serio. Los enlaces para restablecer la contraseña vencen después de 24 horas para protegerte."
+    }
+  },
+  "ResetPasswordPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Con tecnología de Mira"
+    },
+    "validation": {
+      "passwordsMismatch": "Las contraseñas no coinciden",
+      "passwordTooShort": "La contraseña debe tener al menos 8 caracteres"
+    },
+    "title": "Crea una nueva contraseña",
+    "subtitle": "Tu nueva contraseña debe tener al menos 8 caracteres.",
+    "form": {
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordPlaceholder": "********",
+      "submit": "Restablecer contraseña"
+    },
+    "success": {
+      "title": "Contraseña restablecida",
+      "description": "Tu contraseña se actualizó. Ahora puedes iniciar sesión con tu nueva contraseña.",
+      "signIn": "Iniciar sesión"
+    },
+    "visual": {
+      "title": "¡Ya casi está!",
+      "description": "Crea una contraseña segura para proteger tu cuenta. Usa una mezcla de letras, números y símbolos."
+    }
+  },
+  "PricingPage": {
+    "hero": {
+      "titlePrefix": "Precios simples,",
+      "titleHighlight": "sin sorpresas",
+      "subtitle": "Paga por los asientos activos de proveedores y agrega uso solo cuando las reservas se confirman o se completan."
+    },
+    "actions": {
+      "requestAccess": "Configurar MIRA"
+    },
+    "model": {
+      "badge": "Facturacion por proveedor",
+      "name": "Mira Essential",
+      "description": "Un modelo simple para el asistente de reservas MIRA: un cargo mensual por cada proveedor activo y reservable, mas uso solo cuando MIRA ayuda a generar resultados reales de reserva.",
+      "base": {
+        "label": "Asiento activo de proveedor",
+        "value": "$50 / proveedor"
+      },
+      "usage": {
+        "label": "Reserva confirmada/completada",
+        "value": "$0.75 cada una"
+      },
+      "features": [
+        "Reservas, reprogramaciones, cancelaciones, listas de espera y horarios preferidos",
+        "Conversaciones naturales con clientes por texto",
+        "Configuraci?n del negocio, contexto de servicios y preferencias de disponibilidad",
+        "M?todo de pago guardado para facturaci?n mensual autom?tica",
+        "Datos de tarjeta procesados de forma segura por Stripe"
+      ]
+    },
+    "billing": {
+      "title": "C?mo funciona la facturaci?n mensual",
+      "description": "Durante la configuracion, tu tarjeta se guarda mediante Stripe para que MIRA pueda cobrar automaticamente los asientos activos de proveedores mas el uso por reservas cada mes.",
+      "steps": {
+        "card": {
+          "title": "Guarda una tarjeta de forma segura",
+          "description": "Stripe almacena el m?todo de pago. MIRA solo guarda las referencias del cliente y del m?todo de pago."
+        },
+        "usage": {
+          "title": "Registrar uso por reservas",
+          "description": "Solo las reservas confirmadas o completadas cuentan para la tarifa de uso de $0.75."
+        },
+        "charge": {
+          "title": "Cobro mensual",
+          "description": "La factura mensual combina los cargos por proveedor y el uso por reservas confirmadas o completadas."
+        }
+      },
+      "note": "Esto mantiene el onboarding simple: sin selector de planes, sin factura manual y sin almacenar datos de tarjeta directamente en MIRA."
+    },
+    "enterprise": {
+      "note": "?Necesitas funciones personalizadas o tienes varias ubicaciones?",
+      "cta": "Contactar ventas"
+    },
+    "faqs": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "question": "?C?mo funcionan los precios de MIRA?",
+          "answer": "MIRA cobra $50/mes por cada proveedor activo y reservable, mas $0.75 por cada reserva confirmada o completada."
+        },
+        {
+          "question": "?C?mo se guarda mi tarjeta?",
+          "answer": "Los datos de la tarjeta se guardan de forma segura mediante Stripe. MIRA almacena las referencias del cliente y del m?todo de pago, no los datos originales de la tarjeta."
+        },
+        {
+          "question": "?Puedo cancelar en cualquier momento?",
+          "answer": "S?. No hay contratos a largo plazo. Cancela desde tu panel y no se cobrar? el siguiente per?odo."
+        },
+        {
+          "question": "?Los SMS cuestan extra?",
+          "answer": "No. La tarifa de uso esta ligada a reservas confirmadas o completadas, no a cada mensaje."
+        },
+        {
+          "question": "?Cu?ndo se me cobrar??",
+          "answer": "Tu tarjeta guardada se cobra mensualmente por los asientos activos de proveedores mas el uso de reservas del periodo de facturacion."
+        }
+      ]
+    }
+  },
+  "FaqPage": {
+    "hero": {
+      "title": "Preguntas frecuentes",
+      "subtitle": "Todo lo que necesitas saber sobre Lucien AI. ¿No encuentras lo que buscas? Contacta a nuestro equipo."
+    },
+    "categories": [
+      {
+        "title": "General",
+        "questions": [
+          {
+            "q": "¿Qué es Lucien AI?",
+            "a": "Lucien AI es un concierge por SMS con IA para negocios de servicios. Gestiona reservas, pagos y conversaciones con clientes por mensaje de texto, mientras mantienes visibilidad y control completos."
+          },
+          {
+            "q": "¿Para quién es Lucien AI?",
+            "a": "Lucien AI está diseñado para barberías, salones, centros de bienestar, med spas y otros negocios de servicios que quieren ofrecer una experiencia de reserva premium sin pedir a los clientes que descarguen una app."
+          },
+          {
+            "q": "¿Mis clientes necesitan descargar una app?",
+            "a": "No. Esa es la idea. Los clientes simplemente escriben al número de tu negocio. Sin apps, sin cuentas, sin fricción."
+          },
+          {
+            "q": "¿Qué tan rápido puedo empezar?",
+            "a": "La mayoría de negocios queda funcionando en menos de 10 minutos. Conecta tu calendario, agrega tus servicios y estás listo."
+          }
+        ]
+      },
+      {
+        "title": "Pagos",
+        "questions": [
+          {
+            "q": "¿Cómo funcionan los pagos?",
+            "a": "Lucien AI se integra con Stripe. Los clientes pueden pagar depósitos o montos completos mediante enlaces de pago seguros por SMS. Los fondos van directamente a tu cuenta de Stripe."
+          },
+          {
+            "q": "¿Cuáles son las tarifas de procesamiento?",
+            "a": "Se aplican las tarifas estándar de Stripe (2.9% + $0.30 por transacción). Lucien AI no agrega tarifas adicionales de pago."
+          },
+          {
+            "q": "¿Puedo exigir depósitos para reservas?",
+            "a": "Sí. Puedes definir requisitos de depósito por tipo de servicio. Lucien solicitará y procesará los depósitos automáticamente durante la reserva."
+          }
+        ]
+      },
+      {
+        "title": "Comportamiento de IA",
+        "questions": [
+          {
+            "q": "¿Qué hace realmente la IA?",
+            "a": "Lucien gestiona conversaciones rutinarias: revisar disponibilidad, confirmar reservas, enviar recordatorios, procesar pagos y responder preguntas comunes sobre tus servicios."
+          },
+          {
+            "q": "¿Puedo personalizar cómo responde la IA?",
+            "a": "Sí. Puedes definir el tono, personalizar respuestas para preguntas comunes y establecer las políticas de tu negocio que Lucien seguirá."
+          },
+          {
+            "q": "¿Qué pasa si la IA comete un error?",
+            "a": "Tienes visibilidad completa de cada conversación. Puedes intervenir en cualquier momento, corregir reservas o tomar la conversación manualmente."
+          },
+          {
+            "q": "¿Mis datos de clientes se usan para entrenar la IA?",
+            "a": "No. Las conversaciones y datos de tus clientes nunca se usan para entrenar nuestros modelos de IA. Tus datos siguen siendo tuyos."
+          }
+        ]
+      },
+      {
+        "title": "Control y seguridad",
+        "questions": [
+          {
+            "q": "¿Puedo pausar la IA?",
+            "a": "Sí. Puedes pausar Lucien en cualquier momento desde tu panel. Durante los períodos de pausa, recibirás mensajes pero Lucien no responderá automáticamente."
+          },
+          {
+            "q": "¿Qué sucede con solicitudes complejas?",
+            "a": "Cuando Lucien encuentra algo fuera de su entrenamiento, como una queja o una solicitud inusual, marca la conversación para revisión humana en lugar de adivinar."
+          },
+          {
+            "q": "¿Quién puede acceder a mi panel?",
+            "a": "Tú controlas el acceso. Invita miembros del equipo y define permisos para ver conversaciones, gestionar reservas o ajustar configuraciones."
+          }
+        ]
+      },
+      {
+        "title": "Cumplimiento SMS",
+        "questions": [
+          {
+            "q": "¿Lucien AI cumple con regulaciones SMS?",
+            "a": "Sí. Seguimos las pautas de TCPA y operadores. Los clientes pueden darse de baja en cualquier momento escribiendo STOP, y mantenemos registros adecuados de consentimiento."
+          },
+          {
+            "q": "¿Los clientes deben consentir recibir SMS?",
+            "a": "Sí. El consentimiento inicial se captura cuando los clientes escriben primero a tu negocio o cuando reservan por otros canales y proporcionan su número."
+          },
+          {
+            "q": "¿Qué hay del cumplimiento HIPAA?",
+            "a": "Lucien AI está diseñado pensando en la privacidad de salud. Contáctanos para conocer detalles sobre nuestra configuración preparada para HIPAA para negocios médicos y de bienestar."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "¿Aún tienes preguntas?",
+      "description": "Estamos aquí para ayudar. Escríbenos cuando quieras.",
+      "button": "Contactar"
+    }
+  },
+  "ContactPage": {
+    "toast": {
+      "title": "¡Mensaje enviado!",
+      "description": "Te responderemos dentro de 24 horas."
+    },
+    "success": {
+      "title": "¡Gracias por contactarnos!",
+      "description": "Recibimos tu mensaje y te responderemos dentro de 24 horas.",
+      "backHome": "Volver al inicio"
+    },
+    "hero": {
+      "title": "Ponte en contacto",
+      "subtitle": "¿Tienes preguntas sobre Lucien AI? Estamos aquí para ayudarte. Escríbenos y nuestro equipo responderá dentro de 24 horas."
+    },
+    "info": {
+      "email": {
+        "title": "Escríbenos",
+        "description": "Para consultas generales y soporte"
+      },
+      "phone": {
+        "title": "Llámanos",
+        "description": "Lun-vie de 9am a 6pm EST"
+      },
+      "address": {
+        "title": "Visítanos",
+        "line1": "123 Innovation Drive",
+        "line2": "San Francisco, CA 94102",
+        "line3": "United States"
+      },
+      "response": {
+        "title": "Tiempo de respuesta",
+        "description": "Normalmente respondemos dentro de 24 horas durante días hábiles."
+      }
+    },
+    "form": {
+      "title": "Envíanos un mensaje",
+      "name": "Nombre completo",
+      "namePlaceholder": "John Smith",
+      "email": "Correo electrónico",
+      "emailPlaceholder": "john@example.com",
+      "company": "Empresa/negocio",
+      "companyPlaceholder": "Nombre de tu negocio",
+      "subject": "Asunto",
+      "subjectPlaceholder": "Selecciona un tema",
+      "subjects": {
+        "sales": "Consulta de ventas",
+        "support": "Soporte técnico",
+        "demo": "Solicitar demo",
+        "partnership": "Alianza",
+        "other": "Otro"
+      },
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntanos cómo podemos ayudarte...",
+      "submitting": "Enviando...",
+      "submit": "Enviar mensaje"
+    }
+  },
+  "TermsPage": {
+    "title": "Términos y condiciones",
+    "lastUpdated": "Última actualización: 6 de abril de 2026",
+    "sections": [
+      {
+        "title": "1. Aceptación de los términos",
+        "paragraphs": [
+          "Estos Términos y condiciones rigen tu acceso y uso del sitio web, los servicios de Lucien AI y el producto Mira operado por Lucien AI LLC. También podemos usar \"Powered by Mira\" como línea de marketing de marca en relación con Mira. Al usar el servicio, aceptas estos Términos y condiciones y nuestras políticas relacionadas."
+        ]
+      },
+      {
+        "title": "2. Nombre y descripción del programa SMS",
+        "paragraphs": [
+          "Lucien AI LLC ofrece el Programa SMS de Mira. En materiales de marca, esta experiencia también puede presentarse como \"Powered by Mira\". Este programa envía mensajes conversacionales, transaccionales y de atención al cliente que pueden incluir actualizaciones de onboarding, notificaciones de cuenta, coordinación de reservas, recordatorios de citas, confirmaciones de pago y seguimiento de soporte.",
+          "El contenido de los mensajes depende de tu relación con Lucien AI LLC o con un negocio que usa Mira para comunicarse contigo."
+        ]
+      },
+      {
+        "title": "3. Frecuencia de mensajes y cargos",
+        "paragraphs": [
+          "La frecuencia de mensajes varía según tu actividad y solicitudes."
+        ],
+        "emphasis": [
+          "Pueden aplicarse tarifas de mensajes y datos."
+        ]
+      },
+      {
+        "title": "4. Consentimiento para recibir SMS",
+        "paragraphs": [
+          "Al marcar una casilla opcional de consentimiento, enviar un formulario con una divulgación clara de SMS, escribir primero a un negocio o proporcionar consentimiento expreso de otra forma, aceptas recibir mensajes cubiertos por el Programa SMS de Mira.",
+          "El consentimiento SMS no es una condición de compra, registro o uso de partes no SMS del servicio, salvo que la mensajería sea estrictamente necesaria para completar un servicio solicitado.",
+          "Eres responsable de proporcionar información de contacto precisa y de asegurarte de tener autoridad para consentir mensajes enviados a tu número."
+        ]
+      },
+      {
+        "title": "5. Baja y ayuda",
+        "emphasis": [
+          "Responde STOP para cancelar.",
+          "Responde HELP para obtener ayuda."
+        ],
+        "paragraphs": [
+          "Después de enviar STOP, puedes recibir un mensaje final de confirmación indicando que se canceló tu suscripción."
+        ],
+        "contact": {
+          "prefix": "Si necesitas ayuda, también puedes contactarnos en",
+          "email": "lucien@lucienfaber.ai"
+        }
+      },
+      {
+        "title": "6. Responsabilidad de operadores",
+        "emphasis": [
+          "Los operadores no son responsables por mensajes demorados o no entregados."
+        ]
+      },
+      {
+        "title": "7. Privacidad y manejo de datos",
+        "paragraphs": [
+          "Tu uso del Programa SMS de Mira también se rige por nuestra Política de privacidad, que explica cómo Lucien AI LLC recopila, usa, almacena y protege datos personales, incluidos números móviles y registros de consentimiento SMS.",
+          "Hay divulgaciones adicionales específicas de SMS disponibles en nuestra Política de consentimiento SMS."
+        ],
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "Política de privacidad"
+          },
+          {
+            "href": "/sms-consent",
+            "label": "Política de consentimiento SMS"
+          }
+        ]
+      },
+      {
+        "title": "8. Uso aceptable y cumplimiento",
+        "paragraphs": [
+          "Aceptas no usar el servicio para:"
+        ],
+        "list": [
+          "Enviar mensajes no solicitados, ilegales, engañosos o abusivos",
+          "Usar el servicio para marketing prohibido, spam de afiliados o campañas no autorizadas",
+          "Interferir o interrumpir el servicio o la infraestructura de mensajería",
+          "Violar la TCPA, reglas de operadores, leyes de privacidad u otras leyes aplicables"
+        ]
+      },
+      {
+        "title": "9. Cambios a los términos",
+        "paragraphs": [
+          "Podemos actualizar estos Términos y condiciones ocasionalmente. Cualquier actualización se publicará en esta página pública con una fecha de Última actualización revisada."
+        ]
+      },
+      {
+        "title": "10. Contacto",
+        "paragraphs": [
+          "Para preguntas sobre estos Términos y condiciones o el Programa SMS de Mira, contacta a Lucien AI LLC."
+        ],
+        "contact": {
+          "prefix": "Escríbenos a",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "PrivacyPage": {
+    "title": "Política de privacidad",
+    "lastUpdated": "Última actualización: 6 de abril de 2026",
+    "sections": [
+      {
+        "title": "1. Quiénes somos",
+        "paragraphs": [
+          "Lucien AI LLC (\"Lucien AI LLC\", \"nosotros\" o \"nuestro\") opera Lucien AI y el producto Mira. También podemos usar \"Powered by Mira\" como línea de marketing de marca en relación con Mira. Esta Política de privacidad explica cómo recopilamos, usamos, almacenamos, protegemos y divulgamos datos personales cuando visitas nuestro sitio web, creas una cuenta, solicitas acceso o usas nuestras herramientas de mensajería y reservas con IA.",
+          "Esta página es de acceso público y se aplica a visitantes del sitio web, negocios que usan nuestros servicios y consumidores que interactúan con un negocio a través de Mira."
+        ]
+      },
+      {
+        "title": "2. Información que recopilamos",
+        "paragraphs": [
+          "Podemos recopilar las siguientes categorías de información:",
+          "Los datos de pago son procesados por proveedores autorizados como Stripe. No almacenamos números completos de tarjetas de pago en nuestros propios sistemas."
+        ],
+        "list": [
+          "Datos de contacto como nombre, correo electrónico, nombre del negocio y número móvil",
+          "Información de cuenta, onboarding y soporte al cliente",
+          "Detalles de reservas, citas, pagos y transacciones",
+          "Datos de SMS y comunicación, incluido contenido de mensajes, registros de mensajes y consultas de soporte",
+          "Registros de consentimiento SMS, incluido estado de opt-in, opt-out, marcas de tiempo y fuente del consentimiento",
+          "Información técnica como dispositivo, navegador, dirección IP y registros de uso"
+        ]
+      },
+      {
+        "title": "3. Cómo recopilamos información",
+        "paragraphs": [
+          "Recopilamos información directamente de ti cuando:"
+        ],
+        "list": [
+          "Envías un formulario de solicitud de acceso, contacto, reserva u onboarding",
+          "Creas o administras una cuenta de Lucien AI",
+          "Aceptas recibir mensajes SMS",
+          "Envías un mensaje a un negocio que usa Mira",
+          "Te comunicas con nuestro equipo de soporte u operaciones"
+        ],
+        "emphasis": [
+          "También recopilamos información técnica y analítica limitada automáticamente cuando usas nuestro sitio web o servicios."
+        ]
+      },
+      {
+        "title": "4. Cómo usamos la información",
+        "paragraphs": [
+          "Usamos datos personales para:"
+        ],
+        "list": [
+          "Proporcionar, operar, mantener y mejorar Lucien AI y Mira",
+          "Enviar recordatorios de citas, actualizaciones de reservas, notificaciones operativas y mensajes de soporte",
+          "Procesar onboarding, configuración de cuenta, agenda y pagos",
+          "Mantener registros de consentimiento SMS, bajas y actividad de cumplimiento",
+          "Proteger la seguridad e integridad de nuestra plataforma",
+          "Detectar, investigar y prevenir fraude, abuso o actividad ilegal",
+          "Cumplir obligaciones legales y requisitos de mensajería de operadores"
+        ]
+      },
+      {
+        "title": "5. Números móviles y consentimiento SMS",
+        "paragraphs": [
+          "Si proporcionas un número móvil o aceptas mensajes SMS, usamos esa información solo para entregar los mensajes que solicitaste o que son necesarios para operar el servicio, como actualizaciones de onboarding, coordinación de reservas, recordatorios de citas, notificaciones de cuenta y soporte.",
+          "No vendemos, alquilamos ni transferimos números móviles o datos de consentimiento SMS a terceros o afiliados para su propio uso de marketing o promoción."
+        ],
+        "emphasis": [
+          "No se compartirá información móvil con terceros/afiliados para fines de marketing/promoción en ningún momento."
+        ]
+      },
+      {
+        "title": "6. Cuándo compartimos información",
+        "paragraphs": [
+          "No vendemos información personal. Podemos divulgar información a proveedores de servicios confiables solo cuando sea necesario para operar el servicio, como:",
+          "Si compartimos datos con un proveedor para entregar el servicio, esa compartición es únicamente operativa y no para marketing o promoción por parte de ese proveedor.",
+          "Cuando corresponde, divulgamos esta compartición con proveedores en el punto de recopilación u opt-in y en esta Política de privacidad."
+        ],
+        "list": [
+          "Twilio y proveedores relacionados para entrega de SMS y cumplimiento",
+          "Stripe y otros procesadores de pago para facturación y pagos",
+          "Proveedores de hosting, infraestructura, analítica y seguridad",
+          "Asesores profesionales o autoridades cuando lo exige la ley"
+        ]
+      },
+      {
+        "title": "7. Almacenamiento, seguridad y retención de datos",
+        "paragraphs": [
+          "Usamos salvaguardas administrativas, técnicas y físicas razonables para proteger datos personales, incluido cifrado en tránsito, controles de acceso, protección de credenciales, registros y controles de seguridad de proveedores.",
+          "Retenemos datos solo durante el tiempo necesario para prestar nuestros servicios, mantener registros comerciales, cumplir requisitos, resolver disputas y hacer cumplir nuestros acuerdos.",
+          "Ningún sistema puede garantizar seguridad absoluta, pero trabajamos continuamente para proteger la información que se nos confía."
+        ]
+      },
+      {
+        "title": "8. Tus opciones y derechos",
+        "paragraphs": [
+          "Puedes:"
+        ],
+        "list": [
+          "Solicitar acceso, corrección o eliminación de tus datos personales, sujeto a la ley aplicable",
+          "Cancelar mensajes SMS en cualquier momento respondiendo STOP",
+          "Responder HELP para recibir asistencia con un programa SMS",
+          "Contactarnos para preguntar cómo se usa tu información"
+        ],
+        "links": [
+          {
+            "href": "/terms",
+            "label": "Términos y condiciones"
+          },
+          {
+            "href": "/sms-consent",
+            "label": "Política de consentimiento SMS"
+          }
+        ]
+      },
+      {
+        "title": "9. Cambios a esta política",
+        "paragraphs": [
+          "Podemos actualizar esta Política de privacidad ocasionalmente. Cuando lo hagamos, publicaremos la versión actualizada en esta página pública y revisaremos la fecha de Última actualización."
+        ]
+      },
+      {
+        "title": "10. Contacto",
+        "paragraphs": [
+          "Si tienes preguntas sobre esta Política de privacidad o nuestras prácticas de manejo de datos, contacta a Lucien AI LLC."
+        ],
+        "contact": {
+          "prefix": "Escríbenos a",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "SmsConsentPage": {
+    "title": "Política de consentimiento SMS",
+    "lastUpdated": "Última actualización: 6 de abril de 2026",
+    "sections": [
+      {
+        "title": "1. Resumen",
+        "paragraphs": [
+          "Esta Política de consentimiento SMS explica cómo Lucien AI LLC recopila y gestiona el consentimiento para el Programa SMS de Mira. Mira es el producto de Lucien AI LLC usado para enviar mensajes SMS conversacionales, transaccionales y de atención al cliente para onboarding, actualizaciones de cuenta, recordatorios de citas, coordinación de reservas, confirmaciones de pago y comunicaciones de soporte. También podemos usar \"Powered by Mira\" como línea de marketing de marca en relación con Mira."
+        ]
+      },
+      {
+        "title": "2. Cómo funciona el opt-in",
+        "paragraphs": [
+          "El consentimiento SMS debe darse activamente. Puede recopilarse mediante una casilla sin marcar por defecto, un mensaje enviado primero por el consumidor, un formulario digital o en papel, u otra acción afirmativa clara que documente el acuerdo del consumidor para recibir mensajes."
+        ],
+        "list": [
+          "El consentimiento no puede agruparse con términos no relacionados ni estar preseleccionado por defecto",
+          "Los consumidores deben poder completar registros o compras sin verse obligados a aceptar SMS, salvo que SMS sea necesario para entregar el servicio solicitado",
+          "La divulgación de opt-in debe identificar claramente a Lucien AI LLC y al programa Mira; los materiales de marca también pueden mencionar Powered by Mira"
+        ]
+      },
+      {
+        "title": "3. Detalles del programa",
+        "paragraphs": [
+          "Los consumidores que aceptan pueden recibir mensajes sobre onboarding, acceso a cuenta, recordatorios de citas, actualizaciones de reservas, confirmaciones de pago, notificaciones operativas y soporte."
+        ],
+        "emphasis": [
+          "La frecuencia de mensajes varía. Pueden aplicarse tarifas de mensajes y datos."
+        ]
+      },
+      {
+        "title": "4. Divulgación requerida de opt-in",
+        "paragraphs": [
+          "Un formulario de opt-in conforme debe indicar el nombre de la marca o programa, los tipos de mensajes que se enviarán, la frecuencia, tarifas aplicables, instrucciones de baja, instrucciones de ayuda y enlaces a Términos y condiciones y Política de privacidad."
+        ],
+        "callout": "[ ] Acepto recibir actualizaciones de onboarding, recordatorios de citas, actualizaciones de reservas y notificaciones de servicio por SMS de Lucien AI LLC a través de Mira. Powered by Mira es un descriptor de marca para esta experiencia de mensajería. La frecuencia de mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar. Responde HELP para ayuda. Consulta nuestros Términos y condiciones y Política de privacidad.",
+        "links": [
+          {
+            "href": "/terms",
+            "label": "Términos y condiciones"
+          },
+          {
+            "href": "/privacy",
+            "label": "Política de privacidad"
+          }
+        ]
+      },
+      {
+        "title": "5. Baja y ayuda",
+        "emphasis": [
+          "Responde STOP para cancelar.",
+          "Responde HELP para obtener ayuda."
+        ],
+        "paragraphs": [
+          "Una vez procesada una solicitud STOP, el consumidor ya no recibirá mensajes SMS de ese programa salvo que vuelva a aceptar."
+        ]
+      },
+      {
+        "title": "6. Manejo y compartición de datos móviles",
+        "paragraphs": [
+          "Lucien AI LLC recopila y almacena números móviles, contenido de mensajes, estado de consentimiento, registros de opt-in y opt-out solo según sea necesario para operar el Programa SMS de Mira y satisfacer obligaciones de cumplimiento y soporte.",
+          "Podemos compartir números móviles y datos de mensajes con proveedores como Twilio solo para enviar y respaldar los mensajes que solicitaste. Esa compartición operativa se divulga en nuestra Política de privacidad y, cuando corresponde, en el punto de opt-in."
+        ],
+        "emphasis": [
+          "No se compartirá información móvil con terceros/afiliados para fines de marketing/promoción en ningún momento."
+        ],
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "Política de privacidad"
+          }
+        ]
+      },
+      {
+        "title": "7. Responsabilidad de operadores",
+        "emphasis": [
+          "Los operadores no son responsables por mensajes demorados o no entregados."
+        ]
+      },
+      {
+        "title": "8. Políticas relacionadas y contacto",
+        "paragraphs": [
+          "Revisa nuestros Términos y condiciones y Política de privacidad para detalles adicionales sobre el Programa SMS de Mira y el manejo de datos."
+        ],
+        "links": [
+          {
+            "href": "/terms",
+            "label": "Términos y condiciones"
+          },
+          {
+            "href": "/privacy",
+            "label": "Política de privacidad"
+          }
+        ],
+        "contact": {
+          "prefix": "Para preguntas sobre consentimiento SMS, contacta a Lucien AI LLC en",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "RegisterOldPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Con tecnología de Mira"
+    },
+    "title": "Inicia tu prueba gratis",
+    "subtitle": "No se requiere tarjeta de crédito. Empieza en minutos.",
+    "validation": {
+      "passwordsMismatch": "Las contraseñas no coinciden",
+      "termsRequired": "Debes aceptar los Términos y la Política de privacidad para continuar",
+      "smsRequired": "Debes aceptar el consentimiento SMS para continuar",
+      "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
+    },
+    "form": {
+      "name": "Tu nombre",
+      "namePlaceholder": "John Doe",
+      "email": "Tu correo",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "Se usa para iniciar sesión y recibir notificaciones de cuenta",
+      "mobile": "Tu número móvil",
+      "mobilePlaceholder": "Ingresa el número de teléfono",
+      "mobileHelp": "Opcional: tu número móvil personal",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordPlaceholder": "********",
+      "passwordHelp": "Al menos 8 caracteres",
+      "submitting": "Creando cuenta...",
+      "submit": "Crear cuenta"
+    },
+    "terms": {
+      "prefix": "Acepto los",
+      "terms": "Términos",
+      "and": "y la",
+      "privacy": "Política de privacidad"
+    },
+    "smsConsent": "Autorizo a Lucien AI a usar el número de teléfono de mi negocio para mensajes SMS transaccionales con mis clientes. Entiendo que este número será provisionado a través de Twilio y debe cumplir con las regulaciones de mensajería de operadores, incluida la funcionalidad obligatoria de baja (STOP/HELP).",
+    "signin": {
+      "prompt": "¿Ya tienes una cuenta?",
+      "link": "Iniciar sesión"
+    },
+    "visual": {
+      "badge": "Prueba gratis de 14 días",
+      "title": "Todo lo que necesitas para transformar las reservas de clientes",
+      "description": "Únete a cientos de negocios de servicios que ya usan Lucien AI para ahorrar tiempo y deleitar clientes."
+    },
+    "benefits": {
+      "sms": "Conversaciones SMS ilimitadas",
+      "booking": "Reservas con IA",
+      "payments": "Procesamiento de pagos",
+      "trial": "Prueba gratis de 14 días"
+    }
+  },
+  "OnboardingPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "Con tecnología de Mira"
+    },
+    "steps": {
+      "1": "Configuración del negocio",
+      "2": "Personalidad de IA",
+      "3": "Pagos",
+      "4": "Calendario",
+      "5": "Selección de plan"
+    },
+    "stepLabel": "Paso {step}",
+    "mobileProgress": "Paso {current} de {total}",
+    "errors": {
+      "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo."
+    },
+    "help": {
+      "title": "¿Necesitas ayuda?",
+      "contact": "Contactar soporte"
+    },
+    "actions": {
+      "back": "Atrás",
+      "saving": "Guardando...",
+      "complete": "Completar configuración",
+      "continue": "Continuar"
+    },
+    "business": {
+      "title": "Configura tu negocio",
+      "subtitle": "Cuéntanos sobre tu negocio para que Lucien AI pueda comunicarse de forma efectiva con tus clientes",
+      "name": "Nombre del negocio",
+      "namePlaceholder": "Acme Barbershop",
+      "email": "Correo del negocio",
+      "emailPlaceholder": "contact@business.com",
+      "phone": "Teléfono del negocio",
+      "phonePlaceholder": "Ingresa el número de teléfono",
+      "phoneHelp": "Este número se usará para comunicaciones SMS con clientes",
+      "type": "Tipo de negocio",
+      "typePlaceholder": "Selecciona el tipo de negocio",
+      "address": "Dirección del negocio",
+      "street": "Dirección",
+      "streetPlaceholder": "123 Main Street",
+      "city": "Ciudad",
+      "cityPlaceholder": "New York",
+      "state": "Estado/Provincia",
+      "statePlaceholder": "NY",
+      "zip": "Código postal",
+      "zipPlaceholder": "10001",
+      "country": "País",
+      "countryPlaceholder": "United States",
+      "description": "Descripción del negocio",
+      "descriptionPlaceholder": "Cuéntanos sobre tu negocio, servicios y lo que te hace único...",
+      "descriptionHelp": "Esto ayuda a Lucien AI a entender mejor tu negocio",
+      "types": [
+        {
+          "value": "Barbershop",
+          "label": "Barbería"
+        },
+        {
+          "value": "Salon",
+          "label": "Salón"
+        },
+        {
+          "value": "Spa",
+          "label": "Spa"
+        },
+        {
+          "value": "Massage Therapy",
+          "label": "Terapia de masajes"
+        },
+        {
+          "value": "Nail Salon",
+          "label": "Salón de uñas"
+        },
+        {
+          "value": "Tattoo Studio",
+          "label": "Estudio de tatuajes"
+        },
+        {
+          "value": "Fitness Studio",
+          "label": "Estudio fitness"
+        },
+        {
+          "value": "Yoga Studio",
+          "label": "Estudio de yoga"
+        },
+        {
+          "value": "Dental Clinic",
+          "label": "Clínica dental"
+        },
+        {
+          "value": "Medical Clinic",
+          "label": "Clínica médica"
+        },
+        {
+          "value": "Law Firm",
+          "label": "Firma legal"
+        },
+        {
+          "value": "Consulting",
+          "label": "Consultoría"
+        },
+        {
+          "value": "Other",
+          "label": "Otro"
+        }
+      ]
+    },
+    "ai": {
+      "title": "¿Cómo debe comunicarse Lucien?",
+      "subtitle": "Elige una personalidad que coincida con la voz de tu marca",
+      "defaultGreeting": "¡Hola! ¡Bienvenido! ¿Cómo puedo ayudarte hoy?",
+      "defaultFallback": "Lo siento, no entendí eso. ¿Puedes decirlo de otra forma?",
+      "example": "Ejemplo:",
+      "greetingPreview": "Saludo:",
+      "fallbackPreview": "Respuesta de respaldo:",
+      "greeting": "Mensaje de saludo",
+      "greetingPlaceholder": "Ingresa el mensaje de saludo que Lucien usará cuando los clientes te contacten por primera vez. Ej.: '¡Hola! ¡Bienvenido! ¿Cómo puedo ayudarte hoy?'",
+      "greetingHelp": "Este es el primer mensaje que verán los clientes cuando te contacten",
+      "fallback": "Mensaje de respaldo",
+      "fallbackPlaceholder": "Ingresa el mensaje que Lucien usará cuando no entienda una solicitud. Ej.: 'Lo siento, no entendí eso. ¿Puedes decirlo de otra forma?'",
+      "fallbackHelp": "Este mensaje se mostrará cuando Lucien no entienda lo que el cliente está pidiendo",
+      "customPrompt": "Prompt personalizado de IA (opcional)",
+      "customPromptPlaceholder": "Describe cómo quieres que Lucien se comunique. Ej.: 'Sé amable pero profesional, usa emojis con moderación, saluda siempre a los clientes por su nombre...'",
+      "tones": {
+        "professional": {
+          "name": "Profesional",
+          "description": "Comunicación formal y de negocios",
+          "example": "¡Buenas tardes! Con gusto te ayudo a programar tu cita."
+        },
+        "friendly": {
+          "name": "Amigable",
+          "description": "Estilo cálido y cercano",
+          "example": "¡Hola! Claro que sí, me encantaría ayudarte a reservar una cita."
+        },
+        "casual": {
+          "name": "Casual",
+          "description": "Relajado y conversacional",
+          "example": "¡Hola! Claro, déjame ayudarte a dejarlo listo rápido."
+        },
+        "empathetic": {
+          "name": "Empático",
+          "description": "Cuidadoso y comprensivo",
+          "example": "Estoy aquí para ayudarte y quiero asegurarme de que lo resolvamos bien para ti."
+        },
+        "confident": {
+          "name": "Seguro",
+          "description": "Confiable y capaz",
+          "example": "Estoy aquí para ayudarte con seguridad. ¿Cómo puedo asistirte hoy?"
+        },
+        "playful": {
+          "name": "Divertido",
+          "description": "Ligero y alegre",
+          "example": "¡Hola! Listo para ayudar. ¿Qué necesitas hoy?"
+        },
+        "direct": {
+          "name": "Directo",
+          "description": "Claro y al punto",
+          "example": "Hola. ¿Cómo puedo ayudarte?"
+        },
+        "persuasive": {
+          "name": "Persuasivo",
+          "description": "Motivador y orientado a la acción",
+          "example": "Qué bueno saber de ti. ¿Cómo puedo ayudarte a empezar hoy?"
+        },
+        "neutral": {
+          "name": "Neutral",
+          "description": "Equilibrado y neutral",
+          "example": "Hola. ¿En qué puedo ayudarte?"
+        },
+        "custom": {
+          "name": "Personalizado",
+          "description": "Define tu propia personalidad",
+          "example": "Escribe tu propio estilo..."
+        }
+      }
+    },
+    "payments": {
+      "title": "Conecta tu cuenta de pago",
+      "subtitle": "Acepta depósitos y pagos directamente por SMS",
+      "stripeDescription": "Procesamiento de pagos seguro con Stripe",
+      "connect": "Conectar con Stripe",
+      "connecting": "Conectando con Stripe...",
+      "connectError": "No se pudo conectar Stripe. Inténtalo de nuevo.",
+      "featuresTitle": "Con Stripe, puedes:",
+      "features": {
+        "deposits": "Cobrar depósitos al reservar",
+        "cards": "Cobrar tarjetas guardadas",
+        "links": "Enviar enlaces de pago por SMS",
+        "refunds": "Reembolsos automáticos por cancelaciones"
+      },
+      "skip": "Omitir por ahora ->"
+    },
+    "calendar": {
+      "title": "Elige tu sistema de calendario",
+      "subtitle": "Selecciona cómo quieres gestionar tus reservas",
+      "recommended": "Recomendado",
+      "connectSquare": "Conectar cuenta de Square",
+      "providers": {
+        "squareDescription": "Conecta tu cuenta existente de Square",
+        "nativeName": "Calendario nativo",
+        "nativeDescription": "Sincroniza con Google Calendar o Apple Calendar"
+      }
+    },
+    "plan": {
+      "title": "Elige tu plan de suscripción",
+      "subtitle": "Selecciona un plan y completa el pago para activar tu cuenta.",
+      "paymentSuccess": "Pago exitoso. Suscripción activada.",
+      "checkoutCancelled": "Checkout cancelado. Selecciona un plan para intentarlo de nuevo.",
+      "selectPlanFirst": "Selecciona un plan primero.",
+      "checkoutError": "No se pudo iniciar el checkout.",
+      "loading": "Cargando planes disponibles...",
+      "unavailable": "No disponible",
+      "empty": "No hay planes activos disponibles en este momento.",
+      "confirmed": "Pago de suscripción confirmado. Ya puedes completar la configuración.",
+      "checkoutNote": "Serás redirigido a Stripe checkout para completar tu suscripción.",
+      "redirecting": "Redirigiendo al checkout...",
+      "pay": "Pagar y suscribirse"
+    }
+  },
+  "HomePage": {
+    "common": {
+      "brand": "MIRA",
+      "assistant": "Asistente personal",
+      "phoneTitle": "Asistente personal MIRA",
+      "requestAccess": "Configurar MIRA",
+      "privateRelease": "Versión privada"
+    },
+    "hero": {
+      "flow": "Flujo de cliente recurrente",
+      "inputPlaceholder": "Mensaje...",
+      "badge": "Versión privada",
+      "title": "Un concierge de IA que reserva, recuerda y protege tu tiempo",
+      "description": "Los clientes reservan por mensaje. Mira gestiona tu agenda como un sistema: confirmaciones, cambios y cancelaciones cubiertas, sin idas y vueltas.",
+      "supporting": "Un sistema operativo para ti. Tan fácil como un mensaje para tus clientes.",
+      "contact": "Contactar",
+      "phoneCaption": "No más llamadas, mensajes interminables ni revisar tu calendario entre clientes.",
+      "conversation": {
+        "customerRequest": "¿Corte de cabello mañana por la mañana?",
+        "aiOptions": "Claro, Michael.\nMañana por la mañana tengo:\n9:00\n10:30\n¿Cuál te va mejor?",
+        "customerChoice": "9:00",
+        "aiConfirmation": "Perfecto, estás confirmado.\nSignature Experience - $95\nMar, 11 de marzo - 9:00 AM\nLucien Faber - Clifton, NJ\nPagado - $95"
+      }
+    },
+    "howItWorks": {
+      "headingPrefix": "Míralo en",
+      "headingHighlight": "acción",
+      "description": "Mira una reserva real suceder en segundos, completamente por mensaje.",
+      "phoneFlow": "Demo de reprogramación",
+      "steps": {
+        "guestTexts": {
+          "title": "El cliente escribe a Mira",
+          "description": "Sin apps. Sin inicios de sesión. Solo un mensaje.",
+          "customerMessage": "Hola Mira, ¿podemos mover mi cita de mañana?"
+        },
+        "understands": {
+          "title": "Mira entiende la solicitud",
+          "description": "Servicio, horario y preferencias, manejados de forma conversacional.",
+          "aiResponse": "Claro, Michael.\nActualmente tienes una reserva para el martes 11 de marzo a las 9:00 AM.\nEstos son los próximos horarios disponibles:\n11:30\n1:00\n4:00\n¿Cuál te va mejor?"
+        },
+        "secured": {
+          "title": "Cita asegurada",
+          "description": "Mira confirma el horario y envía una confirmación estilo recibo.",
+          "customerMessage": "1:00",
+          "aiResponse": "Perfecto, ya la moví.\nSignature Experience - $95\nMar, 11 de marzo - 1:00 PM\nLucien Faber - Clifton, NJ\nPagado - $95"
+        },
+        "automatic": {
+          "title": "Cambios gestionados automáticamente",
+          "description": "Las solicitudes de reprogramación se gestionan en el mismo hilo, al instante."
+        },
+        "control": {
+          "title": "Tú mantienes el control",
+          "description": "Visibilidad completa. Puedes intervenir cuando quieras."
+        }
+      },
+      "stats": {
+        "bookingValue": "menos de 60 s",
+        "bookingLabel": "Reserva típica",
+        "appsValue": "0",
+        "appsLabel": "Apps necesarias",
+        "availabilityValue": "24/7",
+        "availabilityLabel": "Disponibilidad"
+      }
+    },
+    "features": {
+      "headingPrefix": "Por qué elegir",
+      "headingHighlight": "MIRA",
+      "description": "Diseñada para reducir idas y vueltas, llenar huecos rápido y mantener clientes constantes.",
+      "items": {
+        "sms": {
+          "title": "Reservas primero por mensaje",
+          "description": "Los clientes reservan como ya se comunican: por mensaje. Sin apps. Sin inicios de sesión. Simplemente resuelto."
+        },
+        "brain": {
+          "title": "Recuerda a tus clientes",
+          "description": "Mira reconoce clientes recurrentes, preferencias y hábitos para que cada reserva sea más rápida y personal."
+        },
+        "payment": {
+          "title": "Citas aseguradas",
+          "description": "Las reservas se confirman con una confirmación estilo recibo, protegiendo tu tiempo y reduciendo ausencias."
+        },
+        "humans": {
+          "title": "Tú mantienes el control",
+          "description": "Mira gestiona lo rutinario. Puedes modificar cualquier cosa en cualquier momento sin romper el flujo."
+        },
+        "shield": {
+          "title": "Lista de espera que llena huecos",
+          "description": "Cuando la semana está llena, los clientes pueden unirse a la lista de espera y Mira reserva automáticamente los espacios cuando aparecen."
+        },
+        "zap": {
+          "title": "Automatización de horarios preferidos",
+          "description": "Mira puede mantener a tus clientes en una cadencia constante automáticamente, para que tus mejores clientes no se pierdan."
+        }
+      }
+    },
+    "preferredTimes": {
+      "heading": "Horarios preferidos + lista de espera",
+      "description": "Dos flujos automatizados trabajando juntos para mantener tu agenda constante y tu semana llena.",
+      "preferredDemo": "Demo de horarios preferidos",
+      "waitlistDemo": "Demo de lista de espera",
+      "preferredTitle": "Horarios preferidos (asegurados automáticamente)",
+      "preferredDescription": "Cuando Mira reconoce la cadencia de un cliente, puede asegurar sus próximas dos visitas al instante para mantener tu agenda constante sin pensarlo.",
+      "waitlistTitle": "Lista de espera que sí funciona",
+      "waitlistDescription": "Cuando la semana está llena, los clientes pueden entrar en lista de espera y, cuando aparece un espacio, Mira lo reserva automáticamente para mantener tu agenda ajustada.",
+      "preferredConversation": {
+        "aiQuestion": "Hola Michael, una pregunta rápida.\nNoté que has estado reservando alrededor de la 1:00 PM cada dos semanas.\n¿Quieres que lo fije y asegure tus próximas dos visitas?",
+        "customerYes": "Sí, por favor.",
+        "aiBooked": "Perfecto, ya te reservé.\nSignature Experience - $95\nMar, 25 de marzo - 1:00 PM\nLucien Faber - Clifton, NJ\nPagado - $95\nSignature Experience - $95\nMar, 8 de abril - 1:00 PM\nLucien Faber - Clifton, NJ\nPagado - $95\nSi alguna vez necesitas ajustar alguna, solo dime aquí."
+      },
+      "waitlistConversation": {
+        "customerRequest": "Quiero reservar un corte esta semana, cualquier hora después de las 2 PM.",
+        "aiWaitlist": "Acabo de revisar la agenda y estamos completamente reservados por el resto de la semana.\nPero puedo agregarte a la lista de espera y reservar automáticamente un espacio si se abre algo después de las 2 PM.\n¿Qué te parece?",
+        "customerAccept": "Me parece bien.",
+        "later": "Más tarde ese día...",
+        "aiOpening": "Buenas noticias, Michael.\nSe abrió un espacio después de las 2 PM, así que lo reservé para ti.\nSignature Experience - $95\nJue, 13 de marzo - 3:30 PM\nLucien Faber - Clifton, NJ\nPagado - $95\nConfirma cuando puedas y quedas listo.\nSi necesitas algo más, no dudes en escribir."
+      }
+    },
+    "testimonials": {
+      "headingPrefix": "Amado por",
+      "headingHighlight": "negocios de servicios",
+      "description": "Mira cómo negocios como el tuyo ahorran tiempo y encantan a sus clientes.",
+      "stats": {
+        "noShows": "Reducción de ausencias",
+        "saved": "Ahorradas al día en reservas",
+        "satisfaction": "Satisfacción del cliente"
+      },
+      "items": {
+        "sarah": {
+          "quote": "Lucien transformó por completo cómo gestionamos las reservas. Nuestra tasa de ausencias bajó un 60% y a los clientes les encantan las respuestas instantáneas.",
+          "author": "Sarah Chen",
+          "role": "Dueña, Bloom Salon"
+        },
+        "marcus": {
+          "quote": "La IA recuerda las preferencias de cada cliente. Es como tener un recepcionista de tiempo completo que nunca olvida una cara ni un corte favorito.",
+          "author": "Marcus Rivera",
+          "role": "Fundador, The Gentleman's Cut"
+        },
+        "emma": {
+          "quote": "Pasamos de dedicar 3 horas al día a llamadas de reserva a cero. Lucien se encarga de todo, y yo puedo enfocarme en lo que amo: mis clientes.",
+          "author": "Emma Thompson",
+          "role": "Dueña, Serenity Spa"
+        }
+      }
+    },
+    "dashboardPreview": {
+      "headingPrefix": "Todo en",
+      "headingHighlight": "un solo lugar",
+      "description": "Conversaciones, reservas, pagos e información de clientes, todo en un panel tranquilo y enfocado.",
+      "businessName": "Barbería Acme",
+      "overview": "Resumen",
+      "overviewDescription": "Esto es lo que está pasando hoy en tu negocio.",
+      "lucienActive": "MIRA activo",
+      "recentActivity": "Actividad reciente",
+      "viewAll": "Ver todo",
+      "upcomingToday": "Próximas citas de hoy",
+      "viewCalendar": "Ver calendario",
+      "thisWeek": "Esta semana",
+      "navigation": {
+        "overview": "Resumen",
+        "conversations": "Conversaciones",
+        "bookings": "Reservas",
+        "waitlist": "Lista de espera",
+        "customers": "Clientes",
+        "team": "Equipo",
+        "performance": "Rendimiento",
+        "reviews": "Reseñas",
+        "services": "Servicios",
+        "payments": "Pagos",
+        "reports": "Informes",
+        "aiTraining": "Entrenamiento de IA",
+        "settings": "Configuración",
+        "help": "Ayuda"
+      },
+      "stats": {
+        "bookings": "Reservas de hoy",
+        "bookingsChange": "+2 desde ayer",
+        "conversations": "Conversaciones activas",
+        "conversationsChange": "2 pendientes de respuesta",
+        "confirmations": "Confirmaciones pendientes",
+        "confirmationsChange": "Esperando al cliente",
+        "revenue": "Ingresos de hoy",
+        "revenueChange": "+12% vs. la semana pasada"
+      },
+      "activity": {
+        "confirmed": "Confirmó reserva para las 2:30 PM",
+        "reschedule": "Solicita reprogramar",
+        "payment": "Pago recibido - $45",
+        "inquiry": "Nueva consulta de reserva",
+        "completed": "Cita completada",
+        "fiveMin": "hace 5 min",
+        "twelveMin": "hace 12 min",
+        "twentyEightMin": "hace 28 min",
+        "fortyFiveMin": "hace 45 min",
+        "oneHour": "hace 1 hora"
+      },
+      "bookings": {
+        "haircutBeard": "Corte + barba",
+        "haircut": "Corte de cabello",
+        "fullService": "Servicio completo",
+        "beardTrim": "Recorte de barba",
+        "fortyFiveMin": "45 min",
+        "thirtyMin": "30 min",
+        "oneHour": "1 hora",
+        "twentyMin": "20 min"
+      },
+      "weekly": {
+        "appointments": "Citas",
+        "messages": "Mensajes gestionados",
+        "resolution": "Tasa de resolución de IA",
+        "revenue": "Ingresos"
+      }
+    },
+    "pricing": {
+      "headingPrefix": "Precios",
+      "headingHighlight": "claros",
+      "headingSuffix": "y simples",
+      "description": "Un cargo mensual por cada proveedor activo, con uso solo para reservas confirmadas o completadas.",
+      "planName": "Mira Essential",
+      "planDescription": "Reservas, reprogramaciones, cancelaciones, lista de espera y horarios preferidos por texto.",
+      "baseLabel": "Asiento activo de proveedor",
+      "baseValue": "$50 / proveedor",
+      "usageLabel": "Reserva confirmada/completada",
+      "usageValue": "$0.75 cada una",
+      "nextSteps": "Tu tarjeta se guarda de forma segura mediante Stripe durante la configuraci?n.",
+      "bullets": {
+        "access": "Acceso completo al sistema MIRA",
+        "scales": "Sin selector de planes, solo facturacion por proveedor mas uso por reservas",
+        "square": "Facturaci?n mensual autom?tica con tarjeta guardada"
+      }
+    },
+    "trust": {
+      "headingPrefix": "Seguridad",
+      "headingHighlight": "y confianza",
+      "description": "Diseñado para proteger tu agenda, tus ingresos y los datos de tus clientes sin añadir fricción.",
+      "support": "Si alguna vez necesitas ayuda, puedes hablar con una persona real.",
+      "points": {
+        "payments": "Procesamiento de pagos seguro (nunca almacenamos datos de tarjeta)",
+        "encryption": "Datos cifrados en tránsito y en reposo",
+        "access": "Controles de acceso para equipo y administradores",
+        "logs": "Registros claros de reservas, cambios y confirmaciones",
+        "operations": "Creado para operaciones reales de servicios, no demos experimentales"
+      }
+    },
+    "cta": {
+      "title": "Deja que Mira gestione la recepción.",
+      "description": "Deja de perder tiempo en llamadas, mensajes y revisando tu calendario. Los clientes reservan por mensaje; Mira se encarga del resto.",
+      "note": "Versión privada - nos pondremos en contacto con los siguientes pasos."
+    }
+  },
+  "AdminLayout": {
+    "navigation": {
+      "overview": "Resumen",
+      "revenue": "Ingresos",
+      "businesses": "Empresas",
+      "conversations": "Conversaciones",
+      "support": "Tickets de Soporte",
+      "contacts": "Contactos",
+      "billing": "Facturación",
+      "auditLogs": "Registros de Auditoría",
+      "systemHealth": "Salud del Sistema",
+      "settings": "Configuración",
+      "globalSearch": "Busqueda global",
+      "providers": "Proveedores",
+      "guests": "Invitados",
+      "bookings": "Reservas",
+      "waitlist": "Lista de espera",
+      "miraOps": "Operaciones de Mira",
+      "intelligenceCenter": "Centro de inteligencia",
+      "feedback": "Comentarios",
+      "messaging": "Mensajeria",
+      "planned": "Pronto"
+    },
+    "brand": {
+      "poweredBy": "Desarrollado por Mira",
+      "admin": "Admin"
+    },
+    "user": {
+      "name": "Usuario Admin",
+      "role": "Súper Admin"
+    },
+    "topbar": {
+      "search": "Buscar en el sistema...",
+      "environment": "Producción"
+    },
+    "sections": {
+      "platform": "Plataforma",
+      "operations": "Operaciones",
+      "mira": "Mira",
+      "business": "Negocio",
+      "system": "Sistema"
+    }
+  },
+  "AdminOverview": {
+    "title": "Resumen de Administración",
+    "subtitle": "Métricas y monitoreo de todo el sistema.",
+    "stats": {
+      "totalBusinesses": "Total de Empresas",
+      "activeSms": "SMS Activos Hoy",
+      "aiResolution": "Tasa de Resolución de IA",
+      "mrr": "MRR",
+      "bookings": "Reservas este mes",
+      "aiCost": "Costo IA"
+    },
+    "alerts": {
+      "title": "Alertas Activas",
+      "activeCount": "{count} activas"
+    },
+    "recentBusinesses": {
+      "title": "Empresas Recientes",
+      "viewAll": "Ver todo",
+      "columns": {
+        "business": "Empresa",
+        "status": "Estado",
+        "plan": "Plan",
+        "smsToday": "SMS Hoy",
+        "mrr": "MRR"
+      },
+      "status": {
+        "active": "activo",
+        "trial": "prueba",
+        "paused": "pausado"
+      }
+    },
+    "systemMetrics": {
+      "title": "Métricas del Sistema",
+      "apiLatency": "Latencia API (promedio)",
+      "smsDelivery": "Tasa de Entrega SMS",
+      "aiResponse": "Tiempo de Respuesta IA",
+      "errorRate": "Tasa de Errores"
+    },
+    "miraHealth": {
+      "title": "Resumen de salud de Mira",
+      "aiCost": "Costo IA este mes",
+      "toolFailures": "Tasa de fallo de herramientas",
+      "fallback": "Respuestas fallback",
+      "languageMix": "Idiomas activos"
+    },
+    "failedPayments": {
+      "title": "Pagos fallidos",
+      "attempts": "{count} intentos"
+    },
+    "businessRisk": {
+      "title": "Negocios que necesitan atencion",
+      "openTicket": "Ticket de soporte abierto",
+      "failedBooking": "Aumento de reservas fallidas",
+      "trialEnding": "Prueba por terminar"
+    },
+    "integrations": {
+      "title": "Salud de integraciones",
+      "api": "API",
+      "database": "Base de datos",
+      "mira": "Mira",
+      "sms": "SMS",
+      "billing": "Facturacion",
+      "square": "Square",
+      "status": {
+        "healthy": "Saludable",
+        "degraded": "Degradado",
+        "unknown": "Desconocido"
+      }
+    }
+  },
+  "AdminBilling": {
+    "title": "Facturación y Pagos",
+    "subtitle": "Analítica de ingresos y gestión de pagos.",
+    "stats": {
+      "mrr": "MRR",
+      "activeSubscriptions": "Suscripciones Activas",
+      "churnRate": "Tasa de Abandono",
+      "failedPayments": "Pagos Fallidos"
+    },
+    "tabs": {
+      "transactions": "Transacciones",
+      "failed": "Pagos Fallidos",
+      "refunds": "Reembolsos"
+    },
+    "transactions": {
+      "title": "Transacciones Recientes",
+      "search": "Buscar transacciones...",
+      "columns": {
+        "business": "Empresa",
+        "type": "Tipo",
+        "amount": "Monto",
+        "status": "Estado",
+        "date": "Fecha"
+      }
+    },
+    "failedTable": {
+      "title": "Pagos Fallidos",
+      "pending": "{count} pendientes",
+      "attempts": "{count} intentos",
+      "lastAttempt": "Último: {time}",
+      "actions": {
+        "retry": "Reintentar",
+        "contact": "Contactar"
+      }
+    },
+    "refunds": {
+      "title": "No hay reembolsos pendientes",
+      "description": "Todas las solicitudes de reembolso han sido procesadas."
+    }
+  },
+  "AdminRevenue": {
+    "title": "Analítica de Ingresos",
+    "subtitle": "Métricas de ingresos integrales y proyecciones",
+    "periods": {
+      "1m": "Último Mes",
+      "3m": "3 Meses",
+      "6m": "6 Meses",
+      "1y": "1 Año"
+    },
+    "actions": {
+      "export": "Exportar"
+    },
+    "metrics": {
+      "currentMrr": "MRR Actual",
+      "arr": "ARR (Ingreso Anual)",
+      "ltvCac": "Ratio LTV:CAC",
+      "churnRate": "Tasa de Abandono"
+    },
+    "tabs": {
+      "mrr": "Crecimiento de MRR",
+      "cohort": "Análisis de Cohortes",
+      "ltv": "LTV/CAC",
+      "forecast": "Pronóstico"
+    },
+    "mrr": {
+      "title": "Tendencia de Crecimiento MRR",
+      "breakdown": "Desglose de MRR",
+      "new": "Nuevo MRR",
+      "expansion": "Expansión de MRR",
+      "churned": "MRR Perdido",
+      "netNew": "Nuevo MRR Neto"
+    },
+    "planRevenue": {
+      "title": "Ingresos por Plan"
+    },
+    "cohort": {
+      "title": "Análisis de Cohortes de Retención",
+      "description": "Porcentaje de clientes retenidos a lo largo del tiempo por mes de registro"
+    },
+    "ltvCac": {
+      "title": "Tendencia LTV vs CAC",
+      "ratioTitle": "Ratio LTV:CAC",
+      "avgLtv": "LTV Promedio",
+      "avgCac": "CAC Promedio",
+      "payback": "Periodo de Recuperación",
+      "months": "{count} meses"
+    },
+    "forecast": {
+      "title": "Pronóstico de Ingresos",
+      "description": "Proyección a 6 meses basada en tendencias actuales",
+      "badge": "Modelo ML v2.1",
+      "projectedMrr": "MRR Proyectado (Jun)",
+      "expectedCustomers": "Nuevos Clientes Esperados",
+      "confidence": "Intervalo de Confianza",
+      "growth": "crecimiento del {percent}%",
+      "avgMonth": "promedio ~{count}/mes"
+    },
+    "miraImpact": {
+      "title": "Impacto de ingresos de MIRA",
+      "bookingRevenue": "Ingresos por reservas de MIRA",
+      "aiCost": "Costo IA",
+      "margin": "Ingreso despues del costo IA",
+      "influenced": "Ingreso influenciado"
+    },
+    "topGrowth": {
+      "title": "Negocios con mayor crecimiento",
+      "mrr": "MRR",
+      "growth": "Crecimiento",
+      "reasons": {
+        "bookingVolume": "Mayor volumen de reservas",
+        "planUpgrade": "Mejora de plan",
+        "automation": "Mas conversaciones automatizadas"
+      }
+    },
+    "churnRisk": {
+      "title": "Ingresos con riesgo de churn",
+      "mrr": "MRR",
+      "risk": {
+        "high": "Alto",
+        "medium": "Medio"
+      },
+      "reasons": {
+        "lowUsage": "Bajo uso de MIRA",
+        "failedPayment": "Pago fallido",
+        "support": "Incidencia de soporte abierta"
+      }
+    }
+  },
+  "AdminBusinesses": {
+    "title": "Empresas",
+    "subtitle": "Administrar todas las empresas registradas.",
+    "count": "{count} empresas",
+    "searchPlaceholder": "Buscar empresas, dueños, correos...",
+    "filters": {
+      "all": "todo",
+      "active": "activo",
+      "trial": "prueba",
+      "churned": "perdido"
+    },
+    "table": {
+      "columns": {
+        "business": "Empresa",
+        "owner": "Dueño",
+        "status": "Estado",
+        "lucien": "Lucien",
+        "smsMonth": "SMS/Mes",
+        "mrr": "MRR",
+        "joined": "Unido",
+        "health": "Salud",
+        "aiResolution": "Resolucion IA",
+        "bookings": "Reservas",
+        "lastActivity": "Ultima actividad"
+      }
+    },
+    "actions": {
+      "viewDashboard": "Ver Dashboard",
+      "pauseLucien": "Pausar Lucien",
+      "resumeLucien": "Reanudar Lucien",
+      "deleteBusiness": "Eliminar Empresa",
+      "viewBusiness": "Ver negocio"
+    },
+    "lucienStatus": {
+      "active": "Activo",
+      "paused": "Pausado",
+      "inactive": "Inactivo"
+    },
+    "risk": {
+      "low": "Riesgo bajo",
+      "medium": "Riesgo medio",
+      "high": "Riesgo alto"
+    }
+  },
+  "AdminHealth": {
+    "title": "Salud del Sistema",
+    "subtitle": "Rendimiento de IA, infraestructura y monitoreo de costos.",
+    "operational": "Todos los sistemas operativos",
+    "metrics": {
+      "apiUptime": "Disponibilidad de API",
+      "avgResponse": "Tiempo de Respuesta Promedio",
+      "errorRate": "Tasa de Errores",
+      "smsDelivery": "Entrega de SMS",
+      "target": "Objetivo: {value}"
+    },
+    "aiPerformance": {
+      "title": "Rendimiento de IA",
+      "resolution": "Tasa de Resolución",
+      "avgResponse": "Respuesta IA Promedio",
+      "escalation": "Tasa de Escalamiento",
+      "sentiment": "Puntuación de Sentimiento"
+    },
+    "errors": {
+      "title": "Errores Recientes",
+      "types": "{count} tipos",
+      "occurrences": "{count} ocurrencias"
+    },
+    "modelUsage": {
+      "title": "Uso de Modelos (Últimas 24h)",
+      "total": "Total: {amount}",
+      "columns": {
+        "model": "Modelo",
+        "requests": "Solicitudes",
+        "cost": "Costo",
+        "latency": "Latencia Promedio"
+      }
+    },
+    "prompts": {
+      "title": "Versiones de Prompts",
+      "columns": {
+        "version": "Versión",
+        "status": "Estado",
+        "deployed": "Desplegado",
+        "success": "Tasa de Éxito"
+      }
+    },
+    "serviceMatrix": {
+      "title": "Matriz de estado de servicios",
+      "columns": {
+        "service": "Servicio",
+        "status": "Estado",
+        "latency": "Latencia",
+        "checked": "Ultima revision"
+      },
+      "services": {
+        "api": "API",
+        "database": "Base de datos",
+        "aiProvider": "Proveedor IA",
+        "smsProvider": "Proveedor SMS",
+        "billingProvider": "Proveedor de facturacion",
+        "square": "Integracion Square"
+      },
+      "status": {
+        "healthy": "Saludable",
+        "degraded": "Degradado",
+        "failed": "Fallido",
+        "running": "Ejecutando",
+        "unknown": "Desconocido",
+        "retry_ready": "Listo para reintentar",
+        "investigating": "Investigando"
+      }
+    },
+    "jobs": {
+      "title": "Trabajos en segundo plano",
+      "attempts": "{count} intentos",
+      "status": {
+        "healthy": "Saludable",
+        "failed": "Fallido",
+        "running": "Ejecutando"
+      }
+    },
+    "webhooks": {
+      "title": "Fallos de webhooks",
+      "failures": "{count} fallos",
+      "status": {
+        "retry_ready": "Listo para reintentar",
+        "investigating": "Investigando",
+        "unknown": "Desconocido"
+      }
+    }
+  },
+  "AdminConversations": {
+    "title": "Monitor de Conversaciones",
+    "subtitle": "Vista de solo lectura de todas las conversaciones comerciales.",
+    "list": {
+      "search": "Buscar conversaciones...",
+      "filters": {
+        "all": "Todos",
+        "escalated": "Escaladas",
+        "errors": "Errores",
+        "active": "Activas"
+      },
+      "aiLabel": "IA"
+    },
+    "detail": {
+      "escalatedBadge": "Escalada",
+      "readonly": "Vista de solo lectura",
+      "aiName": "Lucien IA",
+      "escalationTriggered": "Escalamiento activado",
+      "footer": {
+        "resolution": "Resolución de IA:",
+        "escalated": "Escalada a humano",
+        "responseTime": "Tiempo de Respuesta:",
+        "convId": "ID de Conversación:",
+        "booking": "Reserva:",
+        "created": "Creada",
+        "notCreated": "No creada"
+      },
+      "openDetail": "Abrir detalle",
+      "intent": "Intencion: {intent}",
+      "aiCost": "Costo IA: {cost}"
+    },
+    "status": {
+      "resolved": "resuelto",
+      "escalated": "escalado",
+      "error": "error",
+      "active": "activo"
+    },
+    "intent": {
+      "book_appointment": "Reserva",
+      "complaint": "Queja",
+      "payment_issue": "Problema de pago",
+      "confirm_booking": "Confirmacion",
+      "service_question": "Pregunta de servicio"
+    },
+    "review": {
+      "unreviewed": "Sin revisar",
+      "reviewed": "Revisado",
+      "needs_follow_up": "Necesita seguimiento"
+    }
+  },
+  "AdminSupport": {
+    "title": "Tickets de Soporte",
+    "subtitle": "Gestionar las solicitudes de soporte.",
+    "newTicket": "Nuevo Ticket",
+    "createDialog": {
+      "title": "Crear Ticket de Soporte",
+      "subject": "Asunto",
+      "subjectPlaceholder": "Breve descripción del problema",
+      "business": "Empresa",
+      "selectBusiness": "Seleccionar empresa",
+      "priority": "Prioridad",
+      "category": "Categoría",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Descripción detallada...",
+      "submit": "Crear Ticket"
+    },
+    "stats": {
+      "open": "Abiertos",
+      "inProgress": "En Progreso",
+      "urgent": "Urgentes",
+      "resolved": "Resueltos"
+    },
+    "filters": {
+      "searchPlaceholder": "Buscar tickets...",
+      "status": "Estado",
+      "allStatus": "Todos los Estados",
+      "priority": "Prioridad",
+      "allPriority": "Todas las Prioridades"
+    },
+    "table": {
+      "columns": {
+        "ticket": "Ticket",
+        "business": "Empresa",
+        "priority": "Prioridad",
+        "status": "Estado",
+        "assignee": "Asignado a",
+        "updated": "Actualizado",
+        "actions": "Acciones"
+      },
+      "unassigned": "Sin asignar"
+    },
+    "status": {
+      "open": "Abierto",
+      "in_progress": "En Progreso",
+      "waiting": "Esperando",
+      "resolved": "Resuelto",
+      "closed": "Cerrado"
+    },
+    "priority": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta",
+      "urgent": "Urgente"
+    },
+    "categories": {
+      "technical": "Técnico",
+      "billing": "Facturación",
+      "feature": "Solicitud de Función",
+      "other": "Otro"
+    }
+  },
+  "AdminContacts": {
+    "title": "Mensajes de Contacto",
+    "subtitle": "Gestionar los envíos del formulario de contacto",
+    "stats": {
+      "total": "Mensajes Totales",
+      "new": "Nuevos",
+      "pending": "Pendientes de Respuesta",
+      "replied": "Respondidos"
+    },
+    "filters": {
+      "searchPlaceholder": "Buscar mensajes...",
+      "status": "Estado",
+      "allStatus": "Todos los Estados",
+      "subject": "Asunto",
+      "allSubjects": "Todos los Asuntos"
+    },
+    "table": {
+      "columns": {
+        "from": "Desde",
+        "subject": "Asunto",
+        "message": "Mensaje",
+        "status": "Estado",
+        "date": "Fecha",
+        "actions": "Acciones"
+      },
+      "view": "Ver"
+    },
+    "detail": {
+      "title": "Detalles del Mensaje",
+      "replyLabel": "Respuesta",
+      "replyPlaceholder": "Escribe tu respuesta...",
+      "archive": "Archivar",
+      "send": "Enviar Respuesta",
+      "repliedOn": "Respondido el {date}"
+    },
+    "status": {
+      "new": "Nuevo",
+      "read": "Leído",
+      "replied": "Respondido",
+      "archived": "Archivado"
+    },
+    "subjects": {
+      "sales": "Ventas",
+      "support": "Soporte",
+      "demo": "Demo",
+      "partnership": "Asociación",
+      "other": "Otro"
+    }
+  },
+  "AdminLogs": {
+    "title": "Registros de Auditoría",
+    "subtitle": "Rastrear todas las actividades y cambios del sistema",
+    "exportCsv": "Exportar CSV",
+    "stats": {
+      "total": "Eventos Totales",
+      "critical": "Críticos",
+      "warnings": "Advertencias",
+      "security": "Eventos de Seguridad"
+    },
+    "filters": {
+      "searchPlaceholder": "Buscar registros...",
+      "date": "Fecha",
+      "dates": {
+        "today": "Hoy",
+        "yesterday": "Ayer",
+        "7days": "Últimos 7 días",
+        "30days": "Últimos 30 días",
+        "custom": "Personalizado"
+      },
+      "category": "Categoría",
+      "allCategories": "Todas las Categorías",
+      "severity": "Gravedad",
+      "allSeverity": "Todas las Gravedades"
+    },
+    "table": {
+      "columns": {
+        "timestamp": "Marca de tiempo",
+        "actor": "Actor",
+        "action": "Acción",
+        "category": "Categoría",
+        "resource": "Recurso",
+        "severity": "Gravedad",
+        "ipAddress": "Dirección IP"
+      },
+      "pagination": "Mostrando {count} de {total} registros",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "severity": {
+      "info": "Info",
+      "warning": "Advertencia",
+      "critical": "Crítico"
+    },
+    "categories": {
+      "auth": "Autenticación",
+      "business": "Empresas",
+      "billing": "Facturación",
+      "settings": "Configuración",
+      "security": "Seguridad",
+      "system": "Sistema"
+    }
+  },
+  "AdminSettings": {
+    "title": "Configuración",
+    "subtitle": "Configuración del sistema y gestión de funciones.",
+    "tabs": {
+      "pricing": "Planes de Precios",
+      "features": "Funciones",
+      "system": "Configuración del Sistema",
+      "roles": "Roles y Permisos"
+    },
+    "pricing": {
+      "title": "Planes Activos",
+      "addPlan": "Añadir Plan",
+      "edit": "Editar",
+      "smsLimit": "{limit} SMS",
+      "unlimited": "Ilimitado"
+    },
+    "features": {
+      "title": "Funciones"
+    },
+    "system": {
+      "title": "Configuración del Sistema",
+      "aiModel": "Modelo de IA Predeterminado",
+      "smsProvider": "Proveedor de SMS",
+      "maxAiResponse": "Tiempo Máximo de Respuesta de IA (segundos)",
+      "escalationThreshold": "Umbral de Escalamiento (%)",
+      "escalationHint": "Alertar cuando la tasa de escalamiento supere este valor",
+      "save": "Guardar Cambios"
+    },
+    "roles": {
+      "title": "Roles de Administrador",
+      "addRole": "Añadir Rol",
+      "users": "{count} usuarios",
+      "edit": "Editar",
+      "usersTitle": "Usuarios Administradores",
+      "invite": "Invitar Usuario"
+    }
+  },
+  "DashboardSupportTickets": {
+    "heading": "Tickets de soporte",
+    "description": "Reporta y sigue problemas que necesitan soporte de Lucien AI.",
+    "searchPlaceholder": "Buscar tickets...",
+    "empty": "No se encontraron tickets de soporte.",
+    "stats": {
+      "total": "Total",
+      "open": "Abiertos",
+      "reviewing": "En revisi?n",
+      "critical": "Cr?ticos"
+    },
+    "actions": {
+      "newTicket": "Nuevo ticket",
+      "openThread": "Abrir hilo",
+      "back": "Atr?s",
+      "backToTickets": "Volver a tickets",
+      "add": "A?adir",
+      "cancel": "Cancelar",
+      "creating": "Creando...",
+      "createTicket": "Crear ticket"
+    },
+    "table": {
+      "title": "Tickets",
+      "columns": {
+        "title": "T?tulo",
+        "reporter": "Reportado por",
+        "issue": "Problema",
+        "severity": "Severidad",
+        "status": "Estado",
+        "tags": "Etiquetas",
+        "source": "Origen",
+        "created": "Creado",
+        "updated": "Actualizado",
+        "action": "Acci?n"
+      }
+    },
+    "labels": {
+      "reportedByType": {
+        "business": "Negocio",
+        "provider": "Proveedor",
+        "internal": "Interno",
+        "unknown": "Desconocido"
+      },
+      "issueType": {
+        "wrong_service": "Servicio incorrecto",
+        "wrong_time": "Hora incorrecta",
+        "wrong_provider": "Proveedor incorrecto",
+        "bad_response": "Respuesta incorrecta",
+        "booking_failed": "Reserva fallida",
+        "payment_issue": "Problema de pago",
+        "calendar_sync": "Sincronizaci?n de calendario",
+        "dashboard_issue": "Problema del panel",
+        "other": "Otro"
+      },
+      "severity": {
+        "low": "Baja",
+        "medium": "Media",
+        "high": "Alta",
+        "critical": "Cr?tica"
+      },
+      "status": {
+        "open": "Abierto",
+        "reviewing": "En revisi?n",
+        "resolved": "Resuelto",
+        "closed": "Cerrado"
+      },
+      "sender": {
+        "business": "Negocio",
+        "provider": "Proveedor",
+        "support": "Soporte",
+        "system": "Sistema",
+        "unknown": "Desconocido"
+      }
+    },
+    "new": {
+      "heading": "Nuevo ticket de soporte",
+      "description": "Comparte el problema con claridad. Los adjuntos son opcionales.",
+      "tagsDescription": "Las etiquetas se a?aden autom?ticamente seg?n el tipo de problema. A?ade etiquetas cortas si son ?tiles.",
+      "source": "Origen: {source}",
+      "removeTag": "Eliminar {tag}",
+      "attachmentsDescription": "Opcional. Hasta 5 archivos, 10MB cada uno. JPG, PNG, WEBP o PDF.",
+      "fields": {
+        "title": "T?tulo",
+        "description": "Descripci?n",
+        "reporterType": "Tipo de reportador",
+        "issueType": "Tipo de problema",
+        "severity": "Severidad",
+        "tags": "Etiquetas",
+        "customerNameOrPhone": "Nombre o tel?fono del cliente",
+        "bookingDateTime": "Fecha/hora de la reserva",
+        "service": "Servicio",
+        "providerStaff": "Proveedor/personal",
+        "approximateConversationTime": "Hora aproximada de la conversaci?n",
+        "whatMiraSaidWrong": "?Qu? dijo mal Mira?",
+        "pageOrScreen": "P?gina o pantalla",
+        "browserOrDevice": "Navegador/dispositivo",
+        "failedAction": "Bot?n o acci?n que fall?",
+        "paymentContextCustomer": "Cliente, proveedor u hora aproximada",
+        "paymentContextAction": "Acci?n o integraci?n",
+        "attachments": "Adjuntos"
+      },
+      "placeholders": {
+        "title": "Mira reserv? con el proveedor incorrecto",
+        "description": "Qu? ocurri?, qu? esperaba el cliente y cualquier contexto o horario ?til.",
+        "tag": "A?ade etiqueta, ej. square",
+        "customerNameOrPhone": "Jennifer o +15555555555",
+        "bookingDateTime": "21 de mayo a las 4:00 PM",
+        "service": "Corte de pelo",
+        "providerStaff": "Lucien",
+        "approximateConversationTime": "Ayer por la tarde",
+        "whatMiraSaidWrong": "Mira ofreci? la hora incorrecta o entendi? mal la solicitud.",
+        "pageOrScreen": "Reservas del panel",
+        "browserOrDevice": "Chrome en escritorio",
+        "failedAction": "Guardando disponibilidad",
+        "paymentContextCustomer": "Detalle opcional",
+        "paymentContextAction": "Sincronizaci?n Square, pago Stripe, actualizaci?n de calendario"
+      },
+      "optionalContext": {
+        "title": "Contexto opcional",
+        "description": "A?ade lo que sepas. Estos detalles se env?an como contexto flexible, no como IDs internos."
+      }
+    },
+    "detail": {
+      "created": "Creado {date}",
+      "internal": "Interno",
+      "noMessages": "A?n no hay mensajes.",
+      "replyPlaceholder": "Escribe una respuesta...",
+      "sections": {
+        "ticketDetails": "Detalles del ticket",
+        "messageThread": "Hilo de mensajes"
+      },
+      "fields": {
+        "description": "Descripci?n",
+        "reporterType": "Tipo de reportador",
+        "issueType": "Tipo de problema",
+        "customerContext": "Contexto del cliente",
+        "conversation": "Conversaci?n",
+        "created": "Creado",
+        "updated": "Actualizado",
+        "tags": "Etiquetas",
+        "ticketAttachments": "Adjuntos del ticket",
+        "context": "Contexto"
+      },
+      "closed": {
+        "title": "Este ticket est? cerrado",
+        "description": "El hilo de mensajes es de solo lectura. Las respuestas y adjuntos nuevos est?n deshabilitados para tickets cerrados."
+      },
+      "actions": {
+        "addAttachments": "A?adir adjuntos",
+        "sendReply": "Enviar respuesta"
+      },
+      "toasts": {
+        "closedReply": "Este ticket est? cerrado. Las respuestas nuevas est?n deshabilitadas.",
+        "replySent": "Respuesta enviada"
+      }
+    }
+  },
+  "DashboardFeedback": {
+    "heading": "Feedback",
+    "description": "Revisa feedback de clientes y proveedores enviado mediante enlaces p?blicos, c?digos QR y seguimientos de Mira.",
+    "modal": {
+      "defaultTitle": "Enlace de feedback",
+      "customerTitle": "Enlace de feedback de clientes",
+      "customerDescription": "Enlace de feedback de clientes a nivel de negocio. El formulario recopilar? datos de contacto del cliente.",
+      "providerTitle": "Enlace de feedback de proveedores",
+      "providerDescription": "Enlace de feedback de proveedores a nivel de negocio. El formulario recopilar? datos del local y de contacto."
+    },
+    "actions": {
+      "customerPublicLink": "Enlace p?blico de cliente",
+      "providerPublicLink": "Enlace p?blico de proveedor",
+      "back": "Atr?s",
+      "backToFeedback": "Volver a feedback"
+    },
+    "stats": {
+      "customerFeedback": "Feedback de clientes",
+      "providerFeedback": "Feedback de proveedores",
+      "greatExperiences": "Grandes experiencias",
+      "definitelyUse": "Lo usar?a seguro"
+    },
+    "tabs": {
+      "customer": "Cliente",
+      "provider": "Proveedor"
+    },
+    "customerTable": {
+      "title": "Feedback de clientes",
+      "empty": "A?n no hay feedback de clientes.",
+      "columns": {
+        "customer": "Cliente",
+        "experience": "Experiencia",
+        "source": "Origen",
+        "wouldUseAgain": "Lo usar?a de nuevo",
+        "attachments": "Adjuntos",
+        "submitted": "Enviado"
+      }
+    },
+    "providerTable": {
+      "title": "Feedback de proveedores",
+      "empty": "A?n no hay feedback de proveedores.",
+      "columns": {
+        "provider": "Proveedor",
+        "shop": "Local",
+        "likelihood": "Probabilidad",
+        "source": "Origen",
+        "wouldPay": "Pagar?a",
+        "submitted": "Enviado"
+      }
+    },
+    "labels": {
+      "anonymous": "An?nimo",
+      "source": {
+        "mira_followup": "Seguimiento de Mira",
+        "qr_code": "C?digo QR",
+        "manual_link": "Enlace manual",
+        "public_link": "Enlace p?blico",
+        "dashboard": "Panel"
+      },
+      "bookingExperience": {
+        "great": "Excelente",
+        "okay": "Bien",
+        "confusing": "Confusa"
+      },
+      "yesMostlyNo": {
+        "yes": "S?",
+        "mostly": "Mayormente",
+        "no": "No"
+      },
+      "yesMaybeNo": {
+        "yes": "S?",
+        "maybe": "Tal vez",
+        "no": "No"
+      },
+      "likelihood": {
+        "definitely_use": "Lo usar?a seguro",
+        "like_needs_small_improvements": "Le gusta, necesita mejoras",
+        "interested_not_convinced": "Interesado, no convencido",
+        "unsure": "No est? seguro",
+        "would_not_use": "No lo usar?a"
+      },
+      "miraClarity": {
+        "yes": "S?",
+        "mostly": "Mayormente",
+        "sometimes_confusing": "A veces confusa"
+      }
+    },
+    "detail": {
+      "customerSubmitted": "Feedback del cliente enviado {date}",
+      "providerSubmitted": "Feedback del proveedor enviado {date}",
+      "feedback": "Feedback",
+      "notes": "Notas",
+      "attachments": "Adjuntos",
+      "noAttachments": "Sin adjuntos.",
+      "fields": {
+        "source": "Origen",
+        "email": "Email",
+        "phone": "Tel?fono",
+        "understoodRequest": "Entendi? la solicitud",
+        "wouldUseAgain": "Lo usar?a de nuevo",
+        "completedFlows": "Flujos de reserva completados",
+        "business": "Negocio",
+        "customer": "Cliente",
+        "conversation": "Conversaci?n",
+        "likedMost": "Lo que m?s les gust?",
+        "confusingOrNeedsImprovement": "Confuso o necesita mejora",
+        "shop": "Local",
+        "instagram": "Instagram",
+        "city": "Ciudad",
+        "savesTime": "Ahorra tiempo",
+        "miraClarity": "Claridad de Mira",
+        "bookingAccuracy": "Precisi?n de reserva",
+        "wouldPay": "Pagar?a",
+        "providerUser": "Usuario proveedor",
+        "providerMember": "Miembro proveedor",
+        "oneThingForYes": "Una cosa para decir que s?"
+      }
+    }
+  },
+  "CustomerFeedbackPage": {
+    "badge": {
+      "followUp": "Seguimiento de Mira",
+      "public": "Feedback p?blico"
+    },
+    "heading": "?C?mo lo hizo Mira?",
+    "description": "Una nota r?pida tuya nos ayuda a hacer que reservar sea m?s claro, r?pido y natural para cada cliente.",
+    "connected": {
+      "before": "Este enlace est? conectado a tu conversaci?n de reserva reciente despu?s de",
+      "after": "flujos de reserva completados."
+    },
+    "invalidToken": "Este enlace de feedback parece inv?lido o vencido. Aun as? puedes compartir feedback abajo, pero puede que no quede vinculado a tu conversaci?n de reserva."
+  },
+  "ProviderFeedbackPage": {
+    "badge": {
+      "valid": "Enlace de feedback de proveedor",
+      "public": "Feedback p?blico de proveedor"
+    },
+    "heading": "Cu?ntanos si Mira funcionar?a en tu local",
+    "description": "Una nota breve de proveedor nos ayuda a entender d?nde Mira ahorra tiempo, d?nde necesita pulirse y qu? la convertir?a en un s? claro.",
+    "connected": {
+      "before": "Este enlace est? conectado a",
+      "provider": "un proveedor espec?fico",
+      "business": "un negocio",
+      "campaign": "una campa?a de feedback",
+      "after": ". Adjuntaremos tu feedback a ese contexto autom?ticamente."
+    },
+    "invalidToken": "Este enlace de feedback de proveedor parece inv?lido o vencido. Aun as? puedes compartir feedback abajo, pero puede que no quede vinculado a un negocio o proveedor espec?fico."
+  },
+  "CustomerFeedbackForm": {
+    "success": {
+      "title": "Gracias",
+      "description": "Tu feedback fue enviado. Agradecemos la se?al y la usaremos para mejorar Mira."
+    },
+    "fields": {
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "phoneNumber": "N?mero de tel?fono",
+      "email": "Email",
+      "bookingExperience": "Experiencia de reserva",
+      "understoodRequest": "?Mira entendi? con claridad?",
+      "wouldUseAgain": "?Usar?as Mira de nuevo?",
+      "likedMost": "?Qu? fue lo que m?s te gust??",
+      "confusingOrNeedsImprovement": "?Qu? fue confuso o necesita mejora?",
+      "attachments": "Adjuntos"
+    },
+    "placeholders": {
+      "likedMost": "Fue r?pida y natural.",
+      "confusingOrNeedsImprovement": "Cualquier cosa que har?a el flujo m?s fluido."
+    },
+    "options": {
+      "chooseOne": "Elige una opci?n",
+      "optional": "Opcional",
+      "bookingExperience": {
+        "great": "Excelente",
+        "okay": "Bien",
+        "confusing": "Confusa"
+      },
+      "yesMostlyNo": {
+        "yes": "S?",
+        "mostly": "Mayormente",
+        "no": "No"
+      },
+      "yesMaybeNo": {
+        "yes": "S?",
+        "maybe": "Tal vez",
+        "no": "No"
+      }
+    },
+    "attachmentsDescription": "Opcional. Hasta 5 archivos, 10MB cada uno. JPG, PNG, WEBP o PDF.",
+    "actions": {
+      "sending": "Enviando...",
+      "submit": "Enviar feedback"
+    },
+    "errors": {
+      "maxFiles": "Puedes subir hasta {count} archivos.",
+      "fileTooLarge": "{file} supera los 10MB.",
+      "unsupportedFile": "{file} no es compatible. Sube archivos JPG, PNG, WEBP o PDF."
+    }
+  },
+  "ProviderFeedbackForm": {
+    "success": {
+      "title": "Gracias",
+      "description": "Tu feedback de proveedor fue enviado. Eso nos ayuda a enfocar la pr?xima ronda de mejoras de Mira."
+    },
+    "fields": {
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "shopName": "Nombre del local",
+      "instagram": "Instagram",
+      "city": "Ciudad",
+      "phoneNumber": "N?mero de tel?fono",
+      "email": "Email",
+      "likelihoodOfUse": "Probabilidad de uso",
+      "savesTime": "?Esto ahorrar?a tiempo?",
+      "miraClarity": "?Mira respondi? de forma natural?",
+      "bookingAccuracy": "Precisi?n de reserva",
+      "wouldPay": "?Pagar?as?",
+      "likedMost": "?Qu? fue lo que m?s te gust??",
+      "confusingOrNeedsImprovement": "?Qu? fue confuso o necesita mejora?",
+      "oneThingForYes": "Una cosa que lo convertir?a en un s? al 100%",
+      "attachments": "Adjuntos"
+    },
+    "placeholders": {
+      "likedMost": "Gestion? el flujo de reserva sin necesitar al personal.",
+      "confusingOrNeedsImprovement": "Cualquier cosa que necesite pulirse.",
+      "oneThingForYes": "Mejor programaci?n para varios proveedores."
+    },
+    "options": {
+      "chooseOne": "Elige una opci?n",
+      "optional": "Opcional",
+      "likelihood": {
+        "definitely_use": "Lo usar?a seguro",
+        "like_needs_small_improvements": "Me gusta, necesita peque?as mejoras",
+        "interested_not_convinced": "Interesado, no convencido",
+        "unsure": "No estoy seguro",
+        "would_not_use": "No lo usar?a"
+      },
+      "yesMaybeNo": {
+        "yes": "S?",
+        "maybe": "Tal vez",
+        "no": "No"
+      },
+      "yesMostlyNo": {
+        "yes": "S?",
+        "mostly": "Mayormente",
+        "no": "No"
+      },
+      "miraClarity": {
+        "yes": "S?",
+        "mostly": "Mayormente",
+        "sometimes_confusing": "A veces confusa"
+      }
+    },
+    "attachmentsDescription": "Opcional. Hasta 5 archivos, 10MB cada uno. JPG, PNG, WEBP o PDF.",
+    "actions": {
+      "sending": "Enviando...",
+      "submit": "Enviar feedback de proveedor"
+    },
+    "errors": {
+      "maxFiles": "Puedes subir hasta {count} archivos.",
+      "fileTooLarge": "{file} supera los 10MB.",
+      "unsupportedFile": "{file} no es compatible. Sube archivos JPG, PNG, WEBP o PDF."
+    }
+  },
+  "Common": {
+    "yes": "S?",
+    "no": "No"
+  },
+  "DashboardAiTraining": {
+    "heading": "Entrenamiento de IA",
+    "description": "Prueba y entrena Lucien AI para tu negocio",
+    "tabs": {
+      "playground": "Pruebas",
+      "settings": "Ajustes de IA",
+      "training": "Datos de entrenamiento"
+    },
+    "actions": {
+      "saveChanges": "Guardar cambios",
+      "saving": "Guardando...",
+      "cancel": "Cancelar",
+      "addToTraining": "A?adir al entrenamiento"
+    },
+    "toasts": {
+      "aiResponseFailed": "No se pudo obtener la respuesta de IA",
+      "preferredSaved": "Respuesta preferida guardada para entrenamiento.",
+      "fillTrainingRequired": "Completa el mensaje del cliente y la respuesta preferida.",
+      "trainingAdded": "Ejemplo de entrenamiento a?adido.",
+      "trainingUpdated": "Ejemplo de entrenamiento actualizado.",
+      "trainingRemoved": "Ejemplo de entrenamiento eliminado.",
+      "trainingRemoveFailed": "No se pudo eliminar el ejemplo de entrenamiento.",
+      "conversationReset": "Conversaci?n reiniciada.",
+      "conversationResetFailed": "No se pudo reiniciar la conversaci?n.",
+      "settingsSaved": "Ajustes de IA guardados."
+    },
+    "playground": {
+      "title": "Pruebas de Lucien AI",
+      "testModeActive": "Modo de prueba activo",
+      "restartConversation": "Reiniciar conversaci?n de IA",
+      "feedbackHint": "Haz clic en cualquier respuesta de IA para dar feedback y a?adir la respuesta esperada al entrenamiento",
+      "inputPlaceholder": "Escribe un mensaje de prueba...",
+      "selectCustomerPlaceholder": "Selecciona un cliente para enviar mensajes",
+      "initialMessage": "Selecciona un cliente para iniciar la conversaci?n.",
+      "readyMessage": "Listo para chatear con {name}. ?C?mo puedo ayudarte?",
+      "responseErrorWithReason": "Lo siento, no pude obtener una respuesta. ({reason})",
+      "noResponse": "Sin respuesta",
+      "genericResponseError": "Lo siento, algo sali? mal. Int?ntalo de nuevo.",
+      "customers": {
+        "title": "Clientes",
+        "description": "Selecciona un cliente para simular una conversaci?n. Los mensajes se env?an a la IA con su ID.",
+        "empty": "A?n no hay clientes"
+      },
+      "currentSettings": {
+        "title": "Ajustes actuales",
+        "tone": "Tono",
+        "responseLength": "Longitud de respuesta",
+        "useEmojis": "Usar emojis"
+      }
+    },
+    "feedbackDialog": {
+      "title": "Mejorar respuesta de IA",
+      "description": "Proporciona la respuesta esperada para este mensaje. Se a?adir? a los datos de entrenamiento.",
+      "customerMessage": "Mensaje del cliente",
+      "currentAiResponse": "Respuesta actual de IA (no ideal)",
+      "expectedResponse": "Respuesta esperada",
+      "expectedPlaceholder": "Escribe la respuesta ideal que Lucien deber?a dar..."
+    },
+    "settings": {
+      "customPrompt": {
+        "title": "Prompt personalizado",
+        "description": "Define c?mo debe comportarse Lucien y qu? contexto debe tener.",
+        "placeholder": "Introduce tu prompt personalizado (o d?jalo vac?o)...",
+        "characters": "{count, plural, one {# car?cter} other {# caracteres}}"
+      },
+      "greeting": {
+        "title": "Mensaje de saludo",
+        "description": "Se muestra cuando empieza una conversaci?n. Predeterminado por tono; editable.",
+        "placeholder": "Introduce un saludo..."
+      },
+      "fallback": {
+        "title": "Mensaje de respaldo",
+        "description": "Se muestra cuando la IA no puede gestionar la solicitud. Predeterminado por tono; editable.",
+        "placeholder": "Introduce un mensaje de respaldo..."
+      },
+      "behavior": {
+        "title": "Comportamiento de respuesta",
+        "description": "Personaliza c?mo Lucien responde a los clientes",
+        "tone": "Tono de comunicaci?n",
+        "responseLength": "Longitud de respuesta",
+        "useEmojis": "Usar emojis",
+        "useEmojisDescription": "A?ade emojis ocasionales a las respuestas",
+        "greetByName": "Saludar por nombre",
+        "greetByNameDescription": "Dirigirse a clientes recurrentes por su nombre",
+        "askForPayment": "Pedir pago antes de confirmar",
+        "askForPaymentDescription": "Pedir el pago antes de confirmar la reserva"
+      },
+      "tones": {
+        "professional": "Profesional",
+        "friendly": "Amigable",
+        "casual": "Casual",
+        "custom": "Personalizado",
+        "empathetic": "Emp?tico",
+        "confident": "Seguro",
+        "playful": "Divertido",
+        "direct": "Directo",
+        "persuasive": "Persuasivo",
+        "neutral": "Neutral"
+      },
+      "length": {
+        "short": "Corto y conciso",
+        "medium": "Equilibrado",
+        "long": "Detallado"
+      }
+    },
+    "training": {
+      "title": "Ejemplos de entrenamiento",
+      "description": "A?ade conversaciones de ejemplo para mejorar las respuestas de Lucien. Haz clic en Editar para cambiar un mensaje, o A?adir ejemplo para crear uno y guardarlo.",
+      "newExample": "Nuevo ejemplo",
+      "trainingExample": "Ejemplo de entrenamiento",
+      "status": {
+        "vectorized": "Vectorizado",
+        "notVectorized": "No vectorizado"
+      },
+      "actions": {
+        "addExample": "A?adir ejemplo",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "edit": "Editar"
+      },
+      "fields": {
+        "customerMessage": "Mensaje del cliente",
+        "preferredResponse": "Respuesta preferida"
+      },
+      "placeholders": {
+        "customerMessage": "Lo que el cliente podr?a decir...",
+        "preferredResponse": "C?mo deber?a responder Lucien..."
+      },
+      "original": "Original: {response}",
+      "empty": {
+        "title": "A?n no hay ejemplos de entrenamiento",
+        "description": "A?ade ejemplos para mejorar c?mo responde Lucien, o usa \"Mejorar respuesta de IA\" en Pruebas cuando una respuesta no sea ideal."
+      }
+    }
+  },
+  "DashboardAvailability": {
+    "heading": "Mi disponibilidad",
+    "description": "Define tus horas de trabajo y descansos",
+    "actions": {
+      "saveChanges": "Guardar cambios",
+      "addBreak": "A?adir descanso",
+      "addLunchToAll": "A?adir almuerzo a todos los d?as",
+      "clearAllBreaks": "Borrar todos los descansos"
+    },
+    "stats": {
+      "workingDays": "D?as de trabajo",
+      "weeklyHours": "Horas semanales",
+      "totalBreaks": "Descansos totales",
+      "status": "Estado"
+    },
+    "status": {
+      "active": "Activo",
+      "notWorking": "No trabaja"
+    },
+    "banner": {
+      "title": "Tu disponibilidad afecta los horarios de reserva",
+      "description": "Los clientes solo pueden reservar durante tus horas de trabajo. Los descansos se bloquear?n para citas."
+    },
+    "schedule": {
+      "title": "Horario semanal",
+      "description": "Haz clic en un d?a para expandirlo y a?adir descansos",
+      "start": "Inicio",
+      "end": "Fin",
+      "to": "a"
+    },
+    "days": {
+      "Mon": "Lunes",
+      "Tue": "Martes",
+      "Wed": "Mi?rcoles",
+      "Thu": "Jueves",
+      "Fri": "Viernes",
+      "Sat": "S?bado",
+      "Sun": "Domingo"
+    },
+    "break": {
+      "defaultName": "Descanso",
+      "title": "Descansos y tiempo libre",
+      "empty": "No hay descansos programados. A?ade un descanso para almorzar o tiempo personal.",
+      "namePlaceholder": "Nombre del descanso",
+      "lunch": "Almuerzo",
+      "count": "{count, plural, one {# descanso} other {# descansos}}"
+    },
+    "toasts": {
+      "saved": "Tu disponibilidad se ha guardado",
+      "saveFailed": "No se pudo guardar la disponibilidad",
+      "lunchAdded": "Descansos de almuerzo a?adidos a todos los d?as laborables",
+      "breaksCleared": "Todos los descansos fueron borrados"
+    }
+  },
+  "DashboardProfile": {
+    "heading": "Mi perfil",
+    "description": "Gestiona tu informaci?n personal y preferencias",
+    "fallbackUser": "Usuario",
+    "fallbackInitial": "U",
+    "tabs": {
+      "profile": "Perfil",
+      "password": "Cambiar contrase?a"
+    },
+    "fields": {
+      "fullName": "Nombre completo",
+      "email": "Email",
+      "phone": "Tel?fono",
+      "bio": "Bio",
+      "currentPassword": "Contrase?a actual",
+      "newPassword": "Nueva contrase?a",
+      "confirmPassword": "Confirmar nueva contrase?a"
+    },
+    "passwordHint": "Al menos 8 caracteres",
+    "actions": {
+      "saving": "Guardando...",
+      "saveChanges": "Guardar cambios",
+      "updating": "Actualizando...",
+      "updatePassword": "Actualizar contrase?a",
+      "savePreferences": "Guardar preferencias"
+    },
+    "notifications": {
+      "emailTitle": "Notificaciones por email",
+      "bookingUpdates": "Actualizaciones de reservas",
+      "bookingUpdatesDescription": "Recibe avisos sobre reservas nuevas y actualizadas",
+      "marketingEmails": "Emails de marketing",
+      "marketingEmailsDescription": "Recibe consejos y actualizaciones del producto",
+      "otherTitle": "Otras notificaciones",
+      "smsReminders": "Recordatorios SMS",
+      "smsRemindersDescription": "Recibe recordatorios de citas por SMS",
+      "pushNotifications": "Notificaciones push",
+      "pushNotificationsDescription": "Recibe notificaciones push dentro de la app"
+    },
+    "toasts": {
+      "profileUpdated": "Perfil actualizado correctamente",
+      "passwordsDoNotMatch": "Las contrase?as no coinciden",
+      "passwordTooShort": "La contrase?a debe tener al menos 8 caracteres",
+      "passwordUpdated": "Contrase?a actualizada correctamente",
+      "notificationsSaved": "Preferencias de notificaci?n guardadas"
+    }
+  },
+  "DashboardReports": {
+    "heading": "Reportes",
+    "description": "Anal?ticas e insights para tu negocio.",
+    "periods": {
+      "thisWeek": "Esta semana",
+      "thisMonth": "Este mes",
+      "thisQuarter": "Este trimestre",
+      "thisYear": "Este a?o"
+    },
+    "actions": {
+      "export": "Exportar",
+      "schedule": "Programar"
+    },
+    "metrics": {
+      "totalRevenue": "Ingresos totales",
+      "appointments": "Citas",
+      "newCustomers": "Clientes nuevos",
+      "avgTicket": "Ticket promedio"
+    },
+    "tabs": {
+      "overview": "Resumen",
+      "services": "Servicios",
+      "trends": "Tendencias"
+    },
+    "charts": {
+      "revenueOverview": "Resumen de ingresos",
+      "dailyPerformance": "Rendimiento diario",
+      "customerGrowth": "Crecimiento de clientes",
+      "serviceDistribution": "Distribuci?n de servicios",
+      "topServices": "Servicios principales",
+      "appointmentsVsRevenue": "Tendencia de citas vs ingresos"
+    },
+    "serviceBookings": "{count, plural, one {# reserva} other {# reservas}}",
+    "quickReports": {
+      "dailySummary": {
+        "title": "Resumen diario",
+        "description": "Desglose de ingresos y reservas"
+      },
+      "staffPerformance": {
+        "title": "Rendimiento del equipo",
+        "description": "Reporte de m?tricas individuales"
+      },
+      "customerInsights": {
+        "title": "Insights de clientes",
+        "description": "Retenci?n y comportamiento"
+      },
+      "serviceAnalysis": {
+        "title": "An?lisis de servicios",
+        "description": "Servicios populares y tendencias"
+      },
+      "financialReport": {
+        "title": "Reporte financiero",
+        "description": "Estado detallado de p?rdidas y ganancias"
+      },
+      "marketingRoi": {
+        "title": "ROI de marketing",
+        "description": "Efectividad de campa?as"
+      }
+    },
+    "chartLabels": {
+      "revenue": "Ingresos",
+      "appointments": "Citas",
+      "newCustomers": "Clientes nuevos"
+    }
+  },
+  "DashboardPerformance": {
+    "heading": "Rendimiento del equipo",
+    "description": "Sigue m?tricas individuales y del equipo.",
+    "periods": {
+      "today": "Hoy",
+      "thisWeek": "Esta semana",
+      "thisMonth": "Este mes",
+      "thisQuarter": "Este trimestre"
+    },
+    "actions": {
+      "filters": "Filtros"
+    },
+    "metrics": {
+      "teamRevenue": "Ingresos del equipo",
+      "totalAppointments": "Citas totales",
+      "avgTeamRating": "Calificaci?n promedio del equipo",
+      "productSales": "Ventas de productos",
+      "revenue": "Ingresos",
+      "appointments": "Citas",
+      "rating": "Calificaci?n",
+      "retention": "Retenci?n",
+      "avgServiceTime": "Tiempo promedio de servicio",
+      "clientRetention": "Retenci?n de clientes",
+      "productivity": "Productividad",
+      "avgRating": "Calificaci?n promedio"
+    },
+    "leaderboard": {
+      "title": "Ranking del equipo"
+    },
+    "charts": {
+      "weeklyRevenue": "Ingresos semanales - {name}",
+      "serviceBreakdown": "Desglose de servicios"
+    },
+    "details": {
+      "title": "M?tricas detalladas"
+    },
+    "serviceSessions": "{count, plural, one {# sesi?n} other {# sesiones}} - ${revenue}",
+    "chartLabels": {
+      "revenue": "Ingresos",
+      "appointments": "Citas"
+    }
+  },
+  "DashboardReviews": {
+    "heading": "Rese?as",
+    "description": "Monitorea y responde feedback de clientes.",
+    "actions": {
+      "connectPlatforms": "Conectar plataformas",
+      "reply": "Responder",
+      "markHelpful": "Marcar ?til",
+      "flagReview": "Marcar rese?a",
+      "cancel": "Cancelar",
+      "sendReply": "Enviar respuesta"
+    },
+    "stats": {
+      "averageRating": "Calificaci?n promedio",
+      "totalReviews": "Rese?as totales",
+      "positive": "Positivas",
+      "pendingReply": "Respuesta pendiente"
+    },
+    "ratingDistribution": "Distribuci?n de calificaciones",
+    "filters": {
+      "searchPlaceholder": "Buscar rese?as...",
+      "rating": "Calificaci?n",
+      "allRatings": "Todas las calificaciones",
+      "stars": "{count, plural, one {# estrella} other {# estrellas}}",
+      "status": "Estado",
+      "allStatus": "Todos los estados"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "responded": "Respondida",
+      "flagged": "Marcada"
+    },
+    "withStaff": "con {staff}",
+    "yourResponse": "Tu respuesta:",
+    "foundHelpful": "{count, plural, one {# la encontr? ?til} other {# la encontraron ?til}}",
+    "replyDialog": {
+      "title": "Responder a la rese?a",
+      "placeholder": "Escribe tu respuesta..."
+    }
+  },
+  "AdminSearch": {
+    "title": "Busqueda global",
+    "subtitle": "Busca en negocios, invitados, conversaciones, reservas, facturacion, soporte y auditoria.",
+    "placeholder": "Busca por negocio, invitado, telefono, reserva, ticket o pago...",
+    "empty": "No se encontraron registros.",
+    "filters": {
+      "all": "Todo"
+    },
+    "recent": {
+      "title": "Busquedas recientes"
+    },
+    "entities": {
+      "business": "Negocios",
+      "owner": "Propietarios",
+      "guest": "Invitados",
+      "conversation": "Conversaciones",
+      "booking": "Reservas",
+      "support": "Tickets de soporte",
+      "provider": "Proveedores",
+      "payment": "Pagos",
+      "audit": "Auditoria"
+    }
+  },
+  "AdminBookings": {
+    "title": "Reservas",
+    "subtitle": "Monitorea resultados de reservas en todos los negocios.",
+    "actions": {
+      "savedViews": "Vistas guardadas"
+    },
+    "metrics": {
+      "total": "Reservas totales",
+      "successful": "Exitosas",
+      "failed": "Fallidas",
+      "conversion": "Conversion",
+      "noShows": "No asistencias",
+      "revenue": "Ingresos por reservas"
+    },
+    "filters": {
+      "search": "Buscar reservas...",
+      "allStatuses": "Todos los estados",
+      "allSources": "Todas las fuentes"
+    },
+    "table": {
+      "booking": "Reserva",
+      "business": "Negocio",
+      "customer": "Cliente",
+      "service": "Servicio",
+      "provider": "Proveedor",
+      "status": "Estado",
+      "source": "Fuente",
+      "amount": "Importe",
+      "created": "Creado"
+    },
+    "status": {
+      "confirmed": "Confirmada",
+      "completed": "Completada",
+      "failed": "Fallida",
+      "cancelled": "Cancelada",
+      "no_show": "No asistio"
+    },
+    "source": {
+      "mira": "Mira",
+      "dashboard": "Panel",
+      "manual": "Manual",
+      "walk_in": "Sin cita"
+    }
+  },
+  "AdminMiraOps": {
+    "title": "Operaciones de Mira",
+    "subtitle": "Supervisa uso, costo, modelos, herramientas, fallos y mezcla de idiomas de Mira.",
+    "metrics": {
+      "messages": "Mensajes IA",
+      "conversations": "Conversaciones IA",
+      "tokens": "Tokens",
+      "cost": "Costo IA",
+      "tools": "Llamadas a herramientas",
+      "failures": "Fallos"
+    },
+    "costTrend": {
+      "title": "Tendencia de costo IA",
+      "day": "Dia {day}"
+    },
+    "languages": {
+      "title": "Distribucion por idioma",
+      "conversations": "{count} conversaciones"
+    },
+    "tabs": {
+      "models": "Uso de modelos",
+      "tools": "Uso de herramientas",
+      "expensive": "Conversaciones costosas",
+      "failures": "Fallos"
+    },
+    "models": {
+      "calls": "{count} llamadas",
+      "cost": "Costo",
+      "latency": "Latencia prom.",
+      "share": "Cuota de uso"
+    },
+    "tools": {
+      "tool": "Herramienta",
+      "calls": "Llamadas",
+      "failureRate": "Tasa de fallo",
+      "latency": "Latencia prom."
+    },
+    "expensive": {
+      "turns": "Turnos",
+      "tokens": "Tokens",
+      "cost": "Costo"
+    },
+    "outcome": {
+      "resolved": "Resuelta",
+      "escalated": "Escalada",
+      "failed": "Fallida"
+    },
+    "severity": {
+      "warning": "Advertencia",
+      "critical": "Critico"
+    }
+  },
+  "AdminFeedback": {
+    "title": "Comentarios",
+    "subtitle": "Revisa comentarios de clientes, proveedores y calidad de IA en la plataforma.",
+    "metrics": {
+      "total": "Comentarios totales",
+      "positive": "Positivos",
+      "negative": "Negativos",
+      "wouldUseAgain": "Usaria de nuevo",
+      "confusing": "Confusos",
+      "satisfaction": "Satisfaccion"
+    },
+    "tabs": {
+      "customer": "Comentarios de clientes",
+      "provider": "Comentarios de proveedores",
+      "ai": "Comentarios de IA"
+    },
+    "filters": {
+      "search": "Buscar comentarios..."
+    },
+    "table": {
+      "person": "Persona",
+      "business": "Negocio",
+      "source": "Fuente",
+      "sentiment": "Sentimiento",
+      "rating": "Calificacion",
+      "wouldUseAgain": "Usaria de nuevo",
+      "summary": "Resumen",
+      "submitted": "Enviado"
+    },
+    "sentiment": {
+      "positive": "Positivo",
+      "neutral": "Neutral",
+      "negative": "Negativo"
+    },
+    "empty": "No hay comentarios para esta vista."
+  },
+  "AdminBusinessDetail": {
+    "subtitle": "Plan {plan} - {mrr} MRR - ultima actividad {lastActivity}",
+    "actions": {
+      "back": "Volver a negocios",
+      "pauseMira": "Pausar Mira",
+      "resumeMira": "Reanudar Mira",
+      "manage": "Gestionar ajustes"
+    },
+    "status": {
+      "active": "Activo",
+      "trial": "Prueba",
+      "paused": "Pausado",
+      "churned": "Perdido"
+    },
+    "miraStatus": {
+      "active": "Mira activa",
+      "paused": "Mira pausada",
+      "degraded": "Mira degradada",
+      "inactive": "Mira inactiva"
+    },
+    "risk": {
+      "low": "Riesgo bajo",
+      "medium": "Riesgo medio",
+      "high": "Riesgo alto"
+    },
+    "metrics": {
+      "conversations": "Conversaciones",
+      "bookings": "Reservas",
+      "resolution": "Resolucion IA",
+      "tickets": "Tickets abiertos"
+    },
+    "tabs": {
+      "overview": "Resumen",
+      "usage": "Uso",
+      "conversations": "Conversaciones",
+      "bookings": "Reservas",
+      "billing": "Facturacion",
+      "support": "Soporte",
+      "settings": "Ajustes",
+      "audit": "Auditoria"
+    },
+    "overview": {
+      "healthTitle": "Salud del negocio",
+      "ownerTitle": "Propietario",
+      "healthScore": "Puntuacion de salud",
+      "risk": "Riesgo",
+      "mira": "Estado de Mira"
+    },
+    "fields": {
+      "owner": "Propietario",
+      "email": "Email",
+      "phone": "Telefono"
+    },
+    "usage": {
+      "title": "Resumen de uso",
+      "period": "Este mes",
+      "revenueTitle": "Ingresos por uso",
+      "periodLabel": "Periodo",
+      "fields": {
+        "bookingsThisMonth": "Reservas este mes",
+        "confirmedBookingsThisMonth": "Reservas confirmadas",
+        "conversationsThisMonth": "Conversaciones este mes",
+        "messagesThisMonth": "Mensajes este mes",
+        "aiTokensThisMonth": "Tokens de IA este mes",
+        "aiResolutionRate": "Tasa de resolucion de IA",
+        "aiCostThisMonth": "Costo de IA este mes",
+        "providerSeatCharge": "Cargo por asiento de proveedor",
+        "usageRevenueEstimate": "Estimacion de ingresos por uso",
+        "totalEstimatedMonthlyRevenue": "Ingreso mensual estimado total"
+      }
+    },
+    "billing": {
+      "title": "Facturacion",
+      "plan": "Plan",
+      "mrr": "MRR",
+      "status": "Estado",
+      "current": "Actual"
+    },
+    "settings": {
+      "title": "Ajustes del negocio",
+      "defaultLanguage": "Idiomas",
+      "miraTone": "Tono de Mira",
+      "bookingMode": "Modo de reserva",
+      "channels": "Canales"
+    }
+  },
+  "AdminConversationDetail": {
+    "actions": {
+      "back": "Volver a conversaciones"
+    },
+    "status": {
+      "resolved": "Resuelta",
+      "escalated": "Escalada",
+      "failed": "Fallida",
+      "active": "Activa"
+    },
+    "badges": {
+      "aiResolved": "Resuelta por IA",
+      "escalated": "Escalada"
+    },
+    "review": {
+      "unreviewed": "Sin revisar",
+      "reviewed": "Revisada",
+      "needs_follow_up": "Requiere seguimiento"
+    },
+    "thread": {
+      "title": "Hilo de mensajes"
+    },
+    "sender": {
+      "customer": "Cliente",
+      "mira": "Mira",
+      "system": "Sistema"
+    },
+    "notes": {
+      "title": "Notas internas",
+      "placeholder": "Agrega una nota interna para el equipo...",
+      "add": "Agregar nota"
+    },
+    "context": {
+      "business": "Negocio",
+      "customer": "Cliente",
+      "booking": "Reserva relacionada",
+      "support": "Ticket relacionado",
+      "quality": "Calidad"
+    },
+    "ai": {
+      "title": "Uso IA",
+      "cost": "Costo",
+      "tokens": "Tokens",
+      "modelCalls": "Llamadas de modelo",
+      "toolCalls": "Llamadas a herramientas",
+      "responseTime": "Respuesta prom."
+    },
+    "fields": {
+      "intent": "Intencion: {intent}",
+      "fallbackUsed": "Se uso fallback",
+      "noFallback": "Sin fallback"
+    }
+  },
+  "AdminSupportDetail": {
+    "actions": {
+      "back": "Volver a soporte"
+    },
+    "status": {
+      "open": "Abierto",
+      "reviewing": "En revision",
+      "resolved": "Resuelto",
+      "closed": "Cerrado"
+    },
+    "severity": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta",
+      "critical": "Critica"
+    },
+    "sender": {
+      "business": "Negocio",
+      "support": "Soporte",
+      "system": "Sistema"
+    },
+    "thread": {
+      "title": "Hilo del ticket"
+    },
+    "reply": {
+      "title": "Respuesta",
+      "placeholder": "Escribe una respuesta al negocio...",
+      "send": "Enviar respuesta"
+    },
+    "notes": {
+      "title": "Nota interna",
+      "placeholder": "Agrega una nota privada de soporte...",
+      "add": "Agregar nota"
+    },
+    "controls": {
+      "severity": "Severidad"
+    },
+    "linked": {
+      "business": "Negocio vinculado",
+      "customer": "Cliente vinculado",
+      "conversation": "Conversacion vinculada",
+      "booking": "Reserva vinculada"
+    },
+    "attachments": {
+      "title": "Adjuntos"
+    }
+  },
+  "AdminBookingDetail": {
+    "actions": {
+      "back": "Volver a reservas",
+      "cancel": "Cancelar reserva",
+      "reschedule": "Reprogramar"
+    },
+    "status": {
+      "confirmed": "Confirmada",
+      "completed": "Completada",
+      "failed": "Fallida",
+      "cancelled": "Cancelada",
+      "no_show": "No asistio"
+    },
+    "source": {
+      "mira": "Mira",
+      "dashboard": "Panel",
+      "manual": "Manual",
+      "walk_in": "Sin cita"
+    },
+    "fields": {
+      "business": "Negocio",
+      "customer": "Cliente",
+      "provider": "Proveedor",
+      "amount": "Importe"
+    },
+    "timeline": {
+      "title": "Linea de tiempo de reserva",
+      "source": {
+        "mira": "Mira",
+        "system": "Sistema",
+        "business": "Negocio"
+      }
+    },
+    "details": {
+      "appointment": "Cita",
+      "conversation": "Conversacion relacionada",
+      "support": "Soporte relacionado",
+      "payment": "Pago"
+    }
+  },
+  "AdminProviders": {
+    "title": "Proveedores",
+    "subtitle": "Monitorea proveedores, servicios, disponibilidad y rendimiento en todos los negocios.",
+    "search": "Buscar proveedores, negocios, servicios...",
+    "actions": {
+      "export": "Exportar"
+    },
+    "metrics": {
+      "total": "Total de proveedores",
+      "active": "Proveedores activos",
+      "bookings": "Reservas este mes",
+      "rating": "Calificacion promedio"
+    },
+    "table": {
+      "provider": "Proveedor",
+      "business": "Negocio",
+      "services": "Servicios",
+      "status": "Estado",
+      "bookings": "Reservas",
+      "rating": "Calificacion",
+      "utilization": "Utilizacion",
+      "nextAvailable": "Proxima disponibilidad"
+    },
+    "status": {
+      "active": "Activo",
+      "time_off": "Ausente",
+      "inactive": "Inactivo",
+      "matched": "Coincide",
+      "expired": "Expirado",
+      "healthy": "Correcto",
+      "degraded": "Degradado",
+      "failed": "Fallido"
+    }
+  },
+  "AdminProviderDetail": {
+    "back": "Volver a proveedores",
+    "actions": {
+      "openBusiness": "Abrir negocio"
+    },
+    "metrics": {
+      "bookings": "Reservas este mes",
+      "totalBookings": "Reservas totales",
+      "completedBookings": "Reservas completadas",
+      "cancelledBookings": "Reservas canceladas",
+      "noShowBookings": "Ausencias",
+      "repeatCustomers": "Clientes recurrentes",
+      "expectedRevenue": "Ingresos esperados",
+      "actualRevenue": "Ingresos reales",
+      "rating": "Calificacion",
+      "utilization": "Utilizacion",
+      "revenue": "Ingresos influenciados"
+    },
+    "profile": {
+      "title": "Perfil del proveedor",
+      "status": "Estado",
+      "services": "Servicios asignados",
+      "nextAvailable": "Proxima disponibilidad",
+      "lastBooking": "Ultima reserva"
+    },
+    "timeline": {
+      "title": "Actividad reciente"
+    },
+    "status": {
+      "active": "Activo",
+      "time_off": "Ausente",
+      "inactive": "Inactivo",
+      "matched": "Coincide",
+      "expired": "Expirado",
+      "healthy": "Correcto",
+      "degraded": "Degradado",
+      "failed": "Fallido"
+    }
+  },
+  "AdminGuests": {
+    "title": "Clientes",
+    "subtitle": "Directorio global con contexto de reservas, feedback y conversaciones.",
+    "search": "Buscar clientes, telefonos, emails, negocios...",
+    "metrics": {
+      "total": "Total de clientes",
+      "returning": "Clientes recurrentes",
+      "bookings": "Reservas de clientes",
+      "feedback": "Feedback enviado"
+    },
+    "table": {
+      "guest": "Cliente",
+      "contact": "Contacto",
+      "lastBusiness": "Ultimo negocio",
+      "bookings": "Reservas",
+      "actualRevenue": "Ingreso real",
+      "expectedRevenue": "Ingreso esperado",
+      "sentiment": "Sentimiento",
+      "lastSeen": "Ultima actividad"
+    },
+    "sentiment": {
+      "positive": "Positivo",
+      "neutral": "Neutral",
+      "at_risk": "En riesgo"
+    }
+  },
+  "AdminGuestDetail": {
+    "back": "Volver a clientes",
+    "metrics": {
+      "bookings": "Reservas",
+      "spend": "Gasto total",
+      "conversations": "Conversaciones"
+    },
+    "profile": {
+      "title": "Perfil del cliente",
+      "sentiment": "Sentimiento",
+      "businesses": "Negocios conocidos",
+      "memory": "Preferencias y memoria"
+    },
+    "timeline": {
+      "title": "Linea de tiempo"
+    },
+    "sentiment": {
+      "positive": "Positivo",
+      "neutral": "Neutral",
+      "at_risk": "En riesgo"
+    }
+  },
+  "AdminWaitlist": {
+    "title": "Lista de espera",
+    "subtitle": "Rastrea demanda activa, oportunidades, conversion e ingresos recuperados.",
+    "search": "Buscar entradas de lista de espera...",
+    "metrics": {
+      "active": "Entradas activas",
+      "matched": "Oportunidades coincidentes",
+      "conversion": "Tasa de conversion",
+      "recovered": "Ingresos recuperados"
+    },
+    "table": {
+      "entry": "Entrada",
+      "business": "Negocio",
+      "service": "Servicio",
+      "preferredTime": "Horario preferido",
+      "status": "Estado",
+      "value": "Valor",
+      "age": "Edad"
+    },
+    "status": {
+      "active": "Activo",
+      "time_off": "Ausente",
+      "inactive": "Inactivo",
+      "matched": "Coincide",
+      "expired": "Expirado",
+      "healthy": "Correcto",
+      "degraded": "Degradado",
+      "failed": "Fallido"
+    }
+  },
+  "AdminWaitlistDetail": {
+    "back": "Volver a lista de espera",
+    "actions": {
+      "convert": "Convertir a reserva"
+    },
+    "details": {
+      "title": "Detalles de lista de espera",
+      "status": "Estado",
+      "time": "Horario preferido",
+      "value": "Valor",
+      "created": "Creado"
+    },
+    "opportunities": {
+      "title": "Oportunidades coincidentes"
+    },
+    "status": {
+      "active": "Activo",
+      "time_off": "Ausente",
+      "inactive": "Inactivo",
+      "matched": "Coincide",
+      "expired": "Expirado",
+      "healthy": "Correcto",
+      "degraded": "Degradado",
+      "failed": "Fallido"
+    }
+  },
+  "AdminIntelligence": {
+    "title": "Centro de inteligencia",
+    "subtitle": "Salud del negocio, calidad IA, oportunidades de ingresos y riesgos.",
+    "actions": {
+      "reviewQueue": "Revisar cola"
+    },
+    "metrics": {
+      "health": "Salud promedio",
+      "quality": "Puntaje de calidad IA",
+      "opportunities": "Oportunidades de ingresos",
+      "risk": "Cuentas de alto riesgo"
+    },
+    "risks": {
+      "title": "Patrones de riesgo",
+      "type": {
+        "churn": "Churn",
+        "support": "Soporte",
+        "noshow": "No-show"
+      }
+    },
+    "recommendations": {
+      "title": "Cola de recomendaciones",
+      "owner": "Responsable: {owner}",
+      "impact": "Impacto esperado: {impact}"
+    }
+  },
+  "AdminMessaging": {
+    "title": "Mensajeria",
+    "subtitle": "Entrega SMS, estado de proveedores, volumen, fallos y costos.",
+    "metrics": {
+      "sent": "Mensajes enviados",
+      "delivered": "Tasa de entrega",
+      "failed": "Mensajes fallidos",
+      "cost": "Costo de mensajeria"
+    },
+    "providers": {
+      "title": "Resumen de proveedores",
+      "volume": "Volumen: {volume}",
+      "failureRate": "Tasa de fallos",
+      "cost": "Costo"
+    },
+    "usage": {
+      "title": "Uso de mensajeria por negocio",
+      "table": {
+        "business": "Negocio",
+        "sent": "Enviados",
+        "failed": "Fallidos",
+        "cost": "Costo"
+      }
+    },
+    "status": {
+      "active": "Activo",
+      "time_off": "Ausente",
+      "inactive": "Inactivo",
+      "matched": "Coincide",
+      "expired": "Expirado",
+      "healthy": "Correcto",
+      "degraded": "Degradado",
+      "failed": "Fallido"
+    }
+  },
+  "FunnelLanding": {
+    "hero": {
+      "badge": "Asistente de reservas multilingue en vivo",
+      "title": "Menos mensajes. Mas tiempo detras de la silla.",
+      "subtitle": "Tus clientes ya escriben. MIRA lee esos mensajes y los convierte en citas reservadas.",
+      "statLabel": "Por que importan los mensajes",
+      "stats": [
+        {
+          "value": "72%",
+          "label": "de consumidores quieren recibir mensajes de negocios."
+        },
+        {
+          "value": "40%",
+          "label": "de las citas se reservan fuera del horario laboral."
+        },
+        {
+          "value": "90 segundos",
+          "label": "es el tiempo promedio en que los clientes esperan respuesta por mensaje."
+        },
+        {
+          "value": "75%",
+          "label": "de consumidores prefieren mensajes antes que llamadas para interacciones rapidas."
+        }
+      ]
+    },
+    "phone": {
+      "title": "MIRA",
+      "subtitle": "Asistente personal",
+      "input": "Mensaje...",
+      "time": "ahora",
+      "messages": [
+        {
+          "sender": "client",
+          "name": "Marco",
+          "text": "Bro, tienes algo manana en la manana?"
+        },
+        {
+          "sender": "mira",
+          "name": "MIRA",
+          "text": "Hey Marco - buscas tu corte habitual ($65)?\nManana en la manana tengo:\n10:00 AM\n11:15 AM"
+        },
+        {
+          "sender": "client",
+          "name": "Marco",
+          "text": "11:15 funciona"
+        },
+        {
+          "sender": "mira",
+          "name": "MIRA",
+          "text": "Perfecto - aqui esta la confirmacion.\nCorte de cabello ($65)\nMartes, 21 de abril de 2026\n11:15 AM - 12:15 PM\nConfirmado - paga en la cita"
+        }
+      ]
+    },
+    "cta": {
+      "items": [
+        {
+          "key": "text",
+          "label": "Escribir a MIRA",
+          "description": "Prueba un flujo real de reserva y mira como MIRA maneja la conversacion."
+        },
+        {
+          "key": "setup",
+          "label": "Configurar MIRA",
+          "description": "Conecta tu negocio a MIRA para un flujo real de reservas."
+        },
+        {
+          "key": "explore",
+          "label": "Explorar MIRA",
+          "description": "Mira mas de cerca las funciones, capacidades y roadmap de MIRA."
+        }
+      ]
+    },
+    "transition": {
+      "attention": "Ahora que tengo tu atencion, dejame mostrarte donde muchos negocios pierden dinero en silencio."
+    },
+    "story": {
+      "sections": [
+        {
+          "eyebrow": "El costo oculto de las interrupciones",
+          "title": "Una respuesta aqui. Unos minutos alla.",
+          "body": [
+            "Hazlo suficientes veces al dia y puedes perder el tiempo de un corte completo o mas.",
+            "Si tu corte promedio vale $35-$75, eso puede convertirse en $700-$1,500 al mes y $9,100-$19,500 al ano.",
+            "Eso es dinero real que queda sobre la mesa."
+          ],
+          "stats": [
+            {
+              "value": "275 veces/dia",
+              "label": "La persona promedio es interrumpida o cambia de tarea unas 275 veces cada dia."
+            },
+            {
+              "value": "3.6 horas",
+              "label": "Los trabajadores pierden un promedio de 3.6 horas al dia por interrupciones y cambio de contexto."
+            },
+            {
+              "value": "$12,000+",
+              "label": "Dueno de pequenos negocios pueden perder mas de $12,000 al ano por distracciones administrativas."
+            },
+            {
+              "value": "67%",
+              "label": "de pequenos negocios dicen que las tareas administrativas les quitan tiempo para crecer."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Lista de espera y cancelaciones",
+          "title": "Una cancelacion no tiene que convertirse en una silla vacia.",
+          "body": [
+            "Todos hemos tenido una cancelacion de ultimo minuto. Y asi, el dinero desaparece.",
+            "MIRA usa tu lista de espera de inmediato, coloca clientes interesados y ayuda a llenar espacios cuando aparecen.",
+            "Tu agenda sigue moviendose. Los clientes dejan de revisar todo el tiempo. Tu ahorras tiempo y proteges ingresos."
+          ],
+          "stats": [
+            {
+              "value": "15-30%",
+              "label": "Tasa promedio de no-show en salones y negocios con citas."
+            },
+            {
+              "value": "30%",
+              "label": "de cancelaciones ocurren dentro de las 24 horas previas a la cita."
+            },
+            {
+              "value": "$26,000+",
+              "label": "Ingreso anual promedio perdido por no-shows y cancelaciones de ultimo minuto."
+            },
+            {
+              "value": "63%",
+              "label": "de clientes aceptarian unirse a una lista de espera para conseguir una cita antes."
+            }
+          ]
+        },
+        {
+          "eyebrow": "Oportunidades perdidas",
+          "title": "Las oportunidades no se detienen porque estas ocupado.",
+          "body": [
+            "Tal vez estas cortando. Tal vez estas con un cliente. Tal vez estas comiendo. Tal vez no viste el mensaje.",
+            "Pero tu cliente solo sabe que no recibio respuesta.",
+            "Cada conversacion perdida puede ser una reserva perdida. MIRA mantiene la conversacion viva incluso cuando tu no puedes."
+          ],
+          "stats": [
+            {
+              "value": "78%",
+              "label": "de clientes compran del negocio que responde primero."
+            },
+            {
+              "value": "82%",
+              "label": "de clientes esperan una respuesta dentro de una hora."
+            },
+            {
+              "value": "30-50%",
+              "label": "de prospectos eligen un competidor simplemente porque respondio mas rapido."
+            },
+            {
+              "value": "391%",
+              "label": "Negocios que responden en un minuto pueden aumentar conversiones hasta 391%."
+            }
+          ]
+        }
+      ]
+    },
+    "final": {
+      "badge": "MIRA Asistente personal",
+      "title": "Menos tiempo escribiendo. Mas tiempo detras de la silla.",
+      "subtitle": "Todo vuelve al mismo punto: menos interrupciones, menos sillas vacias, menos reservas perdidas y mas dinero llegando a la silla.",
+      "points": [
+        "Memoria: MIRA recuerda clientes recurrentes y sus servicios habituales.",
+        "Familiaridad: los mensajes se sienten naturales, no como un chatbot rigido.",
+        "Continuidad: la conversacion pasa de una pregunta a una reserva confirmada.",
+        "Flujo real: reserva, lista de espera, confirmacion y seguimiento permanecen conectados."
+      ]
+    },
+    "textMiraModal": {
+      "title": "Escribe a MIRA desde tu telefono.",
+      "description": "Esta es una demo SMS real usando un unico numero compartido de prueba. Sin app, sin cuenta, sin configuracion falsa.",
+      "numberLabel": "Numero compartido de prueba",
+      "tryTitle": "Cosas que puedes probar",
+      "howTitle": "Como funciona esta demo",
+      "note": "El seguimiento ocurre en el backend a traves de la conversacion SMS. Cuando la demo esta lista para feedback, MIRA envia automaticamente el enlace seguro por SMS.",
+      "actions": {
+        "openSms": "Abrir SMS",
+        "copy": "Copiar",
+        "save": "Guardar"
+      },
+      "prompts": [
+        {
+          "title": "Reserva",
+          "prompt": "Reservame un corte manana."
+        },
+        {
+          "title": "Reprogramacion",
+          "prompt": "Puedo mover mi cita?"
+        },
+        {
+          "title": "Cancelacion",
+          "prompt": "Necesito cancelar."
+        },
+        {
+          "title": "Lista de espera",
+          "prompt": "Agregame a la lista de espera."
+        },
+        {
+          "title": "Horarios preferidos",
+          "prompt": "Prefiero las mananas."
+        }
+      ],
+      "steps": [
+        "Escribe a MIRA desde tu propio telefono usando el numero compartido de prueba.",
+        "Interactua naturalmente, como lo haria uno de tus clientes.",
+        "MIRA rastrea la demo a traves de la conversacion SMS.",
+        "Cuando la demo esta lista para feedback, MIRA envia tu enlace seguro por SMS."
+      ]
+    }
+  },
+  "TextMiraFlow": {
+    "steps": {
+      "current": "Paso actual: {step}"
+    },
+    "actions": {
+      "back": "Atras"
+    },
+    "intro": {
+      "eyebrow": "Demo Text MIRA",
+      "title": "Listo para experimentar MIRA?",
+      "subtitle": "Esta demo simula como tus clientes interactuarian realmente con tu negocio por SMS.",
+      "testTitle": "Durante esta demo puedes probar",
+      "receiveTitle": "Recibiras",
+      "action": "Iniciar demo",
+      "features": [
+        {
+          "title": "Reservas",
+          "description": "Pide a MIRA encontrar horario y confirmar una cita."
+        },
+        {
+          "title": "Reprogramacion",
+          "description": "Mueve una cita existente con una conversacion natural."
+        },
+        {
+          "title": "Cancelaciones",
+          "description": "Cancela una reserva y mira como MIRA mantiene limpia la agenda."
+        },
+        {
+          "title": "Lista de espera",
+          "description": "Unete a una lista de espera y mira como MIRA maneja espacios libres."
+        },
+        {
+          "title": "Horarios preferidos",
+          "description": "Guarda preferencias como mananas, tardes o proveedores favoritos."
+        }
+      ],
+      "receives": [
+        "Un numero de demo dedicado",
+        "5 conversaciones demo completadas",
+        "Interaccion real por SMS",
+        "Feedback personalizado despues"
+      ]
+    },
+    "register": {
+      "eyebrow": "Registro de demo",
+      "title": "Dinos donde enviar tu demo.",
+      "subtitle": "Esta informacion prepara tu demo SMS dedicada y ayuda a MIRA a personalizar la primera experiencia.",
+      "fields": {
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "phone": "Numero de telefono",
+        "email": "Email",
+        "businessType": "Tipo de negocio",
+        "providerStatus": "Estado"
+      },
+      "placeholders": {
+        "choose": "Elige una opcion"
+      },
+      "businessTypes": {
+        "barber": "Barbero",
+        "esthetician": "Esteticista",
+        "massage": "Masaje",
+        "wellness": "Bienestar",
+        "waxing": "Depilacion",
+        "other": "Otro"
+      },
+      "providerStatuses": {
+        "independent_provider": "Proveedor independiente",
+        "business_owner": "Dueno de negocio"
+      },
+      "smsConsent": "Acepto recibir mensajes SMS de MIRA para esta demo. Pueden aplicar cargos por mensajes y datos.",
+      "submit": "Activar demo"
+    },
+    "demo": {
+      "eyebrow": "Activacion de demo",
+      "title": "Tu demo de MIRA esta lista.",
+      "subtitle": "Escribe al numero demo desde tu telefono e interactua naturalmente. No estas limitado a los ejemplos.",
+      "textThisNumber": "Escribe a este numero",
+      "tryTitle": "Cosas que puedes probar",
+      "actions": {
+        "copy": "Copiar numero",
+        "openSms": "Abrir SMS"
+      },
+      "progress": {
+        "title": "Conversaciones completadas",
+        "description": "Despues de cinco confirmaciones completadas, MIRA enviara tu enlace seguro de feedback."
+      },
+      "prompts": [
+        {
+          "title": "Reserva",
+          "prompt": "Reservame un corte manana."
+        },
+        {
+          "title": "Reprogramacion",
+          "prompt": "Puedo mover mi cita?"
+        },
+        {
+          "title": "Cancelacion",
+          "prompt": "Necesito cancelar."
+        },
+        {
+          "title": "Lista de espera",
+          "prompt": "Agregame a la lista de espera."
+        },
+        {
+          "title": "Horarios preferidos",
+          "prompt": "Prefiero las mananas."
+        }
+      ]
+    },
+    "feedback": {
+      "eyebrow": "Feedback de demo",
+      "title": "Como se sintio MIRA?",
+      "subtitle": "Esta pagina segura esta preparada para el token demo {token}. Tus respuestas ayudan a definir lo que construiremos despues.",
+      "fields": {
+        "experience": "Experiencia general",
+        "wouldUse": "Usarias MIRA?",
+        "likedMost": "Que te gusto mas?",
+        "improvements": "Que fue confuso o faltante?"
+      },
+      "options": {
+        "great": "Gran experiencia",
+        "potential": "Veo potencial",
+        "notFit": "No es el ajuste correcto",
+        "yes": "Si",
+        "maybe": "Tal vez",
+        "no": "No"
+      },
+      "submit": "Enviar feedback",
+      "complete": {
+        "eyebrow": "Feedback recibido"
+      },
+      "outcomes": {
+        "positive": {
+          "title": "Gracias por probar MIRA.",
+          "description": "Me alegra que hayas disfrutado la experiencia. Explora MIRA primero o empieza a configurar tu cuenta cuando estes listo."
+        },
+        "neutral": {
+          "title": "Gracias por el feedback honesto.",
+          "description": "Revisaremos tus respuestas para entender que debe ser mas claro, mejor o mas util."
+        },
+        "negative": {
+          "title": "Gracias por darle a MIRA una prueba real.",
+          "description": "Tus inquietudes se guardaran para revision de producto y mejoras futuras."
+        }
+      },
+      "actions": {
+        "explore": "Explorar MIRA",
+        "setup": "Configurar MIRA"
+      }
+    }
+  },
+  "SetupMira": {
+    "badge": "Configurar MIRA",
+    "progress": "Paso {current} de {total}",
+    "quote": {
+      "text": "El objetivo no es reemplazar la experiencia humana. Es protegerla.",
+      "author": "Lucien Faber"
+    },
+    "actions": {
+      "back": "Atras",
+      "continue": "Continuar",
+      "activate": "Activar cuenta"
+    },
+    "steps": {
+      "welcome": {
+        "title": "Bienvenido a Configurar MIRA",
+        "subtitle": "Preparemos todo."
+      },
+      "role": {
+        "title": "Cuentanos sobre tu negocio",
+        "subtitle": "Esto ayuda a MIRA a entender como trabajas."
+      },
+      "preferences": {
+        "title": "Elige como ayuda MIRA",
+        "subtitle": "Selecciona las conversaciones que quieres que MIRA apoye primero."
+      },
+      "standard": {
+        "title": "El estandar MIRA",
+        "subtitle": "Una filosofia de comunicacion profesional y hospitalaria."
+      },
+      "ready": {
+        "title": "Casi listo",
+        "subtitle": "MIRA esta preparando tu cuenta."
+      },
+      "activated": {
+        "title": "Cuenta activada",
+        "subtitle": "Exito. Tu configuracion de MIRA esta lista."
+      },
+      "availability": {
+        "title": "Define tu disponibilidad",
+        "subtitle": "Dale a MIRA un horario inicial para las conversaciones de reserva."
+      },
+      "billing": {
+        "title": "Guarda tu metodo de pago",
+        "subtitle": "MIRA usa facturacion mensual simple con una tarjeta guardada."
+      },
+      "user": {
+        "title": "Crea tu cuenta de usuario",
+        "subtitle": "Usa los mismos campos de cuenta que MIRA ya espera para el registro."
+      },
+      "business": {
+        "title": "Crea tu negocio",
+        "subtitle": "Usa los mismos campos de negocio que el API actual de onboarding."
+      }
+    },
+    "welcome": {
+      "p1": "No solo estas configurando un asistente IA. Estas construyendo un sistema de comunicacion disenado para pasar menos tiempo gestionando conversaciones y mas tiempo enfocado en tu oficio.",
+      "p2": "MIRA se adapta a tus servicios, preferencias y la forma en que cuidas a tus clientes."
+    },
+    "businessTypes": {
+      "barber": "Barbero",
+      "esthetician": "Esteticista",
+      "massage": "Masaje",
+      "wellness": "Bienestar",
+      "waxing": "Depilacion",
+      "other": "Otro"
+    },
+    "role": {
+      "options": [
+        {
+          "key": "independent_provider",
+          "title": "Proveedor independiente",
+          "description": "Gestionas tu propio horario y clientes."
+        },
+        {
+          "key": "business_owner",
+          "title": "Dueno de negocio",
+          "description": "Tienes el negocio y tal vez gestionas un equipo pequeno."
+        },
+        {
+          "key": "multi_provider_business",
+          "title": "Negocio multi-proveedor",
+          "description": "Tu negocio tiene varios proveedores, salas o sillas."
+        }
+      ]
+    },
+    "preferences": {
+      "options": {
+        "book": "Reservar citas",
+        "reschedule": "Reprogramar citas",
+        "cancel": "Manejar cancelaciones",
+        "waitlists": "Gestionar listas de espera",
+        "preferred_times": "Guardar horarios preferidos",
+        "service_questions": "Responder preguntas de servicios",
+        "client_information": "Recopilar informacion de clientes"
+      }
+    },
+    "standard": {
+      "philosophy": "Calido. Atento. Profesional. Hospitalidad primero. Cada conversacion debe sentirse natural y acogedora, respetando el tiempo del cliente y los estandares del negocio.",
+      "points": {
+        "welcome": "Recibir a los clientes con calidez",
+        "clarity": "Responder con claridad y confianza",
+        "preferences": "Prestar atencion a preferencias y detalles",
+        "natural": "Guiar conversaciones naturalmente",
+        "hospitality": "Preservar la personalidad y hospitalidad del negocio"
+      },
+      "accept": "Entiendo el estandar MIRA: el objetivo no es reemplazar la experiencia humana. Es protegerla."
+    },
+    "ready": {
+      "body": "Desde reservas y listas de espera hasta horarios preferidos y conversaciones con clientes, tu asistente se esta adaptando a tu forma de trabajar.",
+      "items": {
+        "bookings": "Reservas",
+        "waitlists": "Listas de espera",
+        "conversations": "Conversaciones"
+      },
+      "stripeReady": "La configuracion de Stripe esta lista. El metodo de pago y los IDs del cliente ya fueron preparados."
+    },
+    "activated": {
+      "body": "Ahora puedes explorar lo disponible hoy, lo que llega pronto y lo que MIRA esta construyendo.",
+      "actions": {
+        "explore": "Explorar MIRA",
+        "dashboard": "Ir al panel"
+      },
+      "checklistTitle": "Checklist de reservas en vivo",
+      "readyForLive": "Listo para reservas en vivo",
+      "needsMoreSetup": "Se necesita mas configuracion"
+    },
+    "availability": {
+      "timezone": "Zona horaria",
+      "note": "Este es un horario inicial para la configuracion. Luego puedes ajustar dias, descansos, proveedores y excepciones desde el panel.",
+      "presets": {
+        "standard": {
+          "title": "Horario estandar",
+          "description": "Lunes a viernes, 9:00 AM a 6:00 PM."
+        },
+        "extended": {
+          "title": "Horario extendido",
+          "description": "Mayor disponibilidad entre semana con un horario mas completo el sabado."
+        },
+        "custom": {
+          "title": "Personalizar despues",
+          "description": "Empieza con valores por defecto y ajusta despues de activar."
+        },
+        "weekend_friendly": {
+          "title": "Fin de semana flexible",
+          "description": "Un inicio mas tarde y una mejor cobertura del fin de semana para negocios con mas actividad sabatina."
+        }
+      },
+      "preview": {
+        "title": "Vista previa del horario",
+        "standard": {
+          "monFri": {
+            "label": "Lun - Vie",
+            "value": "9:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "S?bado",
+            "value": "10:00 AM - 3:00 PM"
+          },
+          "sun": {
+            "label": "Domingo",
+            "value": "Cerrado"
+          }
+        },
+        "extended": {
+          "monThu": {
+            "label": "Lun - Jue",
+            "value": "9:00 AM - 7:00 PM"
+          },
+          "fri": {
+            "label": "Viernes",
+            "value": "9:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "S?bado",
+            "value": "9:00 AM - 5:00 PM"
+          },
+          "sun": {
+            "label": "Domingo",
+            "value": "Cerrado"
+          }
+        },
+        "custom": {
+          "custom": {
+            "label": "Horario personalizado",
+            "value": "Ajustar en el panel despu?s de la activaci?n"
+          }
+        },
+        "weekend_friendly": {
+          "tueFri": {
+            "label": "Mar - Vie",
+            "value": "10:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "Sabado",
+            "value": "10:00 AM - 5:00 PM"
+          },
+          "sun": {
+            "label": "Domingo",
+            "value": "10:00 AM - 3:00 PM"
+          },
+          "mon": {
+            "label": "Lunes",
+            "value": "Cerrado"
+          }
+        }
+      }
+    },
+    "billing": {
+      "summary": {
+        "title": "Facturacion mensual simple",
+        "description": "No se necesita seleccionar plan. La facturacion se basa en asientos activos de proveedores mas uso por reservas.",
+        "items": {
+          "base": {
+            "label": "Asiento activo de proveedor",
+            "value": "$50 / proveedor"
+          },
+          "usage": {
+            "label": "Reserva confirmada/completada",
+            "value": "$0.75 cada una"
+          },
+          "monthly": {
+            "label": "Calendario de cobro",
+            "value": "Cobro mensual automatico"
+          }
+        }
+      },
+      "card": {
+        "cardholder": "Nombre del titular",
+        "cardholderPlaceholder": "Sara Ali",
+        "cardholderHelp": "Este nombre se envia a Stripe con el metodo de pago guardado.",
+        "businessId": "ID del negocio",
+        "businessIdPlaceholder": "business_123",
+        "placeholderTitle": "Configuracion de pago de Stripe",
+        "placeholderDescription": "Haz clic abajo para crear el SetupIntent de Stripe. Luego apareceran aqui los campos seguros de tarjeta.",
+        "save": "Cargar formulario seguro",
+        "saved": "Stripe listo",
+        "placeholderEmpty": "Usa el boton de abajo para cargar el formulario seguro de tarjeta de Stripe.",
+        "needsBusiness": "Termina primero el paso del negocio para que MIRA conecte esta tarjeta al negocio correcto.",
+        "testNeedsBusinessId": "Ingresa un ID de negocio existente para probar aqui la configuracion de tarjeta de Stripe.",
+        "needsCardholder": "Ingresa el nombre del titular para cargar el formulario seguro de Stripe.",
+        "preparing": "Preparando formulario seguro de Stripe...",
+        "autoLoadHint": "El formulario seguro de Stripe aparecera automaticamente cuando el ID del negocio y el nombre del titular esten listos.",
+        "elementsTitle": "Formulario seguro de tarjeta de Stripe",
+        "missingPublishableKey": "Falta la clave publica de Stripe. Agrega NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY para activar la confirmacion de tarjeta.",
+        "readyDescription": "Tarjeta guardada de forma segura con Stripe. MIRA ya puede activar la facturacion mensual.",
+        "confirm": "Confirmar tarjeta",
+        "confirming": "Confirmando tarjeta...",
+        "confirmError": "Stripe no pudo confirmar esta tarjeta. Revisa los datos e intentalo de nuevo.",
+        "testBadge": "Prueba de tarjeta",
+        "testTitle": "Prueba primero el guardado de tarjeta de Stripe",
+        "testDescription": "Usa un ID de negocio existente para cargar aqui el formulario seguro de tarjeta de Stripe antes de llegar al paso de facturacion.",
+        "incomplete": "Guarda y confirma la tarjeta antes de continuar."
+      },
+      "acknowledgement": "Entiendo la facturacion de MIRA: $50/mes por cada proveedor activo y reservable mas $0.75 por cada reserva confirmada o completada, cobrado mensualmente a mi tarjeta guardada."
+    },
+    "user": {
+      "fields": {
+        "name": "Nombre completo",
+        "email": "Correo electr?nico",
+        "password": "Contrase?a",
+        "mobile_number": "Numero movil con codigo de pais",
+        "confirm_password": "Confirmar contrasena"
+      },
+      "placeholders": {
+        "mobile_number": "+1 555 555 5555"
+      },
+      "help": {
+        "phone": "Incluye el codigo de pais, por ejemplo +1 555 555 5555."
+      },
+      "errors": {
+        "passwordsMismatch": "Las contrasenas no coinciden."
+      }
+    },
+    "business": {
+      "fields": {
+        "business_name": "Nombre del negocio",
+        "business_type": "Tipo de negocio",
+        "description": "Descripci?n del negocio",
+        "business_mobile_number": "Telefono del negocio con codigo de pais",
+        "business_email": "Correo del negocio",
+        "street": "Calle",
+        "city": "Ciudad",
+        "state": "Estado",
+        "zip": "C?digo postal",
+        "country": "Pa?s",
+        "timezone": "Zona horaria",
+        "instagram": "Instagram (opcional)",
+        "website": "URL del sitio web",
+        "social_media_urls": "URLs de redes sociales"
+      },
+      "actions": {
+        "addUrl": "A?adir URL",
+        "removeUrl": "Eliminar URL"
+      },
+      "placeholders": {
+        "website": "https://tunegocio.com",
+        "social": "https://instagram.com/tunegocio",
+        "business_mobile_number": "+1 555 555 5555"
+      },
+      "help": {
+        "phone": "Incluye el codigo de pais para que MIRA pueda usar este numero correctamente para mensajes y configuracion del negocio."
+      }
+    },
+    "resume": {
+      "inProgress": "Encontramos una configuracion en progreso para esta cuenta. Puedes continuar actualizando los detalles abajo."
+    },
+    "checklist": {
+      "billing": "Facturacion",
+      "availability": "Disponibilidad",
+      "services": "Servicios",
+      "providers": "Proveedores",
+      "calendar": "Calendario",
+      "phoneNumber": "Numero de telefono"
+    }
+  },
+  "ExploreMira": {
+    "badge": "Timeline MIRA",
+    "title": "Explorar MIRA",
+    "subtitle": "Una referencia viva de lo disponible hoy, lo que llega pronto y lo planeado para el futuro.",
+    "available": {
+      "title": "Disponible ahora",
+      "features": [
+        {
+          "title": "Reservas de citas"
+        },
+        {
+          "title": "Reprogramacion"
+        },
+        {
+          "title": "Cancelaciones"
+        },
+        {
+          "title": "Listas de espera"
+        },
+        {
+          "title": "Horarios preferidos"
+        },
+        {
+          "title": "Preguntas de servicios y disponibilidad"
+        },
+        {
+          "title": "Conversaciones naturales con clientes"
+        }
+      ]
+    },
+    "soon": {
+      "title": "Proximamente",
+      "features": [
+        {
+          "title": "Cambio de horarios",
+          "description": "Permite que clientes pasen automaticamente a horarios nuevos disponibles."
+        },
+        {
+          "title": "Memoria de cliente mejorada",
+          "description": "MIRA recuerda preferencias e historial de comunicacion."
+        },
+        {
+          "title": "Insights de negocio",
+          "description": "Rastrea reservas, cancelaciones, conversion de lista de espera y actividad."
+        },
+        {
+          "title": "LFBER | Barber Essentials",
+          "description": "Esenciales al por mayor disenados para profesionales.",
+          "items": [
+            "Blades",
+            "Clippers",
+            "Trimmers",
+            "Chairs",
+            "Stations",
+            "Capes",
+            "Combs",
+            "Shop Supplies",
+            "Education"
+          ]
+        }
+      ]
+    },
+    "future": {
+      "title": "El futuro",
+      "features": [
+        {
+          "title": "Descubrimiento marketplace",
+          "description": "Permite a clientes descubrir proveedores directamente en MIRA."
+        },
+        {
+          "title": "Recomendaciones de proveedores",
+          "description": "Conecta clientes con negocios segun sus necesidades y preferencias."
+        },
+        {
+          "title": "Inteligencia operativa",
+          "description": "Insights para tomar decisiones mas inteligentes."
+        },
+        {
+          "title": "Sistemas de crecimiento",
+          "description": "Recomendaciones y herramientas para crecer eficientemente."
+        }
+      ]
+    },
+    "footerNote": "El Timeline MIRA siempre esta disponible dentro del panel. A medida que salen nuevas funciones, evoluciona contigo."
+  },
+  "ExploreMiraPublic": {
+    "intro": {
+      "title": "Bienvenido a Explorar MIRA",
+      "message": "Me alegra que estes aqui.\nAqui podras ver mas de cerca las funciones que tenemos hoy, lo que viene despues y hacia donde va el ecosistema MIRA.\n\nTomate tu tiempo. Explora libremente.\nCuando estes listo, estare aqui para el siguiente paso.",
+      "action": "Empezar a explorar"
+    },
+    "inline": {
+      "eyebrow": "Listo cuando tu lo estes",
+      "title": "Quieres configurar MIRA para tu negocio?",
+      "description": "Puedes seguir explorando o empezar a configurar MIRA con tus servicios, preferencias y estandar de comunicacion.",
+      "action": "Configurar MIRA"
+    },
+    "closing": {
+      "title": "Gracias por explorar MIRA.",
+      "message": "Espero que esto te haya dado una imagen mas clara de lo que estoy construyendo y como puedo apoyar tu negocio.\n\nCuando estes listo, me encantaria ser parte de tu camino.",
+      "action": "Configurar MIRA"
+    }
+  }
+}

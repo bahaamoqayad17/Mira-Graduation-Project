@@ -1,0 +1,5169 @@
+{
+  "Metadata": {
+    "defaultTitle": "Lucien AI | مدعوم من Mira",
+    "titleTemplate": "%s | Lucien AI",
+    "applicationName": "Lucien AI",
+    "description": "Lucien AI، المدعوم من Mira، هو موظف استقبال SMS مدعوم بالذكاء الاصطناعي لشركات الخدمات. أتمتة الحجز، ومحادثات العملاء، والمدفوعات، والمتابعة مع إشراف بشري.",
+    "keywords": "Lucien AI، Mira AI، مدعوم من Mira، موظف استقبال SMS بالذكاء الاصطناعي، مساعد حجز بالذكاء الاصطناعي، أتمتة شركات الخدمات"
+  },
+  "DashboardLayout": {
+    "navigation": {
+      "overview": "نظرة عامة",
+      "conversations": "المحادثات",
+      "bookings": "الحجوزات",
+      "waitlist": "قائمة الانتظار",
+      "customers": "العملاء",
+      "team": "الفريق",
+      "performance": "الأداء",
+      "reviews": "المراجعات",
+      "services": "الخدمات",
+      "payments": "المدفوعات",
+      "reports": "التقارير"
+    },
+    "secondaryNavigation": {
+      "aiTraining": "تدريب الذكاء الاصطناعي",
+      "myAvailability": "أوقات العمل",
+      "feedback": "التقييمات",
+      "supportTickets": "تذاكر الدعم",
+      "settings": "الإعدادات",
+      "help": "المساعدة",
+      "exploreMira": "استكشف MIRA"
+    },
+    "business": {
+      "fallbackName": "صالون Acme"
+    },
+    "status": {
+      "aiMobileNumber": "رقم الرسائل النصية للذكاء الاصطناعي هو: {number}",
+      "lucienActive": "MIRA Active"
+    },
+    "brand": {
+      "poweredBy": "مدعوم من Mira"
+    },
+    "profile": {
+      "fallbackInitial": "U"
+    }
+  },
+  "DashboardOverview": {
+    "heading": "نظرة عامة",
+    "description": "هذا ما يحدث في نشاطك التجاري اليوم.",
+    "stats": {
+      "todaysBookings": "حجوزات اليوم",
+      "activeConversations": "المحادثات النشطة",
+      "pendingConfirmations": "التأكيدات المعلقة",
+      "todaysRevenue": "إيرادات اليوم",
+      "fromYesterday": "{value} منذ أمس",
+      "fromLastWeek": "{value} عن الأسبوع الماضي",
+      "activeRightNow": "{count, plural, =0 {0 نشطة الآن} one {# نشطة الآن} two {# نشطة الآن} few {# نشطة الآن} many {# نشطة الآن} other {# نشطة الآن}}",
+      "awaitingConfirmation": "بانتظار تأكيد العميل",
+      "noComparison": "لا توجد بيانات مقارنة"
+    },
+    "recent": {
+      "title": "النشاط الأخير",
+      "emptyTitle": "لا يوجد نشاط حديث بعد",
+      "emptyDescription": "ستظهر الحجوزات والمدفوعات والاستفسارات الجديدة هنا.",
+      "fallbackActivity": "نشاط",
+      "types": {
+        "booking_confirmed": "تم تأكيد الحجز",
+        "booking_cancelled": "تم إلغاء الحجز",
+        "booking_rescheduled": "تم إعادة جدولة الحجز",
+        "payment_received": "تم استلام الدفعة",
+        "payment_failed": "فشلت عملية الدفع",
+        "new_inquiry": "محادثة جديدة",
+        "appointment_completed": "تم اكتمال الموعد"
+      }
+    },
+    "errors": {
+      "failedToLoad": "فشل جلب معلومات لوحة القيادة. يرجى المحاولة مرة أخرى."
+    },
+    "upcoming": {
+      "title": "مواعيد اليوم القادمة",
+      "emptyTitle": "لا توجد حجوزات قادمة اليوم",
+      "emptyDescription": "ستظهر حجوزات اليوم القادمة هنا.",
+      "duration": "{count, plural, one {# دقيقة} two {# دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+    },
+    "week": {
+      "title": "هذا الأسبوع",
+      "bookings": "الحجوزات",
+      "messagesHandled": "الرسائل المُدارة",
+      "aiResolutionRate": "معدل حل الذكاء الاصطناعي",
+      "revenue": "الإيرادات"
+    },
+    "time": {
+      "minutesAgo": "{count, plural, one {منذ دقيقة} two {منذ دقيقتين} few {منذ # دقائق} many {منذ # دقيقة} other {منذ # دقيقة}}",
+      "hoursAgo": "{count, plural, one {منذ ساعة} two {منذ ساعتين} few {منذ # ساعات} many {منذ # ساعة} other {منذ # ساعة}}",
+      "daysAgo": "{count, plural, one {منذ يوم} two {منذ يومين} few {منذ # أيام} many {منذ # يوما} other {منذ # يوم}}"
+    },
+    "setup": {
+      "title": "Completa la configuracion de reservas en vivo",
+      "description": "Tu panel ya esta activo, pero MIRA todavia necesita algunos ajustes del negocio antes de que las reservas en vivo esten listas por completo.",
+      "status": {
+        "complete": "Completo"
+      },
+      "actions": {
+        "services": "Agregar servicios",
+        "providers": "Configurar equipo",
+        "settings": "Abrir ajustes"
+      },
+      "tasks": {
+        "billing": {
+          "label": "Facturacion",
+          "pending": "Guarda la facturacion y confirma la preparacion de cobro"
+        },
+        "availability": {
+          "label": "Disponibilidad",
+          "pending": "Confirma horarios de trabajo y tiempo reservable"
+        },
+        "services": {
+          "label": "Servicios",
+          "pending": "Agrega los servicios que MIRA puede reservar"
+        },
+        "providers": {
+          "label": "Proveedores",
+          "pending": "Agrega proveedores o asigna personal reservable"
+        },
+        "calendar": {
+          "label": "Calendario",
+          "pending": "Conecta tu fuente de agenda si hace falta"
+        },
+        "phoneNumber": {
+          "label": "Numero de telefono",
+          "pending": "Completa la preparacion del telefono o canal"
+        }
+      }
+    },
+    "billing": {
+      "title": "Resumen de facturacion",
+      "seats": "Asientos facturables de proveedores",
+      "usage": "Reservas facturables en este ciclo",
+      "status": "Estado de facturacion",
+      "estimatedInvoice": "Proxima factura estimada",
+      "providerCharge": "Cargos por asientos de proveedores",
+      "usageCharge": "Cargos por uso de reservas",
+      "paymentMethod": "Metodo de pago guardado",
+      "noPaymentMethod": "Aun no hay tarjeta guardada",
+      "nextBilling": "Proxima fecha de cobro: {date}",
+      "nextBillingUnavailable": "La proxima fecha de cobro aun no esta disponible.",
+      "openPayments": "Abrir pagos",
+      "notAvailable": "N/D"
+    }
+  },
+  "DashboardConversations": {
+    "searchPlaceholder": "ابحث في المحادثات...",
+    "filters": {
+      "all": "الكل",
+      "pending": "قيد الانتظار",
+      "resolved": "تم الحل"
+    },
+    "fallback": {
+      "unknown": "غير معروف",
+      "noPhone": "لا يوجد هاتف"
+    },
+    "badges": {
+      "manual": "يدوي"
+    },
+    "tooltips": {
+      "aiDisabled": "الذكاء الاصطناعي معطل لهذه المحادثة"
+    },
+    "empty": {
+      "noMessages": "لا توجد رسائل بعد",
+      "selectConversation": "اختر محادثة"
+    },
+    "ai": {
+      "active": "الذكاء نشط",
+      "manualMode": "الوضع اليدوي",
+      "disabledBanner": "الذكاء الاصطناعي معطل. أنت ترد يدويا على هذه المحادثة."
+    },
+    "menu": {
+      "callCustomer": "اتصال بالعميل",
+      "videoCall": "مكالمة فيديو",
+      "feedbackLink": "رابط التقييم",
+      "disableAi": "تعطيل الذكاء",
+      "enableAi": "تفعيل الذكاء",
+      "markSpam": "وضع علامة كرسائل مزعجة"
+    },
+    "sender": {
+      "staff": "الفريق",
+      "aiWithSeparator": "Lucien AI • ",
+      "youWithSeparator": "أنت • "
+    },
+    "input": {
+      "takeOverPlaceholder": "اكتب لتولي هذه المحادثة...",
+      "responsePlaceholder": "اكتب ردك...",
+      "aiEnabledHelp": "إرسال رسالة سيعطل الذكاء الاصطناعي مؤقتا لهذه المحادثة",
+      "manualHelp": "أنت في الوضع اليدوي. فعّل الذكاء من الأعلى لإعادة الردود التلقائية"
+    },
+    "feedback": {
+      "title": "رابط تقييم العميل",
+      "description": "رابط تقييم خاص بالعميل لهذه المحادثة.",
+      "missingCustomer": "هذه المحادثة لا تحتوي على معرف عميل."
+    },
+    "errors": {
+      "failedToLoad": "فشل تحميل المحادثات. يرجى المحاولة مرة أخرى."
+    }
+  },
+  "FeedbackLinkModal": {
+    "generating": "جار إنشاء الرابط...",
+    "copied": "تم النسخ",
+    "copyLink": "نسخ الرابط",
+    "openLink": "فتح الرابط"
+  },
+  "DashboardBookings": {
+    "heading": "الحجوزات",
+    "description": "إدارة المواعيد والجدول.",
+    "closed": "مغلق",
+    "errors": {
+      "failedToLoad": "فشل تحميل الحجوزات. يرجى المحاولة مرة أخرى."
+    },
+    "actions": {
+      "addBooking": "إضافة حجز"
+    },
+    "dateNav": {
+      "appointmentCount": "{count, plural, =0 {لا توجد مواعيد} one {موعد واحد} two {موعدان} few {# مواعيد} many {# موعدا} other {# موعد}}",
+      "weekAppointmentCount": "{count, plural, =0 {لا توجد مواعيد هذا الأسبوع} one {موعد واحد هذا الأسبوع} two {موعدان هذا الأسبوع} few {# مواعيد هذا الأسبوع} many {# موعدا هذا الأسبوع} other {# موعد هذا الأسبوع}}",
+      "bookingCount": "{count, plural, =0 {لا حجوزات} one {حجز واحد} two {حجزان} few {# حجوزات} many {# حجزا} other {# حجز}}"
+    },
+    "views": {
+      "list": "عرض القائمة",
+      "calendar": "عرض التقويم",
+      "dayPreview": "معاينة اليوم",
+      "weekPreview": "معاينة الأسبوع"
+    },
+    "empty": {
+      "noBookingsForDate": "لا توجد حجوزات لهذا التاريخ",
+      "noAvailabilityForDay": "لا توجد أوقات متاحة مهيأة لهذا اليوم",
+      "noOpeningHoursForWeek": "لا توجد ساعات عمل مهيأة لهذا الأسبوع"
+    },
+    "calendar": {
+      "time": "الوقت"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# دقيقة} two {# دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+      "hoursMinutes": "{hours}س {minutes}د"
+    },
+    "status": {
+      "completed": "مكتمل",
+      "confirmed": "مؤكد",
+      "pending": "قيد الانتظار"
+    },
+    "summary": {
+      "totalBookings": "إجمالي الحجوزات",
+      "bookedTime": "وقت محجوز",
+      "expectedRevenue": "الإيراد المتوقع"
+    }
+  },
+  "BookingModal": {
+    "title": "إضافة حجز جديد",
+    "description": "أنشئ موعدا جديدا لعميل.",
+    "loading": "جار تحميل بيانات الحجز...",
+    "selectedDate": "المحدد: {date}",
+    "vipSuffix": "(VIP)",
+    "providerSlots": "{count, plural, one {(# وقت)} two {(# وقتان)} few {(# أوقات)} many {(# وقتا)} other {(# وقت)}}",
+    "fields": {
+      "date": "التاريخ *",
+      "customer": "العميل *",
+      "provider": "المقدم (اختياري)",
+      "services": "الخدمات *",
+      "availableSlots": "الأوقات المتاحة *",
+      "notes": "ملاحظات (اختياري)"
+    },
+    "placeholders": {
+      "customer": "اختر عميلا",
+      "provider": "أي مقدم متاح",
+      "notes": "أضف أي تعليمات أو ملاحظات خاصة..."
+    },
+    "totals": {
+      "total": "الإجمالي:",
+      "duration": "المدة:"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# دقيقة} two {# دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+    },
+    "slots": {
+      "loading": "جار تحميل الأوقات المتاحة...",
+      "empty": "{count, plural, one {لا توجد أوقات متاحة لهذا التاريخ والخدمة} other {لا توجد أوقات متاحة لهذا التاريخ والخدمات}}",
+      "businessHours": "ساعات العمل: {open} - {close}",
+      "totalDuration": "إجمالي المدة: {duration}",
+      "selectServiceAndDate": "اختر خدمة وتاريخا لعرض الأوقات المتاحة"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "createBooking": "إنشاء الحجز"
+    },
+    "errors": {
+      "loadData": "تعذر تحميل بيانات الحجز",
+      "availableSlots": "تعذر جلب الأوقات المتاحة",
+      "maxServices": "الحد الأقصى خدمتان",
+      "requiredFields": "يرجى تعبئة جميع الحقول المطلوبة",
+      "createBooking": "تعذر إنشاء الحجز"
+    },
+    "success": {
+      "createdSingle": "تم إنشاء الحجز بنجاح",
+      "createdMultiple": "{count, plural, one {تم إنشاء حجز واحد بنجاح} two {تم إنشاء حجزين بنجاح} few {تم إنشاء # حجوزات بنجاح} many {تم إنشاء # حجزا بنجاح} other {تم إنشاء # حجز بنجاح}}"
+    }
+  },
+  "DashboardCustomers": {
+    "heading": "العملاء",
+    "description": "إدارة ملفات العملاء وتفضيلاتهم.",
+    "searchPlaceholder": "ابحث بالاسم أو الهاتف أو البريد الإلكتروني...",
+    "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا العميل؟",
+    "vip": "VIP",
+    "notAvailable": "غير متاح",
+    "never": "أبدا",
+    "memberSince": "عميل منذ {date}",
+    "errors": {
+      "failedToLoad": "فشل تحميل العملاء. يرجى المحاولة مرة أخرى.",
+      "requiredFields": "يرجى تعبئة جميع الحقول المطلوبة.",
+      "unexpected": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+      "deleteFailed": "تعذر حذف العميل. يرجى المحاولة مرة أخرى."
+    },
+    "stats": {
+      "totalCustomers": "إجمالي العملاء",
+      "active30Days": "نشطون (30 يوما)",
+      "avgVisits": "متوسط الزيارات",
+      "avgLifetimeValue": "متوسط القيمة العمرية"
+    },
+    "table": {
+      "customer": "العميل",
+      "contact": "التواصل",
+      "visits": "الزيارات",
+      "lastVisit": "آخر زيارة",
+      "totalSpent": "إجمالي الإنفاق"
+    },
+    "actions": {
+      "viewDetails": "عرض التفاصيل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "pagination": {
+      "showing": "عرض {start} إلى {end} من {total} عميل"
+    }
+  },
+  "CustomerFormModal": {
+    "title": {
+      "add": "إضافة عميل جديد",
+      "edit": "تعديل العميل"
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "mobileNumber": "رقم الجوال",
+      "email": "البريد الإلكتروني",
+      "vipCustomer": "عميل VIP"
+    },
+    "placeholders": {
+      "fullName": "مثال: John Doe",
+      "mobileNumber": "مثال: +15551234567",
+      "email": "مثال: john@example.com"
+    },
+    "vipDescription": "وضع علامة VIP على هذا العميل",
+    "actions": {
+      "addCustomer": "إضافة عميل",
+      "cancel": "إلغاء",
+      "saving": "جار الحفظ...",
+      "creating": "جار الإنشاء...",
+      "saveChanges": "حفظ التغييرات"
+    }
+  },
+  "CustomerDetailModal": {
+    "vip": "VIP",
+    "notAvailable": "غير متاح",
+    "customerSince": "عميل منذ {date}",
+    "contact": {
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني"
+    },
+    "stats": {
+      "totalVisits": "إجمالي الزيارات",
+      "totalSpent": "إجمالي الإنفاق",
+      "avgPerVisit": "المتوسط لكل زيارة"
+    },
+    "sections": {
+      "preferences": "التفضيلات",
+      "tags": "الوسوم",
+      "hospitalityNotes": "ملاحظات الضيافة",
+      "recentBookings": "الحجوزات الأخيرة"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "saving": "جار الحفظ...",
+      "saveNotes": "حفظ الملاحظات"
+    },
+    "notesPlaceholder": "أضف ملاحظات عن تفضيلات العميل أو تفاصيل مهمة...",
+    "noNotes": "لا توجد ملاحظات بعد.",
+    "fallbackService": "خدمة"
+  },
+  "DashboardWaitlist": {
+    "heading": "قائمة الانتظار",
+    "description": "إدارة العملاء القادمين بدون موعد والدور.",
+    "searchPlaceholder": "ابحث بالاسم أو الهاتف...",
+    "fallback": {
+      "unknown": "غير معروف"
+    },
+    "errors": {
+      "failedToLoad": "فشل تحميل قائمة الانتظار. يرجى المحاولة مرة أخرى."
+    },
+    "withProvider": " • مع {provider}",
+    "addedAt": "أضيف في {time}",
+    "note": "ملاحظة: {note}",
+    "toast": {
+      "orderUpdated": "تم تحديث الترتيب",
+      "statusUpdated": "تم تحديث الحالة",
+      "selectCustomerAndService": "يرجى اختيار العميل والخدمة.",
+      "added": "تمت الإضافة إلى قائمة الانتظار"
+    },
+    "stats": {
+      "currentlyWaiting": "ينتظرون حاليا",
+      "notified": "تم إشعارهم",
+      "booked": "محجوز",
+      "expired": "منتهي / لم يحضر"
+    },
+    "status": {
+      "waiting": "ينتظر",
+      "notified": "تم إشعاره",
+      "booked": "محجوز",
+      "expired": "منتهي"
+    },
+    "empty": {
+      "title": "لا يوجد أحد في الانتظار",
+      "description": "أضف العملاء إلى قائمة الانتظار عند وصولهم."
+    },
+    "titles": {
+      "notifyCustomer": "إشعار العميل",
+      "markBooked": "وضع علامة محجوز"
+    },
+    "actions": {
+      "addToWaitlist": "إضافة إلى قائمة الانتظار",
+      "call": "اتصال",
+      "text": "رسالة",
+      "markExpired": "تعيين منتهي / لم يحضر",
+      "cancel": "إلغاء",
+      "adding": "جار الإضافة..."
+    },
+    "dialog": {
+      "title": "إضافة إلى قائمة الانتظار",
+      "customer": "العميل",
+      "service": "الخدمة",
+      "provider": "المقدم (اختياري)",
+      "selectCustomer": "اختر العميل",
+      "selectService": "اختر الخدمة",
+      "anyProvider": "أي مقدم"
+    }
+  },
+  "DashboardPayments": {
+    "heading": "المدفوعات",
+    "description": "تتبع الإيرادات والمعاملات والتحويلات.",
+    "errors": {
+      "failedToLoad": "فشل تحميل المدفوعات. يرجى المحاولة مرة أخرى."
+    },
+    "notAvailable": "غير متاح",
+    "cardFallback": "بطاقة",
+    "date": {
+      "today": "اليوم، {time}",
+      "yesterday": "أمس، {time}",
+      "withTime": "{date}، {time}"
+    },
+    "actions": {
+      "openStripe": "فتح لوحة Stripe",
+      "refresh": "تحديث",
+      "update": "تحديث"
+    },
+    "stripe": {
+      "connected": "Stripe متصل",
+      "deposited": "يتم إيداع المدفوعات في حسابك",
+      "nextPayout": "التحويل القادم",
+      "nextPayoutValue": "{amount} • {date}"
+    },
+    "stats": {
+      "todaysRevenue": "إيرادات اليوم",
+      "thisWeek": "هذا الأسبوع",
+      "thisMonth": "هذا الشهر",
+      "pending": "قيد الانتظار",
+      "pendingPayments": "{count, plural, one {دفعة واحدة} two {دفعتان} few {# دفعات} many {# دفعة} other {# دفعة}}"
+    },
+    "tabs": {
+      "transactions": "المعاملات",
+      "payouts": "التحويلات",
+      "cards": "البطاقات المحفوظة"
+    },
+    "filters": {
+      "all": "الكل",
+      "payments": "المدفوعات",
+      "refunds": "المبالغ المستردة",
+      "failed": "فشلت"
+    },
+    "fallback": {
+      "service": "خدمة",
+      "customer": "عميل"
+    },
+    "status": {
+      "completed": "مكتملة",
+      "pending": "قيد الانتظار",
+      "failed": "فشلت",
+      "paid": "مدفوعة",
+      "in_transit": "قيد التحويل"
+    },
+    "transactions": {
+      "title": "المعاملات الأخيرة",
+      "empty": "لا توجد معاملات."
+    },
+    "payouts": {
+      "scheduleTitle": "جدول التحويلات",
+      "scheduleDescription": "تحويلات يومية تلقائية إلى حسابك البنكي",
+      "empty": "لا توجد تحويلات."
+    },
+    "bank": {
+      "title": "الحساب البنكي",
+      "defaultName": "Chase Business Checking"
+    },
+    "cards": {
+      "title": "طرق دفع العملاء",
+      "description": "محفوظة بأمان لتسريع الدفع",
+      "expires": "تنتهي {expiry}",
+      "tokenized": "جميع طرق الدفع مشفرة بأمان عبر Stripe"
+    }
+  },
+  "DashboardTeam": {
+    "heading": "الفريق",
+    "description": "إدارة الحلاقين والمصففين وأعضاء الفريق",
+    "searchPlaceholder": "ابحث في أعضاء الفريق...",
+    "yes": "نعم",
+    "no": "لا",
+    "days": {
+      "Mon": "الإثنين",
+      "Tue": "الثلاثاء",
+      "Wed": "الأربعاء",
+      "Thu": "الخميس",
+      "Fri": "الجمعة",
+      "Sat": "السبت",
+      "Sun": "الأحد"
+    },
+    "duration": {
+      "minutes": "{count, plural, one {# دقيقة} two {# دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+    },
+    "categories": {
+      "uncategorized": "غير مصنف",
+      "category": "فئة"
+    },
+    "roles": {
+      "barber": "حلاق",
+      "stylist": "مصفف",
+      "manager": "مدير",
+      "receptionist": "استقبال",
+      "owner": "مالك",
+      "admin": "مسؤول",
+      "staff": "موظف"
+    },
+    "statuses": {
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "onLeave": "في إجازة"
+    },
+    "feedback": {
+      "defaultTitle": "رابط تقييم المقدم",
+      "memberTitle": "رابط تقييم {name}",
+      "description": "رابط تقييم خاص بهذا العضو من الفريق."
+    },
+    "toasts": {
+      "requiredFields": "يرجى تعبئة الاسم والبريد الإلكتروني والهاتف",
+      "bookingPriorityPositive": "يجب أن تكون أولوية الحجز رقما موجبا",
+      "memberUpdated": "تم تحديث عضو الفريق",
+      "memberAdded": "تمت إضافة عضو الفريق",
+      "memberRemoved": "تمت إزالة عضو الفريق",
+      "removeFailed": "تعذرت إزالة عضو الفريق",
+      "loadAvailabilityFailed": "تعذر تحميل التوفر",
+      "availabilityUpdated": "تم تحديث توفر {name}",
+      "saveAvailabilityFailed": "تعذر حفظ التوفر"
+    },
+    "actions": {
+      "addTeamMember": "إضافة عضو فريق",
+      "editProfile": "تعديل الملف",
+      "viewSchedule": "عرض الجدول",
+      "providerFeedbackLink": "رابط تقييم المقدم",
+      "remove": "إزالة",
+      "edit": "تعديل",
+      "clearSelection": "مسح التحديد",
+      "clearCategory": "مسح الفئة",
+      "selectAll": "تحديد الكل",
+      "cancel": "إلغاء",
+      "saving": "جار الحفظ...",
+      "saveChanges": "حفظ التغييرات",
+      "addMember": "إضافة عضو",
+      "add": "إضافة",
+      "saveAvailability": "حفظ التوفر"
+    },
+    "stats": {
+      "totalMembers": "إجمالي الأعضاء",
+      "activeNow": "نشطون الآن",
+      "avgRating": "متوسط التقييم",
+      "teamRevenue": "إيراد الفريق"
+    },
+    "tabs": {
+      "members": "الأعضاء",
+      "schedule": "الجدول",
+      "availability": "التوفر"
+    },
+    "filters": {
+      "rolePlaceholder": "تصفية حسب الدور",
+      "allRoles": "كل الأدوار",
+      "barbers": "الحلاقون",
+      "stylists": "المصففون",
+      "managers": "المديرون",
+      "receptionists": "الاستقبال"
+    },
+    "services": {
+      "selectedServices": "{count, plural, one {خدمة واحدة محددة} two {خدمتان محددتان} few {# خدمات محددة} many {# خدمة محددة} other {# خدمة محددة}}",
+      "allServices": "كل الخدمات",
+      "notBookable": "غير قابل للحجز",
+      "selectedCount": "تم تحديد {selected} من {total}",
+      "noneInCategory": "لا توجد خدمات في هذه الفئة بعد.",
+      "noneFound": "لا توجد خدمات. أضف الخدمات قبل تعيين المقدمين."
+    },
+    "detail": {
+      "about": "نبذة",
+      "contactInformation": "معلومات التواصل",
+      "totalBookings": "إجمالي الحجوزات",
+      "revenue": "الإيراد",
+      "rating": "التقييم",
+      "workSchedule": "جدول العمل",
+      "workingHours": "ساعات العمل: {start} - {end}",
+      "providerSettings": "إعدادات المقدم",
+      "bookable": "قابل للحجز",
+      "displayName": "اسم العرض",
+      "priority": "الأولوية",
+      "services": "الخدمات"
+    },
+    "form": {
+      "addTitle": "إضافة عضو فريق",
+      "editTitle": "تعديل المقدم",
+      "description": "حدد تفاصيل الملف والخدمات التي يمكن لهذا المقدم تنفيذها.",
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "أدخل الاسم الكامل",
+      "providerDisplayName": "اسم عرض المقدم",
+      "providerDisplayNamePlaceholder": "الاسم الظاهر للضيوف",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "أدخل البريد الإلكتروني",
+      "phone": "الهاتف",
+      "phonePlaceholder": "أدخل رقم الهاتف",
+      "role": "الدور",
+      "selectRole": "اختر الدور",
+      "status": "الحالة",
+      "selectStatus": "اختر الحالة",
+      "bookingPriority": "أولوية الحجز",
+      "bookableProvider": "مقدم قابل للحجز",
+      "bookableProviderDescription": "يظهر المقدمون القابلون للحجز في مسارات الحجز والتوفر.",
+      "providerServices": "خدمات المقدم",
+      "providerServicesDescription": "اتركه فارغا للسماح للمقدم بالوصول إلى كل الخدمات."
+    },
+    "availability": {
+      "breakDefaultName": "استراحة",
+      "memberTitle": "توفر {name}",
+      "memberDescription": "حدد ساعات العمل لكل يوم من الأسبوع",
+      "to": "إلى",
+      "notWorking": "لا يعمل",
+      "breaks": "الاستراحات",
+      "noBreaks": "لا توجد استراحات",
+      "breakNamePlaceholder": "الاسم"
+    }
+  },
+  "TeamAvailabilityTab": {
+    "days": {
+      "Mon": "الإثنين",
+      "Tue": "الثلاثاء",
+      "Wed": "الأربعاء",
+      "Thu": "الخميس",
+      "Fri": "الجمعة",
+      "Sat": "السبت",
+      "Sun": "الأحد"
+    },
+    "roles": {
+      "barber": "حلاق",
+      "stylist": "مصفف",
+      "manager": "مدير",
+      "receptionist": "استقبال",
+      "owner": "مالك",
+      "admin": "مسؤول",
+      "staff": "موظف"
+    },
+    "businessHours": {
+      "title": "ساعات العمل",
+      "description": "حدد ساعات افتتاح المتجر",
+      "saved": "تم حفظ ساعات العمل",
+      "open": "يفتح",
+      "close": "يغلق",
+      "closed": "مغلق"
+    },
+    "staff": {
+      "title": "توفر الموظفين",
+      "description": "حدد ساعات العمل الفردية لكل عضو في الفريق"
+    },
+    "actions": {
+      "saveChanges": "حفظ التغييرات",
+      "editAvailability": "تعديل التوفر"
+    }
+  },
+  "TeamCalendarView": {
+    "today": "اليوم",
+    "teamMembers": "أعضاء الفريق",
+    "off": "إجازة",
+    "bookingDetails": "تفاصيل الحجز",
+    "mockServices": {
+      "haircut": "قص شعر",
+      "beardTrim": "تهذيب اللحية",
+      "color": "صبغة",
+      "styling": "تصفيف",
+      "hotTowelShave": "حلاقة بمنشفة ساخنة"
+    },
+    "fields": {
+      "customer": "العميل",
+      "service": "الخدمة",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "status": "الحالة",
+      "provider": "المقدم"
+    },
+    "status": {
+      "confirmed": "مؤكد",
+      "pending": "معلق",
+      "completed": "مكتمل",
+      "cancelled": "ملغى"
+    },
+    "actions": {
+      "close": "إغلاق",
+      "editBooking": "تعديل الحجز"
+    }
+  },
+  "NotificationCenter": {
+    "title": "الإشعارات",
+    "actions": {
+      "markAllRead": "تحديد الكل كمقروء"
+    },
+    "tabs": {
+      "all": "الكل",
+      "unread": "غير مقروء",
+      "bookings": "الحجوزات",
+      "alerts": "التنبيهات"
+    },
+    "empty": {
+      "title": "لا توجد إشعارات",
+      "description": "أنت مطلع على كل شيء. ستظهر الإشعارات الجديدة هنا."
+    },
+    "settings": {
+      "sound": "إشعارات الصوت",
+      "push": "الإشعارات الفورية"
+    },
+    "time": {
+      "minutesAgo": "{count, plural, one {منذ دقيقة} two {منذ دقيقتين} few {منذ # دقائق} many {منذ # دقيقة} other {منذ # دقيقة}}",
+      "hoursAgo": "{count, plural, one {منذ ساعة} two {منذ ساعتين} few {منذ # ساعات} many {منذ # ساعة} other {منذ # ساعة}}"
+    },
+    "mock": {
+      "newBooking": {
+        "title": "حجز جديد",
+        "message": "حجز Marcus Johnson خدمة قص الشعر واللحية غدا الساعة 2:30 مساء"
+      },
+      "newReview": {
+        "title": "تقييم جديد بخمس نجوم",
+        "message": "تركت Sarah Lee تقييما بخمس نجوم: خدمة رائعة، سأعود بالتأكيد!"
+      },
+      "lowRating": {
+        "title": "تنبيه تقييم منخفض",
+        "message": "ترك David Kim تقييما بنجمتين. فكر في التواصل لمعالجة المشكلة."
+      },
+      "paymentReceived": {
+        "title": "تم استلام دفعة",
+        "message": "تم استلام دفعة بقيمة {amount} من Emily Chen"
+      },
+      "bookingCancelled": {
+        "title": "تم إلغاء الحجز",
+        "message": "ألغى Alex Rivera موعده اليوم الساعة 4:00 مساء"
+      },
+      "weeklyReport": {
+        "title": "التقرير الأسبوعي جاهز",
+        "message": "تقرير الأداء الأسبوعي متاح الآن للعرض."
+      },
+      "busyDay": {
+        "title": "تذكير: يوم مزدحم غدا",
+        "message": "لديك 12 موعدا مجدولا غدا. تأكد من أن الفريق جاهز."
+      },
+      "aiHandoff": {
+        "title": "مطلوب تدخل بشري",
+        "message": "حدد Lucien AI محادثة مع John Smith للمراجعة البشرية."
+      }
+    }
+  },
+  "DashboardServices": {
+    "heading": "الخدمات",
+    "description": "إدارة التصنيفات والخدمات من مكان واحد.",
+    "confirmDelete": "هل أنت متأكد أنك تريد حذف هذه الخدمة؟",
+    "fallback": {
+      "unnamedCategory": "تصنيف بلا اسم",
+      "uncategorized": "غير مصنف",
+      "category": "تصنيف"
+    },
+    "errors": {
+      "failedToLoad": "فشل تحميل الخدمات. يرجى المحاولة مرة أخرى.",
+      "selectCategory": "يرجى اختيار تصنيف لهذه الخدمة.",
+      "requiredFields": "يرجى تعبئة جميع الحقول المطلوبة بقيم صحيحة.",
+      "unexpected": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+      "categoryName": "يرجى إدخال اسم التصنيف.",
+      "categoryUpdateUnexpected": "تم تحديث التصنيف لكن صيغة الاستجابة غير متوقعة. يرجى التحديث.",
+      "categoryCreateUnexpected": "تم إنشاء التصنيف لكن صيغة الاستجابة غير متوقعة. يرجى التحديث.",
+      "categoryUpdateFailed": "تعذر تحديث التصنيف. يرجى المحاولة مرة أخرى.",
+      "categoryCreateFailed": "تعذر إنشاء التصنيف. يرجى المحاولة مرة أخرى.",
+      "toggleFailed": "تعذر تغيير حالة الخدمة. يرجى المحاولة مرة أخرى.",
+      "deleteFailed": "تعذر حذف الخدمة. يرجى المحاولة مرة أخرى."
+    },
+    "stats": {
+      "activeServices": "الخدمات النشطة",
+      "activeCategories": "التصنيفات النشطة",
+      "bookingsThisMonth": "حجوزات هذا الشهر"
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل",
+      "delete": "حذف"
+    },
+    "status": {
+      "inactive": "غير نشطة"
+    },
+    "categoryServiceCount": "{count, plural, one {خدمة واحدة} two {خدمتان} few {# خدمات} many {# خدمة} other {# خدمة}}",
+    "duration": "{count, plural, one {# دقيقة} two {# دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+    "bookings": "{count, plural, one {حجز} two {حجزان} few {حجوزات} many {حجزا} other {حجز}}",
+    "empty": {
+      "noServicesInCategory": "لا توجد خدمات في هذا التصنيف بعد.",
+      "noCategories": "لا توجد تصنيفات. أضف تصنيفا للبدء."
+    }
+  },
+  "ServiceModal": {
+    "title": {
+      "add": "إضافة خدمة جديدة",
+      "edit": "تعديل الخدمة"
+    },
+    "fields": {
+      "name": "اسم الخدمة",
+      "category": "التصنيف",
+      "description": "الوصف (اختياري)",
+      "duration": "المدة (بالدقائق)",
+      "price": "السعر ($)",
+      "bufferBefore": "وقت فاصل قبل الخدمة (دقائق)",
+      "bufferAfter": "وقت فاصل بعد الخدمة (دقائق)",
+      "activeStatus": "حالة التفعيل"
+    },
+    "placeholders": {
+      "name": "مثال: قص شعر",
+      "category": "اختر التصنيف",
+      "noCategory": "لا يوجد تصنيف بعد. أضف واحدا أولا.",
+      "description": "وصف مختصر للخدمة"
+    },
+    "activeDescription": "فعّل أو عطّل هذه الخدمة",
+    "actions": {
+      "addService": "إضافة خدمة",
+      "cancel": "إلغاء",
+      "saving": "جار الحفظ...",
+      "creating": "جار الإنشاء...",
+      "saveChanges": "حفظ التغييرات"
+    }
+  },
+  "CategoryModal": {
+    "title": {
+      "add": "إضافة تصنيف جديد",
+      "edit": "تعديل {name}"
+    },
+    "fields": {
+      "name": "اسم التصنيف",
+      "description": "الوصف (اختياري)"
+    },
+    "placeholders": {
+      "name": "مثال: خدمات الشعر",
+      "description": "وصف مختصر لهذا التصنيف"
+    },
+    "actions": {
+      "addCategory": "إضافة تصنيف",
+      "cancel": "إلغاء",
+      "saving": "جار الحفظ...",
+      "creating": "جار الإنشاء...",
+      "saveChanges": "حفظ التغييرات",
+      "createCategory": "إنشاء التصنيف"
+    }
+  },
+  "DashboardSettings": {
+    "heading": "الإعدادات",
+    "description": "إدارة إعدادات عملك والتكاملات.",
+    "saveChanges": "حفظ التغييرات",
+    "saving": "جار الحفظ...",
+    "errors": {
+      "failedToLoad": "فشل تحميل الإعدادات. يرجى المحاولة مرة أخرى.",
+      "saveFailed": "فشل تحديث معلومات العمل"
+    },
+    "tabs": {
+      "business": "معلومات العمل",
+      "integrations": "التكاملات",
+      "notifications": "التنبيهات",
+      "knowledgeBase": "قاعدة المعرفة"
+    },
+    "business": {
+      "title": "معلومات العمل",
+      "description": "سيتم استخدام هذه المعلومات بواسطة Lucien AI عند التواصل مع عملائك",
+      "fields": {
+        "name": "اسم العمل",
+        "email": "البريد الإلكتروني للتواصل",
+        "phone": "رقم الجوال",
+        "registeredPhone": "رقم الجوال المسجل لـ SMS",
+        "registeredPhoneNote": "(استخدمه للعملاء لإرسال الرسائل إلى AI الخاص بك)",
+        "type": "نوع العمل",
+        "selectType": "اختر نوع العمل",
+        "address": "عنوان العمل",
+        "street": "عنوان الشارع",
+        "city": "المدينة",
+        "state": "الولاية/المقاطعة",
+        "zip": "الرمز البريدي",
+        "country": "الدولة",
+        "businessDescription": "وصف العمل",
+        "businessDescriptionNote": "هذا يساعد Lucien AI على فهم عملك بشكل أفضل"
+      },
+      "placeholders": {
+        "street": "123 شارع رئيسي",
+        "city": "نيويورك",
+        "state": "NY",
+        "zip": "10001",
+        "country": "الولايات المتحدة",
+        "description": "صف عملك..."
+      },
+      "types": {
+        "Barbershop": "صالون حلاقة رجالي",
+        "Salon": "صالون تجميل",
+        "Spa": "سبا",
+        "Massage Therapy": "علاج طبيعي ومساج",
+        "Nail Salon": "صالون أظافر",
+        "Tattoo Studio": "استوديو وشم",
+        "Fitness Studio": "استوديو لياقة",
+        "Yoga Studio": "استوديو يوغا",
+        "Dental Clinic": "عيادة أسنان",
+        "Law Firm": "مكتب محاماة",
+        "Consulting": "استشارات",
+        "Other": "أخرى"
+      }
+    },
+    "integrations": {
+      "calendar": {
+        "title": "مزود التقويم",
+        "description": "اختر كيف تريد إدارة حجوزاتك ومواعيدك",
+        "recommended": "موصى به",
+        "square": {
+          "name": "Square",
+          "description": "اربط حساب Square الخاص بك للمواعيد",
+          "connect": "ربط Square"
+        },
+        "native": {
+          "name": "التقويم الأصلي",
+          "description": "مزامنة مع تقويم Google أو تقويم Apple"
+        }
+      },
+      "payments": {
+        "title": "معالجة المدفوعات",
+        "description": "اربط حساب Stripe الخاص بك لقبول المدفوعات",
+        "status": {
+          "notConnected": "غير متصل",
+          "connected": "متصل",
+          "setupIncomplete": "الإعداد غير مكتمل",
+          "checking": "جار التحقق من الحالة..."
+        },
+        "actions": {
+          "connect": "ربط Stripe",
+          "manage": "إدارة"
+        }
+      }
+    },
+    "knowledgeBase": {
+      "heading": "قاعدة المعرفة",
+      "description": "إدارة الأسئلة الشائعة، السياسات، معلومات الخدمة، والبنود المخصصة",
+      "addItem": "إضافة بند",
+      "editItem": "تعديل بند قاعدة المعرفة",
+      "addTitle": "إضافة بند قاعدة معرفة",
+      "searchPlaceholder": "البحث بالعنوان، المحتوى، أو الوسوم...",
+      "allTypes": "جميع الأنواع",
+      "empty": {
+        "title": "لم يتم العثور على بنود",
+        "adjustFilters": "حاول تعديل البحث أو الفلاتر",
+        "addFirst": "أضف أول بند لقاعدة المعرفة للبدء"
+      },
+      "fields": {
+        "type": "النوع",
+        "title": "العنوان",
+        "question": "السؤال",
+        "content": "المحتوى",
+        "answer": "الإجابة",
+        "tags": "الوسوم",
+        "tagPlaceholder": "أضف وسماً واضغط Enter",
+        "active": "نشط",
+        "activeDescription": "البنود النشطة فقط هي التي يستخدمها Lucien AI"
+      },
+      "placeholders": {
+        "faqQuestion": "ما هو السؤال الذي يطرحه العملاء غالباً؟",
+        "title": "أدخل عنواناً...",
+        "faqAnswer": "كيف يجب أن يرد Lucien AI؟",
+        "content": "أدخل المحتوى..."
+      },
+      "types": {
+        "faq": "الأسئلة الشائعة",
+        "policy": "سياسة العمل",
+        "service_info": "معلومات الخدمة",
+        "custom": "معرفة مخصصة"
+      },
+      "typeDescriptions": {
+        "faq": "أسئلة وإجابات عامة عن عملك",
+        "policy": "سياسات الإلغاء، قواعد الحجز، إلخ.",
+        "service_info": "معلومات مفصلة عن خدمات أو تقنيات معينة",
+        "custom": "أي معلومات أخرى يجب أن يعرفها AI"
+      },
+      "actions": {
+        "addTag": "إضافة",
+        "cancel": "إلغاء",
+        "create": "إنشاء",
+        "update": "تحديث",
+        "edit": "تعديل",
+        "delete": "حذف"
+      },
+      "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا البند؟",
+      "toasts": {
+        "created": "تم إنشاء بند قاعدة المعرفة",
+        "updated": "تم تحديث بند قاعدة المعرفة",
+        "deleted": "تم حذف بند قاعدة المعرفة",
+        "fillRequired": "يرجى تعبئة العنوان والمحتوى معاً",
+        "saveFailed": "فشل حفظ بند قاعدة المعرفة",
+        "deleteFailed": "فشل حذف بند قاعدة المعرفة",
+        "toggleFailed": "فشل تغيير حالة البند"
+      },
+      "inactive": "غير نشط"
+    },
+    "toasts": {
+      "updateSuccess": "تم تحديث معلومات العمل بنجاح"
+    },
+    "notifications": {
+      "title": "تفضيلات الإشعارات",
+      "description": "اضبط كيفية استلامك أنت وعملاؤك للإشعارات",
+      "email": {
+        "title": "إشعارات البريد الإلكتروني",
+        "description": "استلم إشعارات عبر البريد عند وجود حجوزات جديدة"
+      },
+      "sms": {
+        "title": "تذكيرات SMS",
+        "description": "أرسل تذكيرات SMS للعملاء قبل المواعيد"
+      },
+      "timing": {
+        "title": "وقت التذكير",
+        "options": {
+          "oneHour": "قبل ساعة واحدة",
+          "twoHours": "قبل ساعتين",
+          "oneDay": "قبل يوم واحد",
+          "twoDays": "قبل يومين"
+        }
+      }
+    }
+  },
+  "Header": {
+    "navigation": {
+      "home": "الرئيسية",
+      "exploreMira": "استكشف MIRA",
+      "pricing": "الأسعار",
+      "faq": "الأسئلة الشائعة",
+      "contact": "تواصل معنا"
+    },
+    "actions": {
+      "signIn": "تسجيل الدخول",
+      "requestAccess": "إعداد MIRA",
+      "dashboard": "لوحة التحكم",
+      "profile": "الملف الشخصي",
+      "logout": "تسجيل الخروج",
+      "toggleMenu": "تبديل القائمة"
+    }
+  },
+  "Footer": {
+    "description": "موظف استقبال رسائل نصية مدعوم بالذكاء الاصطناعي لشركات الخدمات. إشراف بشري وتجربة مميزة.",
+    "productOf": "MIRA منتج من Lucien AI LLC.",
+    "sections": {
+      "product": "المنتج",
+      "company": "الشركة",
+      "legal": "القانوني"
+    },
+    "links": {
+      "pricing": "الأسعار",
+      "faq": "الأسئلة الشائعة",
+      "contact": "تواصل معنا",
+      "terms": "شروط الخدمة",
+      "privacy": "سياسة الخصوصية"
+    },
+    "status": "كل الأنظمة تعمل",
+    "copyright": "Lucien AI LLC"
+  },
+  "LoginPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "مدعوم من Mira"
+    },
+    "form": {
+      "title": "مرحبًا بعودتك",
+      "subtitle": "سجّل الدخول إلى حسابك للمتابعة.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "هل نسيت كلمة المرور؟",
+      "submit": "تسجيل الدخول",
+      "submitting": "جارٍ تسجيل الدخول...",
+      "unexpectedError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى."
+    },
+    "access": {
+      "prompt": "هل تحتاج إلى وصول للإصدار الخاص؟",
+      "link": "إعداد MIRA"
+    },
+    "visual": {
+      "title": "المساعد الذكي بانتظارك",
+      "description": "أدِر الحجوزات والمحادثات والمدفوعات من لوحة تحكم هادئة ومركّزة.",
+      "features": {
+        "smartScheduling": "جدولة ذكية",
+        "smsPayments": "مدفوعات عبر الرسائل",
+        "aiConversations": "محادثات بالذكاء الاصطناعي"
+      }
+    }
+  },
+  "RegisterPage": {
+    "brand": {
+      "name": "MIRA"
+    },
+    "badge": "إصدار خاص",
+    "title": "إعداد MIRA",
+    "subtitle": "قم بإعداد MIRA لنشاطك واحصل على التهيئة وإعداد الحساب والتحديثات المتعلقة بالخدمة.",
+    "validation": {
+      "fullNameRequired": "الاسم الكامل مطلوب.",
+      "businessNameRequired": "اسم النشاط التجاري مطلوب.",
+      "emailRequired": "البريد الإلكتروني مطلوب.",
+      "phoneRequired": "رقم هاتف النشاط التجاري مطلوب.",
+      "termsRequired": "يجب الموافقة على شروط الخدمة وسياسة الخصوصية.",
+      "submitFailed": "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى."
+    },
+    "success": {
+      "title": "تم استلام طلب الإعداد",
+      "description": "سنراجع التفاصيل ونتواصل معك بالخطوات التالية للتهيئة وإعداد الحساب. إذا وافقت على رسائل SMS، قد تصلك أيضاً تحديثات الخدمة والإعداد عبر الرسائل.",
+      "backHome": "العودة إلى الرئيسية"
+    },
+    "form": {
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "Michael Torres",
+      "businessName": "اسم النشاط التجاري",
+      "businessNamePlaceholder": "Lucien Faber",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "phone": "رقم هاتف النشاط التجاري",
+      "phonePlaceholder": "أدخل رقم الهاتف",
+      "website": "الموقع الإلكتروني",
+      "websitePlaceholder": "https://yourbusiness.com",
+      "socialLink": "رابط Instagram / رابط اجتماعي",
+      "socialLinkPlaceholder": "https://instagram.com/yourbusiness",
+      "notes": "ملاحظات اختيارية / أخبرنا عن نشاطك",
+      "notesPlaceholder": "أخبرنا عن نشاطك، حجم الفريق، حجم الحجوزات، أو ما تريد أن تتولاه MIRA أولا.",
+      "submitting": "جار الإرسال...",
+      "submit": "إعداد MIRA"
+    },
+    "terms": {
+      "prefix": "بإرسال هذا النموذج، فإنك توافق على",
+      "terms": "شروط الخدمة",
+      "and": "و",
+      "privacy": "سياسة الخصوصية"
+    },
+    "smsConsent": {
+      "text": "أوافق على تلقي رسائل SMS معاملاتية من Lucien AI LLC عبر Mira بخصوص الوصول إلى الحساب والتهيئة وإعداد الحساب وإعداد الحجوزات والتحديثات المتعلقة بالخدمة. يختلف معدل الرسائل. قد تطبق رسوم الرسائل والبيانات. أرسل STOP للإلغاء. أرسل HELP للمساعدة.",
+      "seeOur": "راجع",
+      "terms": "الشروط والأحكام",
+      "and": "و",
+      "privacy": "سياسة الخصوصية",
+      "notice": "بطلب الوصول، فإنك تفهم أن الرسائل قد تتم إدارتها بواسطة Mira نيابة عن Lucien AI LLC."
+    },
+    "visual": {
+      "badge": "مسار موافقة عام ومرئي",
+      "title": "إعداد MIRA يبدأ هنا",
+      "description": "هذه الصفحة هي مسار إعداد MIRA العام. تعرض النموذج وروابط السياسات وموافقة SMS الاختيارية في مكان واحد واضح.",
+      "details": {
+        "access": "الوصول للإصدار الخاص فقط - وليس تسجيلا عاما مباشرا.",
+        "onboarding": "تتم التهيئة وإعداد الحساب وإعداد الحجوزات وتحديثات الخدمة من خلال مسار الطلب هذا.",
+        "sms": "موافقة SMS منفصلة واختيارية، مع روابط للشروط والخصوصية ظاهرة في هذه الصفحة."
+      },
+      "afterTitle": "ماذا يحدث بعد بدء الإعداد",
+      "afterDescription": "نراجع تفاصيل نشاطك، ثم نتواصل معك بالخطوات التالية ونرشدك خلال التهيئة وإعداد الحساب والحجوزات قبل التفعيل."
+    }
+  },
+  "ForgetPasswordPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "مدعوم من Mira"
+    },
+    "title": "إعادة تعيين كلمة المرور",
+    "subtitle": "أدخل بريدك الإلكتروني وسنرسل لك رابطا لإعادة تعيين كلمة المرور.",
+    "form": {
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "submit": "إرسال رابط إعادة التعيين"
+    },
+    "backToSignIn": "العودة إلى تسجيل الدخول",
+    "success": {
+      "title": "تحقق من بريدك الإلكتروني",
+      "descriptionPrefix": "أرسلنا رابط إعادة تعيين كلمة المرور إلى",
+      "didNotReceive": "لم يصلك البريد؟ تحقق من مجلد الرسائل غير المرغوب فيها أو",
+      "tryAgain": "حاول مرة أخرى"
+    },
+    "visual": {
+      "title": "استعادة حساب آمنة",
+      "description": "نأخذ أمانك بجدية. تنتهي صلاحية روابط إعادة تعيين كلمة المرور بعد 24 ساعة لحمايتك."
+    }
+  },
+  "ResetPasswordPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "مدعوم من Mira"
+    },
+    "validation": {
+      "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+      "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل"
+    },
+    "title": "إنشاء كلمة مرور جديدة",
+    "subtitle": "يجب أن تكون كلمة المرور الجديدة 8 أحرف على الأقل.",
+    "form": {
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "passwordPlaceholder": "********",
+      "submit": "إعادة تعيين كلمة المرور"
+    },
+    "success": {
+      "title": "تمت إعادة تعيين كلمة المرور بنجاح",
+      "description": "تم تحديث كلمة المرور. يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.",
+      "signIn": "تسجيل الدخول"
+    },
+    "visual": {
+      "title": "أوشكت على الانتهاء!",
+      "description": "أنشئ كلمة مرور قوية للحفاظ على أمان حسابك. استخدم مزيجا من الأحرف والأرقام والرموز."
+    }
+  },
+  "PricingPage": {
+    "hero": {
+      "titlePrefix": "تسعير بسيط،",
+      "titleHighlight": "بدون مفاجآت",
+      "subtitle": "???? ????? ??????? ?????? ?????? ??????? ?? ??? ???? ????????? ??? ????? ??? ????? ????? ?? ???????."
+    },
+    "actions": {
+      "requestAccess": "إعداد MIRA"
+    },
+    "model": {
+      "badge": "????? ??? ???? ????",
+      "name": "Mira Essential",
+      "description": "???? ????? ???? ?????? ????? MIRA: ???? ????? ??? ???? ???? ??? ????? ?????? ????? ??????? ??? ????? ????? MIRA ?? ????? ????? ??? ?????.",
+      "base": {
+        "label": "???? ???? ???? ???",
+        "value": "$50 / ??? ????"
+      },
+      "usage": {
+        "label": "????? ?????? ?? ???????",
+        "value": "$0.75 لكل حجز"
+      },
+      "features": [
+        "الحجز، إعادة الجدولة، الإلغاء، قوائم الانتظار، والأوقات المفضلة",
+        "محادثات طبيعية مع العملاء عبر الرسائل",
+        "إعداد النشاط، سياق الخدمات، وتفضيلات التوفر",
+        "طريقة دفع محفوظة للفوترة الشهرية التلقائية",
+        "بيانات البطاقة تتم معالجتها بأمان عبر Stripe"
+      ]
+    },
+    "billing": {
+      "title": "كيف تعمل الفوترة الشهرية",
+      "description": "????? ???????? ??? ??? ?????? ??? Stripe ??? ????? MIRA ?? ??? ???? ??????? ?????? ?????? ?????? ????? ??????? ???????? ????? ???? ??????.",
+      "steps": {
+        "card": {
+          "title": "احفظ البطاقة بأمان",
+          "description": "Stripe يحفظ طريقة الدفع. MIRA تحتفظ فقط بمراجع العميل وطريقة الدفع."
+        },
+        "usage": {
+          "title": "???? ??????? ????????",
+          "description": "??? ???????? ??????? ?? ???????? ????? ??? ???? ????????? $0.75."
+        },
+        "charge": {
+          "title": "خصم شهري",
+          "description": "???????? ??????? ???? ??? ???? ??????? ????? ???????? ??????? ?? ????????."
+        }
+      },
+      "note": "هذا يجعل الإعداد بسيطاً: لا اختيار خطط، لا فاتورة يدوية، ولا تخزين مباشر لبيانات البطاقة داخل MIRA."
+    },
+    "enterprise": {
+      "note": "تحتاج ميزات مخصصة أو لديك عدة فروع؟",
+      "cta": "تواصل مع المبيعات"
+    },
+    "faqs": {
+      "title": "الأسئلة الشائعة",
+      "items": [
+        {
+          "question": "كيف يعمل تسعير MIRA؟",
+          "answer": "???? MIRA ???? $50 ????? ??? ???? ???? ??? ????? ?????? ???????? ??? $0.75 ??? ??? ???? ?? ?????."
+        },
+        {
+          "question": "كيف يتم حفظ بطاقتي؟",
+          "answer": "يتم حفظ بيانات البطاقة بأمان عبر Stripe. تحتفظ MIRA بمراجع العميل وطريقة الدفع فقط، وليس بيانات البطاقة الأصلية."
+        },
+        {
+          "question": "هل يمكنني الإلغاء في أي وقت؟",
+          "answer": "نعم. لا توجد عقود طويلة الأجل. يمكنك الإلغاء من لوحة التحكم ولن يتم خصم رسوم الفترة التالية."
+        },
+        {
+          "question": "هل توجد رسوم إضافية على رسائل SMS؟",
+          "answer": "??. ???? ????????? ?????? ????????? ??????? ?? ????????? ???? ??? ?????."
+        },
+        {
+          "question": "متى يتم الخصم؟",
+          "answer": "??? ????? ????? ?? ?????? ???????? ????? ??????? ?????? ?????? ?????? ????? ??????? ???????? ???? ???? ???????."
+        }
+      ]
+    }
+  },
+  "FaqPage": {
+    "hero": {
+      "title": "الأسئلة الشائعة",
+      "subtitle": "كل ما تحتاج إلى معرفته عن Lucien AI. لم تجد ما تبحث عنه؟ تواصل مع فريقنا."
+    },
+    "categories": [
+      {
+        "title": "عام",
+        "questions": [
+          {
+            "q": "ما هو Lucien AI؟",
+            "a": "Lucien AI هو موظف استقبال SMS مدعوم بالذكاء الاصطناعي لشركات الخدمات. يتولى الحجوزات والمدفوعات ومحادثات العملاء عبر الرسائل النصية، مع بقائك على اطلاع وتحكم كاملين."
+          },
+          {
+            "q": "لمن صمم Lucien AI؟",
+            "a": "صمم Lucien AI للحلاقين والصالونات ومراكز العافية والمنتجعات الطبية وغيرها من شركات الخدمات التي تريد تجربة حجز مميزة من دون مطالبة العملاء بتنزيل تطبيق."
+          },
+          {
+            "q": "هل يحتاج عملائي إلى تنزيل تطبيق؟",
+            "a": "لا. هذه هي الفكرة. يرسل العملاء رسالة إلى رقم نشاطك فقط. بلا تطبيقات، بلا حسابات، بلا احتكاك."
+          },
+          {
+            "q": "ما سرعة البدء؟",
+            "a": "تبدأ معظم الأنشطة خلال أقل من 10 دقائق. اربط التقويم، وأضف خدماتك، وستكون جاهزا."
+          }
+        ]
+      },
+      {
+        "title": "المدفوعات",
+        "questions": [
+          {
+            "q": "كيف تعمل المدفوعات؟",
+            "a": "يتكامل Lucien AI مع Stripe. يمكن للعملاء دفع العربون أو المبلغ الكامل عبر روابط دفع آمنة ترسل عبر SMS. تصل الأموال مباشرة إلى حساب Stripe الخاص بك."
+          },
+          {
+            "q": "ما رسوم معالجة الدفع؟",
+            "a": "تنطبق رسوم معالجة Stripe القياسية (2.9% + 0.30 دولار لكل معاملة). لا يضيف Lucien AI أي رسوم دفع إضافية."
+          },
+          {
+            "q": "هل يمكنني طلب عربون للحجوزات؟",
+            "a": "نعم. يمكنك تحديد متطلبات العربون حسب نوع الخدمة. سيطلب Lucien العربون ويعالجه تلقائيا أثناء الحجز."
+          }
+        ]
+      },
+      {
+        "title": "سلوك الذكاء الاصطناعي",
+        "questions": [
+          {
+            "q": "ماذا يفعل الذكاء الاصطناعي فعليا؟",
+            "a": "يتولى Lucien المحادثات الروتينية: التحقق من التوفر، تأكيد الحجوزات، إرسال التذكيرات، معالجة المدفوعات، والإجابة عن الأسئلة الشائعة حول خدماتك."
+          },
+          {
+            "q": "هل يمكنني تخصيص ردود الذكاء الاصطناعي؟",
+            "a": "نعم. يمكنك تحديد النبرة، وتخصيص الردود للأسئلة الشائعة، وتعريف سياسات نشاطك التي سيتبعها Lucien."
+          },
+          {
+            "q": "ماذا لو أخطأ الذكاء الاصطناعي؟",
+            "a": "لديك رؤية كاملة لكل محادثة. يمكنك التدخل في أي وقت، أو تصحيح الحجوزات، أو تولي المحادثة يدويا."
+          },
+          {
+            "q": "هل تستخدم بيانات عملائي لتدريب الذكاء الاصطناعي؟",
+            "a": "لا. لا تستخدم محادثات عملائك وبياناتهم أبدا لتدريب نماذج الذكاء الاصطناعي لدينا. بياناتك تبقى ملكك."
+          }
+        ]
+      },
+      {
+        "title": "التحكم والأمان",
+        "questions": [
+          {
+            "q": "هل يمكنني إيقاف الذكاء الاصطناعي مؤقتا؟",
+            "a": "نعم. يمكنك إيقاف Lucien مؤقتا في أي وقت من لوحة التحكم. خلال فترات الإيقاف، ستتلقى الرسائل لكن Lucien لن يرد تلقائيا."
+          },
+          {
+            "q": "ماذا يحدث مع الطلبات المعقدة؟",
+            "a": "عندما يواجه Lucien أمرا خارج تدريبه - مثل شكوى أو طلب غير معتاد - فإنه يضع علامة على المحادثة للمراجعة البشرية بدلا من التخمين."
+          },
+          {
+            "q": "من يمكنه الوصول إلى لوحة التحكم؟",
+            "a": "أنت تتحكم في الوصول. يمكنك دعوة أعضاء الفريق وتحديد الصلاحيات لمن يستطيع عرض المحادثات أو إدارة الحجوزات أو تعديل الإعدادات."
+          }
+        ]
+      },
+      {
+        "title": "امتثال SMS",
+        "questions": [
+          {
+            "q": "هل Lucien AI ملتزم بلوائح SMS؟",
+            "a": "نعم. نتبع إرشادات TCPA وشركات الاتصالات. يمكن للعملاء إلغاء الاشتراك في أي وقت بإرسال STOP، ونحتفظ بسجلات موافقة مناسبة."
+          },
+          {
+            "q": "هل يحتاج العملاء إلى الموافقة على SMS؟",
+            "a": "نعم. يتم جمع الموافقة الأولية عندما يرسل العملاء رسالة إلى نشاطك لأول مرة أو عندما يحجزون عبر قنوات أخرى ويقدمون رقمهم."
+          },
+          {
+            "q": "ماذا عن امتثال HIPAA؟",
+            "a": "صمم Lucien AI مع مراعاة خصوصية الرعاية الصحية. تواصل معنا لمعرفة تفاصيل إعداداتنا الجاهزة لـ HIPAA للشركات الطبية وشركات العافية."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "هل لديك أسئلة أخرى؟",
+      "description": "نحن هنا للمساعدة. تواصل معنا في أي وقت.",
+      "button": "تواصل معنا"
+    }
+  },
+  "ContactPage": {
+    "toast": {
+      "title": "تم إرسال الرسالة!",
+      "description": "سنرد عليك خلال 24 ساعة."
+    },
+    "success": {
+      "title": "شكرا لتواصلك معنا!",
+      "description": "استلمنا رسالتك وسنرد عليك خلال 24 ساعة.",
+      "backHome": "العودة إلى الرئيسية"
+    },
+    "hero": {
+      "title": "تواصل معنا",
+      "subtitle": "هل لديك أسئلة عن Lucien AI؟ نحن هنا للمساعدة. تواصل معنا وسيرد فريقنا خلال 24 ساعة."
+    },
+    "info": {
+      "email": {
+        "title": "راسلنا",
+        "description": "للاستفسارات العامة والدعم"
+      },
+      "phone": {
+        "title": "اتصل بنا",
+        "description": "من الاثنين إلى الجمعة، من 9 صباحا إلى 6 مساء بتوقيت EST"
+      },
+      "address": {
+        "title": "زرنا",
+        "line1": "123 Innovation Drive",
+        "line2": "San Francisco, CA 94102",
+        "line3": "United States"
+      },
+      "response": {
+        "title": "وقت الاستجابة",
+        "description": "نرد عادة خلال 24 ساعة في أيام العمل."
+      }
+    },
+    "form": {
+      "title": "أرسل لنا رسالة",
+      "name": "الاسم الكامل",
+      "namePlaceholder": "John Smith",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "john@example.com",
+      "company": "الشركة / النشاط التجاري",
+      "companyPlaceholder": "اسم نشاطك التجاري",
+      "subject": "الموضوع",
+      "subjectPlaceholder": "اختر موضوعا",
+      "subjects": {
+        "sales": "استفسار مبيعات",
+        "support": "دعم فني",
+        "demo": "طلب عرض توضيحي",
+        "partnership": "شراكة",
+        "other": "أخرى"
+      },
+      "message": "الرسالة",
+      "messagePlaceholder": "أخبرنا كيف يمكننا مساعدتك...",
+      "submitting": "جار الإرسال...",
+      "submit": "إرسال الرسالة"
+    }
+  },
+  "TermsPage": {
+    "title": "الشروط والأحكام",
+    "lastUpdated": "آخر تحديث: 6 أبريل 2026",
+    "sections": [
+      {
+        "title": "1. الموافقة على الشروط",
+        "paragraphs": [
+          "تحكم هذه الشروط والأحكام وصولك إلى موقع Lucien AI وخدماته ومنتج Mira الذي تديره Lucien AI LLC واستخدامك لها. قد نستخدم أيضا عبارة \"Powered by Mira\" كعبارة تسويقية مرتبطة بـ Mira. باستخدامك للخدمة، فإنك توافق على هذه الشروط والأحكام وعلى سياساتنا ذات الصلة."
+        ]
+      },
+      {
+        "title": "2. اسم برنامج SMS ووصفه",
+        "paragraphs": [
+          "تقدم Lucien AI LLC برنامج Mira SMS. في المواد ذات العلامة التجارية، قد تظهر هذه التجربة أيضا باسم \"Powered by Mira\". يرسل هذا البرنامج رسائل محادثات ومعاملات ورعاية عملاء قد تشمل تحديثات التهيئة، وإشعارات الحساب، وتنسيق الحجوزات، وتذكيرات المواعيد، وتأكيدات الدفع، ومتابعات الدعم.",
+          "يعتمد محتوى الرسائل على علاقتك مع Lucien AI LLC أو مع نشاط يستخدم Mira للتواصل معك."
+        ]
+      },
+      {
+        "title": "3. تكرار الرسائل والرسوم",
+        "paragraphs": [
+          "يختلف تكرار الرسائل حسب نشاطك وطلباتك."
+        ],
+        "emphasis": [
+          "قد تطبق رسوم الرسائل والبيانات."
+        ]
+      },
+      {
+        "title": "4. الموافقة على تلقي رسائل SMS",
+        "paragraphs": [
+          "عند تحديد مربع موافقة اختياري، أو إرسال نموذج يتضمن إفصاح SMS واضحا، أو إرسال رسالة إلى نشاط أولا، أو تقديم موافقة صريحة بطريقة أخرى، فإنك توافق على تلقي الرسائل المشمولة ببرنامج Mira SMS.",
+          "موافقة SMS ليست شرطا للشراء أو التسجيل أو استخدام الأجزاء غير المرتبطة بالرسائل من الخدمة، إلا إذا كانت الرسائل مطلوبة بدقة لإتمام خدمة طلبتها.",
+          "أنت مسؤول عن تقديم معلومات اتصال دقيقة وعن التأكد من أن لديك الصلاحية للموافقة على الرسائل المرسلة إلى رقمك."
+        ]
+      },
+      {
+        "title": "5. إلغاء الاشتراك والمساعدة",
+        "emphasis": [
+          "أرسل STOP للإلغاء.",
+          "أرسل HELP للمساعدة."
+        ],
+        "paragraphs": [
+          "بعد إرسال STOP، قد تتلقى رسالة تأكيد أخيرة تؤكد إلغاء اشتراكك."
+        ],
+        "contact": {
+          "prefix": "إذا احتجت إلى مساعدة، يمكنك أيضا التواصل معنا عبر",
+          "email": "lucien@lucienfaber.ai"
+        }
+      },
+      {
+        "title": "6. مسؤولية شركات الاتصالات",
+        "emphasis": [
+          "شركات الاتصالات غير مسؤولة عن الرسائل المتأخرة أو غير المسلمة."
+        ]
+      },
+      {
+        "title": "7. الخصوصية ومعالجة البيانات",
+        "paragraphs": [
+          "يخضع استخدامك لبرنامج Mira SMS أيضا لسياسة الخصوصية الخاصة بنا، والتي توضح كيف تجمع Lucien AI LLC البيانات الشخصية وتستخدمها وتخزنها وتحميها، بما في ذلك أرقام الجوال وسجلات موافقة SMS.",
+          "تتوفر إفصاحات إضافية خاصة بـ SMS في سياسة موافقة SMS."
+        ],
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "سياسة الخصوصية"
+          },
+          {
+            "href": "/sms-consent",
+            "label": "سياسة موافقة SMS"
+          }
+        ]
+      },
+      {
+        "title": "8. الاستخدام المقبول والامتثال",
+        "paragraphs": [
+          "توافق على عدم استخدام الخدمة من أجل:"
+        ],
+        "list": [
+          "إرسال رسائل غير مرغوب فيها أو غير قانونية أو مضللة أو مسيئة",
+          "استخدام الخدمة لتسويق محظور أو رسائل تابعة مزعجة أو حملات غير مصرح بها",
+          "التدخل في الخدمة أو بنية الرسائل أو تعطيلها",
+          "انتهاك TCPA أو قواعد شركات الاتصالات أو قوانين الخصوصية أو أي قوانين سارية أخرى"
+        ]
+      },
+      {
+        "title": "9. تغييرات الشروط",
+        "paragraphs": [
+          "قد نحدث هذه الشروط والأحكام من وقت لآخر. سيتم نشر أي تحديثات على هذه الصفحة العامة مع تاريخ آخر تحديث معدل."
+        ]
+      },
+      {
+        "title": "10. تواصل معنا",
+        "paragraphs": [
+          "للاستفسارات حول هذه الشروط والأحكام أو برنامج Mira SMS، تواصل مع Lucien AI LLC."
+        ],
+        "contact": {
+          "prefix": "راسلنا عبر",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "PrivacyPage": {
+    "title": "سياسة الخصوصية",
+    "lastUpdated": "آخر تحديث: 6 أبريل 2026",
+    "sections": [
+      {
+        "title": "1. من نحن",
+        "paragraphs": [
+          "تدير Lucien AI LLC (\"Lucien AI LLC\" أو \"نحن\" أو \"لنا\") Lucien AI ومنتج Mira. قد نستخدم أيضا عبارة \"Powered by Mira\" كعبارة تسويقية مرتبطة بـ Mira. توضح سياسة الخصوصية هذه كيف نجمع البيانات الشخصية ونستخدمها ونخزنها ونحميها ونفصح عنها عند زيارة موقعنا، أو إنشاء حساب، أو طلب الوصول، أو استخدام أدوات الرسائل والحجز المدعومة بالذكاء الاصطناعي.",
+          "هذه الصفحة متاحة للجمهور وتنطبق على زوار الموقع، والأنشطة التي تستخدم خدماتنا، والمستهلكين الذين يتفاعلون مع نشاط عبر Mira."
+        ]
+      },
+      {
+        "title": "2. المعلومات التي نجمعها",
+        "paragraphs": [
+          "قد نجمع الفئات التالية من المعلومات:",
+          "تتم معالجة بيانات الدفع بواسطة مزودي دفع معتمدين مثل Stripe. لا نخزن أرقام بطاقات الدفع الكاملة على أنظمتنا."
+        ],
+        "list": [
+          "تفاصيل الاتصال مثل الاسم والبريد الإلكتروني واسم النشاط ورقم الجوال",
+          "معلومات الحساب والتهيئة ودعم العملاء",
+          "تفاصيل الحجوزات والمواعيد والمدفوعات والمعاملات",
+          "بيانات SMS والاتصالات، بما في ذلك محتوى الرسائل وسجلات الرسائل واستفسارات الدعم",
+          "سجلات موافقة SMS، بما في ذلك حالة الاشتراك والإلغاء والطوابع الزمنية ومصدر الموافقة",
+          "معلومات تقنية مثل الجهاز والمتصفح وعنوان IP وسجلات الاستخدام"
+        ]
+      },
+      {
+        "title": "3. كيف نجمع المعلومات",
+        "paragraphs": [
+          "نجمع المعلومات مباشرة منك عندما:"
+        ],
+        "list": [
+          "ترسل نموذج طلب وصول أو تواصل أو حجز أو تهيئة",
+          "تنشئ أو تدير حساب Lucien AI",
+          "توافق على تلقي رسائل SMS",
+          "ترسل رسالة إلى نشاط يستخدم Mira",
+          "تتواصل مع فريق الدعم أو العمليات لدينا"
+        ],
+        "emphasis": [
+          "نجمع أيضا معلومات تقنية وتحليلية محدودة تلقائيا عند استخدامك لموقعنا أو خدماتنا."
+        ]
+      },
+      {
+        "title": "4. كيف نستخدم المعلومات",
+        "paragraphs": [
+          "نستخدم البيانات الشخصية من أجل:"
+        ],
+        "list": [
+          "توفير Lucien AI وMira وتشغيلهما وصيانتهما وتحسينهما",
+          "إرسال تذكيرات المواعيد وتحديثات الحجز والإشعارات التشغيلية ورسائل دعم العملاء",
+          "معالجة التهيئة وإعداد الحساب والجدولة والمدفوعات",
+          "الاحتفاظ بسجلات موافقة SMS وعمليات الإلغاء وأنشطة الامتثال",
+          "حماية أمان منصتنا وسلامتها",
+          "اكتشاف الاحتيال أو إساءة الاستخدام أو النشاط غير القانوني والتحقيق فيه ومنعه",
+          "الامتثال للالتزامات القانونية ومتطلبات رسائل شركات الاتصالات"
+        ]
+      },
+      {
+        "title": "5. أرقام الجوال وموافقة SMS",
+        "paragraphs": [
+          "إذا قدمت رقم جوال أو وافقت على رسائل SMS، فإننا نستخدم تلك المعلومات فقط لإرسال الرسائل التي طلبتها أو الضرورية لتشغيل الخدمة، مثل تحديثات التهيئة وتنسيق الحجوزات وتذكيرات المواعيد وإشعارات الحساب ودعم العملاء.",
+          "لا نبيع أو نؤجر أو ننقل أرقام الجوال أو بيانات موافقة SMS إلى أطراف ثالثة أو شركات تابعة لاستخدامها التسويقي أو الترويجي الخاص."
+        ],
+        "emphasis": [
+          "لن تتم مشاركة أي معلومات جوال مع أطراف ثالثة/شركات تابعة لأغراض تسويقية أو ترويجية في أي وقت."
+        ]
+      },
+      {
+        "title": "6. متى نشارك المعلومات",
+        "paragraphs": [
+          "لا نبيع المعلومات الشخصية. قد نفصح عن المعلومات لمزودي خدمات موثوقين فقط عند الحاجة لتشغيل الخدمة، مثل:",
+          "إذا شاركنا البيانات مع مزود خدمة لتقديم الخدمة، فإن هذه المشاركة تكون فقط لأغراض تشغيلية وليست للتسويق أو الترويج من قبل ذلك المزود.",
+          "عند الحاجة، نفصح عن هذه المشاركة مع مزودي الخدمة عند جمع البيانات أو الاشتراك وفي سياسة الخصوصية هذه."
+        ],
+        "list": [
+          "Twilio ومزودي الرسائل المرتبطين لإرسال SMS والامتثال",
+          "Stripe ومعالجي دفع آخرين للفوترة والمدفوعات",
+          "مزودي الاستضافة السحابية والبنية التحتية والتحليلات والأمان",
+          "المستشارين المهنيين أو الجهات المختصة عندما يطلب القانون ذلك"
+        ]
+      },
+      {
+        "title": "7. تخزين البيانات والأمان والاحتفاظ",
+        "paragraphs": [
+          "نستخدم إجراءات حماية إدارية وتقنية ومادية معقولة لحماية البيانات الشخصية، بما في ذلك التشفير أثناء النقل، وضوابط الوصول، وحماية بيانات الاعتماد، والتسجيل، وضوابط أمان المزودين.",
+          "نحتفظ بالبيانات فقط طالما كان ذلك ضروريا لتقديم خدماتنا، والاحتفاظ بسجلات الأعمال، وتلبية متطلبات الامتثال، وحل النزاعات، وإنفاذ اتفاقياتنا.",
+          "لا يمكن لأي نظام ضمان الأمان المطلق، لكننا نعمل باستمرار على حماية المعلومات الموكلة إلينا."
+        ]
+      },
+      {
+        "title": "8. اختياراتك وحقوقك",
+        "paragraphs": [
+          "يمكنك:"
+        ],
+        "list": [
+          "طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها، وفقا للقانون الساري",
+          "إلغاء الاشتراك في رسائل SMS في أي وقت بإرسال STOP",
+          "إرسال HELP للحصول على مساعدة بخصوص برنامج SMS",
+          "التواصل معنا للسؤال عن كيفية استخدام معلوماتك"
+        ],
+        "links": [
+          {
+            "href": "/terms",
+            "label": "الشروط والأحكام"
+          },
+          {
+            "href": "/sms-consent",
+            "label": "سياسة موافقة SMS"
+          }
+        ]
+      },
+      {
+        "title": "9. تغييرات هذه السياسة",
+        "paragraphs": [
+          "قد نحدث سياسة الخصوصية هذه من وقت لآخر. عندما نفعل ذلك، سننشر النسخة المحدثة على هذه الصفحة العامة ونعدل تاريخ آخر تحديث أدناه."
+        ]
+      },
+      {
+        "title": "10. تواصل معنا",
+        "paragraphs": [
+          "إذا كانت لديك أسئلة حول سياسة الخصوصية هذه أو ممارساتنا في معالجة البيانات، تواصل مع Lucien AI LLC."
+        ],
+        "contact": {
+          "prefix": "راسلنا عبر",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "SmsConsentPage": {
+    "title": "سياسة موافقة SMS",
+    "lastUpdated": "آخر تحديث: 6 أبريل 2026",
+    "sections": [
+      {
+        "title": "1. نظرة عامة",
+        "paragraphs": [
+          "توضح سياسة موافقة SMS هذه كيف تجمع Lucien AI LLC الموافقة وتديرها لبرنامج Mira SMS. Mira هو منتج Lucien AI LLC المستخدم لإرسال رسائل SMS محادثات ومعاملات ورعاية عملاء للتهيئة وتحديثات الحساب وتذكيرات المواعيد وتنسيق الحجوزات وتأكيدات الدفع ورسائل الدعم. قد نستخدم أيضا عبارة \"Powered by Mira\" كعبارة تسويقية مرتبطة بـ Mira."
+        ]
+      },
+      {
+        "title": "2. كيف يعمل الاشتراك",
+        "paragraphs": [
+          "يجب تقديم موافقة SMS بشكل نشط. قد يتم جمع الموافقة من خلال مربع اختيار غير محدد مسبقا، أو رسالة نصية يرسلها المستهلك أولا، أو نموذج استقبال رقمي أو ورقي، أو إجراء إيجابي واضح آخر يوثق موافقة المستهلك على تلقي الرسائل."
+        ],
+        "list": [
+          "لا يجوز دمج الموافقة مع شروط غير مرتبطة أو تحديدها مسبقا",
+          "يجب أن يتمكن المستهلكون من إكمال التسجيل أو الشراء من دون إجبارهم على الاشتراك في SMS، إلا إذا كانت SMS مطلوبة لتقديم الخدمة المطلوبة",
+          "يجب أن يحدد إفصاح الاشتراك Lucien AI LLC وبرنامج Mira بوضوح؛ وقد تشير المواد ذات العلامة التجارية أيضا إلى Powered by Mira"
+        ]
+      },
+      {
+        "title": "3. تفاصيل البرنامج",
+        "paragraphs": [
+          "قد يتلقى المستهلكون الذين يوافقون رسائل حول التهيئة، والوصول إلى الحساب، وتذكيرات المواعيد، وتحديثات الحجز، وتأكيدات الدفع، والإشعارات التشغيلية، والدعم."
+        ],
+        "emphasis": [
+          "يختلف تكرار الرسائل. قد تطبق رسوم الرسائل والبيانات."
+        ]
+      },
+      {
+        "title": "4. إفصاح الاشتراك المطلوب",
+        "paragraphs": [
+          "يجب أن يذكر نموذج الاشتراك المتوافق اسم العلامة أو البرنامج، وأنواع الرسائل التي سيتم إرسالها، وتكرار الرسائل، والرسوم المطبقة، وتعليمات الإلغاء، وتعليمات المساعدة، وروابط الشروط والأحكام وسياسة الخصوصية."
+        ],
+        "callout": "[ ] أوافق على تلقي تحديثات التهيئة وتذكيرات المواعيد وتحديثات الحجز وإشعارات الخدمة عبر SMS من Lucien AI LLC من خلال Mira. Powered by Mira هو وصف للعلامة التجارية لهذه التجربة. يختلف تكرار الرسائل. قد تطبق رسوم الرسائل والبيانات. أرسل STOP للإلغاء. أرسل HELP للمساعدة. راجع الشروط والأحكام وسياسة الخصوصية.",
+        "links": [
+          {
+            "href": "/terms",
+            "label": "الشروط والأحكام"
+          },
+          {
+            "href": "/privacy",
+            "label": "سياسة الخصوصية"
+          }
+        ]
+      },
+      {
+        "title": "5. إلغاء الاشتراك والمساعدة",
+        "emphasis": [
+          "أرسل STOP للإلغاء.",
+          "أرسل HELP للمساعدة."
+        ],
+        "paragraphs": [
+          "بعد معالجة طلب STOP، لن يتلقى المستهلك رسائل SMS من ذلك البرنامج إلا إذا اشترك مرة أخرى."
+        ]
+      },
+      {
+        "title": "6. معالجة بيانات الجوال ومشاركتها",
+        "paragraphs": [
+          "تجمع Lucien AI LLC وتخزن أرقام الجوال ومحتوى الرسائل وحالة الموافقة وسجلات الاشتراك والإلغاء فقط بقدر ما يلزم لتشغيل برنامج Mira SMS وتلبية التزامات الامتثال والدعم.",
+          "قد نشارك أرقام الجوال وبيانات الرسائل مع مزودي خدمات مثل Twilio فقط لإرسال الرسائل التي طلبتها ودعمها. يتم الإفصاح عن هذه المشاركة التشغيلية في سياسة الخصوصية، وعند الحاجة، في نقطة الاشتراك."
+        ],
+        "emphasis": [
+          "لن تتم مشاركة أي معلومات جوال مع أطراف ثالثة/شركات تابعة لأغراض تسويقية أو ترويجية في أي وقت."
+        ],
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "سياسة الخصوصية"
+          }
+        ]
+      },
+      {
+        "title": "7. مسؤولية شركات الاتصالات",
+        "emphasis": [
+          "شركات الاتصالات غير مسؤولة عن الرسائل المتأخرة أو غير المسلمة."
+        ]
+      },
+      {
+        "title": "8. السياسات ذات الصلة والتواصل",
+        "paragraphs": [
+          "راجع الشروط والأحكام وسياسة الخصوصية لمزيد من التفاصيل حول برنامج Mira SMS ومعالجة البيانات."
+        ],
+        "links": [
+          {
+            "href": "/terms",
+            "label": "الشروط والأحكام"
+          },
+          {
+            "href": "/privacy",
+            "label": "سياسة الخصوصية"
+          }
+        ],
+        "contact": {
+          "prefix": "لأسئلة موافقة SMS، تواصل مع Lucien AI LLC عبر",
+          "email": "lucien@lucienfaber.ai"
+        }
+      }
+    ]
+  },
+  "RegisterOldPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "مدعوم من Mira"
+    },
+    "title": "ابدأ تجربتك المجانية",
+    "subtitle": "لا حاجة لبطاقة ائتمان. ابدأ خلال دقائق.",
+    "validation": {
+      "passwordsMismatch": "كلمتا المرور غير متطابقتين",
+      "termsRequired": "يجب قبول الشروط وسياسة الخصوصية للمتابعة",
+      "smsRequired": "يجب قبول موافقة SMS للمتابعة",
+      "unexpected": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى."
+    },
+    "form": {
+      "name": "اسمك",
+      "namePlaceholder": "John Doe",
+      "email": "بريدك الإلكتروني",
+      "emailPlaceholder": "you@example.com",
+      "emailHelp": "يستخدم لتسجيل الدخول وإشعارات الحساب",
+      "mobile": "رقم جوالك",
+      "mobilePlaceholder": "أدخل رقم الهاتف",
+      "mobileHelp": "اختياري: رقم جوالك الشخصي",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "passwordPlaceholder": "********",
+      "passwordHelp": "8 أحرف على الأقل",
+      "submitting": "جار إنشاء الحساب...",
+      "submit": "إنشاء حساب"
+    },
+    "terms": {
+      "prefix": "أوافق على",
+      "terms": "الشروط",
+      "and": "و",
+      "privacy": "سياسة الخصوصية"
+    },
+    "smsConsent": "أفوض Lucien AI باستخدام رقم هاتف نشاطي التجاري لرسائل SMS المعاملاتية مع عملائي. أفهم أن هذا الرقم سيتم توفيره عبر Twilio ويجب أن يمتثل للوائح رسائل شركات الاتصالات، بما في ذلك وظيفة إلغاء الاشتراك المطلوبة (STOP/HELP).",
+    "signin": {
+      "prompt": "هل لديك حساب بالفعل؟",
+      "link": "تسجيل الدخول"
+    },
+    "visual": {
+      "badge": "تجربة مجانية لمدة 14 يوما",
+      "title": "كل ما تحتاجه لتحويل حجوزات العملاء",
+      "description": "انضم إلى مئات شركات الخدمات التي تستخدم Lucien AI بالفعل لتوفير الوقت وإسعاد العملاء."
+    },
+    "benefits": {
+      "sms": "محادثات SMS غير محدودة",
+      "booking": "حجز مدعوم بالذكاء الاصطناعي",
+      "payments": "معالجة المدفوعات",
+      "trial": "تجربة مجانية لمدة 14 يوما"
+    }
+  },
+  "OnboardingPage": {
+    "brand": {
+      "name": "Lucien AI",
+      "poweredBy": "مدعوم من Mira"
+    },
+    "steps": {
+      "1": "إعداد النشاط",
+      "2": "شخصية الذكاء الاصطناعي",
+      "3": "المدفوعات",
+      "4": "التقويم",
+      "5": "اختيار الخطة"
+    },
+    "stepLabel": "الخطوة {step}",
+    "mobileProgress": "الخطوة {current} من {total}",
+    "errors": {
+      "unexpected": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى."
+    },
+    "help": {
+      "title": "تحتاج إلى مساعدة؟",
+      "contact": "تواصل مع الدعم"
+    },
+    "actions": {
+      "back": "رجوع",
+      "saving": "جار الحفظ...",
+      "complete": "إكمال الإعداد",
+      "continue": "متابعة"
+    },
+    "business": {
+      "title": "إعداد نشاطك التجاري",
+      "subtitle": "أخبرنا عن نشاطك حتى يتمكن Lucien AI من التواصل بفعالية مع عملائك",
+      "name": "اسم النشاط التجاري",
+      "namePlaceholder": "Acme Barbershop",
+      "email": "بريد النشاط التجاري",
+      "emailPlaceholder": "contact@business.com",
+      "phone": "رقم هاتف النشاط التجاري",
+      "phonePlaceholder": "أدخل رقم الهاتف",
+      "phoneHelp": "سيتم استخدام هذا الرقم لتواصل SMS مع العملاء",
+      "type": "نوع النشاط",
+      "typePlaceholder": "اختر نوع النشاط",
+      "address": "عنوان النشاط",
+      "street": "عنوان الشارع",
+      "streetPlaceholder": "123 Main Street",
+      "city": "المدينة",
+      "cityPlaceholder": "New York",
+      "state": "الولاية/المقاطعة",
+      "statePlaceholder": "NY",
+      "zip": "الرمز البريدي",
+      "zipPlaceholder": "10001",
+      "country": "الدولة",
+      "countryPlaceholder": "United States",
+      "description": "وصف النشاط",
+      "descriptionPlaceholder": "أخبرنا عن نشاطك وخدماتك وما الذي يميزك...",
+      "descriptionHelp": "يساعد هذا Lucien AI على فهم نشاطك بشكل أفضل",
+      "types": [
+        {
+          "value": "Barbershop",
+          "label": "صالون حلاقة"
+        },
+        {
+          "value": "Salon",
+          "label": "صالون"
+        },
+        {
+          "value": "Spa",
+          "label": "سبا"
+        },
+        {
+          "value": "Massage Therapy",
+          "label": "علاج بالتدليك"
+        },
+        {
+          "value": "Nail Salon",
+          "label": "صالون أظافر"
+        },
+        {
+          "value": "Tattoo Studio",
+          "label": "استوديو وشم"
+        },
+        {
+          "value": "Fitness Studio",
+          "label": "استوديو لياقة"
+        },
+        {
+          "value": "Yoga Studio",
+          "label": "استوديو يوغا"
+        },
+        {
+          "value": "Dental Clinic",
+          "label": "عيادة أسنان"
+        },
+        {
+          "value": "Medical Clinic",
+          "label": "عيادة طبية"
+        },
+        {
+          "value": "Law Firm",
+          "label": "مكتب محاماة"
+        },
+        {
+          "value": "Consulting",
+          "label": "استشارات"
+        },
+        {
+          "value": "Other",
+          "label": "أخرى"
+        }
+      ]
+    },
+    "ai": {
+      "title": "كيف يجب أن يتواصل Lucien؟",
+      "subtitle": "اختر شخصية تناسب صوت علامتك التجارية",
+      "defaultGreeting": "مرحبا! أهلا بك! كيف يمكنني مساعدتك اليوم؟",
+      "defaultFallback": "عذرا، لم أفهم ذلك. هل يمكنك صياغته بطريقة أخرى؟",
+      "example": "مثال:",
+      "greetingPreview": "التحية:",
+      "fallbackPreview": "الرد الاحتياطي:",
+      "greeting": "رسالة التحية",
+      "greetingPlaceholder": "أدخل رسالة التحية التي سيستخدمها Lucien عندما يتواصل العملاء لأول مرة. مثال: 'مرحبا! أهلا بك! كيف يمكنني مساعدتك اليوم؟'",
+      "greetingHelp": "هذه أول رسالة سيراها العملاء عند التواصل معك",
+      "fallback": "رسالة الرد الاحتياطي",
+      "fallbackPlaceholder": "أدخل الرسالة التي سيستخدمها Lucien عندما لا يفهم الطلب. مثال: 'عذرا، لم أفهم ذلك. هل يمكنك صياغته بطريقة أخرى؟'",
+      "fallbackHelp": "ستظهر هذه الرسالة عندما لا يفهم Lucien ما يطلبه العميل",
+      "customPrompt": "توجيه مخصص للذكاء الاصطناعي (اختياري)",
+      "customPromptPlaceholder": "صف كيف تريد أن يتواصل Lucien. مثال: 'كن ودودا لكن مهنيا، استخدم الرموز التعبيرية باعتدال، وحي العملاء دائما بأسمائهم...'",
+      "tones": {
+        "professional": {
+          "name": "مهني",
+          "description": "تواصل رسمي وعملي",
+          "example": "مساء الخير! يسعدني مساعدتك في جدولة موعدك."
+        },
+        "friendly": {
+          "name": "ودود",
+          "description": "أسلوب دافئ وسهل الاقتراب",
+          "example": "أهلا! بالتأكيد، يسعدني مساعدتك في حجز موعد!"
+        },
+        "casual": {
+          "name": "عفوي",
+          "description": "مريح ومحادثاتي",
+          "example": "أهلا! بكل تأكيد، دعني أرتب لك ذلك بسرعة."
+        },
+        "empathetic": {
+          "name": "متعاطف",
+          "description": "مهتم ومتفهم",
+          "example": "أنا هنا للمساعدة وأريد التأكد من أننا نرتب الأمر بالشكل الصحيح لك."
+        },
+        "confident": {
+          "name": "واثق",
+          "description": "مطمئن وقادر",
+          "example": "أنا هنا لمساعدتك بثقة. كيف يمكنني مساعدتك اليوم؟"
+        },
+        "playful": {
+          "name": "مرح",
+          "description": "خفيف وممتع",
+          "example": "أهلا! جاهز للمساعدة - ما الذي تحتاجه اليوم؟"
+        },
+        "direct": {
+          "name": "مباشر",
+          "description": "واضح ومختصر",
+          "example": "مرحبا. كيف يمكنني مساعدتك؟"
+        },
+        "persuasive": {
+          "name": "مقنع",
+          "description": "مشجع وموجه نحو الإجراء",
+          "example": "يسعدني تواصلك. كيف يمكنني مساعدتك على البدء اليوم؟"
+        },
+        "neutral": {
+          "name": "محايد",
+          "description": "متوازن ومحايد",
+          "example": "مرحبا. كيف يمكنني مساعدتك؟"
+        },
+        "custom": {
+          "name": "مخصص",
+          "description": "عرّف شخصيتك الخاصة",
+          "example": "اكتب أسلوبك الخاص..."
+        }
+      }
+    },
+    "payments": {
+      "title": "اربط حساب الدفع",
+      "subtitle": "اقبل العربون والمدفوعات مباشرة عبر SMS",
+      "stripeDescription": "معالجة دفع آمنة عبر Stripe",
+      "connect": "الاتصال بـ Stripe",
+      "connecting": "جار الاتصال بـ Stripe...",
+      "connectError": "تعذر الاتصال بـ Stripe. يرجى المحاولة مرة أخرى.",
+      "featuresTitle": "مع Stripe، يمكنك:",
+      "features": {
+        "deposits": "تحصيل العربون عند الحجز",
+        "cards": "تحصيل الرسوم من البطاقات المحفوظة",
+        "links": "إرسال روابط الدفع عبر SMS",
+        "refunds": "استردادات تلقائية عند الإلغاء"
+      },
+      "skip": "تخطي الآن ->"
+    },
+    "calendar": {
+      "title": "اختر نظام التقويم",
+      "subtitle": "حدد كيف تريد إدارة حجوزاتك",
+      "recommended": "موصى به",
+      "connectSquare": "ربط حساب Square",
+      "providers": {
+        "squareDescription": "اربط حساب Square الحالي",
+        "nativeName": "تقويم أصلي",
+        "nativeDescription": "المزامنة مع Google Calendar أو Apple Calendar"
+      }
+    },
+    "plan": {
+      "title": "اختر خطة الاشتراك",
+      "subtitle": "اختر خطة وأكمل الدفع لتفعيل حسابك.",
+      "paymentSuccess": "تم الدفع بنجاح. تم تفعيل الاشتراك.",
+      "checkoutCancelled": "تم إلغاء الدفع. اختر خطة للمحاولة مرة أخرى.",
+      "selectPlanFirst": "يرجى اختيار خطة أولا.",
+      "checkoutError": "تعذر بدء عملية الدفع.",
+      "loading": "جار تحميل الخطط المتاحة...",
+      "unavailable": "غير متاح",
+      "empty": "لا توجد خطط نشطة متاحة حاليا.",
+      "confirmed": "تم تأكيد دفع الاشتراك. يمكنك الآن إكمال الإعداد.",
+      "checkoutNote": "سيتم تحويلك إلى Stripe checkout لإكمال اشتراكك.",
+      "redirecting": "جار التحويل إلى الدفع...",
+      "pay": "الدفع والاشتراك"
+    }
+  },
+  "HomePage": {
+    "common": {
+      "brand": "MIRA",
+      "assistant": "مساعد شخصي",
+      "phoneTitle": "مساعد MIRA الشخصي",
+      "requestAccess": "إعداد MIRA",
+      "privateRelease": "إصدار خاص"
+    },
+    "hero": {
+      "flow": "مسار عميل عائد",
+      "inputPlaceholder": "رسالة...",
+      "badge": "إصدار خاص",
+      "title": "موظف استقبال ذكي يحجز ويتذكر ويحمي وقتك",
+      "description": "يحجز الضيوف عبر الرسائل النصية. تدير Mira جدولك كنظام متكامل - التأكيدات والتغييرات وملء الإلغاءات - من دون المراسلات المتكررة.",
+      "supporting": "نظام تشغيلي لك. وسهل كرسالة نصية لضيوفك.",
+      "contact": "تواصل معنا",
+      "phoneCaption": "لا مزيد من المكالمات أو الرسائل المتكررة أو التحقق من التقويم بين العملاء.",
+      "conversation": {
+        "customerRequest": "مرحبًا، أقدر أحجز قص شعر بكرة الصبح؟",
+        "aiOptions": "أكيد يا أحمد.\nمتاح بكرة الصبح:\n9:00\n10:30\nأي وقت بناسبك؟",
+        "customerChoice": "خلّينا على 9:00",
+        "aiConfirmation": "تمام يا أحمد، تم تأكيد الحجز.\nقص شعر ولحية - $95\nالثلاثاء 11 مارس - 9:00 صباحًا\nصالون ميرا - رام الله\nتم الدفع - $95"
+      }
+    },
+    "howItWorks": {
+      "headingPrefix": "شاهده",
+      "headingHighlight": "قيد العمل",
+      "description": "شاهد حجزًا حقيقيًا يتم خلال ثوانٍ - بالكامل عبر الرسائل النصية.",
+      "phoneFlow": "عرض إعادة الجدولة",
+      "steps": {
+        "guestTexts": {
+          "title": "الضيف يرسل رسالة إلى Mira",
+          "description": "لا تطبيقات. لا تسجيل دخول. مجرد رسالة.",
+          "customerMessage": "مرحبًا ميرا، ممكن ننقل موعدي بكرة؟"
+        },
+        "understands": {
+          "title": "Mira تفهم الطلب",
+          "description": "الخدمة والتوقيت والتفضيلات - تُدار بأسلوب محادثة.",
+          "aiResponse": "أكيد يا ليان.\nموعدك الحالي الثلاثاء 11 مارس - 9:00 صباحًا.\nأقرب الأوقات المتاحة:\n11:30\n1:00\n4:00\nأي وقت بناسبك؟"
+        },
+        "secured": {
+          "title": "تم تثبيت الموعد",
+          "description": "تؤكد Mira الوقت وترسل تأكيدًا يشبه الإيصال.",
+          "customerMessage": "خلّينا على 1:00",
+          "aiResponse": "تمام يا ليان، نقلت الموعد.\nقص شعر وتصفيف - $95\nالثلاثاء 11 مارس - 1:00 مساءً\nصالون ميرا - رام الله\nتم الدفع - $95"
+        },
+        "automatic": {
+          "title": "تُدار التغييرات تلقائيًا",
+          "description": "طلبات إعادة الجدولة تُدار في نفس المحادثة - فورًا."
+        },
+        "control": {
+          "title": "تبقى أنت المتحكم",
+          "description": "رؤية كاملة. يمكنك التدخل في أي وقت."
+        }
+      },
+      "stats": {
+        "bookingValue": "أقل من 60 ثانية",
+        "bookingLabel": "الحجز المعتاد",
+        "appsValue": "0",
+        "appsLabel": "تطبيقات مطلوبة",
+        "availabilityValue": "24/7",
+        "availabilityLabel": "التوفر"
+      }
+    },
+    "features": {
+      "headingPrefix": "لماذا تختار",
+      "headingHighlight": "MIRA",
+      "description": "صُممت لتقليل المراسلات المتكررة، وملء الفجوات بسرعة، والحفاظ على انتظام الضيوف.",
+      "items": {
+        "sms": {
+          "title": "حجز عبر الرسائل أولًا",
+          "description": "يحجز الضيوف بالطريقة التي يتواصلون بها أصلًا - عبر الرسائل. لا تطبيقات. لا تسجيل دخول. فقط يتم الأمر."
+        },
+        "brain": {
+          "title": "يتذكر ضيوفك",
+          "description": "تتعرف Mira على الضيوف العائدين والتفضيلات والعادات، فيصبح كل حجز أسرع وأكثر شخصية."
+        },
+        "payment": {
+          "title": "المواعيد مؤمّنة",
+          "description": "تُؤكد الحجوزات بتأكيد يشبه الإيصال، فيُحمى الوقت وتنخفض حالات عدم الحضور."
+        },
+        "humans": {
+          "title": "تبقى أنت المتحكم",
+          "description": "تتعامل Mira مع الأمور الروتينية. ويمكنك تعديل أي شيء في أي وقت من دون تعطيل المسار."
+        },
+        "shield": {
+          "title": "قائمة انتظار تملأ الفراغات",
+          "description": "عندما يكون الأسبوع ممتلئًا، يمكن للضيوف الانضمام إلى قائمة الانتظار - وتحجز Mira الفتحات تلقائيًا فور ظهورها."
+        },
+        "zap": {
+          "title": "أتمتة الأوقات المفضلة",
+          "description": "يمكن لـ Mira تثبيت ضيوفك على إيقاع ثابت تلقائيًا - حتى لا يبتعد أفضل عملائك."
+        }
+      }
+    },
+    "preferredTimes": {
+      "heading": "الأوقات المفضلة + قائمة الانتظار",
+      "description": "مساران تلقائيان يعملان معًا للحفاظ على انتظام جدولك وامتلاء أسبوعك.",
+      "preferredDemo": "عرض الأوقات المفضلة",
+      "waitlistDemo": "عرض قائمة الانتظار",
+      "preferredTitle": "الأوقات المفضلة (تُثبّت تلقائيًا)",
+      "preferredDescription": "عندما تتعرف Mira على إيقاع العميل، يمكنها تثبيت الزيارتين التاليتين فورًا حتى يبقى جدولك منتظمًا من دون تفكير إضافي.",
+      "waitlistTitle": "قائمة انتظار تعمل فعلًا",
+      "waitlistDescription": "عندما يكون الأسبوع ممتلئًا، يمكن للضيوف الانضمام إلى قائمة الانتظار - وبمجرد ظهور فتحة، تحجزها Mira تلقائيًا ليبقى جدولك محكمًا.",
+      "preferredConversation": {
+        "aiQuestion": "مرحبًا أحمد - سؤال سريع.\nلاحظت أنك غالبًا تحجز حوالي 1:00 مساءً كل أسبوعين.\nتحب أثبّت لك نفس الموعد وأحجز الزيارتين الجايات؟",
+        "customerYes": "نعم، ممتاز.",
+        "aiBooked": "تمام يا أحمد، حجزتهم لك.\nقص شعر ولحية - $95\nالثلاثاء 25 مارس - 1:00 مساءً\nصالون ميرا - رام الله\nتم الدفع - $95\nقص شعر ولحية - $95\nالثلاثاء 8 أبريل - 1:00 مساءً\nصالون ميرا - رام الله\nتم الدفع - $95\nإذا احتجت تغيّر أي موعد، ابعث لي هنا فقط."
+      },
+      "waitlistConversation": {
+        "customerRequest": "بدي أحجز قص شعر هذا الأسبوع، أي وقت بعد 2 مساءً.",
+        "aiWaitlist": "راجعت الجدول يا سارة، والأسبوع ممتلئ حاليًا.\nأقدر أضيفك لقائمة الانتظار، وإذا فتح وقت بعد 2 مساءً أحجزه لك تلقائيًا.\nيناسبك؟",
+        "customerAccept": "نعم، مناسب.",
+        "later": "لاحقًا في نفس اليوم...",
+        "aiOpening": "خبر حلو يا سارة.\nفتح موعد بعد 2 مساءً، وحجزته لك مباشرة.\nقص شعر وتصفيف - $95\nالخميس 13 مارس - 3:30 مساءً\nصالون ميرا - رام الله\nتم الدفع - $95\nبس أكديلي لما تقدري، وبيكون كل شيء جاهز."
+      }
+    },
+    "testimonials": {
+      "headingPrefix": "محبوب من",
+      "headingHighlight": "شركات الخدمات",
+      "description": "شاهد كيف توفر شركات مثل شركتك الوقت وتسعد العملاء.",
+      "stats": {
+        "noShows": "انخفاض في عدم الحضور",
+        "saved": "وقت موفّر يوميًا في الحجوزات",
+        "satisfaction": "رضا العملاء"
+      },
+      "items": {
+        "sarah": {
+          "quote": "غيّر Lucien تمامًا طريقة تعاملنا مع الحجوزات. انخفضت حالات عدم الحضور بنسبة 60% والعملاء يحبون الردود الفورية.",
+          "author": "Sarah Chen",
+          "role": "مالكة Bloom Salon"
+        },
+        "marcus": {
+          "quote": "يتذكر الذكاء الاصطناعي تفضيلات كل عميل. كأن لديك موظف استقبال بدوام كامل لا ينسى وجهًا أو قصة شعر مفضلة.",
+          "author": "Marcus Rivera",
+          "role": "مؤسس The Gentleman's Cut"
+        },
+        "emma": {
+          "quote": "انتقلنا من قضاء 3 ساعات يوميًا على مكالمات الحجز إلى الصفر. Lucien يتولى كل شيء، ويمكنني التركيز على ما أحبه - عملائي.",
+          "author": "Emma Thompson",
+          "role": "مالكة Serenity Spa"
+        }
+      }
+    },
+    "dashboardPreview": {
+      "headingPrefix": "كل شيء في",
+      "headingHighlight": "مكان واحد",
+      "description": "المحادثات والحجوزات والمدفوعات ورؤى العملاء - كلها في لوحة تحكم هادئة ومركّزة.",
+      "businessName": "صالون Acme",
+      "overview": "نظرة عامة",
+      "overviewDescription": "هذا ما يحدث في عملك اليوم.",
+      "lucienActive": "MIRA Active",
+      "recentActivity": "النشاط الأخير",
+      "viewAll": "عرض الكل",
+      "upcomingToday": "مواعيد اليوم القادمة",
+      "viewCalendar": "عرض التقويم",
+      "thisWeek": "هذا الأسبوع",
+      "navigation": {
+        "overview": "نظرة عامة",
+        "conversations": "المحادثات",
+        "bookings": "الحجوزات",
+        "waitlist": "قائمة الانتظار",
+        "customers": "العملاء",
+        "team": "الفريق",
+        "performance": "الأداء",
+        "reviews": "المراجعات",
+        "services": "الخدمات",
+        "payments": "المدفوعات",
+        "reports": "التقارير",
+        "aiTraining": "تدريب الذكاء الاصطناعي",
+        "settings": "الإعدادات",
+        "help": "المساعدة"
+      },
+      "stats": {
+        "bookings": "حجوزات اليوم",
+        "bookingsChange": "+2 منذ أمس",
+        "conversations": "المحادثات النشطة",
+        "conversationsChange": "ردان معلقان",
+        "confirmations": "تأكيدات معلقة",
+        "confirmationsChange": "بانتظار العميل",
+        "revenue": "إيرادات اليوم",
+        "revenueChange": "+12% عن الأسبوع الماضي"
+      },
+      "activity": {
+        "confirmed": "أكد حجزًا الساعة 2:30 مساءً",
+        "reschedule": "يطلب إعادة الجدولة",
+        "payment": "تم استلام دفعة - $45",
+        "inquiry": "استفسار حجز جديد",
+        "completed": "اكتمل الموعد",
+        "fiveMin": "منذ 5 دقائق",
+        "twelveMin": "منذ 12 دقيقة",
+        "twentyEightMin": "منذ 28 دقيقة",
+        "fortyFiveMin": "منذ 45 دقيقة",
+        "oneHour": "منذ ساعة"
+      },
+      "bookings": {
+        "haircutBeard": "قص شعر + لحية",
+        "haircut": "قص شعر",
+        "fullService": "خدمة كاملة",
+        "beardTrim": "تشذيب لحية",
+        "fortyFiveMin": "45 دقيقة",
+        "thirtyMin": "30 دقيقة",
+        "oneHour": "ساعة",
+        "twentyMin": "20 دقيقة"
+      },
+      "weekly": {
+        "appointments": "المواعيد",
+        "messages": "الرسائل المُدارة",
+        "resolution": "معدل حل الذكاء الاصطناعي",
+        "revenue": "الإيرادات"
+      }
+    },
+    "pricing": {
+      "headingPrefix": "تسعير",
+      "headingHighlight": "واضح",
+      "headingSuffix": "وبسيط",
+      "description": "???? ????? ??? ???? ???? ???? ?? ???? ??????? ??? ???????? ??????? ?? ????????.",
+      "planName": "Mira Essential",
+      "planDescription": "الحجز، إعادة الجدولة، الإلغاء، قائمة الانتظار، والأوقات المفضلة عبر الرسائل.",
+      "baseLabel": "???? ???? ???? ???",
+      "baseValue": "$50 / ??? ????",
+      "usageLabel": "????? ?????? ?? ???????",
+      "usageValue": "$0.75 لكل حجز",
+      "nextSteps": "يتم حفظ البطاقة بأمان عبر Stripe أثناء الإعداد.",
+      "bullets": {
+        "access": "وصول كامل إلى نظام MIRA",
+        "scales": "?? ???? ?????? ?????? ??? ????? ??? ???? ???? ?? ???? ??????? ????????",
+        "square": "الفوترة الشهرية التلقائية عبر بطاقة محفوظة"
+      }
+    },
+    "trust": {
+      "headingPrefix": "الأمان",
+      "headingHighlight": "والثقة",
+      "description": "صُمم لحماية جدولك وإيراداتك وبيانات ضيوفك - من دون إضافة تعقيد.",
+      "support": "إذا احتجت إلى دعم، يمكنك الوصول إلى شخص حقيقي.",
+      "points": {
+        "payments": "معالجة مدفوعات آمنة (لا نخزن بيانات البطاقة)",
+        "encryption": "تشفير البيانات أثناء النقل والتخزين",
+        "access": "ضوابط وصول للموظفين والمديرين",
+        "logs": "سجلات واضحة للحجوزات والتغييرات والتأكيدات",
+        "operations": "مصمم لعمليات خدمات حقيقية - وليس عروضًا تجريبية"
+      }
+    },
+    "cta": {
+      "title": "دع Mira تدير مكتب الاستقبال.",
+      "description": "توقف عن إضاعة الوقت في المكالمات والرسائل والتحقق من التقويم. يحجز الضيوف عبر الرسائل - وتتولى Mira الباقي.",
+      "note": "إصدار خاص - سنتواصل معك بالخطوات التالية."
+    }
+  },
+  "AdminLayout": {
+    "navigation": {
+      "overview": "نظرة عامة",
+      "revenue": "الإيرادات",
+      "businesses": "الشركات",
+      "conversations": "المحادثات",
+      "support": "تذاكر الدعم",
+      "contacts": "جهات الاتصال",
+      "billing": "الفواتير",
+      "auditLogs": "سجلات المراجعة",
+      "systemHealth": "صحة النظام",
+      "settings": "الإعدادات",
+      "globalSearch": "البحث العام",
+      "providers": "المقدّمون",
+      "guests": "الضيوف",
+      "bookings": "الحجوزات",
+      "waitlist": "قائمة الانتظار",
+      "miraOps": "عمليات ميرا",
+      "intelligenceCenter": "مركز الذكاء",
+      "feedback": "التقييمات",
+      "messaging": "المراسلة",
+      "planned": "قريباً"
+    },
+    "brand": {
+      "poweredBy": "مدعوم من Mira",
+      "admin": "مسؤول"
+    },
+    "user": {
+      "name": "مستخدم مسؤول",
+      "role": "مسؤول عام"
+    },
+    "topbar": {
+      "search": "البحث في النظام...",
+      "environment": "الإنتاج"
+    },
+    "sections": {
+      "platform": "المنصة",
+      "operations": "العمليات",
+      "mira": "ميرا",
+      "business": "الأعمال",
+      "system": "النظام"
+    }
+  },
+  "AdminOverview": {
+    "title": "نظرة عامة على المسؤول",
+    "subtitle": "مقاييس النظام والمراقبة.",
+    "stats": {
+      "totalBusinesses": "إجمالي الشركات",
+      "activeSms": "رسائل SMS النشطة اليوم",
+      "aiResolution": "معدل حل الذكاء الاصطناعي",
+      "mrr": "الإيرادات الشهرية المتكررة",
+      "bookings": "حجوزات هذا الشهر",
+      "aiCost": "تكلفة الذكاء"
+    },
+    "alerts": {
+      "title": "التنبيهات النشطة",
+      "activeCount": "{count} نشط"
+    },
+    "recentBusinesses": {
+      "title": "الشركات الحديثة",
+      "viewAll": "عرض الكل",
+      "columns": {
+        "business": "الشركة",
+        "status": "الحالة",
+        "plan": "الخطة",
+        "smsToday": "رسائل اليوم",
+        "mrr": "الإيرادات"
+      },
+      "status": {
+        "active": "نشط",
+        "trial": "تجريبي",
+        "paused": "متوقف"
+      }
+    },
+    "systemMetrics": {
+      "title": "مقاييس النظام",
+      "apiLatency": "زمن انتقال API (متوسط)",
+      "smsDelivery": "معدل تسليم SMS",
+      "aiResponse": "وقت استجابة الذكاء الاصطناعي",
+      "errorRate": "معدل الخطأ"
+    },
+    "miraHealth": {
+      "title": "لمحة صحة ميرا",
+      "aiCost": "تكلفة الذكاء هذا الشهر",
+      "toolFailures": "معدل فشل الأدوات",
+      "fallback": "الردود الاحتياطية",
+      "languageMix": "اللغات النشطة"
+    },
+    "failedPayments": {
+      "title": "المدفوعات الفاشلة",
+      "attempts": "{count} محاولات"
+    },
+    "businessRisk": {
+      "title": "أعمال تحتاج الانتباه",
+      "openTicket": "تذكرة دعم مفتوحة",
+      "failedBooking": "ارتفاع في الحجوزات الفاشلة",
+      "trialEnding": "الفترة التجريبية تنتهي قريباً"
+    },
+    "integrations": {
+      "title": "صحة التكاملات",
+      "api": "واجهة API",
+      "database": "قاعدة البيانات",
+      "mira": "ميرا",
+      "sms": "SMS",
+      "billing": "الفوترة",
+      "square": "Square",
+      "status": {
+        "healthy": "سليم",
+        "degraded": "متأثر",
+        "unknown": "غير معروف"
+      }
+    }
+  },
+  "AdminBilling": {
+    "title": "الفواتير والمدفوعات",
+    "subtitle": "تحليلات الإيرادات وإدارة المدفوعات.",
+    "stats": {
+      "mrr": "MRR",
+      "activeSubscriptions": "الاشتراكات النشطة",
+      "churnRate": "معدل الانصراف",
+      "failedPayments": "الدفعات الفاشلة"
+    },
+    "tabs": {
+      "transactions": "المعاملات",
+      "failed": "الدفعات الفاشلة",
+      "refunds": "المستردات"
+    },
+    "transactions": {
+      "title": "المعاملات الأخيرة",
+      "search": "البحث في المعاملات...",
+      "columns": {
+        "business": "الشركة",
+        "type": "النوع",
+        "amount": "المبلغ",
+        "status": "الحالة",
+        "date": "التاريخ"
+      }
+    },
+    "failedTable": {
+      "title": "الدفعات الفاشلة",
+      "pending": "{count} معلقة",
+      "attempts": "{count} محاولات",
+      "lastAttempt": "الأخيرة: {time}",
+      "actions": {
+        "retry": "إعادة المحاولة",
+        "contact": "اتصال"
+      }
+    },
+    "refunds": {
+      "title": "لا يوجد مستردات معلقة",
+      "description": "تمت معالجة جميع طلبات الاسترداد."
+    }
+  },
+  "AdminRevenue": {
+    "title": "تحليلات الإيرادات",
+    "subtitle": "مقاييس الإيرادات الشاملة والتنبؤ",
+    "periods": {
+      "1m": "الشهر الماضي",
+      "3m": "3 أشهر",
+      "6m": "6 أشهر",
+      "1y": "سنة واحدة"
+    },
+    "actions": {
+      "export": "تصدير"
+    },
+    "metrics": {
+      "currentMrr": "MRR الحالي",
+      "arr": "الإيرادات السنوية (ARR)",
+      "ltvCac": "نسبة LTV:CAC",
+      "churnRate": "معدل الانصراف"
+    },
+    "tabs": {
+      "mrr": "نمو MRR",
+      "cohort": "تحليل المجموعة",
+      "ltv": "LTV/CAC",
+      "forecast": "التوقع"
+    },
+    "mrr": {
+      "title": "اتجاه نمو MRR",
+      "breakdown": "تفصيل MRR",
+      "new": "MRR جديد",
+      "expansion": "توسع MRR",
+      "churned": "MRR منصرف",
+      "netNew": "صافي MRR الجديد"
+    },
+    "planRevenue": {
+      "title": "الإيرادات حسب الخطة"
+    },
+    "cohort": {
+      "title": "تحليل مجموعة الاحتفاظ",
+      "description": "نسبة العملاء الذين تم الاحتفاظ بهم بمرور الوقت حسب شهر الاشتراك"
+    },
+    "ltvCac": {
+      "title": "اتجاه LTV مقابل CAC",
+      "ratioTitle": "نسبة LTV:CAC",
+      "avgLtv": "متوسط LTV",
+      "avgCac": "متوسط CAC",
+      "payback": "فترة الاسترداد",
+      "months": "{count} أشهر"
+    },
+    "forecast": {
+      "title": "توقع الإيرادات",
+      "description": "توقعات لـ 6 أشهر بناءً على الاتجاهات الحالية",
+      "badge": "نموذج ML v2.1",
+      "projectedMrr": "MRR المتوقع (يونيو)",
+      "expectedCustomers": "العملاء الجدد المتوقعون",
+      "confidence": "فاصل الثقة",
+      "growth": "نمو {percent}%",
+      "avgMonth": "متوسط ~{count}/شهر"
+    },
+    "miraImpact": {
+      "title": "أثر إيرادات MIRA",
+      "bookingRevenue": "إيراد الحجوزات عبر MIRA",
+      "aiCost": "تكلفة الذكاء",
+      "margin": "الإيراد بعد تكلفة الذكاء",
+      "influenced": "إيراد متأثر"
+    },
+    "topGrowth": {
+      "title": "الأعمال الأسرع نموا",
+      "mrr": "الإيراد الشهري",
+      "growth": "النمو",
+      "reasons": {
+        "bookingVolume": "ارتفاع حجم الحجوزات",
+        "planUpgrade": "ترقية الخطة",
+        "automation": "محادثات مؤتمتة أكثر"
+      }
+    },
+    "churnRisk": {
+      "title": "إيراد معرض لخطر الانسحاب",
+      "mrr": "الإيراد الشهري",
+      "risk": {
+        "high": "عالية",
+        "medium": "متوسطة"
+      },
+      "reasons": {
+        "lowUsage": "استخدام منخفض لـ MIRA",
+        "failedPayment": "دفعة فاشلة",
+        "support": "مشكلة دعم مفتوحة"
+      }
+    }
+  },
+  "AdminBusinesses": {
+    "title": "الشركات",
+    "subtitle": "إدارة جميع الشركات المسجلة.",
+    "count": "{count} شركة",
+    "searchPlaceholder": "البحث عن الشركات، المالكين، رسائل البريد الإلكتروني...",
+    "filters": {
+      "all": "الكل",
+      "active": "نشط",
+      "trial": "تجريبي",
+      "churned": "منصرف"
+    },
+    "table": {
+      "columns": {
+        "business": "الشركة",
+        "owner": "المالك",
+        "status": "الحالة",
+        "lucien": "Luo",
+        "smsMonth": "SMS/شهر",
+        "mrr": "MRR",
+        "joined": "انضم في",
+        "health": "الصحة",
+        "aiResolution": "حل الذكاء",
+        "bookings": "الحجوزات",
+        "lastActivity": "آخر نشاط"
+      }
+    },
+    "actions": {
+      "viewDashboard": "عرض لوحة القيادة",
+      "pauseLucien": "إيقاف مؤقت لـ Lucien",
+      "resumeLucien": "استئناف Lucien",
+      "deleteBusiness": "حذف الشركة",
+      "viewBusiness": "عرض العمل"
+    },
+    "lucienStatus": {
+      "active": "نشط",
+      "paused": "متوقف",
+      "inactive": "غير نشط"
+    },
+    "risk": {
+      "low": "مخاطر منخفضة",
+      "medium": "مخاطر متوسطة",
+      "high": "مخاطر عالية"
+    }
+  },
+  "AdminHealth": {
+    "title": "صحة النظام",
+    "subtitle": "أداء الذكاء الاصطناعي، البنية التحتية، ومراقبة التكاليف.",
+    "operational": "جميع الأنظمة تعمل بشكل طبيعي",
+    "metrics": {
+      "apiUptime": "وقت تشغيل API",
+      "avgResponse": "متوسط وقت الاستجابة",
+      "errorRate": "معدل الخطأ",
+      "smsDelivery": "تسليم SMS",
+      "target": "الهدف: {value}"
+    },
+    "aiPerformance": {
+      "title": "أداء الذكاء الاصطناعي",
+      "resolution": "معدل الحل",
+      "avgResponse": "متوسط استجابة الذكاء الاصطناعي",
+      "escalation": "معدل التصعيد",
+      "sentiment": "درجة المشاعر"
+    },
+    "errors": {
+      "title": "الأخطاء الأخيرة",
+      "types": "{count} أنواع",
+      "occurrences": "{count} حالات"
+    },
+    "modelUsage": {
+      "title": "استخدام النموذج (آخر 24 ساعة)",
+      "total": "الإجمالي: {amount}",
+      "columns": {
+        "model": "النموذج",
+        "requests": "الطلبات",
+        "cost": "التكلفة",
+        "latency": "متوسط زمن الانتقال"
+      }
+    },
+    "prompts": {
+      "title": "إصدارات المطالبة",
+      "columns": {
+        "version": "الإصدار",
+        "status": "الحالة",
+        "deployed": "تم النشر",
+        "success": "معدل النجاح"
+      }
+    },
+    "serviceMatrix": {
+      "title": "مصفوفة حالة الخدمات",
+      "columns": {
+        "service": "الخدمة",
+        "status": "الحالة",
+        "latency": "زمن الاستجابة",
+        "checked": "آخر فحص"
+      },
+      "services": {
+        "api": "واجهة API",
+        "database": "قاعدة البيانات",
+        "aiProvider": "مزود الذكاء",
+        "smsProvider": "مزود SMS",
+        "billingProvider": "مزود الفوترة",
+        "square": "تكامل Square"
+      },
+      "status": {
+        "healthy": "سليم",
+        "degraded": "متأثر",
+        "failed": "فشل",
+        "running": "يعمل",
+        "unknown": "غير معروف",
+        "retry_ready": "جاهز لإعادة المحاولة",
+        "investigating": "قيد التحقيق"
+      }
+    },
+    "jobs": {
+      "title": "المهام الخلفية",
+      "attempts": "{count} محاولات",
+      "status": {
+        "healthy": "سليم",
+        "failed": "فشل",
+        "running": "يعمل"
+      }
+    },
+    "webhooks": {
+      "title": "أخطاء Webhook",
+      "failures": "{count} أخطاء",
+      "status": {
+        "retry_ready": "جاهز لإعادة المحاولة",
+        "investigating": "قيد التحقيق",
+        "unknown": "غير معروف"
+      }
+    }
+  },
+  "AdminConversations": {
+    "title": "مراقبة المحادثات",
+    "subtitle": "عرض للقراءة فقط لجميع محادثات العمل.",
+    "list": {
+      "search": "البحث في المحادثات...",
+      "filters": {
+        "all": "الكل",
+        "escalated": "تم تصعيدها",
+        "errors": "أخطاء",
+        "active": "نشطة"
+      },
+      "aiLabel": "ذكاء اصطناعي"
+    },
+    "detail": {
+      "escalatedBadge": "تم تصعيدها",
+      "readonly": "عرض للقراءة فقط",
+      "aiName": "Lucien الذكاء الاصطناعي",
+      "escalationTriggered": "تم تفعيل التصعيد",
+      "footer": {
+        "resolution": "حل الذكاء الاصطناعي:",
+        "escalated": "تم التصعيد لموظف بشري",
+        "responseTime": "وقت الاستجابة:",
+        "convId": "معرف المحادثة:",
+        "booking": "الحجز:",
+        "created": "تم الإنشاء",
+        "notCreated": "لم يتم الإنشاء"
+      },
+      "openDetail": "فتح التفاصيل",
+      "intent": "النية: {intent}",
+      "aiCost": "تكلفة الذكاء: {cost}"
+    },
+    "status": {
+      "resolved": "تم الحل",
+      "escalated": "تم تصعيدها",
+      "error": "خطأ",
+      "active": "نشطة"
+    },
+    "intent": {
+      "book_appointment": "حجز",
+      "complaint": "شكوى",
+      "payment_issue": "مشكلة دفع",
+      "confirm_booking": "تأكيد حجز",
+      "service_question": "سؤال عن خدمة"
+    },
+    "review": {
+      "unreviewed": "غير مراجعة",
+      "reviewed": "تمت المراجعة",
+      "needs_follow_up": "تحتاج متابعة"
+    }
+  },
+  "AdminSupport": {
+    "title": "تذاكر الدعم",
+    "subtitle": "إدارة طلبات دعم الشركات",
+    "newTicket": "تذكرة جديدة",
+    "createDialog": {
+      "title": "إنشاء تذكرة دعم",
+      "subject": "الموضوع",
+      "subjectPlaceholder": "وصف موجز للمشكلة",
+      "business": "الشركة",
+      "selectBusiness": "اختر الشركة",
+      "priority": "الأولوية",
+      "category": "الفئة",
+      "description": "الوصف",
+      "descriptionPlaceholder": "وصف مفصل...",
+      "submit": "إنشاء تذكرة"
+    },
+    "stats": {
+      "open": "مفتوحة",
+      "inProgress": "قيد التنفيذ",
+      "urgent": "عاجلة",
+      "resolved": "تم الحل"
+    },
+    "filters": {
+      "searchPlaceholder": "البحث عن التذاكر...",
+      "status": "الحالة",
+      "allStatus": "كل الحالات",
+      "priority": "الأولوية",
+      "allPriority": "كل الأولويات"
+    },
+    "table": {
+      "columns": {
+        "ticket": "التذكرة",
+        "business": "الشركة",
+        "priority": "الأولوية",
+        "status": "الحالة",
+        "assignee": "المسؤول",
+        "updated": "تم التحديث",
+        "actions": "الإجراءات"
+      },
+      "unassigned": "غير معين"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "in_progress": "قيد التنفيذ",
+      "waiting": "في الانتظار",
+      "resolved": "تم الحل",
+      "closed": "مغلقة"
+    },
+    "priority": {
+      "low": "منخفضة",
+      "medium": "متوسطة",
+      "high": "عالية",
+      "urgent": "عاجلة"
+    },
+    "categories": {
+      "technical": "تقني",
+      "billing": "الفواتير",
+      "feature": "طلب ميزة",
+      "other": "أخرى"
+    }
+  },
+  "AdminContacts": {
+    "title": "رسائل الاتصال",
+    "subtitle": "إدارة رسائل نموذج الاتصال الواردة",
+    "stats": {
+      "total": "إجمالي الرسائل",
+      "new": "جديدة",
+      "pending": "في انتظار الرد",
+      "replied": "تم الرد"
+    },
+    "filters": {
+      "searchPlaceholder": "البحث عن الرسائل...",
+      "status": "الحالة",
+      "allStatus": "كل الحالات",
+      "subject": "الموضوع",
+      "allSubjects": "كل المواضيع"
+    },
+    "table": {
+      "columns": {
+        "from": "من",
+        "subject": "الموضوع",
+        "message": "الرسالة",
+        "status": "الحالة",
+        "date": "التاريخ",
+        "actions": "الإجراءات"
+      },
+      "view": "عرض"
+    },
+    "detail": {
+      "title": "تفاصيل الرسالة",
+      "replyLabel": "رد",
+      "replyPlaceholder": "اكتب ردك هنا...",
+      "archive": "أرشفة",
+      "send": "إرسال الرد",
+      "repliedOn": "تم الرد في {date}"
+    },
+    "status": {
+      "new": "جديدة",
+      "read": "مقروءة",
+      "replied": "تم الرد",
+      "archived": "مؤرشفة"
+    },
+    "subjects": {
+      "sales": "مبيعات",
+      "support": "دعم",
+      "demo": "تطبيق تجريبي",
+      "partnership": "شراكة",
+      "other": "أخرى"
+    }
+  },
+  "AdminLogs": {
+    "title": "سجلات المراجعة",
+    "subtitle": "تتبع جميع أنشطة النظام والتغييرات",
+    "exportCsv": "تصدير CSV",
+    "stats": {
+      "total": "إجمالي الأحداث",
+      "critical": "حرجة",
+      "warnings": "تحذيرات",
+      "security": "أحداث أمنية"
+    },
+    "filters": {
+      "searchPlaceholder": "البحث عن السجلات...",
+      "date": "التاريخ",
+      "dates": {
+        "today": "اليوم",
+        "yesterday": "أمس",
+        "7days": "آخر 7 أيام",
+        "30days": "آخر 30 يومًا",
+        "custom": "مخصص"
+      },
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "severity": "الشدة",
+      "allSeverity": "كل مستويات الشدة"
+    },
+    "table": {
+      "columns": {
+        "timestamp": "الطابع الزمني",
+        "actor": "القائم بالإجراء",
+        "action": "الإجراء",
+        "category": "الفئة",
+        "resource": "المورد",
+        "severity": "الشدة",
+        "ipAddress": "عنوان IP"
+      },
+      "pagination": "عرض {count} من أصل {total} سجل",
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "severity": {
+      "info": "معلومات",
+      "warning": "تحذير",
+      "critical": "حرج"
+    },
+    "categories": {
+      "auth": "المصادقة",
+      "business": "الشركات",
+      "billing": "الفواتير",
+      "settings": "الإعدادات",
+      "security": "الأمن",
+      "system": "النظام"
+    }
+  },
+  "AdminSettings": {
+    "title": "الإعدادات",
+    "subtitle": "تكوين النظام وإدارة الميزات.",
+    "tabs": {
+      "pricing": "خطط التسعير",
+      "features": "مزايا تجريبية",
+      "system": "تكوين النظام",
+      "roles": "الأدوار والصلاحيات"
+    },
+    "pricing": {
+      "title": "الخطط النشطة",
+      "addPlan": "إضافة خطة",
+      "edit": "تعديل",
+      "smsLimit": "{limit} رسالة نصية",
+      "unlimited": "غير محدود"
+    },
+    "features": {
+      "title": "مزايا تجريبية"
+    },
+    "system": {
+      "title": "تكوين النظام",
+      "aiModel": "نموذج الذكاء الاصطناعي الافتراضي",
+      "smsProvider": "مزود الرسائل النصية",
+      "maxAiResponse": "أقصى وقت لاستجابة الذكاء الاصطناعي (ثواني)",
+      "escalationThreshold": "حد التصعيد (%)",
+      "escalationHint": "تنبيه عند تجاوز معدل التصعيد لهذه القيمة",
+      "save": "حفظ التغييرات"
+    },
+    "roles": {
+      "title": "أدوار المسؤولين",
+      "addRole": "إضافة دور",
+      "users": "{count} مستخدمين",
+      "edit": "تعديل",
+      "usersTitle": "مستخدمو الإدارة",
+      "invite": "دعوة مستخدم"
+    }
+  },
+  "DashboardSupportTickets": {
+    "heading": "تذاكر الدعم",
+    "description": "أبلغ عن المشكلات التي تحتاج إلى دعم Lucien AI وتابعها.",
+    "searchPlaceholder": "ابحث في التذاكر...",
+    "empty": "لا توجد تذاكر دعم.",
+    "stats": {
+      "total": "الإجمالي",
+      "open": "مفتوحة",
+      "reviewing": "قيد المراجعة",
+      "critical": "حرجة"
+    },
+    "actions": {
+      "newTicket": "تذكرة جديدة",
+      "openThread": "فتح المحادثة",
+      "back": "رجوع",
+      "backToTickets": "العودة إلى التذاكر",
+      "add": "إضافة",
+      "cancel": "إلغاء",
+      "creating": "جار الإنشاء...",
+      "createTicket": "إنشاء تذكرة"
+    },
+    "table": {
+      "title": "التذاكر",
+      "columns": {
+        "title": "العنوان",
+        "reporter": "المبلّغ",
+        "issue": "المشكلة",
+        "severity": "الأولوية",
+        "status": "الحالة",
+        "tags": "الوسوم",
+        "source": "المصدر",
+        "created": "تاريخ الإنشاء",
+        "updated": "آخر تحديث",
+        "action": "الإجراء"
+      }
+    },
+    "labels": {
+      "reportedByType": {
+        "business": "نشاط تجاري",
+        "provider": "مزود خدمة",
+        "internal": "داخلي",
+        "unknown": "غير معروف"
+      },
+      "issueType": {
+        "wrong_service": "خدمة خاطئة",
+        "wrong_time": "وقت خاطئ",
+        "wrong_provider": "مزود خاطئ",
+        "bad_response": "رد غير مناسب",
+        "booking_failed": "فشل الحجز",
+        "payment_issue": "مشكلة دفع",
+        "calendar_sync": "مزامنة التقويم",
+        "dashboard_issue": "مشكلة في لوحة التحكم",
+        "other": "أخرى"
+      },
+      "severity": {
+        "low": "منخفضة",
+        "medium": "متوسطة",
+        "high": "مرتفعة",
+        "critical": "حرجة"
+      },
+      "status": {
+        "open": "مفتوحة",
+        "reviewing": "قيد المراجعة",
+        "resolved": "تم الحل",
+        "closed": "مغلقة"
+      },
+      "sender": {
+        "business": "نشاط تجاري",
+        "provider": "مزود خدمة",
+        "support": "الدعم",
+        "system": "النظام",
+        "unknown": "غير معروف"
+      }
+    },
+    "new": {
+      "heading": "تذكرة دعم جديدة",
+      "description": "اشرح المشكلة بوضوح. المرفقات اختيارية.",
+      "tagsDescription": "تتم إضافة الوسوم تلقائيًا حسب نوع المشكلة. أضف وسومًا قصيرة إذا كانت مفيدة.",
+      "source": "المصدر: {source}",
+      "removeTag": "إزالة {tag}",
+      "attachmentsDescription": "اختياري. حتى 5 ملفات، 10MB لكل ملف. JPG أو PNG أو WEBP أو PDF.",
+      "fields": {
+        "title": "العنوان",
+        "description": "الوصف",
+        "reporterType": "نوع المبلّغ",
+        "issueType": "نوع المشكلة",
+        "severity": "الأولوية",
+        "tags": "الوسوم",
+        "customerNameOrPhone": "اسم العميل أو الهاتف",
+        "bookingDateTime": "تاريخ/وقت الحجز",
+        "service": "الخدمة",
+        "providerStaff": "المزود/الموظف",
+        "approximateConversationTime": "وقت المحادثة التقريبي",
+        "whatMiraSaidWrong": "ماذا قالت Mira بشكل خاطئ؟",
+        "pageOrScreen": "الصفحة أو الشاشة",
+        "browserOrDevice": "المتصفح/الجهاز",
+        "failedAction": "الزر أو الإجراء الذي فشل",
+        "paymentContextCustomer": "العميل أو المزود أو الوقت التقريبي",
+        "paymentContextAction": "الإجراء أو التكامل",
+        "attachments": "المرفقات"
+      },
+      "placeholders": {
+        "title": "حجزت Mira مع المزود الخطأ",
+        "description": "ما الذي حدث، وما الذي توقعه العميل، وأي توقيت أو سياق مفيد.",
+        "tag": "أضف وسمًا مثل square",
+        "customerNameOrPhone": "سارة أو +15555555555",
+        "bookingDateTime": "21 مايو الساعة 4:00 مساءً",
+        "service": "قص شعر",
+        "providerStaff": "لوسيان",
+        "approximateConversationTime": "بعد ظهر أمس",
+        "whatMiraSaidWrong": "عرضت Mira وقتًا خاطئًا أو فهمت الطلب بشكل غير صحيح.",
+        "pageOrScreen": "حجوزات لوحة التحكم",
+        "browserOrDevice": "Chrome على جهاز مكتبي",
+        "failedAction": "حفظ التوفر",
+        "paymentContextCustomer": "تفاصيل اختيارية",
+        "paymentContextAction": "مزامنة Square، دفع Stripe، تحديث التقويم"
+      },
+      "optionalContext": {
+        "title": "سياق اختياري",
+        "description": "أضف ما تعرفه. تُرسل هذه التفاصيل كسياق مرن، وليست كمعرّفات داخلية."
+      }
+    },
+    "detail": {
+      "created": "تم الإنشاء {date}",
+      "internal": "داخلي",
+      "noMessages": "لا توجد رسائل بعد.",
+      "replyPlaceholder": "اكتب ردًا...",
+      "sections": {
+        "ticketDetails": "تفاصيل التذكرة",
+        "messageThread": "سلسلة الرسائل"
+      },
+      "fields": {
+        "description": "الوصف",
+        "reporterType": "نوع المبلّغ",
+        "issueType": "نوع المشكلة",
+        "customerContext": "سياق العميل",
+        "conversation": "المحادثة",
+        "created": "تاريخ الإنشاء",
+        "updated": "آخر تحديث",
+        "tags": "الوسوم",
+        "ticketAttachments": "مرفقات التذكرة",
+        "context": "السياق"
+      },
+      "closed": {
+        "title": "هذه التذكرة مغلقة",
+        "description": "سلسلة الرسائل للقراءة فقط. الردود والمرفقات الجديدة معطلة للتذاكر المغلقة."
+      },
+      "actions": {
+        "addAttachments": "إضافة مرفقات",
+        "sendReply": "إرسال رد"
+      },
+      "toasts": {
+        "closedReply": "هذه التذكرة مغلقة. الردود الجديدة معطلة.",
+        "replySent": "تم إرسال الرد"
+      }
+    }
+  },
+  "DashboardFeedback": {
+    "heading": "التقييمات",
+    "description": "راجع تقييمات العملاء والمزودين المرسلة عبر الروابط العامة ورموز QR ومتابعات Mira.",
+    "modal": {
+      "defaultTitle": "رابط التقييم",
+      "customerTitle": "رابط تقييم العملاء",
+      "customerDescription": "رابط تقييم العملاء على مستوى النشاط التجاري. سيجمع النموذج بيانات التواصل الخاصة بالعميل.",
+      "providerTitle": "رابط تقييم المزودين",
+      "providerDescription": "رابط تقييم المزودين على مستوى النشاط التجاري. سيجمع النموذج بيانات المتجر والتواصل."
+    },
+    "actions": {
+      "customerPublicLink": "رابط العميل العام",
+      "providerPublicLink": "رابط المزود العام",
+      "back": "رجوع",
+      "backToFeedback": "العودة إلى التقييمات"
+    },
+    "stats": {
+      "customerFeedback": "تقييمات العملاء",
+      "providerFeedback": "تقييمات المزودين",
+      "greatExperiences": "تجارب ممتازة",
+      "definitelyUse": "سيستخدمونها بالتأكيد"
+    },
+    "tabs": {
+      "customer": "العملاء",
+      "provider": "المزودون"
+    },
+    "customerTable": {
+      "title": "تقييمات العملاء",
+      "empty": "لا توجد تقييمات عملاء بعد.",
+      "columns": {
+        "customer": "العميل",
+        "experience": "التجربة",
+        "source": "المصدر",
+        "wouldUseAgain": "سيستخدمها مجددًا",
+        "attachments": "المرفقات",
+        "submitted": "تاريخ الإرسال"
+      }
+    },
+    "providerTable": {
+      "title": "تقييمات المزودين",
+      "empty": "لا توجد تقييمات مزودين بعد.",
+      "columns": {
+        "provider": "المزود",
+        "shop": "المتجر",
+        "likelihood": "احتمالية الاستخدام",
+        "source": "المصدر",
+        "wouldPay": "مستعد للدفع",
+        "submitted": "تاريخ الإرسال"
+      }
+    },
+    "labels": {
+      "anonymous": "مجهول",
+      "source": {
+        "mira_followup": "متابعة Mira",
+        "qr_code": "رمز QR",
+        "manual_link": "رابط يدوي",
+        "public_link": "رابط عام",
+        "dashboard": "لوحة التحكم"
+      },
+      "bookingExperience": {
+        "great": "ممتازة",
+        "okay": "جيدة",
+        "confusing": "مربكة"
+      },
+      "yesMostlyNo": {
+        "yes": "نعم",
+        "mostly": "غالبًا",
+        "no": "لا"
+      },
+      "yesMaybeNo": {
+        "yes": "نعم",
+        "maybe": "ربما",
+        "no": "لا"
+      },
+      "likelihood": {
+        "definitely_use": "سأستخدمها بالتأكيد",
+        "like_needs_small_improvements": "أعجبتني وتحتاج تحسينات بسيطة",
+        "interested_not_convinced": "مهتم لكن غير مقتنع بعد",
+        "unsure": "غير متأكد",
+        "would_not_use": "لن أستخدمها"
+      },
+      "miraClarity": {
+        "yes": "نعم",
+        "mostly": "غالبًا",
+        "sometimes_confusing": "مربكة أحيانًا"
+      }
+    },
+    "detail": {
+      "customerSubmitted": "تم إرسال تقييم العميل {date}",
+      "providerSubmitted": "تم إرسال تقييم المزود {date}",
+      "feedback": "التقييم",
+      "notes": "الملاحظات",
+      "attachments": "المرفقات",
+      "noAttachments": "لا توجد مرفقات.",
+      "fields": {
+        "source": "المصدر",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "understoodRequest": "فهمت الطلب",
+        "wouldUseAgain": "سيستخدمها مجددًا",
+        "completedFlows": "المسارات المكتملة",
+        "business": "النشاط التجاري",
+        "customer": "العميل",
+        "conversation": "المحادثة",
+        "likedMost": "أكثر ما أعجبه",
+        "confusingOrNeedsImprovement": "ما كان مربكًا أو يحتاج تحسينًا",
+        "shop": "المتجر",
+        "instagram": "Instagram",
+        "city": "المدينة",
+        "savesTime": "توفر الوقت",
+        "miraClarity": "وضوح Mira",
+        "bookingAccuracy": "دقة الحجز",
+        "wouldPay": "مستعد للدفع",
+        "providerUser": "مستخدم المزود",
+        "providerMember": "عضو المزود",
+        "oneThingForYes": "شيء واحد يجعلها نعم"
+      }
+    }
+  },
+  "CustomerFeedbackPage": {
+    "badge": {
+      "followUp": "متابعة Mira",
+      "public": "تقييم عام"
+    },
+    "heading": "كيف كان أداء Mira؟",
+    "description": "ملاحظتك السريعة تساعدنا على جعل تجربة الحجز أوضح وأسرع وأكثر طبيعية لكل عميل.",
+    "connected": {
+      "before": "هذا الرابط مرتبط بمحادثة الحجز الأخيرة بعد",
+      "after": "مسارات حجز مكتملة."
+    },
+    "invalidToken": "يبدو أن رابط التقييم غير صالح أو منتهي. يمكنك مشاركة التقييم أدناه، لكنه قد لا يرتبط بمحادثة الحجز الخاصة بك."
+  },
+  "ProviderFeedbackPage": {
+    "badge": {
+      "valid": "رابط تقييم المزود",
+      "public": "تقييم مزود عام"
+    },
+    "heading": "أخبرنا إن كانت Mira ستناسب متجرك",
+    "description": "ملاحظة قصيرة من المزود تساعدنا على فهم أين توفر Mira الوقت، وأين تحتاج إلى تحسين، وما الذي يجعلها خيارًا واضحًا.",
+    "connected": {
+      "before": "هذا الرابط مرتبط بـ",
+      "provider": "مزود محدد",
+      "business": "نشاط تجاري",
+      "campaign": "حملة تقييم",
+      "after": ". سنربط تقييمك بهذا السياق تلقائيًا."
+    },
+    "invalidToken": "يبدو أن رابط تقييم المزود غير صالح أو منتهي. يمكنك مشاركة التقييم أدناه، لكنه قد لا يرتبط بنشاط تجاري أو مزود محدد."
+  },
+  "CustomerFeedbackForm": {
+    "success": {
+      "title": "شكرًا لك",
+      "description": "تم إرسال تقييمك. نقدر ملاحظتك وسنستخدمها لتحسين Mira."
+    },
+    "fields": {
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "phoneNumber": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "bookingExperience": "تجربة الحجز",
+      "understoodRequest": "هل فهمت Mira طلبك بوضوح؟",
+      "wouldUseAgain": "هل ستستخدم Mira مرة أخرى؟",
+      "likedMost": "ما أكثر شيء أعجبك؟",
+      "confusingOrNeedsImprovement": "ما الذي كان مربكًا أو يحتاج تحسينًا؟",
+      "attachments": "المرفقات"
+    },
+    "placeholders": {
+      "likedMost": "أعجبني أن الحجز كان سريعًا.",
+      "confusingOrNeedsImprovement": "لم يكن وقت الموعد واضحًا بما يكفي."
+    },
+    "options": {
+      "chooseOne": "اختر خيارًا",
+      "optional": "اختياري",
+      "bookingExperience": {
+        "great": "ممتازة",
+        "okay": "جيدة",
+        "confusing": "مربكة"
+      },
+      "yesMostlyNo": {
+        "yes": "نعم",
+        "mostly": "غالبًا",
+        "no": "لا"
+      },
+      "yesMaybeNo": {
+        "yes": "نعم",
+        "maybe": "ربما",
+        "no": "لا"
+      }
+    },
+    "attachmentsDescription": "اختياري. حتى 5 ملفات، 10MB لكل ملف. JPG أو PNG أو WEBP أو PDF.",
+    "actions": {
+      "sending": "جار الإرسال...",
+      "submit": "إرسال التقييم"
+    },
+    "errors": {
+      "maxFiles": "يمكنك رفع {count} ملفات كحد أقصى.",
+      "fileTooLarge": "{file} أكبر من 10MB.",
+      "unsupportedFile": "{file} غير مدعوم. استخدم JPG أو PNG أو WEBP أو PDF."
+    }
+  },
+  "ProviderFeedbackForm": {
+    "success": {
+      "title": "شكرًا لك",
+      "description": "تم إرسال تقييم المزود. تساعدنا هذه الملاحظة على تحسين الجولة القادمة من Mira."
+    },
+    "fields": {
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "shopName": "اسم المتجر",
+      "instagram": "Instagram",
+      "city": "المدينة",
+      "phoneNumber": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "likelihoodOfUse": "احتمالية الاستخدام",
+      "savesTime": "هل توفر الوقت؟",
+      "miraClarity": "هل ردت Mira بشكل طبيعي؟",
+      "bookingAccuracy": "دقة الحجز",
+      "wouldPay": "هل ستدفع مقابلها؟",
+      "likedMost": "ما أكثر شيء أعجبك؟",
+      "confusingOrNeedsImprovement": "ما الذي كان مربكًا أو يحتاج تحسينًا؟",
+      "oneThingForYes": "ما الشيء الذي يجعلها نعم بنسبة 100%؟",
+      "attachments": "المرفقات"
+    },
+    "placeholders": {
+      "likedMost": "الرد كان سريعًا وواضحًا للعملاء.",
+      "confusingOrNeedsImprovement": "اذكر أي جزء يحتاج تحسينًا.",
+      "oneThingForYes": "مثال: تكامل التقويم بشكل أفضل."
+    },
+    "options": {
+      "chooseOne": "اختر خيارًا",
+      "optional": "اختياري",
+      "likelihood": {
+        "definitely_use": "سأستخدمها بالتأكيد",
+        "like_needs_small_improvements": "أعجبتني وتحتاج تحسينات بسيطة",
+        "interested_not_convinced": "مهتم لكن غير مقتنع بعد",
+        "unsure": "غير متأكد",
+        "would_not_use": "لن أستخدمها"
+      },
+      "yesMaybeNo": {
+        "yes": "نعم",
+        "maybe": "ربما",
+        "no": "لا"
+      },
+      "yesMostlyNo": {
+        "yes": "نعم",
+        "mostly": "غالبًا",
+        "no": "لا"
+      },
+      "miraClarity": {
+        "yes": "نعم",
+        "mostly": "غالبًا",
+        "sometimes_confusing": "مربكة أحيانًا"
+      }
+    },
+    "attachmentsDescription": "اختياري. حتى 5 ملفات، 10MB لكل ملف. JPG أو PNG أو WEBP أو PDF.",
+    "actions": {
+      "sending": "جار الإرسال...",
+      "submit": "إرسال تقييم المزود"
+    },
+    "errors": {
+      "maxFiles": "يمكنك رفع {count} ملفات كحد أقصى.",
+      "fileTooLarge": "{file} أكبر من 10MB.",
+      "unsupportedFile": "{file} غير مدعوم. استخدم JPG أو PNG أو WEBP أو PDF."
+    }
+  },
+  "Common": {
+    "yes": "نعم",
+    "no": "لا"
+  },
+  "DashboardAiTraining": {
+    "heading": "تدريب الذكاء الاصطناعي",
+    "description": "اختبر ودرّب Lucien AI لنشاطك التجاري",
+    "tabs": {
+      "playground": "ساحة الاختبار",
+      "settings": "إعدادات الذكاء الاصطناعي",
+      "training": "بيانات التدريب"
+    },
+    "actions": {
+      "saveChanges": "حفظ التغييرات",
+      "saving": "جار الحفظ...",
+      "cancel": "إلغاء",
+      "addToTraining": "إضافة إلى التدريب"
+    },
+    "toasts": {
+      "aiResponseFailed": "تعذر الحصول على رد الذكاء الاصطناعي",
+      "preferredSaved": "تم حفظ الرد المفضل للتدريب.",
+      "fillTrainingRequired": "املأ رسالة العميل والرد المفضل.",
+      "trainingAdded": "تمت إضافة مثال التدريب.",
+      "trainingUpdated": "تم تحديث مثال التدريب.",
+      "trainingRemoved": "تم حذف مثال التدريب.",
+      "trainingRemoveFailed": "تعذر حذف مثال التدريب.",
+      "conversationReset": "تمت إعادة ضبط المحادثة.",
+      "conversationResetFailed": "تعذرت إعادة ضبط المحادثة.",
+      "settingsSaved": "تم حفظ إعدادات الذكاء الاصطناعي."
+    },
+    "playground": {
+      "title": "ساحة اختبار Lucien AI",
+      "testModeActive": "وضع الاختبار مفعّل",
+      "restartConversation": "إعادة تشغيل محادثة الذكاء الاصطناعي",
+      "feedbackHint": "اضغط على أي رد من الذكاء الاصطناعي لتقديم ملاحظات وإضافة الرد المتوقع للتدريب",
+      "inputPlaceholder": "اكتب رسالة اختبار...",
+      "selectCustomerPlaceholder": "اختر عميلًا لإرسال الرسائل",
+      "initialMessage": "اختر عميلًا لبدء المحادثة.",
+      "readyMessage": "جاهز للدردشة مع {name}. كيف يمكنني مساعدتك؟",
+      "responseErrorWithReason": "عذرًا، لم أتمكن من الحصول على رد. ({reason})",
+      "noResponse": "لا يوجد رد",
+      "genericResponseError": "عذرًا، حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+      "customers": {
+        "title": "العملاء",
+        "description": "اختر عميلًا لمحاكاة محادثة. تُرسل الرسائل مع معرّفه إلى الذكاء الاصطناعي.",
+        "empty": "لا يوجد عملاء بعد"
+      },
+      "currentSettings": {
+        "title": "الإعدادات الحالية",
+        "tone": "النبرة",
+        "responseLength": "طول الرد",
+        "useEmojis": "استخدام الرموز التعبيرية"
+      }
+    },
+    "feedbackDialog": {
+      "title": "تحسين رد الذكاء الاصطناعي",
+      "description": "قدّم الرد المتوقع لهذه الرسالة. ستتم إضافته إلى بيانات التدريب.",
+      "customerMessage": "رسالة العميل",
+      "currentAiResponse": "رد الذكاء الاصطناعي الحالي (غير مثالي)",
+      "expectedResponse": "الرد المتوقع",
+      "expectedPlaceholder": "اكتب الرد المثالي الذي يجب أن يقدمه Lucien..."
+    },
+    "settings": {
+      "customPrompt": {
+        "title": "توجيه مخصص",
+        "description": "حدد كيف يجب أن يتصرف Lucien وما السياق الذي يجب أن يعرفه.",
+        "placeholder": "أدخل التوجيه المخصص (أو اتركه فارغًا)...",
+        "characters": "{count, plural, one {# حرف} other {# حرف}}"
+      },
+      "greeting": {
+        "title": "رسالة الترحيب",
+        "description": "تظهر عند بدء المحادثة. يتم تحديدها افتراضيًا حسب النبرة ويمكن تعديلها.",
+        "placeholder": "أدخل رسالة الترحيب..."
+      },
+      "fallback": {
+        "title": "رسالة fallback",
+        "description": "تظهر عندما لا يستطيع الذكاء الاصطناعي معالجة الطلب. يتم تحديدها افتراضيًا حسب النبرة ويمكن تعديلها.",
+        "placeholder": "أدخل رسالة fallback..."
+      },
+      "behavior": {
+        "title": "سلوك الرد",
+        "description": "خصص طريقة رد Lucien على العملاء",
+        "tone": "نبرة التواصل",
+        "responseLength": "طول الرد",
+        "useEmojis": "استخدام الرموز التعبيرية",
+        "useEmojisDescription": "إضافة رموز تعبيرية أحيانًا إلى الردود",
+        "greetByName": "الترحيب بالاسم",
+        "greetByNameDescription": "مخاطبة العملاء العائدين بأسمائهم",
+        "askForPayment": "طلب الدفع قبل التأكيد",
+        "askForPaymentDescription": "طلب الدفع قبل تأكيد الحجز"
+      },
+      "tones": {
+        "professional": "احترافية",
+        "friendly": "ودية",
+        "casual": "عفوية",
+        "custom": "مخصصة",
+        "empathetic": "متعاطفة",
+        "confident": "واثقة",
+        "playful": "مرحة",
+        "direct": "مباشرة",
+        "persuasive": "مقنعة",
+        "neutral": "محايدة"
+      },
+      "length": {
+        "short": "قصير ومختصر",
+        "medium": "متوازن",
+        "long": "مفصل"
+      }
+    },
+    "training": {
+      "title": "أمثلة التدريب",
+      "description": "أضف محادثات نموذجية لتحسين ردود Lucien. اضغط تعديل لتغيير رسالة، أو أضف مثالًا جديدًا ثم احفظ.",
+      "newExample": "مثال جديد",
+      "trainingExample": "مثال تدريب",
+      "status": {
+        "vectorized": "تمت فهرسته",
+        "notVectorized": "غير مفهرس"
+      },
+      "actions": {
+        "addExample": "إضافة مثال",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "edit": "تعديل"
+      },
+      "fields": {
+        "customerMessage": "رسالة العميل",
+        "preferredResponse": "الرد المفضل"
+      },
+      "placeholders": {
+        "customerMessage": "ما الذي قد يقوله العميل...",
+        "preferredResponse": "كيف يجب أن يرد Lucien..."
+      },
+      "original": "الأصل: {response}",
+      "empty": {
+        "title": "لا توجد أمثلة تدريب بعد",
+        "description": "أضف أمثلة لتحسين طريقة رد Lucien، أو استخدم \"تحسين رد الذكاء الاصطناعي\" في ساحة الاختبار عندما لا يكون الرد مثاليًا."
+      }
+    }
+  },
+  "DashboardAvailability": {
+    "heading": "توفري",
+    "description": "اضبط ساعات العمل وأوقات الاستراحة",
+    "actions": {
+      "saveChanges": "حفظ التغييرات",
+      "addBreak": "إضافة استراحة",
+      "addLunchToAll": "إضافة الغداء لكل الأيام",
+      "clearAllBreaks": "مسح كل الاستراحات"
+    },
+    "stats": {
+      "workingDays": "أيام العمل",
+      "weeklyHours": "الساعات الأسبوعية",
+      "totalBreaks": "إجمالي الاستراحات",
+      "status": "الحالة"
+    },
+    "status": {
+      "active": "نشط",
+      "notWorking": "لا يعمل"
+    },
+    "banner": {
+      "title": "توفرك يؤثر على أوقات الحجز",
+      "description": "يمكن للعملاء الحجز فقط خلال ساعات عملك. سيتم حجب أوقات الاستراحة عن المواعيد."
+    },
+    "schedule": {
+      "title": "الجدول الأسبوعي",
+      "description": "اضغط على يوم لتوسيعه وإضافة استراحات",
+      "start": "البداية",
+      "end": "النهاية",
+      "to": "إلى"
+    },
+    "days": {
+      "Mon": "الاثنين",
+      "Tue": "الثلاثاء",
+      "Wed": "الأربعاء",
+      "Thu": "الخميس",
+      "Fri": "الجمعة",
+      "Sat": "السبت",
+      "Sun": "الأحد"
+    },
+    "break": {
+      "defaultName": "استراحة",
+      "title": "الاستراحات والإجازات",
+      "empty": "لا توجد استراحات مجدولة. أضف استراحة للغداء أو للوقت الشخصي.",
+      "namePlaceholder": "اسم الاستراحة",
+      "lunch": "غداء",
+      "count": "{count, plural, one {# استراحة} other {# استراحة}}"
+    },
+    "toasts": {
+      "saved": "تم حفظ التوفر",
+      "saveFailed": "تعذر حفظ التوفر",
+      "lunchAdded": "تمت إضافة استراحات الغداء لكل أيام العمل",
+      "breaksCleared": "تم مسح كل الاستراحات"
+    }
+  },
+  "DashboardProfile": {
+    "heading": "ملفي الشخصي",
+    "description": "إدارة معلوماتك الشخصية وتفضيلاتك",
+    "fallbackUser": "مستخدم",
+    "fallbackInitial": "U",
+    "tabs": {
+      "profile": "الملف الشخصي",
+      "password": "تغيير كلمة المرور"
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "bio": "نبذة",
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة"
+    },
+    "passwordHint": "8 أحرف على الأقل",
+    "actions": {
+      "saving": "جار الحفظ...",
+      "saveChanges": "حفظ التغييرات",
+      "updating": "جار التحديث...",
+      "updatePassword": "تحديث كلمة المرور",
+      "savePreferences": "حفظ التفضيلات"
+    },
+    "notifications": {
+      "emailTitle": "إشعارات البريد الإلكتروني",
+      "bookingUpdates": "تحديثات الحجوزات",
+      "bookingUpdatesDescription": "استلم إشعارات بالحجوزات الجديدة والمحدثة",
+      "marketingEmails": "رسائل تسويقية",
+      "marketingEmailsDescription": "استلم نصائح وتحديثات المنتج",
+      "otherTitle": "إشعارات أخرى",
+      "smsReminders": "تذكيرات SMS",
+      "smsRemindersDescription": "استلم تذكيرات المواعيد عبر SMS",
+      "pushNotifications": "إشعارات فورية",
+      "pushNotificationsDescription": "استلم إشعارات فورية داخل التطبيق"
+    },
+    "toasts": {
+      "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
+      "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
+      "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+      "passwordUpdated": "تم تحديث كلمة المرور بنجاح",
+      "notificationsSaved": "تم حفظ تفضيلات الإشعارات"
+    }
+  },
+  "DashboardReports": {
+    "heading": "التقارير",
+    "description": "تحليلات ورؤى لنشاطك التجاري.",
+    "periods": {
+      "thisWeek": "هذا الأسبوع",
+      "thisMonth": "هذا الشهر",
+      "thisQuarter": "هذا الربع",
+      "thisYear": "هذا العام"
+    },
+    "actions": {
+      "export": "تصدير",
+      "schedule": "جدولة"
+    },
+    "metrics": {
+      "totalRevenue": "إجمالي الإيرادات",
+      "appointments": "المواعيد",
+      "newCustomers": "عملاء جدد",
+      "avgTicket": "متوسط الفاتورة"
+    },
+    "tabs": {
+      "overview": "نظرة عامة",
+      "services": "الخدمات",
+      "trends": "الاتجاهات"
+    },
+    "charts": {
+      "revenueOverview": "نظرة عامة على الإيرادات",
+      "dailyPerformance": "الأداء اليومي",
+      "customerGrowth": "نمو العملاء",
+      "serviceDistribution": "توزيع الخدمات",
+      "topServices": "أفضل الخدمات",
+      "appointmentsVsRevenue": "اتجاه المواعيد مقابل الإيرادات"
+    },
+    "serviceBookings": "{count, plural, one {# حجز} other {# حجز}}",
+    "quickReports": {
+      "dailySummary": {
+        "title": "ملخص يومي",
+        "description": "تفصيل الإيرادات والحجوزات"
+      },
+      "staffPerformance": {
+        "title": "أداء الموظفين",
+        "description": "تقرير مقاييس فردية"
+      },
+      "customerInsights": {
+        "title": "رؤى العملاء",
+        "description": "الاحتفاظ والسلوك"
+      },
+      "serviceAnalysis": {
+        "title": "تحليل الخدمات",
+        "description": "الخدمات الشائعة والاتجاهات"
+      },
+      "financialReport": {
+        "title": "تقرير مالي",
+        "description": "بيان أرباح وخسائر مفصل"
+      },
+      "marketingRoi": {
+        "title": "عائد التسويق",
+        "description": "فعالية الحملات"
+      }
+    },
+    "chartLabels": {
+      "revenue": "الإيرادات",
+      "appointments": "المواعيد",
+      "newCustomers": "عملاء جدد"
+    }
+  },
+  "DashboardPerformance": {
+    "heading": "أداء الموظفين",
+    "description": "تابع مقاييس أداء الأفراد والفريق.",
+    "periods": {
+      "today": "اليوم",
+      "thisWeek": "هذا الأسبوع",
+      "thisMonth": "هذا الشهر",
+      "thisQuarter": "هذا الربع"
+    },
+    "actions": {
+      "filters": "الفلاتر"
+    },
+    "metrics": {
+      "teamRevenue": "إيرادات الفريق",
+      "totalAppointments": "إجمالي المواعيد",
+      "avgTeamRating": "متوسط تقييم الفريق",
+      "productSales": "مبيعات المنتجات",
+      "revenue": "الإيرادات",
+      "appointments": "المواعيد",
+      "rating": "التقييم",
+      "retention": "الاحتفاظ",
+      "avgServiceTime": "متوسط وقت الخدمة",
+      "clientRetention": "الاحتفاظ بالعملاء",
+      "productivity": "الإنتاجية",
+      "avgRating": "متوسط التقييم"
+    },
+    "leaderboard": {
+      "title": "ترتيب الموظفين"
+    },
+    "charts": {
+      "weeklyRevenue": "الإيرادات الأسبوعية - {name}",
+      "serviceBreakdown": "تفصيل الخدمات"
+    },
+    "details": {
+      "title": "مقاييس تفصيلية"
+    },
+    "serviceSessions": "{count, plural, one {# جلسة} other {# جلسة}} - ${revenue}",
+    "chartLabels": {
+      "revenue": "الإيرادات",
+      "appointments": "المواعيد"
+    }
+  },
+  "DashboardReviews": {
+    "heading": "المراجعات",
+    "description": "راقب تقييمات العملاء ورد عليها.",
+    "actions": {
+      "connectPlatforms": "ربط المنصات",
+      "reply": "رد",
+      "markHelpful": "تحديد كمفيد",
+      "flagReview": "الإبلاغ عن المراجعة",
+      "cancel": "إلغاء",
+      "sendReply": "إرسال الرد"
+    },
+    "stats": {
+      "averageRating": "متوسط التقييم",
+      "totalReviews": "إجمالي المراجعات",
+      "positive": "إيجابية",
+      "pendingReply": "بانتظار الرد"
+    },
+    "ratingDistribution": "توزيع التقييمات",
+    "filters": {
+      "searchPlaceholder": "ابحث في المراجعات...",
+      "rating": "التقييم",
+      "allRatings": "كل التقييمات",
+      "stars": "{count, plural, one {# نجمة} other {# نجوم}}",
+      "status": "الحالة",
+      "allStatus": "كل الحالات"
+    },
+    "status": {
+      "pending": "بانتظار الرد",
+      "responded": "تم الرد",
+      "flagged": "تم الإبلاغ"
+    },
+    "withStaff": "مع {staff}",
+    "yourResponse": "ردك:",
+    "foundHelpful": "{count, plural, one {# وجدها مفيدة} other {# وجدوها مفيدة}}",
+    "replyDialog": {
+      "title": "الرد على المراجعة",
+      "placeholder": "اكتب ردك..."
+    }
+  },
+  "AdminSearch": {
+    "title": "البحث العام",
+    "subtitle": "ابحث عبر الأعمال والضيوف والمحادثات والحجوزات والفوترة والدعم وسجل التدقيق.",
+    "placeholder": "ابحث باسم العمل أو الضيف أو الهاتف أو الحجز أو التذكرة أو الدفعة...",
+    "empty": "لا توجد نتائج مطابقة.",
+    "filters": {
+      "all": "الكل"
+    },
+    "recent": {
+      "title": "عمليات بحث حديثة"
+    },
+    "entities": {
+      "business": "الأعمال",
+      "owner": "المالكون",
+      "guest": "الضيوف",
+      "conversation": "المحادثات",
+      "booking": "الحجوزات",
+      "support": "تذاكر الدعم",
+      "provider": "المقدّمون",
+      "payment": "المدفوعات",
+      "audit": "سجل التدقيق"
+    }
+  },
+  "AdminBookings": {
+    "title": "الحجوزات",
+    "subtitle": "راقب نتائج الحجوزات عبر كل الأعمال.",
+    "actions": {
+      "savedViews": "العروض المحفوظة"
+    },
+    "metrics": {
+      "total": "إجمالي الحجوزات",
+      "successful": "الناجحة",
+      "failed": "الفاشلة",
+      "conversion": "معدل التحويل",
+      "noShows": "عدم الحضور",
+      "revenue": "إيراد الحجوزات"
+    },
+    "filters": {
+      "search": "ابحث في الحجوزات...",
+      "allStatuses": "كل الحالات",
+      "allSources": "كل المصادر"
+    },
+    "table": {
+      "booking": "الحجز",
+      "business": "العمل",
+      "customer": "العميل",
+      "service": "الخدمة",
+      "provider": "المقدّم",
+      "status": "الحالة",
+      "source": "المصدر",
+      "amount": "المبلغ",
+      "created": "تاريخ الإنشاء"
+    },
+    "status": {
+      "confirmed": "مؤكد",
+      "completed": "مكتمل",
+      "failed": "فشل",
+      "cancelled": "ملغي",
+      "no_show": "لم يحضر"
+    },
+    "source": {
+      "mira": "ميرا",
+      "dashboard": "لوحة التحكم",
+      "manual": "يدوي",
+      "walk_in": "زيارة مباشرة"
+    }
+  },
+  "AdminMiraOps": {
+    "title": "عمليات ميرا",
+    "subtitle": "تابع استخدام ميرا والتكلفة وسلوك النماذج وأدواتها والأخطاء وتوزيع اللغات.",
+    "metrics": {
+      "messages": "رسائل الذكاء",
+      "conversations": "محادثات الذكاء",
+      "tokens": "الرموز",
+      "cost": "تكلفة الذكاء",
+      "tools": "استدعاءات الأدوات",
+      "failures": "الأخطاء"
+    },
+    "costTrend": {
+      "title": "اتجاه تكلفة الذكاء",
+      "day": "اليوم {day}"
+    },
+    "languages": {
+      "title": "توزيع اللغات",
+      "conversations": "{count} محادثة"
+    },
+    "tabs": {
+      "models": "استخدام النماذج",
+      "tools": "استخدام الأدوات",
+      "expensive": "المحادثات الأعلى تكلفة",
+      "failures": "الأخطاء"
+    },
+    "models": {
+      "calls": "{count} استدعاء",
+      "cost": "التكلفة",
+      "latency": "متوسط الاستجابة",
+      "share": "نسبة الاستخدام"
+    },
+    "tools": {
+      "tool": "الأداة",
+      "calls": "الاستدعاءات",
+      "failureRate": "معدل الفشل",
+      "latency": "متوسط الاستجابة"
+    },
+    "expensive": {
+      "turns": "الجولات",
+      "tokens": "الرموز",
+      "cost": "التكلفة"
+    },
+    "outcome": {
+      "resolved": "تم الحل",
+      "escalated": "تم التصعيد",
+      "failed": "فشل"
+    },
+    "severity": {
+      "warning": "تحذير",
+      "critical": "حرج"
+    }
+  },
+  "AdminFeedback": {
+    "title": "التقييمات",
+    "subtitle": "راجع تقييمات العملاء والمقدّمين وجودة ميرا عبر المنصة.",
+    "metrics": {
+      "total": "إجمالي التقييمات",
+      "positive": "إيجابي",
+      "negative": "سلبي",
+      "wouldUseAgain": "سيستخدمها مجدداً",
+      "confusing": "مربكة",
+      "satisfaction": "الرضا"
+    },
+    "tabs": {
+      "customer": "تقييمات العملاء",
+      "provider": "تقييمات المقدّمين",
+      "ai": "تقييمات الذكاء"
+    },
+    "filters": {
+      "search": "ابحث في التقييمات..."
+    },
+    "table": {
+      "person": "الشخص",
+      "business": "العمل",
+      "source": "المصدر",
+      "sentiment": "النبرة",
+      "rating": "التقييم",
+      "wouldUseAgain": "سيستخدمها مجدداً",
+      "summary": "الملخص",
+      "submitted": "تاريخ الإرسال"
+    },
+    "sentiment": {
+      "positive": "إيجابي",
+      "neutral": "محايد",
+      "negative": "سلبي"
+    },
+    "empty": "لا توجد تقييمات مطابقة لهذا العرض."
+  },
+  "AdminBusinessDetail": {
+    "subtitle": "خطة {plan} - {mrr} شهرياً - آخر نشاط {lastActivity}",
+    "actions": {
+      "back": "العودة إلى الأعمال",
+      "pauseMira": "إيقاف ميرا مؤقتاً",
+      "resumeMira": "تشغيل ميرا",
+      "manage": "إدارة الإعدادات"
+    },
+    "status": {
+      "active": "نشط",
+      "trial": "تجريبي",
+      "paused": "متوقف مؤقتاً",
+      "churned": "منسحب"
+    },
+    "miraStatus": {
+      "active": "ميرا نشطة",
+      "paused": "ميرا متوقفة مؤقتاً",
+      "degraded": "ميرا متأثرة",
+      "inactive": "ميرا غير نشطة"
+    },
+    "risk": {
+      "low": "مخاطر منخفضة",
+      "medium": "مخاطر متوسطة",
+      "high": "مخاطر عالية"
+    },
+    "metrics": {
+      "conversations": "المحادثات",
+      "bookings": "الحجوزات",
+      "resolution": "حل الذكاء",
+      "tickets": "التذاكر المفتوحة"
+    },
+    "tabs": {
+      "overview": "نظرة عامة",
+      "usage": "الاستخدام",
+      "conversations": "المحادثات",
+      "bookings": "الحجوزات",
+      "billing": "الفوترة",
+      "support": "الدعم",
+      "settings": "الإعدادات",
+      "audit": "التدقيق"
+    },
+    "overview": {
+      "healthTitle": "صحة العمل",
+      "ownerTitle": "المالك",
+      "healthScore": "درجة الصحة",
+      "risk": "المخاطر",
+      "mira": "حالة ميرا"
+    },
+    "fields": {
+      "owner": "المالك",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف"
+    },
+    "usage": {
+      "title": "ملخص الاستخدام",
+      "period": "هذا الشهر",
+      "revenueTitle": "إيراد الاستخدام",
+      "periodLabel": "الفترة",
+      "fields": {
+        "bookingsThisMonth": "الحجوزات هذا الشهر",
+        "confirmedBookingsThisMonth": "الحجوزات المؤكدة",
+        "conversationsThisMonth": "المحادثات هذا الشهر",
+        "messagesThisMonth": "الرسائل هذا الشهر",
+        "aiTokensThisMonth": "رموز الذكاء الاصطناعي هذا الشهر",
+        "aiResolutionRate": "معدل حل الذكاء الاصطناعي",
+        "aiCostThisMonth": "تكلفة الذكاء الاصطناعي هذا الشهر",
+        "providerSeatCharge": "رسوم مقعد المزود",
+        "usageRevenueEstimate": "تقدير إيراد الاستخدام",
+        "totalEstimatedMonthlyRevenue": "إجمالي الإيراد الشهري المقدر"
+      }
+    },
+    "billing": {
+      "title": "الفوترة",
+      "plan": "الخطة",
+      "mrr": "الإيراد الشهري",
+      "status": "الحالة",
+      "current": "حالية"
+    },
+    "settings": {
+      "title": "إعدادات العمل",
+      "defaultLanguage": "اللغات",
+      "miraTone": "نبرة ميرا",
+      "bookingMode": "وضع الحجز",
+      "channels": "القنوات"
+    }
+  },
+  "AdminConversationDetail": {
+    "actions": {
+      "back": "العودة إلى المحادثات"
+    },
+    "status": {
+      "resolved": "تم الحل",
+      "escalated": "تم التصعيد",
+      "failed": "فشل",
+      "active": "نشط"
+    },
+    "badges": {
+      "aiResolved": "حلها الذكاء",
+      "escalated": "تم التصعيد"
+    },
+    "review": {
+      "unreviewed": "غير مراجعة",
+      "reviewed": "تمت المراجعة",
+      "needs_follow_up": "تحتاج متابعة"
+    },
+    "thread": {
+      "title": "سجل الرسائل"
+    },
+    "sender": {
+      "customer": "العميل",
+      "mira": "ميرا",
+      "system": "النظام"
+    },
+    "notes": {
+      "title": "ملاحظات داخلية",
+      "placeholder": "أضف ملاحظة داخلية للفريق...",
+      "add": "إضافة ملاحظة"
+    },
+    "context": {
+      "business": "العمل",
+      "customer": "العميل",
+      "booking": "الحجز المرتبط",
+      "support": "تذكرة الدعم المرتبطة",
+      "quality": "الجودة"
+    },
+    "ai": {
+      "title": "استخدام الذكاء",
+      "cost": "التكلفة",
+      "tokens": "الرموز",
+      "modelCalls": "استدعاءات النموذج",
+      "toolCalls": "استدعاءات الأدوات",
+      "responseTime": "متوسط الاستجابة"
+    },
+    "fields": {
+      "intent": "النية: {intent}",
+      "fallbackUsed": "تم استخدام الرد الاحتياطي",
+      "noFallback": "لم يستخدم رد احتياطي"
+    }
+  },
+  "AdminSupportDetail": {
+    "actions": {
+      "back": "العودة إلى الدعم"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "reviewing": "قيد المراجعة",
+      "resolved": "تم الحل",
+      "closed": "مغلقة"
+    },
+    "severity": {
+      "low": "منخفضة",
+      "medium": "متوسطة",
+      "high": "عالية",
+      "critical": "حرجة"
+    },
+    "sender": {
+      "business": "العمل",
+      "support": "الدعم",
+      "system": "النظام"
+    },
+    "thread": {
+      "title": "سجل التذكرة"
+    },
+    "reply": {
+      "title": "الرد",
+      "placeholder": "اكتب رداً للعمل...",
+      "send": "إرسال الرد"
+    },
+    "notes": {
+      "title": "ملاحظة داخلية",
+      "placeholder": "أضف ملاحظة خاصة للدعم...",
+      "add": "إضافة ملاحظة"
+    },
+    "controls": {
+      "severity": "الأولوية"
+    },
+    "linked": {
+      "business": "العمل المرتبط",
+      "customer": "العميل المرتبط",
+      "conversation": "المحادثة المرتبطة",
+      "booking": "الحجز المرتبط"
+    },
+    "attachments": {
+      "title": "المرفقات"
+    }
+  },
+  "AdminBookingDetail": {
+    "actions": {
+      "back": "العودة إلى الحجوزات",
+      "cancel": "إلغاء الحجز",
+      "reschedule": "إعادة الجدولة"
+    },
+    "status": {
+      "confirmed": "مؤكد",
+      "completed": "مكتمل",
+      "failed": "فشل",
+      "cancelled": "ملغي",
+      "no_show": "لم يحضر"
+    },
+    "source": {
+      "mira": "ميرا",
+      "dashboard": "لوحة التحكم",
+      "manual": "يدوي",
+      "walk_in": "زيارة مباشرة"
+    },
+    "fields": {
+      "business": "العمل",
+      "customer": "العميل",
+      "provider": "المقدّم",
+      "amount": "المبلغ"
+    },
+    "timeline": {
+      "title": "سجل الحجز",
+      "source": {
+        "mira": "ميرا",
+        "system": "النظام",
+        "business": "العمل"
+      }
+    },
+    "details": {
+      "appointment": "الموعد",
+      "conversation": "المحادثة المرتبطة",
+      "support": "الدعم المرتبط",
+      "payment": "الدفع"
+    }
+  },
+  "AdminProviders": {
+    "title": "المزودون",
+    "subtitle": "راقب المزودين والخدمات والتوفر والأداء عبر كل الأعمال.",
+    "search": "ابحث عن مزودين أو أعمال أو خدمات...",
+    "actions": {
+      "export": "تصدير"
+    },
+    "metrics": {
+      "total": "إجمالي المزودين",
+      "active": "المزودون النشطون",
+      "bookings": "حجوزات هذا الشهر",
+      "rating": "متوسط التقييم"
+    },
+    "table": {
+      "provider": "المزود",
+      "business": "العمل",
+      "services": "الخدمات",
+      "status": "الحالة",
+      "bookings": "الحجوزات",
+      "rating": "التقييم",
+      "utilization": "نسبة الاستخدام",
+      "nextAvailable": "أقرب توفر"
+    },
+    "status": {
+      "active": "نشط",
+      "time_off": "إجازة",
+      "inactive": "غير نشط",
+      "matched": "تمت المطابقة",
+      "expired": "منتهية",
+      "healthy": "سليم",
+      "degraded": "متراجع",
+      "failed": "فشل"
+    }
+  },
+  "AdminProviderDetail": {
+    "back": "العودة إلى المزودين",
+    "actions": {
+      "openBusiness": "فتح العمل"
+    },
+    "metrics": {
+      "bookings": "حجوزات هذا الشهر",
+      "totalBookings": "إجمالي الحجوزات",
+      "completedBookings": "الحجوزات المكتملة",
+      "cancelledBookings": "الحجوزات الملغاة",
+      "noShowBookings": "حجوزات عدم الحضور",
+      "repeatCustomers": "العملاء المتكررون",
+      "expectedRevenue": "الإيراد المتوقع",
+      "actualRevenue": "الإيراد الفعلي",
+      "rating": "التقييم",
+      "utilization": "نسبة الاستخدام",
+      "revenue": "الإيراد المتأثر"
+    },
+    "profile": {
+      "title": "ملف المزود",
+      "status": "الحالة",
+      "services": "الخدمات المعينة",
+      "nextAvailable": "أقرب توفر",
+      "lastBooking": "آخر حجز"
+    },
+    "timeline": {
+      "title": "النشاط الأخير"
+    },
+    "status": {
+      "active": "نشط",
+      "time_off": "إجازة",
+      "inactive": "غير نشط",
+      "matched": "تمت المطابقة",
+      "expired": "منتهية",
+      "healthy": "سليم",
+      "degraded": "متراجع",
+      "failed": "فشل"
+    }
+  },
+  "AdminGuests": {
+    "title": "الضيوف",
+    "subtitle": "دليل عملاء شامل مع سياق الحجوزات والتقييمات والمحادثات.",
+    "search": "ابحث عن ضيوف أو أرقام أو بريد أو أعمال...",
+    "metrics": {
+      "total": "إجمالي الضيوف",
+      "returning": "الضيوف العائدون",
+      "bookings": "حجوزات الضيوف",
+      "feedback": "التقييمات المرسلة"
+    },
+    "table": {
+      "guest": "الضيف",
+      "contact": "التواصل",
+      "lastBusiness": "آخر عمل",
+      "bookings": "الحجوزات",
+      "actualRevenue": "الإيراد الفعلي",
+      "expectedRevenue": "الإيراد المتوقع",
+      "sentiment": "الانطباع",
+      "lastSeen": "آخر ظهور"
+    },
+    "sentiment": {
+      "positive": "إيجابي",
+      "neutral": "محايد",
+      "at_risk": "معرض للخطر"
+    }
+  },
+  "AdminGuestDetail": {
+    "back": "العودة إلى الضيوف",
+    "metrics": {
+      "bookings": "الحجوزات",
+      "spend": "إجمالي الإنفاق",
+      "conversations": "المحادثات"
+    },
+    "profile": {
+      "title": "ملف الضيف",
+      "sentiment": "الانطباع",
+      "businesses": "الأعمال المعروفة",
+      "memory": "التفضيلات والذاكرة"
+    },
+    "timeline": {
+      "title": "الخط الزمني"
+    },
+    "sentiment": {
+      "positive": "إيجابي",
+      "neutral": "محايد",
+      "at_risk": "معرض للخطر"
+    }
+  },
+  "AdminWaitlist": {
+    "title": "قائمة الانتظار",
+    "subtitle": "تابع الطلب النشط والفرص المطابقة والتحويل والإيراد المستعاد.",
+    "search": "ابحث في قائمة الانتظار...",
+    "metrics": {
+      "active": "الطلبات النشطة",
+      "matched": "الفرص المطابقة",
+      "conversion": "معدل التحويل",
+      "recovered": "الإيراد المستعاد"
+    },
+    "table": {
+      "entry": "الطلب",
+      "business": "العمل",
+      "service": "الخدمة",
+      "preferredTime": "الوقت المفضل",
+      "status": "الحالة",
+      "value": "القيمة",
+      "age": "العمر"
+    },
+    "status": {
+      "active": "نشط",
+      "time_off": "إجازة",
+      "inactive": "غير نشط",
+      "matched": "تمت المطابقة",
+      "expired": "منتهية",
+      "healthy": "سليم",
+      "degraded": "متراجع",
+      "failed": "فشل"
+    }
+  },
+  "AdminWaitlistDetail": {
+    "back": "العودة إلى قائمة الانتظار",
+    "actions": {
+      "convert": "تحويل إلى حجز"
+    },
+    "details": {
+      "title": "تفاصيل قائمة الانتظار",
+      "status": "الحالة",
+      "time": "الوقت المفضل",
+      "value": "القيمة",
+      "created": "تم الإنشاء"
+    },
+    "opportunities": {
+      "title": "الفرص المطابقة"
+    },
+    "status": {
+      "active": "نشط",
+      "time_off": "إجازة",
+      "inactive": "غير نشط",
+      "matched": "تمت المطابقة",
+      "expired": "منتهية",
+      "healthy": "سليم",
+      "degraded": "متراجع",
+      "failed": "فشل"
+    }
+  },
+  "AdminIntelligence": {
+    "title": "مركز الذكاء",
+    "subtitle": "صحة الأعمال وجودة الذكاء وفرص الإيراد وتوصيات المخاطر.",
+    "actions": {
+      "reviewQueue": "مراجعة الطابور"
+    },
+    "metrics": {
+      "health": "متوسط صحة الأعمال",
+      "quality": "درجة جودة الذكاء",
+      "opportunities": "فرص الإيراد",
+      "risk": "حسابات عالية المخاطر"
+    },
+    "risks": {
+      "title": "أنماط المخاطر",
+      "type": {
+        "churn": "انسحاب",
+        "support": "دعم",
+        "noshow": "عدم حضور"
+      }
+    },
+    "recommendations": {
+      "title": "طابور التوصيات",
+      "owner": "المالك: {owner}",
+      "impact": "الأثر المتوقع: {impact}"
+    }
+  },
+  "AdminMessaging": {
+    "title": "الرسائل",
+    "subtitle": "تسليم SMS وحالة المزودين وحجم الرسائل والفشل والتكلفة.",
+    "metrics": {
+      "sent": "الرسائل المرسلة",
+      "delivered": "معدل التسليم",
+      "failed": "الرسائل الفاشلة",
+      "cost": "تكلفة الرسائل"
+    },
+    "providers": {
+      "title": "ملخص المزودين",
+      "volume": "الحجم: {volume}",
+      "failureRate": "معدل الفشل",
+      "cost": "التكلفة"
+    },
+    "usage": {
+      "title": "استخدام الرسائل حسب العمل",
+      "table": {
+        "business": "العمل",
+        "sent": "مرسلة",
+        "failed": "فاشلة",
+        "cost": "التكلفة"
+      }
+    },
+    "status": {
+      "active": "نشط",
+      "time_off": "إجازة",
+      "inactive": "غير نشط",
+      "matched": "تمت المطابقة",
+      "expired": "منتهية",
+      "healthy": "سليم",
+      "degraded": "متراجع",
+      "failed": "فشل"
+    }
+  },
+  "FunnelLanding": {
+    "hero": {
+      "badge": "مساعد حجز مباشر متعدد اللغات",
+      "title": "رسائل أقل. وقت أكثر خلف الكرسي.",
+      "subtitle": "عملاؤك يرسلون الرسائل أصلا. MIRA يقرأها ويحولها إلى حجوزات مؤكدة.",
+      "statLabel": "لماذا الرسائل مهمة",
+      "stats": [
+        {
+          "value": "72%",
+          "label": "من المستهلكين يريدون تلقي رسائل من الأعمال."
+        },
+        {
+          "value": "40%",
+          "label": "من المواعيد يتم حجزها بعد ساعات العمل."
+        },
+        {
+          "value": "90 ثانية",
+          "label": "هو متوسط الوقت الذي يتوقع فيه العملاء ردا عند مراسلة عمل تجاري."
+        },
+        {
+          "value": "75%",
+          "label": "من المستهلكين يفضلون الرسائل على المكالمات للتفاعلات السريعة."
+        }
+      ]
+    },
+    "phone": {
+      "title": "MIRA",
+      "subtitle": "مساعد شخصي",
+      "input": "رسالة...",
+      "time": "الآن",
+      "messages": [
+        {
+          "sender": "client",
+          "name": "مازن",
+          "text": "يعطيك العافية، في موعد بكرة الصبح؟"
+        },
+        {
+          "sender": "mira",
+          "name": "MIRA",
+          "text": "أهلا مازن - قصدك قصتك المعتادة ($65)؟\nبكرة الصبح متوفر:\n10:00 صباحا\n11:15 صباحا"
+        },
+        {
+          "sender": "client",
+          "name": "مازن",
+          "text": "11:15 تمام"
+        },
+        {
+          "sender": "mira",
+          "name": "MIRA",
+          "text": "تمام - هذا تأكيد الحجز.\nقصة شعر ($65)\nالثلاثاء، 21 أبريل 2026\n11:15 صباحا - 12:15 ظهرا\nتم التأكيد - الدفع عند الموعد"
+        }
+      ]
+    },
+    "cta": {
+      "items": [
+        {
+          "key": "text",
+          "label": "راسل MIRA",
+          "description": "جرب تدفق حجز مباشر وشاهد كيف يدير MIRA المحادثة."
+        },
+        {
+          "key": "setup",
+          "label": "فعل MIRA",
+          "description": "اربط محلك مع MIRA لتشغيل حجز حقيقي."
+        },
+        {
+          "key": "explore",
+          "label": "استكشف MIRA",
+          "description": "شاهد قدرات MIRA وميزاته وخريطة التطوير بشكل أعمق."
+        }
+      ]
+    },
+    "transition": {
+      "attention": "والآن بعد أن أخذت انتباهك، دعني أريك أين تخسر معظم المحلات المال بصمت."
+    },
+    "story": {
+      "sections": [
+        {
+          "eyebrow": "التكلفة الخفية للمقاطعات",
+          "title": "رد هنا. دقيقتان هناك.",
+          "body": [
+            "كرر ذلك خلال اليوم، وستفقد وقت قصة شعر كاملة أو أكثر.",
+            "إذا كان متوسط القصة $35-$75، فقد يتحول ذلك إلى $700-$1,500 شهريا و $9,100-$19,500 سنويا.",
+            "هذا ليس رقما صغيرا. هذا مال حقيقي يبقى على الطاولة."
+          ],
+          "stats": [
+            {
+              "value": "275 مرة يوميا",
+              "label": "الشخص العادي يتعرض للمقاطعة أو يبدل بين المهام حوالي 275 مرة كل يوم."
+            },
+            {
+              "value": "3.6 ساعات",
+              "label": "يخسر العاملون في المتوسط 3.6 ساعات يوميا بسبب المقاطعات وتبديل السياق."
+            },
+            {
+              "value": "$12,000+",
+              "label": "قد يخسر أصحاب الأعمال الصغيرة أكثر من $12,000 سنويا بسبب التشتيت الإداري."
+            },
+            {
+              "value": "67%",
+              "label": "من أصحاب الأعمال الصغيرة يقولون إن المهام الإدارية تأخذ وقتا من نمو العمل."
+            }
+          ]
+        },
+        {
+          "eyebrow": "قائمة الانتظار والإلغاءات",
+          "title": "الإلغاء لا يجب أن يتحول إلى كرسي فارغ.",
+          "body": [
+            "كلنا مررنا بإلغاء في آخر لحظة. وفي لحظة واحدة يضيع المال.",
+            "MIRA يستخدم قائمة الانتظار فورا، يضع العملاء المهتمين فيها، ويساعد على تعبئة الفتحات عند توفرها.",
+            "جدولك يستمر بالحركة. العملاء لا يضطرون للتفقد كل الوقت. وأنت توفر وقتا وتحمي الإيراد."
+          ],
+          "stats": [
+            {
+              "value": "15-30%",
+              "label": "متوسط معدل عدم الحضور في الصالونات والأعمال المعتمدة على المواعيد."
+            },
+            {
+              "value": "30%",
+              "label": "من الإلغاءات تحدث خلال 24 ساعة من الموعد."
+            },
+            {
+              "value": "$26,000+",
+              "label": "متوسط الإيراد السنوي المفقود بسبب عدم الحضور والإلغاءات في آخر لحظة."
+            },
+            {
+              "value": "63%",
+              "label": "من العملاء مستعدون للانضمام إلى قائمة انتظار للحصول على موعد أبكر."
+            }
+          ]
+        },
+        {
+          "eyebrow": "فرص ضائعة",
+          "title": "الفرص لا تتوقف فقط لأنك مشغول.",
+          "body": [
+            "قد تكون تقص شعر عميل. أو مع زبون. أو تتناول الطعام. أو ببساطة لم تر الرسالة.",
+            "لكن العميل يعرف شيئا واحدا: لم يحصل على رد.",
+            "كل محادثة فائتة قد تكون حجزا فائتا. MIRA يبقي المحادثة مستمرة حتى عندما لا تستطيع."
+          ],
+          "stats": [
+            {
+              "value": "78%",
+              "label": "من العملاء يشترون من العمل الذي يرد أولا."
+            },
+            {
+              "value": "82%",
+              "label": "من العملاء يتوقعون ردا خلال ساعة واحدة."
+            },
+            {
+              "value": "30-50%",
+              "label": "من العملاء المحتملين يذهبون للمنافس فقط لأنه رد بشكل أسرع."
+            },
+            {
+              "value": "391%",
+              "label": "الأعمال التي ترد خلال دقيقة واحدة يمكن أن ترفع التحويلات حتى 391%."
+            }
+          ]
+        }
+      ]
+    },
+    "final": {
+      "badge": "MIRA مساعد شخصي",
+      "title": "وقت أقل في الرسائل. وقت أكثر خلف الكرسي.",
+      "subtitle": "الفكرة كلها تعود لنفس النقطة: مقاطعات أقل، كراسي فارغة أقل، حجوزات فائتة أقل، ومال أكثر يصل إلى الكرسي.",
+      "points": [
+        "ذاكرة: MIRA يتذكر العملاء العائدين وخدماتهم المعتادة.",
+        "ألفة: الرسائل تبدو طبيعية وليست روبوتية.",
+        "استمرارية: المحادثة تنتقل من سؤال إلى حجز مؤكد.",
+        "تدفق حقيقي: الحجز وقائمة الانتظار والتأكيد والمتابعة تبقى متصلة."
+      ]
+    },
+    "textMiraModal": {
+      "title": "راسل MIRA من هاتفك.",
+      "description": "هذه تجربة SMS حقيقية باستخدام رقم اختبار واحد مشترك. لا تطبيق، لا حساب، ولا تدفق إعداد وهمي.",
+      "numberLabel": "رقم الاختبار المشترك",
+      "tryTitle": "أشياء يمكنك تجربتها",
+      "howTitle": "كيف تعمل هذه التجربة",
+      "note": "التتبع يتم من خلال محادثة SMS في الخلفية. بعد اكتمال التجربة، يرسل MIRA رابط الملاحظات الآمن تلقائيا.",
+      "actions": {
+        "openSms": "فتح SMS",
+        "copy": "نسخ",
+        "save": "حفظ"
+      },
+      "prompts": [
+        {
+          "title": "حجز",
+          "prompt": "احجز لي قصة شعر بكرة."
+        },
+        {
+          "title": "إعادة جدولة",
+          "prompt": "هل يمكن أن أنقل موعدي؟"
+        },
+        {
+          "title": "إلغاء",
+          "prompt": "أريد إلغاء الموعد."
+        },
+        {
+          "title": "قائمة انتظار",
+          "prompt": "أضفني إلى قائمة الانتظار."
+        },
+        {
+          "title": "الأوقات المفضلة",
+          "prompt": "أفضل المواعيد الصباحية."
+        }
+      ],
+      "steps": [
+        "راسل MIRA من هاتفك باستخدام رقم الاختبار المشترك.",
+        "تفاعل بشكل طبيعي، تماما كما سيفعل أحد عملائك.",
+        "MIRA يتتبع التجربة من خلال محادثة SMS نفسها.",
+        "عندما تصبح التجربة جاهزة للملاحظات، يرسل MIRA رابط الملاحظات الآمن عبر SMS."
+      ]
+    }
+  },
+  "TextMiraFlow": {
+    "steps": {
+      "current": "الخطوة الحالية: {step}"
+    },
+    "actions": {
+      "back": "رجوع"
+    },
+    "intro": {
+      "eyebrow": "تجربة مراسلة MIRA",
+      "title": "جاهز لتجربة MIRA؟",
+      "subtitle": "هذه التجربة تحاكي الطريقة التي سيتواصل بها عملاؤك فعليا مع عملك عبر SMS.",
+      "testTitle": "خلال هذه التجربة يمكنك اختبار",
+      "receiveTitle": "ستحصل على",
+      "action": "ابدأ التجربة",
+      "features": [
+        {
+          "title": "الحجز",
+          "description": "اطلب من MIRA إيجاد وقت وتأكيد موعد."
+        },
+        {
+          "title": "إعادة الجدولة",
+          "description": "انقل موعدا موجودا من خلال محادثة طبيعية."
+        },
+        {
+          "title": "الإلغاء",
+          "description": "ألغ حجزا وشاهد كيف يحافظ MIRA على ترتيب الجدول."
+        },
+        {
+          "title": "قوائم الانتظار",
+          "description": "انضم إلى قائمة انتظار وشاهد كيف يتعامل MIRA مع الفتحات."
+        },
+        {
+          "title": "الأوقات المفضلة",
+          "description": "احفظ تفضيلات مثل الصباح أو المساء أو المزود المفضل."
+        }
+      ],
+      "receives": [
+        "رقم Demo مخصص",
+        "5 محادثات Demo مكتملة",
+        "تفاعل SMS حقيقي",
+        "ملاحظات شخصية بعد التجربة"
+      ]
+    },
+    "register": {
+      "eyebrow": "تسجيل التجربة",
+      "title": "أخبرنا أين نرسل تجربة MIRA.",
+      "subtitle": "هذه المعلومات تجهز تجربة SMS المخصصة وتساعد MIRA على تخصيص التجربة الأولى.",
+      "fields": {
+        "firstName": "الاسم الأول",
+        "lastName": "اسم العائلة",
+        "phone": "رقم الهاتف",
+        "email": "البريد الإلكتروني",
+        "businessType": "نوع العمل",
+        "providerStatus": "الحالة"
+      },
+      "placeholders": {
+        "choose": "اختر واحدا"
+      },
+      "businessTypes": {
+        "barber": "حلاق",
+        "esthetician": "أخصائي تجميل",
+        "massage": "مساج",
+        "wellness": "عافية",
+        "waxing": "إزالة شعر",
+        "other": "أخرى"
+      },
+      "providerStatuses": {
+        "independent_provider": "مزود مستقل",
+        "business_owner": "صاحب عمل"
+      },
+      "smsConsent": "أوافق على تلقي رسائل SMS من MIRA لهذه التجربة. قد تطبق رسوم الرسائل والبيانات.",
+      "submit": "تفعيل التجربة"
+    },
+    "demo": {
+      "eyebrow": "تفعيل التجربة",
+      "title": "تجربة MIRA جاهزة.",
+      "subtitle": "راسل رقم التجربة من هاتفك وتفاعل بشكل طبيعي. لست محدودا بالأمثلة أدناه.",
+      "textThisNumber": "راسل هذا الرقم",
+      "tryTitle": "أشياء يمكنك تجربتها",
+      "actions": {
+        "copy": "نسخ الرقم",
+        "openSms": "فتح SMS"
+      },
+      "progress": {
+        "title": "المحادثات المكتملة",
+        "description": "بعد خمسة تأكيدات مكتملة، سيرسل MIRA رابط الملاحظات الآمن."
+      },
+      "prompts": [
+        {
+          "title": "حجز",
+          "prompt": "احجز لي قصة شعر بكرة."
+        },
+        {
+          "title": "إعادة جدولة",
+          "prompt": "هل يمكن أن أنقل موعدي؟"
+        },
+        {
+          "title": "إلغاء",
+          "prompt": "أريد إلغاء الموعد."
+        },
+        {
+          "title": "قائمة انتظار",
+          "prompt": "أضفني إلى قائمة الانتظار."
+        },
+        {
+          "title": "الأوقات المفضلة",
+          "prompt": "أفضل المواعيد الصباحية."
+        }
+      ]
+    },
+    "feedback": {
+      "eyebrow": "ملاحظات التجربة",
+      "title": "كيف كانت تجربة MIRA؟",
+      "subtitle": "هذه صفحة ملاحظات آمنة لرمز التجربة {token}. إجاباتك تساعدنا في تشكيل ما نبنيه لاحقا.",
+      "fields": {
+        "experience": "التجربة العامة",
+        "wouldUse": "هل ستستخدم MIRA؟",
+        "likedMost": "ما أكثر شيء أعجبك؟",
+        "improvements": "ما الذي كان مربكا أو ناقصا؟"
+      },
+      "options": {
+        "great": "تجربة رائعة",
+        "potential": "أرى فيها فرصة",
+        "notFit": "ليست مناسبة حاليا",
+        "yes": "نعم",
+        "maybe": "ربما",
+        "no": "لا"
+      },
+      "submit": "إرسال الملاحظات",
+      "complete": {
+        "eyebrow": "تم استلام الملاحظات"
+      },
+      "outcomes": {
+        "positive": {
+          "title": "شكرا لتجربة MIRA.",
+          "description": "سعيدون أنك استمتعت بالتجربة. يمكنك استكشاف MIRA أولا أو البدء بإعداد حسابك عندما تكون جاهزا."
+        },
+        "neutral": {
+          "title": "شكرا على الملاحظات الصريحة.",
+          "description": "سنراجع إجاباتك لفهم ما يحتاج إلى توضيح أو تحسين أو فائدة أكبر."
+        },
+        "negative": {
+          "title": "شكرا لأنك أعطيت MIRA تجربة حقيقية.",
+          "description": "سيتم حفظ ملاحظاتك لمراجعة المنتج والتحسينات المستقبلية."
+        }
+      },
+      "actions": {
+        "explore": "استكشف MIRA",
+        "setup": "فعل MIRA"
+      }
+    }
+  },
+  "SetupMira": {
+    "badge": "إعداد MIRA",
+    "progress": "الخطوة {current} من {total}",
+    "quote": {
+      "text": "الهدف ليس استبدال التجربة الإنسانية. الهدف هو حمايتها.",
+      "author": "Lucien Faber"
+    },
+    "actions": {
+      "back": "رجوع",
+      "continue": "متابعة",
+      "activate": "تفعيل الحساب"
+    },
+    "steps": {
+      "welcome": {
+        "title": "مرحبا بك في إعداد MIRA",
+        "subtitle": "لنجهز كل شيء."
+      },
+      "role": {
+        "title": "أخبرنا عن عملك",
+        "subtitle": "هذا يساعد MIRA على فهم طريقة عملك."
+      },
+      "preferences": {
+        "title": "اختر كيف يساعدك MIRA",
+        "subtitle": "حدد المحادثات التي تريد أن يدعمها MIRA أولا."
+      },
+      "standard": {
+        "title": "معيار MIRA",
+        "subtitle": "فلسفة تواصل دافئة ومهنية وتركز على الضيافة."
+      },
+      "ready": {
+        "title": "اقتربنا",
+        "subtitle": "MIRA يجهز حسابك."
+      },
+      "activated": {
+        "title": "تم تفعيل الحساب",
+        "subtitle": "نجاح. إعداد MIRA جاهز للاستكشاف."
+      },
+      "availability": {
+        "title": "حدد أوقات التوفر",
+        "subtitle": "أعط MIRA جدولا أوليا لمحادثات الحجز."
+      },
+      "billing": {
+        "title": "احفظ وسيلة الدفع",
+        "subtitle": "يعتمد MIRA على فوترة شهرية بسيطة باستخدام بطاقة محفوظة."
+      },
+      "user": {
+        "title": "إنشاء حساب المستخدم",
+        "subtitle": "استخدم نفس حقول الحساب التي يتوقعها MIRA للتسجيل."
+      },
+      "business": {
+        "title": "إنشاء النشاط",
+        "subtitle": "استخدم نفس حقول النشاط المستخدمة في API التهيئة الحالي."
+      }
+    },
+    "welcome": {
+      "p1": "أنت لا تقوم فقط بإعداد مساعد ذكاء اصطناعي. أنت تبني نظام تواصل يساعدك على قضاء وقت أقل في إدارة المحادثات ووقت أكثر في التركيز على حرفتك.",
+      "p2": "يتم تشكيل MIRA حول خدماتك وتفضيلاتك والطريقة التي تعتني بها بضيوفك."
+    },
+    "businessTypes": {
+      "barber": "حلاق",
+      "esthetician": "أخصائي تجميل",
+      "massage": "مساج",
+      "wellness": "عافية",
+      "waxing": "إزالة شعر",
+      "other": "أخرى"
+    },
+    "role": {
+      "options": [
+        {
+          "key": "independent_provider",
+          "title": "مزود مستقل",
+          "description": "تدير جدولك وعملاءك بنفسك."
+        },
+        {
+          "key": "business_owner",
+          "title": "صاحب عمل",
+          "description": "تملك العمل وقد تدير فريقا صغيرا."
+        },
+        {
+          "key": "multi_provider_business",
+          "title": "عمل متعدد المزودين",
+          "description": "لديك عدة مزودين أو غرف أو كراس."
+        }
+      ]
+    },
+    "preferences": {
+      "options": {
+        "book": "حجز المواعيد",
+        "reschedule": "إعادة جدولة المواعيد",
+        "cancel": "التعامل مع الإلغاءات",
+        "waitlists": "إدارة قوائم الانتظار",
+        "preferred_times": "حفظ الأوقات المفضلة",
+        "service_questions": "الإجابة عن أسئلة الخدمات",
+        "client_information": "جمع معلومات العملاء"
+      }
+    },
+    "standard": {
+      "philosophy": "دافئ. منتبه. مهني. يضع الضيافة أولا. كل محادثة يجب أن تشعر بأنها طبيعية ومرحبة وتحترم وقت عملائك ومعايير عملك.",
+      "points": {
+        "welcome": "الترحيب بالضيوف بدفء",
+        "clarity": "الرد بوضوح وثقة",
+        "preferences": "الانتباه للتفضيلات والتفاصيل",
+        "natural": "توجيه المحادثات بشكل طبيعي",
+        "hospitality": "الحفاظ على شخصية وضيافة عملك"
+      },
+      "accept": "أفهم معيار MIRA: الهدف ليس استبدال التجربة الإنسانية. الهدف هو حمايتها."
+    },
+    "ready": {
+      "body": "من الحجوزات وقوائم الانتظار إلى الأوقات المفضلة ومحادثات العملاء، يتم تخصيص مساعدك ليناسب طريقة عملك.",
+      "items": {
+        "bookings": "الحجوزات",
+        "waitlists": "قوائم الانتظار",
+        "conversations": "محادثات العملاء"
+      },
+      "stripeReady": "????? Stripe ????. ?? ????? ?????? ????? ????? ???????."
+    },
+    "activated": {
+      "body": "يمكنك الآن استكشاف ما هو متاح اليوم، وما سيطلق قريبا، وما يبنيه MIRA لاحقا.",
+      "actions": {
+        "explore": "استكشف MIRA",
+        "dashboard": "الذهاب إلى لوحة التحكم"
+      },
+      "checklistTitle": "????? ?????? ????? ???????",
+      "readyForLive": "???? ????? ???????",
+      "needsMoreSetup": "????? ??? ????? ?????"
+    },
+    "availability": {
+      "timezone": "المنطقة الزمنية",
+      "note": "هذا جدول مبدئي للإعداد. يمكنك تعديل الأيام والاستراحات والمزودين والاستثناءات من لوحة التحكم لاحقا.",
+      "presets": {
+        "standard": {
+          "title": "ساعات عادية",
+          "description": "من الاثنين إلى الجمعة، 9:00 صباحا إلى 6:00 مساء."
+        },
+        "extended": {
+          "title": "ساعات ممتدة",
+          "description": "توفر أطول خلال أيام الأسبوع مع جدول أوسع يوم السبت."
+        },
+        "custom": {
+          "title": "تخصيص لاحقا",
+          "description": "ابدأ بالإعدادات الافتراضية وعدلها بعد التفعيل."
+        },
+        "weekend_friendly": {
+          "title": "ملائم لنهاية الأسبوع",
+          "description": "بداية متأخرة وتغطية أقوى للعطلة للمحال الأكثر ارتباطًا بالنهاية."
+        }
+      },
+      "preview": {
+        "title": "معاينة الجدول",
+        "standard": {
+          "monFri": {
+            "label": "الاثنين - الجمعة",
+            "value": "9:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "السبت",
+            "value": "10:00 AM - 3:00 PM"
+          },
+          "sun": {
+            "label": "الأحد",
+            "value": "مغلق"
+          }
+        },
+        "extended": {
+          "monThu": {
+            "label": "الاثنين - الخميس",
+            "value": "9:00 AM - 7:00 PM"
+          },
+          "fri": {
+            "label": "الجمعة",
+            "value": "9:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "السبت",
+            "value": "9:00 AM - 5:00 PM"
+          },
+          "sun": {
+            "label": "الأحد",
+            "value": "مغلق"
+          }
+        },
+        "custom": {
+          "custom": {
+            "label": "جدول مخصص",
+            "value": "عدله من لوحة التحكم بعد التفعيل"
+          }
+        },
+        "weekend_friendly": {
+          "tueFri": {
+            "label": "الثلاثاء - الجمعة",
+            "value": "10:00 AM - 6:00 PM"
+          },
+          "sat": {
+            "label": "السبت",
+            "value": "10:00 AM - 5:00 PM"
+          },
+          "sun": {
+            "label": "الأحد",
+            "value": "10:00 AM - 3:00 PM"
+          },
+          "mon": {
+            "label": "الاثنين",
+            "value": "مغلق"
+          }
+        }
+      }
+    },
+    "billing": {
+      "summary": {
+        "title": "فوترة شهرية بسيطة",
+        "description": "?? ???? ??????? ???. ????? ??????? ??? ??????? ?????? ?????? ?????? ????? ??????? ????????.",
+        "items": {
+          "base": {
+            "label": "???? ???? ???? ???",
+            "value": "$50 / ??? ????"
+          },
+          "usage": {
+            "label": "????? ?????? ?? ???????",
+            "value": "$0.75 لكل حجز"
+          },
+          "monthly": {
+            "label": "موعد الخصم",
+            "value": "خصم شهري تلقائي"
+          }
+        }
+      },
+      "card": {
+        "cardholder": "اسم حامل البطاقة",
+        "cardholderPlaceholder": "Sara Ali",
+        "cardholderHelp": "يتم إرسال هذا الاسم إلى Stripe مع طريقة الدفع المحفوظة.",
+        "businessId": "معرّف العمل",
+        "businessIdPlaceholder": "business_123",
+        "placeholderTitle": "إعداد دفع Stripe",
+        "placeholderDescription": "اضغط أدناه لإنشاء Stripe SetupIntent. بعدها ستظهر حقول البطاقة الآمنة هنا.",
+        "save": "تحميل نموذج البطاقة الآمن",
+        "saved": "Stripe مستعد",
+        "placeholderEmpty": "استخدم الزر أدناه لتحميل نموذج بطاقة Stripe الآمن.",
+        "needsBusiness": "أنهِ خطوة العمل أولاً حتى تتمكن MIRA من ربط هذه البطاقة بالعمل الصحيح.",
+        "testNeedsBusinessId": "أدخل معرّف عمل موجود لتجربة إعداد بطاقة Stripe هنا.",
+        "needsCardholder": "أدخل اسم حامل البطاقة لتحميل نموذج Stripe الآمن.",
+        "preparing": "جارٍ تجهيز نموذج Stripe الآمن...",
+        "autoLoadHint": "سيظهر نموذج Stripe الآمن تلقائياً عندما يصبح معرّف العمل واسم حامل البطاقة جاهزين.",
+        "elementsTitle": "نموذج بطاقة Stripe الآمن",
+        "missingPublishableKey": "مفتاح Stripe العام غير موجود. أضف NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY لتفعيل تأكيد البطاقة.",
+        "readyDescription": "تم حفظ البطاقة بأمان مع Stripe. يمكن لـ MIRA الآن تفعيل الفوترة الشهرية.",
+        "confirm": "تأكيد البطاقة",
+        "confirming": "جاري تأكيد البطاقة...",
+        "confirmError": "لم يتمكن Stripe من تأكيد هذه البطاقة. راجع البيانات وحاول مرة أخرى.",
+        "testBadge": "اختبار البطاقة",
+        "testTitle": "اختبر حفظ بطاقة Stripe أولاً",
+        "testDescription": "استخدم معرّف عمل موجود لتحميل نموذج بطاقة Stripe الآمن هنا قبل الوصول إلى خطوة الفوترة.",
+        "incomplete": "???? ??? ??????? ???????? ??? ????????."
+      },
+      "acknowledgement": "???? ????? MIRA: $50 ????? ??? ???? ???? ??? ????? ?????? ???????? ??? $0.75 ??? ??? ???? ?? ?????? ???? ????? ????? ?? ?????? ????????."
+    },
+    "user": {
+      "fields": {
+        "name": "الاسم الكامل",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "mobile_number": "رقم الجوال مع رمز الدولة",
+        "confirm_password": "تأكيد كلمة المرور"
+      },
+      "placeholders": {
+        "mobile_number": "+1 555 555 5555"
+      },
+      "help": {
+        "phone": "أضف رمز الدولة، مثل +1 555 555 5555."
+      },
+      "errors": {
+        "passwordsMismatch": "كلمتا المرور غير متطابقتين."
+      }
+    },
+    "business": {
+      "fields": {
+        "business_name": "اسم النشاط",
+        "business_type": "نوع النشاط",
+        "description": "وصف النشاط",
+        "business_mobile_number": "رقم هاتف النشاط مع رمز الدولة",
+        "business_email": "بريد النشاط",
+        "street": "الشارع",
+        "city": "المدينة",
+        "state": "الولاية / المنطقة",
+        "zip": "الرمز البريدي",
+        "country": "الدولة",
+        "timezone": "المنطقة الزمنية",
+        "instagram": "Instagram (اختياري)",
+        "website": "رابط الموقع الإلكتروني",
+        "social_media_urls": "روابط مواقع التواصل"
+      },
+      "actions": {
+        "addUrl": "إضافة رابط",
+        "removeUrl": "إزالة الرابط"
+      },
+      "placeholders": {
+        "website": "https://yourbusiness.com",
+        "social": "https://instagram.com/yourbusiness",
+        "business_mobile_number": "+1 555 555 5555"
+      },
+      "help": {
+        "phone": "أضف رمز الدولة ليستخدم ميرا هذا الرقم بشكل صحيح للرسائل وإعداد النشاط."
+      }
+    },
+    "resume": {
+      "inProgress": "????? ?????? ??? ?????? ???? ??????. ????? ?????? ????? ???????? ?????."
+    },
+    "checklist": {
+      "billing": "???????",
+      "availability": "??????",
+      "services": "???????",
+      "providers": "????? ??????",
+      "calendar": "???????",
+      "phoneNumber": "??? ??????"
+    }
+  },
+  "ExploreMira": {
+    "badge": "خط MIRA الزمني",
+    "title": "استكشف MIRA",
+    "subtitle": "مرجع حي لما هو متاح اليوم، وما سيطلق قريبا، وما هو مخطط للمستقبل.",
+    "available": {
+      "title": "متاح الآن",
+      "features": [
+        {
+          "title": "حجز المواعيد"
+        },
+        {
+          "title": "إعادة الجدولة"
+        },
+        {
+          "title": "الإلغاءات"
+        },
+        {
+          "title": "قوائم الانتظار"
+        },
+        {
+          "title": "الأوقات المفضلة"
+        },
+        {
+          "title": "أسئلة الخدمات والتوفر"
+        },
+        {
+          "title": "محادثات عملاء طبيعية"
+        }
+      ]
+    },
+    "soon": {
+      "title": "قريبا",
+      "features": [
+        {
+          "title": "تبديل الأوقات",
+          "description": "السماح للعملاء بالانتقال تلقائيا إلى أوقات أصبحت متاحة."
+        },
+        {
+          "title": "ذاكرة عملاء محسنة",
+          "description": "MIRA يتذكر تفضيلات العملاء وتاريخ التواصل."
+        },
+        {
+          "title": "رؤى الأعمال",
+          "description": "تتبع الحجوزات والإلغاءات وتحويلات الانتظار ونشاط العملاء."
+        },
+        {
+          "title": "LFBER | أساسيات الحلاقين",
+          "description": "أساسيات حلاقة بالجملة مصممة خصيصا للمحترفين.",
+          "items": [
+            "شفرات",
+            "ماكينات",
+            "تريمر",
+            "كراس",
+            "محطات",
+            "أغطية",
+            "أمشاط",
+            "لوازم المحل",
+            "تعليم"
+          ]
+        }
+      ]
+    },
+    "future": {
+      "title": "المستقبل",
+      "features": [
+        {
+          "title": "اكتشاف السوق",
+          "description": "تمكين الضيوف من اكتشاف المزودين مباشرة عبر MIRA."
+        },
+        {
+          "title": "توصيات المزودين",
+          "description": "مطابقة الضيوف مع الأعمال حسب احتياجاتهم وتفضيلاتهم."
+        },
+        {
+          "title": "ذكاء تشغيلي",
+          "description": "رؤى تساعد الأعمال على اتخاذ قرارات أذكى."
+        },
+        {
+          "title": "أنظمة نمو",
+          "description": "توصيات وأدوات تساعد المزودين على النمو بكفاءة."
+        }
+      ]
+    },
+    "footerNote": "خط MIRA الزمني متاح دائما داخل لوحة التحكم. ومع إطلاق الميزات الجديدة، يتطور الخط الزمني معك."
+  },
+  "ExploreMiraPublic": {
+    "intro": {
+      "title": "مرحبا بك في استكشاف MIRA",
+      "message": "سعيد بوجودك هنا.\nهنا ستأخذ نظرة أقرب على الميزات المتاحة اليوم، وما سيطلق قريبا، وإلى أين يتجه نظام MIRA.\n\nخذ وقتك. استكشف بحرية.\nوعندما تكون جاهزا، سأكون هنا للخطوة التالية.",
+      "action": "ابدأ الاستكشاف"
+    },
+    "inline": {
+      "eyebrow": "جاهز عندما تكون جاهزا",
+      "title": "هل تريد إعداد MIRA حول عملك؟",
+      "description": "يمكنك الاستمرار في الاستكشاف، أو البدء في إعداد MIRA بخدماتك وتفضيلاتك ومعيار التواصل الخاص بك.",
+      "action": "إعداد MIRA"
+    },
+    "closing": {
+      "title": "شكرا لاستكشاف MIRA.",
+      "message": "آمل أن تكون حصلت على صورة أوضح عما أبنيه وكيف يمكنني دعم عملك.\n\nعندما تكون جاهزا، سأكون سعيدا بأن أكون جزءا من رحلتك.",
+      "action": "إعداد MIRA"
+    }
+  }
+}
