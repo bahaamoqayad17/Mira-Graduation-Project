@@ -1,0 +1,28 @@
+---
+description: AI agents folder structure and patterns
+globs: "src/modules/ai/agents/**/*.ts"
+alwaysApply: false
+---
+
+# AI Agents Structure
+
+Each agent lives in its own folder under `agents/` with the same layout:
+
+- `agent-name.agent.ts` – main logic (e.g. `MiraAgent`, `HumanizerAgent`).
+- `agent-name.prompt.ts` – prompt builder class (e.g. `MiraPromptBuilder`).
+- `agent-name.types.ts` – request/response and shared types.
+- `index.ts` – re-exports agent, prompt, and types.
+
+## Current Agents
+
+- **mira** – LLM agent for general/customer_prefs; uses tools and context.
+- **humanizer** – Rewrites draft replies to match business voice; uses vector DB when available.
+- **orchestrator** – Intent classifier; returns a single label for routing.
+- **memory** – Extracts and persists customer preferences from the conversation.
+- **paths** – Deterministic path handlers (greeting, faq, booking, etc.); use `response.templates.ts` for SMS-style replies.
+
+## Patterns
+
+- Agents under `agents/` import shared modules with relative paths (e.g. `../../llm`, `../../context`, `../../../messages`).
+- The dispatcher (`orchestrator/conversation-dispatcher.service.ts`) wires agents and paths; it does not live under `agents/`.
+- When adding a new agent, add a folder with `.agent.ts`, `.prompt.ts`, `.types.ts`, and `index.ts`; register the agent in `ai.module.ts` and use it from the dispatcher if needed.

@@ -1,0 +1,67 @@
+name: deploy-hetzner
+
+on:
+  workflow_run:
+    workflows:
+      - docker-image
+    types:
+      - completed
+    branches:
+      - dev
+      - stg
+      - main
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to deploy"
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - stg
+          - prod
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Resolve target environment
+        id: vars
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TARGET_ENV="${{ inputs.environment }}"
+          else
+            BRANCH="${{ github.event.workflow_run.head_branch }}"
+            case "$BRANCH" in
+              dev) TARGET_ENV="dev" ;;
+              stg) TARGET_ENV="stg" ;;
+              main) TARGET_ENV="prod" ;;
+              *) TARGET_ENV="dev" ;;
+            esac
+          fi
+          echo "target_env=$TARGET_ENV" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy backend service on Hetzner
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HETZNER_HOST }}
+          username: ${{ secrets.HETZNER_USER }}
+          key: ${{ secrets.HETZNER_SSH_KEY }}
+          port: ${{ secrets.HETZNER_PORT }}
+          script_stop: true
+          script: |
+            cd "${{ secrets.HETZNER_DEPLOY_PATH }}"
+            docker compose --env-file .env -f compose.yaml up -d mongo qdrant
+            docker compose --env-file .env -f compose.yaml run --rm mongo-init
+            docker compose --env-file .env -f compose.yaml run --rm qdrant-init
+            docker compose --env-file .env -f compose.yaml up -d caddy
+            docker compose --env-file .env -f compose.yaml pull backend-${{ steps.vars.outputs.target_env }}
+            docker compose --env-file .env -f compose.yaml up -d backend-${{ steps.vars.outputs.target_env }}

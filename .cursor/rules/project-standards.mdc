@@ -1,0 +1,23 @@
+---
+description: Core project standards and workflow
+alwaysApply: true
+---
+
+# Project Standards
+
+- **Language**: Respond in English. For Python projects use `python3` and `pip3` only.
+- **Code review**: Reread the user's code before proposing changes.
+- **Testing**: Always test the code (run build, tests, or manual verification as appropriate).
+- **Reverse engineering / crypto**: Don't stop until the desired result is found; confirm by test.
+
+## Backend Stack
+
+- NestJS 11, TypeScript, Mongoose, Pino logger.
+- Config: `ConfigModule` with env per `NODE_ENV` (e.g. `.env.development`, `.env.production`).
+- Auth: JWT + `X-Business-ID` header where business context is required.
+
+## Conventions
+
+- Prefer dependency injection; keep controllers thin.
+- Use DTOs with `class-validator` for request bodies; document with Swagger (`@ApiProperty`, `@ApiResponse`).
+- Log with `Logger` from `@nestjs/common`; avoid `console.log` in production paths.
