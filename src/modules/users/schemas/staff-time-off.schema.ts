@@ -5,7 +5,7 @@ export type StaffTimeOffDocument = StaffTimeOff & Document;
 
 @Schema({ timestamps: true })
 export class StaffTimeOff {
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+  @Prop({ type: Types.ObjectId, ref: 'Member', required: true })
   provider: Types.ObjectId;
 
   @Prop({

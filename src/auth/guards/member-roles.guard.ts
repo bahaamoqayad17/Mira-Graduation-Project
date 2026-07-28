@@ -14,6 +14,10 @@ import {
   MemberDocument,
 } from '../../modules/users/schemas/member.schema';
 import { UserDocument } from '../../modules/users/schemas/user.schema';
+import {
+  buildCanonicalMemberRoles,
+  normalizeRequiredMemberRoles,
+} from '../utils/member-access.util';
 
 @Injectable()
 export class MemberRolesGuard implements CanActivate {
@@ -75,31 +79,35 @@ export class MemberRolesGuard implements CanActivate {
       })
       .exec();
 
+    if (user.role === 'admin') {
+      if (member) {
+        request.member = member;
+      }
+      return true;
+    }
+
     if (!member) {
       throw new ForbiddenException(
         'You are not a member of this business or your membership is not active.',
       );
     }
 
-    // Special case: If user's global role is 'user', check if member role is 'admin'
-    if (user.role === 'user') {
-      if (member.role === 'owner') {
-        // Attach member info to request for use in controllers
-        request.member = member;
-        return true;
-      } else {
-        throw new ForbiddenException(
-          `Access denied. User role 'user' requires member role 'admin'. Your member role: ${member.role}`,
-        );
-      }
+    const normalizedRequiredRoles = normalizeRequiredMemberRoles(requiredRoles);
+    const effectiveMemberRoles = new Set(
+      buildCanonicalMemberRoles(member.role, member.isBookableProvider),
+    );
+
+    if (effectiveMemberRoles.has('owner')) {
+      effectiveMemberRoles.add('provider');
     }
 
-    // Check if the member has one of the required roles
-    const hasRequiredRole = requiredRoles.some((role) => member.role === role);
+    const hasRequiredRole = normalizedRequiredRoles.some(
+      (role) => role !== 'admin' && effectiveMemberRoles.has(role),
+    );
 
     if (!hasRequiredRole) {
       throw new ForbiddenException(
-        `Access denied. Required role: ${requiredRoles.join(' or ')}. Your role: ${member.role}`,
+        `Access denied. Required role: ${normalizedRequiredRoles.join(' or ')}. Your role: ${Array.from(effectiveMemberRoles).join(' / ') || 'unknown'}`,
       );
     }
 

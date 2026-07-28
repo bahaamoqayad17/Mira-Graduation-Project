@@ -116,13 +116,13 @@ export class AdminProvidersService {
       {
         $lookup: {
           from: 'bookings',
-          let: { providerUserId: '$user', businessId: '$business' },
+          let: { providerMemberId: '$_id', businessId: '$business' },
           pipeline: [
             {
               $match: {
                 $expr: {
                   $and: [
-                    { $eq: ['$provider', '$$providerUserId'] },
+                    { $eq: ['$provider', '$$providerMemberId'] },
                     { $eq: ['$business', '$$businessId'] },
                   ],
                 },
@@ -246,7 +246,7 @@ export class AdminProvidersService {
               .lean()
               .exec()
           : Promise.resolve([]),
-        this.availabilityModel.findOne({ provider: member.user }).lean().exec(),
+        this.availabilityModel.findOne({ provider: member._id }).lean().exec(),
         this.getQuickMetrics(member),
         this.getTimeOffSummary(member),
         this.getRecentBookingActivity(member),
@@ -309,7 +309,7 @@ export class AdminProvidersService {
 
     const match: Record<string, unknown> = {
       business: member.business,
-      provider: member.user,
+      provider: member._id,
     };
     if (query.status) {
       match.status = query.status;
@@ -424,13 +424,13 @@ export class AdminProvidersService {
     const range = this.resolvePerformanceRange(query);
     const [availability, aggregated, topServices, repeatCustomers] =
       await Promise.all([
-        this.availabilityModel.findOne({ provider: member.user }).lean().exec(),
+        this.availabilityModel.findOne({ provider: member._id }).lean().exec(),
         this.bookingModel
           .aggregate([
             {
               $match: {
                 business: member.business,
-                provider: member.user,
+                provider: member._id,
                 startAt: { $gte: range.start, $lt: range.end },
               },
             },
@@ -496,7 +496,7 @@ export class AdminProvidersService {
             {
               $match: {
                 business: member.business,
-                provider: member.user,
+                provider: member._id,
                 startAt: { $gte: range.start, $lt: range.end },
               },
             },
@@ -515,7 +515,7 @@ export class AdminProvidersService {
             {
               $match: {
                 business: member.business,
-                provider: member.user,
+                provider: member._id,
                 startAt: { $gte: range.start, $lt: range.end },
               },
             },
@@ -591,7 +591,7 @@ export class AdminProvidersService {
   ): Promise<AdminProviderAvailabilityResponseDto> {
     const member = await this.requireMember(providerId);
     const availability = await this.availabilityModel
-      .findOne({ provider: member.user })
+      .findOne({ provider: member._id })
       .lean()
       .exec();
 
@@ -634,7 +634,7 @@ export class AdminProvidersService {
     });
 
     const match: Record<string, unknown> = {
-      provider: member.user,
+      provider: member._id,
     };
     if (query.status) {
       match.status = query.status;
@@ -710,7 +710,7 @@ export class AdminProvidersService {
           {
             $match: {
               business: member.business,
-              provider: member.user,
+              provider: member._id,
             },
           },
           {
@@ -764,7 +764,7 @@ export class AdminProvidersService {
           {
             $match: {
               business: member.business,
-              provider: member.user,
+              provider: member._id,
             },
           },
           {
@@ -823,7 +823,7 @@ export class AdminProvidersService {
         {
           $match: {
             business: member.business,
-            provider: member.user,
+            provider: member._id,
           },
         },
         {
@@ -890,12 +890,12 @@ export class AdminProvidersService {
     const now = new Date();
     const [approvedTimeOffCount, upcomingTimeOff] = await Promise.all([
       this.timeOffModel.countDocuments({
-        provider: member.user,
+        provider: member._id,
         status: 'approved',
       }),
       this.timeOffModel
         .findOne({
-          provider: member.user,
+          provider: member._id,
           status: 'approved',
           endAt: { $gte: now },
         })

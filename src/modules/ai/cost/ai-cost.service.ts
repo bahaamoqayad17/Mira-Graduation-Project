@@ -29,6 +29,10 @@ const FALLBACK_OPENROUTER_PRICING_USD: Record<string, OpenRouterRate> = {
     completionPerToken: 0.000004,
     cacheReadPerToken: 0.00000016,
   },
+  'moonshotai/kimi-k2.7-code': {
+    promptPerToken: 0.00000095,
+    completionPerToken: 0.000004,
+  },
   '~moonshotai/kimi-latest': {
     promptPerToken: 0.00000095,
     completionPerToken: 0.000004,
@@ -38,6 +42,10 @@ const FALLBACK_OPENROUTER_PRICING_USD: Record<string, OpenRouterRate> = {
     promptPerToken: 0.0000002,
     completionPerToken: 0.00000125,
     cacheReadPerToken: 0.00000002,
+  },
+  'qwen/qwen3.6-flash': {
+    promptPerToken: 0.0000001875,
+    completionPerToken: 0.000001125,
   },
 };
 

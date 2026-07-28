@@ -10,8 +10,9 @@ import {
   IsNumber,
   Min,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { normalizeTeamMemberRoleInput } from '../../../auth/utils/member-access.util';
 
 export class CreateTeamMemberDto {
   @ApiProperty({ example: 'Jane Doe' })
@@ -29,11 +30,14 @@ export class CreateTeamMemberDto {
   mobile_number: string;
 
   @ApiProperty({
-    example: 'staff',
-    enum: ['admin', 'owner', 'manager', 'staff'],
+    example: 'provider',
+    enum: ['owner', 'provider'],
+    required: false,
   })
-  @IsEnum(['admin', 'owner', 'manager', 'staff'])
-  role: string;
+  @IsOptional()
+  @Transform(({ value }) => normalizeTeamMemberRoleInput(value))
+  @IsEnum(['owner', 'provider'])
+  role?: string;
 
   @ApiProperty({ type: [String], required: false })
   @IsOptional()

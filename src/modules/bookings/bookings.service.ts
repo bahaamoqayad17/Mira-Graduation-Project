@@ -12,10 +12,19 @@ import {
   Business,
   BusinessDocument,
 } from '../businesses/schemas/business.schema';
+import {
+  BusinessBillingUsageEvent,
+  BusinessBillingUsageEventDocument,
+} from '../businesses/schemas/billing-usage-event.schema';
+import {
+  BusinessSubscription,
+  BusinessSubscriptionDocument,
+} from '../businesses/schemas/subscription.schema';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { UpdateBookingDto } from './dto/update-booking.dto';
 import { AvailabilityService } from './availability.service';
 import { CustomerBookingInsightsService } from '../customers/customer-booking-insights.service';
+import { Member, MemberDocument } from '../users/schemas/member.schema';
 
 @Injectable()
 export class BookingsService {
@@ -25,6 +34,11 @@ export class BookingsService {
     @InjectModel(Booking.name) private bookingModel: Model<BookingDocument>,
     @InjectModel(Service.name) private serviceModel: Model<ServiceDocument>,
     @InjectModel(Business.name) private businessModel: Model<BusinessDocument>,
+    @InjectModel(BusinessBillingUsageEvent.name)
+    private billingUsageEventModel: Model<BusinessBillingUsageEventDocument>,
+    @InjectModel(BusinessSubscription.name)
+    private subscriptionModel: Model<BusinessSubscriptionDocument>,
+    @InjectModel(Member.name) private memberModel: Model<MemberDocument>,
     private readonly availabilityService: AvailabilityService,
     private readonly customerBookingInsightsService: CustomerBookingInsightsService,
   ) {}
@@ -145,6 +159,13 @@ export class BookingsService {
       const bookingEnd = new Date(bookingStart);
       bookingEnd.setMinutes(bookingEnd.getMinutes() + service.durationMins);
 
+      await this.ensureNoConflictingBooking(
+        businessId,
+        providerId,
+        bookingStart,
+        bookingEnd,
+      );
+
       const booking = new this.bookingModel({
         customer: new Types.ObjectId(createBookingDto.customer),
         service: new Types.ObjectId(service._id),
@@ -168,6 +189,12 @@ export class BookingsService {
     }
 
     // Return single booking or array
+    await this.recordBillableUsageEvents(
+      bookings,
+      businessId,
+      validServices,
+      createBookingDto.customer,
+    );
     await this.customerBookingInsightsService.refreshCustomerInsightsSafe(
       createBookingDto.customer,
       businessId,
@@ -235,6 +262,13 @@ export class BookingsService {
         ? new Date(segment.endAt)
         : new Date(startAt.getTime() + service.durationMins * 60000);
 
+      await this.ensureNoConflictingBooking(
+        businessId,
+        segment.provider,
+        startAt,
+        endAt,
+      );
+
       const booking = new this.bookingModel({
         customer: new Types.ObjectId(createBookingDto.customer),
         service: new Types.ObjectId(service._id),
@@ -257,7 +291,149 @@ export class BookingsService {
       createBookingDto.customer,
       businessId,
     );
+    await this.recordBillableUsageEvents(
+      bookings,
+      businessId,
+      validServices,
+      createBookingDto.customer,
+    );
     return bookings;
+  }
+
+  private async recordBillableUsageEvents(
+    bookings: BookingDocument[],
+    businessId: Types.ObjectId,
+    services: ServiceDocument[],
+    customerId: Types.ObjectId | string,
+  ): Promise<void> {
+    if (bookings.length === 0) {
+      return;
+    }
+
+    const occurredAt = this.resolveBookingCreatedAt(bookings[0]);
+    const subscription = await this.resolveBillingSubscription(
+      businessId,
+      occurredAt,
+    );
+    const providerIds = Array.from(
+      new Set(
+        bookings
+          .map((booking) => booking.provider)
+          .filter(Boolean)
+          .map((provider) => String(provider)),
+      ),
+    );
+
+    const members = providerIds.length
+      ? await this.memberModel
+          .find({
+            business: businessId,
+            _id: { $in: providerIds.map((id) => new Types.ObjectId(id)) },
+          })
+          .select('user providerDisplayName')
+          .populate('user', 'name')
+          .lean()
+          .exec()
+      : [];
+
+    const memberMap = new Map(
+      (members as any[]).map((member) => {
+        const userName =
+          member.user &&
+          typeof member.user === 'object' &&
+          'name' in member.user &&
+          typeof member.user.name === 'string'
+            ? member.user.name
+            : null;
+
+        return [
+          String(member._id),
+          member.providerDisplayName ?? userName ?? null,
+        ];
+      }),
+    );
+    const serviceMap = new Map(
+      services.map((service) => [String(service._id), service.name ?? null]),
+    );
+
+    await this.billingUsageEventModel.bulkWrite(
+      bookings.map((booking) => {
+        const providerId = booking.provider ? String(booking.provider) : null;
+        const providerNameSnapshot = providerId
+          ? (memberMap.get(providerId) ?? null)
+          : null;
+        const serviceId = String(booking.service);
+        const bookingOccurredAt = this.resolveBookingCreatedAt(booking);
+
+        return {
+          updateOne: {
+            filter: { booking: booking._id },
+            update: {
+              $setOnInsert: {
+                business: businessId,
+                subscription: subscription?._id ?? null,
+                booking: booking._id,
+                customer: new Types.ObjectId(customerId),
+                provider: booking.provider ?? null,
+                providerNameSnapshot,
+                service: booking.service,
+                serviceNameSnapshot: serviceMap.get(serviceId) ?? null,
+                amount: booking.amount,
+                currency: booking.currency ?? 'USD',
+                source: booking.source ?? 'dashboard',
+                usageType: 'booking_created',
+                billable: true,
+                occurredAt: bookingOccurredAt,
+                bookingStartAt: booking.startAt,
+                bookingEndAt: booking.endAt,
+                subscriptionPeriodStart:
+                  subscription?.currentPeriodStart ?? null,
+                subscriptionPeriodEnd: subscription?.currentPeriodEnd ?? null,
+              },
+            },
+            upsert: true,
+          },
+        };
+      }),
+      { ordered: false },
+    );
+  }
+
+  private resolveBookingCreatedAt(booking: BookingDocument): Date {
+    const createdAt =
+      (booking as unknown as { createdAt?: Date }).createdAt instanceof Date
+        ? (booking as unknown as { createdAt: Date }).createdAt
+        : new Date();
+    return createdAt;
+  }
+
+  private async resolveBillingSubscription(
+    businessId: Types.ObjectId,
+    occurredAt: Date,
+  ): Promise<BusinessSubscriptionDocument | null> {
+    const activeStatuses = ['active', 'trialing', 'paid', 'unpaid', 'past_due'];
+
+    const exactMatch = await this.subscriptionModel
+      .findOne({
+        business: businessId,
+        status: { $in: activeStatuses },
+        currentPeriodStart: { $lte: occurredAt },
+        currentPeriodEnd: { $gt: occurredAt },
+      })
+      .sort({ currentPeriodStart: -1, createdAt: -1 })
+      .exec();
+
+    if (exactMatch) {
+      return exactMatch;
+    }
+
+    return this.subscriptionModel
+      .findOne({
+        business: businessId,
+        status: { $in: activeStatuses },
+      })
+      .sort({ createdAt: -1 })
+      .exec();
   }
 
   /**
@@ -341,7 +517,32 @@ export class BookingsService {
 
     if (!isAvailable) {
       throw new BadRequestException(
-        'The selected slot is no longer available. Please select another time.',
+        'That time is already booked or no longer available. Please choose another opening.',
+      );
+    }
+  }
+
+  private async ensureNoConflictingBooking(
+    businessId: Types.ObjectId,
+    providerId: string,
+    startAt: Date,
+    endAt: Date,
+  ): Promise<void> {
+    const conflict = await this.bookingModel
+      .findOne({
+        business: businessId,
+        provider: new Types.ObjectId(providerId),
+        status: { $nin: ['cancelled', 'no_show'] },
+        startAt: { $lt: endAt },
+        endAt: { $gt: startAt },
+      })
+      .select('_id startAt endAt')
+      .lean()
+      .exec();
+
+    if (conflict) {
+      throw new BadRequestException(
+        'That time is already booked. Please choose another available opening.',
       );
     }
   }
@@ -378,15 +579,12 @@ export class BookingsService {
       throw new BadRequestException('Business ID is required');
     }
 
-    return this.bookingModel
-      .find({
+    return this.populateBookingQuery(
+      this.bookingModel.find({
         business: businessId,
         customer: { $type: 'objectId' },
-      })
-      .populate('business', 'name')
-      .populate('customer', 'name mobile_number email')
-      .populate('provider', 'name email')
-      .populate('service', 'name price durationMins')
+      }),
+    )
       .sort({ startAt: -1 })
       .exec();
   }
@@ -395,13 +593,9 @@ export class BookingsService {
     id: string,
     businessId: Types.ObjectId,
   ): Promise<BookingDocument> {
-    const booking = await this.bookingModel
-      .findOne({ _id: id, business: businessId })
-      .populate('business', 'name')
-      .populate('customer', 'name mobile_number email')
-      .populate('provider', 'name email')
-      .populate('service', 'name price durationMins')
-      .exec();
+    const booking = await this.populateBookingQuery(
+      this.bookingModel.findOne({ _id: id, business: businessId }),
+    ).exec();
     if (!booking) {
       throw new NotFoundException(
         `Booking with ID ${id} and business ID ${businessId.toString()} not found`,
@@ -415,15 +609,15 @@ export class BookingsService {
     updateBookingDto: UpdateBookingDto,
     businessId: Types.ObjectId,
   ): Promise<BookingDocument> {
-    const booking = await this.bookingModel
-      .findOneAndUpdate({ _id: id, business: businessId }, updateBookingDto, {
-        new: true,
-      })
-      .populate('business', 'name')
-      .populate('customer', 'name mobile_number email')
-      .populate('provider', 'name email')
-      .populate('service', 'name price durationMins')
-      .exec();
+    const booking = await this.populateBookingQuery(
+      this.bookingModel.findOneAndUpdate(
+        { _id: id, business: businessId },
+        updateBookingDto,
+        {
+          new: true,
+        },
+      ),
+    ).exec();
     if (!booking) {
       throw new NotFoundException(`Booking with ID ${id} not found`);
     }
@@ -432,6 +626,90 @@ export class BookingsService {
       businessId,
     );
     return booking;
+  }
+
+  async checkIn(
+    id: string,
+    businessId: Types.ObjectId,
+  ): Promise<BookingDocument> {
+    const booking = await this.requireBookingDocument(id, businessId);
+
+    if (['cancelled', 'no_show', 'completed'].includes(booking.status)) {
+      throw new BadRequestException(
+        `Booking cannot be checked in when status is "${booking.status}"`,
+      );
+    }
+
+    if (!booking.checkedInAt) {
+      booking.checkedInAt = new Date();
+    }
+    booking.status = 'in_progress';
+    await booking.save();
+
+    return this.findOne(id, businessId);
+  }
+
+  async checkOut(
+    id: string,
+    businessId: Types.ObjectId,
+  ): Promise<BookingDocument> {
+    const booking = await this.requireBookingDocument(id, businessId);
+
+    if (['cancelled', 'no_show'].includes(booking.status)) {
+      throw new BadRequestException(
+        `Booking cannot be checked out when status is "${booking.status}"`,
+      );
+    }
+
+    if (!booking.checkedInAt) {
+      throw new BadRequestException(
+        'Booking must be checked in before it can be checked out',
+      );
+    }
+
+    if (!booking.checkedOutAt) {
+      booking.checkedOutAt = new Date();
+    }
+    booking.status = 'completed';
+    await booking.save();
+
+    await this.customerBookingInsightsService.refreshCustomerInsightsSafe(
+      booking.customer,
+      businessId,
+    );
+
+    return this.findOne(id, businessId);
+  }
+
+  async markOverdueBookingsAsNoShow(
+    now: Date = new Date(),
+  ): Promise<{ matchedCount: number; modifiedCount: number }> {
+    const result = await this.bookingModel
+      .updateMany(
+        {
+          endAt: { $lt: now },
+          status: { $in: ['pending', 'confirmed', 'in_progress'] },
+          $or: [{ checkedOutAt: { $exists: false } }, { checkedOutAt: null }],
+        },
+        {
+          $set: {
+            status: 'no_show',
+          },
+        },
+      )
+      .exec();
+
+    const matchedCount = Number(result.matchedCount ?? 0);
+    const modifiedCount = Number(result.modifiedCount ?? 0);
+
+    if (modifiedCount > 0) {
+      this.logger.log(`Marked ${modifiedCount} overdue booking(s) as no_show`);
+    }
+
+    return {
+      matchedCount,
+      modifiedCount,
+    };
   }
 
   async remove(id: string, businessId: Types.ObjectId): Promise<void> {
@@ -454,16 +732,41 @@ export class BookingsService {
     customerId: string,
     businessId: string,
   ): Promise<BookingDocument[]> {
-    return this.bookingModel
-      .find({
+    return this.populateBookingQuery(
+      this.bookingModel.find({
         customer: new Types.ObjectId(customerId),
         business: new Types.ObjectId(businessId),
-      })
-      .populate('business', 'name')
-      .populate('customer', 'name mobile_number email')
-      .populate('provider', 'name email')
-      .populate('service', 'name price durationMins')
+      }),
+    )
       .sort({ startAt: -1 })
       .exec();
+  }
+
+  private populateBookingQuery(query: any) {
+    return query
+      .populate('business', 'name')
+      .populate('customer', 'name mobile_number email')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: {
+          path: 'user',
+          select: 'name email',
+        },
+      })
+      .populate('service', 'name price durationMins');
+  }
+
+  private async requireBookingDocument(
+    id: string,
+    businessId: Types.ObjectId,
+  ): Promise<BookingDocument> {
+    const booking = await this.bookingModel
+      .findOne({ _id: id, business: businessId })
+      .exec();
+    if (!booking) {
+      throw new NotFoundException(`Booking with ID ${id} not found`);
+    }
+    return booking;
   }
 }

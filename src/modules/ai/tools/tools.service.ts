@@ -6,8 +6,11 @@ import {
 } from './interfaces/tool.interface';
 import { ToolContext } from './interfaces/tool-context.interface';
 import { AvailabilityTool } from './handlers/availability.tool';
-import { BookingTool } from './handlers/booking.tool';
+import { CancelBookingTool } from './handlers/cancel-booking.tool';
 import { CheckPaymentStatusTool } from './handlers/check-payment-status.tool';
+import { GetCustomerBookingsTool } from './handlers/get-customer-bookings.tool';
+import { RescheduleBookingTool } from './handlers/reschedule-booking.tool';
+import { ScheduleBookingTool } from './handlers/schedule-booking.tool';
 import { UpdateCustomerIdentityTool } from './handlers/update-customer-identity.tool';
 import { WaitlistTool } from './handlers/waitlist.tool';
 
@@ -18,13 +21,19 @@ export class ToolsService {
 
   constructor(
     private availabilityTool: AvailabilityTool,
-    private bookingTool: BookingTool,
+    private scheduleBookingTool: ScheduleBookingTool,
+    private getCustomerBookingsTool: GetCustomerBookingsTool,
+    private rescheduleBookingTool: RescheduleBookingTool,
+    private cancelBookingTool: CancelBookingTool,
     private checkPaymentStatusTool: CheckPaymentStatusTool,
     private updateCustomerIdentityTool: UpdateCustomerIdentityTool,
     private waitlistTool: WaitlistTool,
   ) {
     this.registerTool(this.availabilityTool);
-    this.registerTool(this.bookingTool);
+    this.registerTool(this.scheduleBookingTool);
+    this.registerTool(this.getCustomerBookingsTool);
+    this.registerTool(this.rescheduleBookingTool);
+    this.registerTool(this.cancelBookingTool);
     this.registerTool(this.checkPaymentStatusTool);
     this.registerTool(this.updateCustomerIdentityTool);
     this.registerTool(this.waitlistTool);

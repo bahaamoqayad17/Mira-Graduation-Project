@@ -53,13 +53,7 @@ export class BusinessResponseDto {
   activeSubscription?: string;
 
   @ApiProperty({ required: false })
-  twilio?: {
-    sid?: string;
-    mobileNumber?: string;
-    messagingServiceSid?: string;
-    provisionStatus?: 'pending' | 'provisioning' | 'ready' | 'failed';
-    provisionError?: string;
-  };
+  twilioMobileNumber?: string;
 
   @ApiProperty({ required: false })
   miraStatus?: string;

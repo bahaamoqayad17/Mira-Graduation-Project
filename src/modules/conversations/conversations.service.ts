@@ -39,12 +39,18 @@ export class ConversationsService {
   async findOrCreate(
     businessId: Types.ObjectId,
     customerId: Types.ObjectId,
-    channel: 'sms' | 'dashboard',
+    channel: 'sms' | 'dashboard' | 'whatsapp',
   ): Promise<ConversationDocument> {
     const existing = await this.conversationModel
       .findOne({ business: businessId, customer: customerId })
       .exec();
-    if (existing) return existing;
+    if (existing) {
+      if (existing.channel !== channel) {
+        existing.channel = channel;
+        await existing.save();
+      }
+      return existing;
+    }
     const conversation = new this.conversationModel({
       business: businessId,
       customer: customerId,

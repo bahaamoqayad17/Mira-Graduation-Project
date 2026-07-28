@@ -47,6 +47,18 @@ export class MiraAgentStateService {
         typeof raw.lastCategoryDiscussed === 'string'
           ? raw.lastCategoryDiscussed
           : undefined,
+      lastSelectedBookingId:
+        typeof raw.lastSelectedBookingId === 'string'
+          ? raw.lastSelectedBookingId
+          : undefined,
+      lastSelectedBookingStartAt:
+        typeof raw.lastSelectedBookingStartAt === 'string'
+          ? raw.lastSelectedBookingStartAt
+          : undefined,
+      lastSelectedBookingLabel:
+        typeof raw.lastSelectedBookingLabel === 'string'
+          ? raw.lastSelectedBookingLabel
+          : undefined,
       providerKind:
         raw.providerKind === 'square' || raw.providerKind === 'native'
           ? raw.providerKind

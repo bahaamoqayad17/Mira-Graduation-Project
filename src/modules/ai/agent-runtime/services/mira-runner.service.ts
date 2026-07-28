@@ -16,8 +16,7 @@ import {
   RetrievedKnowledgeChunk,
 } from '../../vector-style/knowledge-vector.service';
 import { BookingProviderRegistry } from '../providers/booking-provider.registry';
-import { MiraAgentStateService } from './mira-agent-state.service';
-import { MiraManagerAgent } from '../../agents/mira/mira-manager.agent';
+import { MiraConciergeOrchestratorService } from '../../agents/mira/mira-concierge-orchestrator.service';
 import { MiraTraceService } from './mira-trace.service';
 import { MiraVoiceService } from './mira-voice.service';
 import { AIBackgroundQueueService } from './ai-background-queue.service';
@@ -33,8 +32,7 @@ export class MiraRunnerService {
     private readonly vectorStyleService: VectorStyleService,
     private readonly knowledgeVectorService: KnowledgeVectorService,
     private readonly providerRegistry: BookingProviderRegistry,
-    private readonly stateService: MiraAgentStateService,
-    private readonly managerAgent: MiraManagerAgent,
+    private readonly conciergeOrchestrator: MiraConciergeOrchestratorService,
     private readonly voiceService: MiraVoiceService,
     private readonly backgroundQueue: AIBackgroundQueueService,
     private readonly traceService: MiraTraceService,
@@ -42,13 +40,12 @@ export class MiraRunnerService {
 
   async run(request: ChatRequest): Promise<MiraManagerRunResult> {
     const runStartedAt = Date.now();
-    const [loadedBaseContext, history, loadedMemory] = await Promise.all([
+    const [loadedBaseContext, history] = await Promise.all([
       this.contextService.buildContext(
         request.businessId,
         request.customerId ?? undefined,
       ),
       this.loadHistory(request.conversationId),
-      this.stateService.load(request.conversationId),
     ]);
     const baseContext = this.knowledgeVectorService.isRuntimeEnabled()
       ? this.withRetrievedKnowledge(
@@ -60,7 +57,7 @@ export class MiraRunnerService {
         )
       : loadedBaseContext;
     const provider = this.providerRegistry.getDescriptor(baseContext);
-    const memory = loadedMemory ?? this.buildDefaultMemory(provider.kind);
+    const memory = this.buildDefaultMemory(provider.kind);
     const effectiveMemory: MiraAgentMemoryState = {
       ...memory,
       introduced:
@@ -86,7 +83,10 @@ export class MiraRunnerService {
     });
 
     const managerStartedAt = Date.now();
-    const managerResult = await this.managerAgent.run(agentContext, history);
+    const managerResult = await this.conciergeOrchestrator.run(
+      agentContext,
+      history,
+    );
     const managerDurationMs = Date.now() - managerStartedAt;
     const voiceStartedAt = Date.now();
     const voiceResult = await this.voiceService.rephrase({
@@ -129,8 +129,6 @@ export class MiraRunnerService {
       responseLength: result.response.length,
     });
     this.enqueueCleanupJob(request.businessId);
-
-    await this.stateService.save(request.conversationId, result.memory);
 
     this.traceService.logRunEnd({
       provider: provider.kind,
@@ -221,7 +219,7 @@ export class MiraRunnerService {
         );
       },
       {
-        priority: 1,
+        priority: 2,
         maxAttempts: 3,
         dedupeKey: context.customer?._id
           ? `runtime-mem:${businessId.toString()}:${context.customer._id}:${(Date.now() / 1000) | 0}`
@@ -350,9 +348,9 @@ export class MiraRunnerService {
   ): boolean {
     const successfulBookingAction = result.toolExecutions.some((execution) => {
       if (!execution.result?.success) return false;
-      if (execution.name !== 'schedule_booking') return false;
-      const action = String(execution.arguments?.action ?? '').trim();
-      return action === 'schedule' || action === 'reschedule';
+      if (execution.name === 'schedule_booking') return true;
+      if (execution.name === 'reschedule_booking') return true;
+      return false;
     });
     if (successfulBookingAction) {
       return true;

@@ -22,12 +22,14 @@ import { AdminModule } from './modules/admin/admin.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { FeedbackModule } from './modules/feedback/feedback.module';
 import { SupportTicketsModule } from './modules/support-tickets/support-tickets.module';
+import { ProviderModule } from './modules/provider/provider.module';
 import { AIModule } from './modules/ai/ai.module';
 import { VectorStyleModule } from './modules/ai/vector-style/vector-style.module';
 import { SharedModule } from './shared/shared.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import integrationsConfig from './config/integrations.config';
 import { RequestContextMiddleware } from './shared/middleware/request-context.middleware';
+import { OpenwaModule } from './integrations/openwa/openwa.module';
 // import configuration from './config/configuration.config';
 
 const appEnv = process.env.APP_ENV?.trim();
@@ -126,8 +128,10 @@ const logLevel =
     CategoriesModule,
     FeedbackModule,
     SupportTicketsModule,
+    ProviderModule,
     AIModule,
     VectorStyleModule,
+    OpenwaModule,
     SharedModule,
     // Auth Module (depends on UsersModule)
     AuthModule,

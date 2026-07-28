@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+// import { Cron, CronExpression } from '@nestjs/schedule';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -21,7 +21,7 @@ export class SquareSyncScheduler {
   /**
    * Sync services and customers every 12 hours
    */
-  @Cron(CronExpression.EVERY_12_HOURS)
+  // @Cron(CronExpression.EVERY_12_HOURS)
   // @Cron(CronExpression.EVERY_10_SECONDS)
   async syncServicesAndCustomers(): Promise<void> {
     if (this.isRunning) {

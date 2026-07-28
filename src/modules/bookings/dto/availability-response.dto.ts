@@ -31,6 +31,9 @@ export class ServiceSlotDetailDto {
   serviceName: string;
 
   @ApiPropertyOptional()
+  price?: number;
+
+  @ApiPropertyOptional()
   providerId?: string;
 
   @ApiPropertyOptional()
@@ -57,6 +60,9 @@ export class ServiceInfoDto {
 
   @ApiProperty()
   name: string;
+
+  @ApiPropertyOptional()
+  price?: number;
 
   @ApiProperty()
   durationMins: number;

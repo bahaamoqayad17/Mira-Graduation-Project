@@ -17,13 +17,6 @@ export class CreateProviderFeedbackDto {
   business?: string;
 
   @ApiPropertyOptional({
-    description: 'Provider user ID when feedback link is provider-specific.',
-  })
-  @IsOptional()
-  @IsMongoId()
-  providerUser?: string;
-
-  @ApiPropertyOptional({
     description: 'Provider member ID when feedback link is provider-specific.',
   })
   @IsOptional()

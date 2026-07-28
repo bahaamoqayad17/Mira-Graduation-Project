@@ -23,34 +23,6 @@ export class UsageDto {
   totalTokens: number;
 }
 
-export class ResponseMetaDto {
-  @ApiProperty()
-  responseKey: string;
-
-  @ApiPropertyOptional()
-  intent?: string;
-
-  @ApiPropertyOptional()
-  responseKind?: string;
-
-  @ApiPropertyOptional()
-  pathTier?: string;
-
-  @ApiPropertyOptional()
-  humanizationMode?: string;
-
-  @ApiPropertyOptional({
-    description:
-      'Present when an automatic customer feedback follow-up is available.',
-  })
-  feedbackPrompt?: {
-    source: string;
-    token: string;
-    completedBookingFlows: number;
-    message?: string;
-  };
-}
-
 export class ChatResponseDto {
   @ApiProperty({
     description: 'Mira AI response',
@@ -72,12 +44,6 @@ export class ChatResponseDto {
     description: 'Conversation ID for continuing the conversation',
   })
   conversationId?: Types.ObjectId;
-
-  @ApiPropertyOptional({
-    type: ResponseMetaDto,
-    description: 'AI response metadata used for style learning and overrides',
-  })
-  responseMeta?: ResponseMetaDto;
 
   @ApiPropertyOptional({
     description:

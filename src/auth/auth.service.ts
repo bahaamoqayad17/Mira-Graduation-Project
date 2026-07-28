@@ -20,6 +20,7 @@ import { LoginDto } from './dto/login.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { Types } from 'mongoose';
+import { buildCanonicalMemberRoles } from './utils/member-access.util';
 
 @Injectable()
 export class AuthService {
@@ -111,14 +112,48 @@ export class AuthService {
       role: user.role,
     };
 
-    // Get all businesses the user belongs to
-    const member = await this.memberModel
-      .findOne({
+    const members = await this.memberModel
+      .find({
         user: user._id,
         status: 'active',
       })
-      .populate('user')
+      .populate('business', 'name email logoUrl status business_type timezone currency')
+      .sort({ updatedAt: -1, createdAt: -1 })
+      .lean()
       .exec();
+
+    const memberships = members
+      .map((member: any) => this.mapMembership(member))
+      .filter(
+        (
+          membership,
+        ): membership is NonNullable<ReturnType<AuthService['mapMembership']>> =>
+          Boolean(membership),
+      );
+
+    const ownerBusinesses = memberships.filter(
+      (membership) => membership.availableRoles.includes('owner'),
+    );
+    const providerBusinesses = memberships.filter(
+      (membership) => membership.availableRoles.includes('provider'),
+    );
+    const isSuperAdmin = this.isSuperAdmin(user.role);
+    const availableRoles = this.buildAvailableRoles({
+      isSuperAdmin,
+      ownerBusinessesCount: ownerBusinesses.length,
+      providerBusinessesCount: providerBusinesses.length,
+    });
+    const defaultRole = this.resolveDefaultRole({
+      isSuperAdmin,
+      ownerBusinessesCount: ownerBusinesses.length,
+      providerBusinessesCount: providerBusinesses.length,
+    });
+    const defaultRoute = this.resolveDefaultRoute({
+      isSuperAdmin,
+      ownerBusinessesCount: ownerBusinesses.length,
+      providerBusinessesCount: providerBusinesses.length,
+    });
+    const firstBusinessId = memberships[0]?.id;
 
     return {
       access_token: this.jwtService.sign(payload),
@@ -129,21 +164,161 @@ export class AuthService {
         mobile_number: user.mobile_number,
         role: user.role,
       },
-      business: member ? member.business : undefined,
+      access: {
+        platformRole: isSuperAdmin ? 'admin' : 'user',
+        isSuperAdmin,
+        availableRoles,
+        defaultRole,
+        defaultRoute,
+        memberships,
+        ownerBusinesses,
+        providerBusinesses,
+      },
+      business: firstBusinessId,
+      businesses: memberships,
     };
   }
 
+  private isSuperAdmin(role: string | undefined | null): boolean {
+    return role === 'admin';
+  }
+
+  private mapMembership(member: any):
+    | {
+        id: string;
+        name: string;
+        email: string;
+        logoUrl?: string;
+        status: string;
+        business_type: string;
+        memberId: string;
+        effectiveRole: 'owner' | 'provider';
+        availableRoles: Array<'owner' | 'provider'>;
+        rawMemberRole: string;
+        permissions: string[];
+        isBookableProvider: boolean;
+        providerDisplayName: string | null;
+        timezone?: string;
+        currency?: string;
+      }
+    | null {
+    const business = member.business;
+    if (!business?._id) {
+      return null;
+    }
+
+    const availableRoles = this.resolveAvailableMemberRoles(member);
+    if (availableRoles.length === 0) {
+      return null;
+    }
+
+    const effectiveRole = availableRoles.includes('owner')
+      ? 'owner'
+      : 'provider';
+
+    return {
+      id: String(business._id),
+      name: business.name ?? 'Business',
+      email: business.email ?? '',
+      logoUrl: business.logoUrl,
+      status: business.status ?? 'active',
+      business_type: business.business_type ?? 'business',
+      memberId: String(member._id),
+      effectiveRole,
+      availableRoles,
+      rawMemberRole: member.role,
+      permissions: Array.isArray(member.permissions) ? member.permissions : [],
+      isBookableProvider: member.isBookableProvider !== false,
+      providerDisplayName: member.providerDisplayName ?? null,
+      timezone: business.timezone ?? 'UTC',
+      currency: business.currency ?? 'USD',
+    };
+  }
+
+  private resolveAvailableMemberRoles(
+    member: Pick<MemberDocument, 'role' | 'isBookableProvider'> | any,
+  ): Array<'owner' | 'provider'> {
+    return buildCanonicalMemberRoles(member.role, member.isBookableProvider);
+  }
+
+  private buildAvailableRoles(params: {
+    isSuperAdmin: boolean;
+    ownerBusinessesCount: number;
+    providerBusinessesCount: number;
+  }): Array<'admin' | 'owner' | 'provider'> {
+    const roles: Array<'admin' | 'owner' | 'provider'> = [];
+
+    if (params.isSuperAdmin) {
+      roles.push('admin');
+    }
+    if (params.ownerBusinessesCount > 0) {
+      roles.push('owner');
+    }
+    if (params.providerBusinessesCount > 0) {
+      roles.push('provider');
+    }
+
+    return roles;
+  }
+
+  private resolveDefaultRole(params: {
+    isSuperAdmin: boolean;
+    ownerBusinessesCount: number;
+    providerBusinessesCount: number;
+  }): 'admin' | 'owner' | 'provider' | null {
+    if (params.isSuperAdmin) {
+      return 'admin';
+    }
+    if (params.ownerBusinessesCount > 0) {
+      return 'owner';
+    }
+    if (params.providerBusinessesCount > 0) {
+      return 'provider';
+    }
+
+    return null;
+  }
+
+  private resolveDefaultRoute(params: {
+    isSuperAdmin: boolean;
+    ownerBusinessesCount: number;
+    providerBusinessesCount: number;
+  }): string | null {
+    if (params.isSuperAdmin) {
+      return '/admin';
+    }
+
+    if (params.ownerBusinessesCount > 0) {
+      return '/dashboard';
+    }
+
+    if (params.providerBusinessesCount > 0) {
+      return '/provider';
+    }
+
+    return null;
+  }
+
   async getProfile(userId: string) {
-    const user = await this.memberModel
-      .findOne({
-        user: userId,
-      })
-      .populate('user', 'name email mobile_number bio');
-    console.log({ user });
+    const member = await this.memberModel
+      .findOne({ user: userId })
+      .populate('user')
+      .select('-user.password')
+      .exec();
+
+    if (member) {
+      return member;
+    }
+
+    const user = await this.userModel
+      .findById(userId)
+      .select('-password')
+      .exec();
 
     if (!user) {
       throw new UnauthorizedException('User not found');
     }
+
     return user;
   }
 

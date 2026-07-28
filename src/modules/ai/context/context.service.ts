@@ -90,7 +90,6 @@ export interface MiraContext {
   }>;
   providers: Array<{
     _id: string;
-    userId: string;
     name: string;
     role: string;
     isBookableProvider: boolean;
@@ -141,6 +140,17 @@ export interface MiraContext {
       categoryConsistencyScore?: number;
       lastBookingStatus?: string;
     };
+    recentBookings?: Array<{
+      bookingId: string;
+      serviceName?: string;
+      providerName?: string;
+      startAt: string;
+      endAt: string;
+      status: string;
+      paymentStatus?: string;
+      amount?: number;
+      currency?: string;
+    }>;
   };
   currentDateTime: string;
 }
@@ -213,7 +223,7 @@ export class ContextService {
             .find({
               business: businessId,
               status: 'active',
-              role: { $in: ['owner', 'manager', 'staff'] },
+              role: { $in: ['owner', 'manager', 'staff', 'provider'] },
               isBookableProvider: { $ne: false },
             })
             .populate('user', 'name email')
@@ -271,15 +281,13 @@ export class ContextService {
                     name?: string;
                   })
                 : null;
-            const userId = user?._id?.toString();
             const userName = user?.name;
-            if (!userId) {
+            if (!userName && !provider.providerDisplayName) {
               return null;
             }
 
             return {
               _id: provider._id.toString(),
-              userId,
               name: provider.providerDisplayName || userName || 'Provider',
               role: provider.role,
               isBookableProvider: provider.isBookableProvider !== false,

@@ -45,6 +45,24 @@ export type SubscriptionStripeData = {
   setupIntentId?: string;
 };
 
+export const BUSINESS_SUBSCRIPTION_ACTIVATION_PAYMENT_STATUSES = [
+  'pending',
+  'succeeded',
+  'failed',
+] as const;
+
+export type BusinessSubscriptionActivationPaymentStatus =
+  (typeof BUSINESS_SUBSCRIPTION_ACTIVATION_PAYMENT_STATUSES)[number];
+
+export const BUSINESS_SUBSCRIPTION_TWILIO_PROVISIONING_STATUSES = [
+  'not_started',
+  'provisioned',
+  'manual_follow_up_required',
+] as const;
+
+export type BusinessSubscriptionTwilioProvisioningStatus =
+  (typeof BUSINESS_SUBSCRIPTION_TWILIO_PROVISIONING_STATUSES)[number];
+
 @Schema({ timestamps: true })
 export class BusinessSubscription {
   @Prop({
@@ -127,6 +145,54 @@ export class BusinessSubscription {
 
   @Prop()
   currentPeriodEnd?: Date;
+
+  @Prop()
+  billingCycleAnchor?: Date;
+
+  @Prop({ default: 50 })
+  baseMonthlyFeeUsd?: number;
+
+  @Prop({ default: 50 })
+  activationChargeAmountUsd?: number;
+
+  @Prop({
+    enum: BUSINESS_SUBSCRIPTION_ACTIVATION_PAYMENT_STATUSES,
+    default: 'pending',
+  })
+  activationPaymentStatus?: BusinessSubscriptionActivationPaymentStatus;
+
+  @Prop()
+  activationPaymentAttemptedAt?: Date;
+
+  @Prop()
+  activationPaymentSucceededAt?: Date;
+
+  @Prop()
+  activationPaymentIntentId?: string;
+
+  @Prop({
+    enum: BUSINESS_SUBSCRIPTION_TWILIO_PROVISIONING_STATUSES,
+    default: 'not_started',
+  })
+  twilioProvisioningStatus?: BusinessSubscriptionTwilioProvisioningStatus;
+
+  @Prop()
+  twilioProvisionedAt?: Date;
+
+  @Prop()
+  twilioNumberProvisioned?: string;
+
+  @Prop()
+  twilioPhoneNumberSid?: string;
+
+  @Prop()
+  twilioMessagingServiceSid?: string;
+
+  @Prop()
+  campaignLinkedAt?: Date;
+
+  @Prop()
+  twilioProvisioningError?: string;
 
   @Prop({ default: false })
   cancelAtPeriodEnd?: boolean;

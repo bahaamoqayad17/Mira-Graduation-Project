@@ -6,8 +6,8 @@ export class CreateConversationDto {
   @IsString()
   customer: string;
 
-  @ApiProperty({ enum: ['sms', 'dashboard'], required: false })
+  @ApiProperty({ enum: ['sms', 'dashboard', 'whatsapp'], required: false })
   @IsOptional()
-  @IsEnum(['sms', 'dashboard'])
+  @IsEnum(['sms', 'dashboard', 'whatsapp'])
   channel?: string;
 }

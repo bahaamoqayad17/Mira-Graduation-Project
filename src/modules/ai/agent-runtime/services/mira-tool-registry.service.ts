@@ -12,7 +12,20 @@ export class MiraToolRegistryService {
   constructor(private readonly toolsService: ToolsService) {}
 
   getManagerTools(): MiraManagerTool[] {
-    return this.toolsService.getToolDefinitions().map((definition) => ({
+    return this.buildToolsFromDefinitions(this.toolsService.getToolDefinitions());
+  }
+
+  getToolsByNames(names: string[]): MiraManagerTool[] {
+    const allowed = new Set(names);
+    return this.buildToolsFromDefinitions(
+      this.toolsService
+        .getToolDefinitions()
+        .filter((definition) => allowed.has(definition.function.name)),
+    );
+  }
+
+  private buildToolsFromDefinitions(definitions: ReturnType<ToolsService['getToolDefinitions']>): MiraManagerTool[] {
+    return definitions.map((definition) => ({
       definition,
       execute: async (
         args: Record<string, unknown>,

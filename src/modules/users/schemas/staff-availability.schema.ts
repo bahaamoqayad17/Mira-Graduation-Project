@@ -33,7 +33,7 @@ const WeeklyDaySchema = {
 export class StaffAvailability {
   @Prop({
     type: Types.ObjectId,
-    ref: 'User',
+    ref: 'Member',
     required: true,
     unique: true,
   })

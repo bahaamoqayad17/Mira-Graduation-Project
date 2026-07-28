@@ -229,7 +229,9 @@ export class SupportTicketsController {
 
     const memberId = this.toObjectId(req.member?._id);
     const defaultSenderType: 'business' | 'provider' =
-      req.member?.isBookableProvider || req.member?.role === 'staff'
+      req.member?.isBookableProvider ||
+      req.member?.role === 'staff' ||
+      req.member?.role === 'provider'
         ? 'provider'
         : 'business';
 

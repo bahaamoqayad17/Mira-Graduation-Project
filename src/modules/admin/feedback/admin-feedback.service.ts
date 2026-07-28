@@ -276,7 +276,6 @@ export class AdminFeedbackService {
         id: String(row._id),
         businessId: row.businessDoc?._id ? String(row.businessDoc._id) : null,
         businessName: row.businessDoc?.name ?? null,
-        providerUserId: row.providerUser ? String(row.providerUser) : null,
         providerMemberId: row.providerMember ? String(row.providerMember) : null,
         source: row.source,
         likelihoodOfUse: row.likelihoodOfUse,
@@ -367,7 +366,6 @@ export class AdminFeedbackService {
       businessId: business?._id ? String(business._id) : this.toStringOrNull(providerFeedback!.business),
       businessName: business?.name ?? null,
       payload: {
-        providerUserId: this.toStringOrNull(providerFeedback!.providerUser),
         providerMemberId: this.toStringOrNull(providerFeedback!.providerMember),
         feedbackToken: providerFeedback!.feedbackToken ?? null,
         firstName: providerFeedback!.firstName ?? null,

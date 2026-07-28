@@ -41,6 +41,7 @@ export class DashboardRecentActivityDto {
   @ApiProperty({
     enum: [
       'booking_confirmed',
+      'appointment_in_progress',
       'booking_reschedule_requested',
       'payment_received',
       'booking_inquiry',
@@ -49,6 +50,7 @@ export class DashboardRecentActivityDto {
   })
   type:
     | 'booking_confirmed'
+    | 'appointment_in_progress'
     | 'booking_reschedule_requested'
     | 'payment_received'
     | 'booking_inquiry'

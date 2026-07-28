@@ -14,7 +14,7 @@ export class Waitlist {
   @Prop({ type: Types.ObjectId, ref: 'Service', required: true })
   service: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' })
+  @Prop({ type: Types.ObjectId, ref: 'Member' })
   provider?: Types.ObjectId;
 
   @Prop()

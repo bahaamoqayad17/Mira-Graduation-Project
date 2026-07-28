@@ -50,6 +50,24 @@ export type MessageAiUsage = {
   };
 };
 
+export type MessageCost = {
+  currency?: string;
+  aiUsd?: number;
+  twilioUsd?: number;
+  totalUsd?: number;
+  calculatedAt?: Date;
+};
+
+export type MessageWhatsapp = {
+  sessionId?: string;
+  messageId?: string;
+  chatId?: string;
+  from?: string;
+  to?: string;
+  event?: string;
+  status?: string;
+};
+
 @Schema({ timestamps: true })
 export class Message {
   @Prop({ type: Types.ObjectId, ref: 'Business', required: true })
@@ -89,24 +107,6 @@ export class Message {
 
   @Prop({ required: true })
   content: string;
-
-  @Prop({
-    type: {
-      responseKey: { type: String, required: false },
-      intent: { type: String, required: false },
-      responseKind: { type: String, required: false },
-      pathTier: { type: String, required: false },
-      humanizationMode: { type: String, required: false },
-    },
-    required: false,
-  })
-  meta?: {
-    responseKey?: string;
-    intent?: string;
-    responseKind?: string;
-    pathTier?: string;
-    humanizationMode?: string;
-  };
 
   @Prop({
     type: {
@@ -182,9 +182,36 @@ export class Message {
     status?: string;
     cost?: number;
   };
+
+  @Prop({
+    type: {
+      sessionId: String,
+      messageId: String,
+      chatId: String,
+      from: String,
+      to: String,
+      event: String,
+      status: String,
+    },
+    required: false,
+  })
+  whatsapp?: MessageWhatsapp;
+
+  @Prop({
+    type: {
+      currency: { type: String, default: 'USD' },
+      aiUsd: { type: Number, default: 0 },
+      twilioUsd: { type: Number, default: 0 },
+      totalUsd: { type: Number, default: 0 },
+      calculatedAt: { type: Date, required: false },
+    },
+    required: false,
+  })
+  cost?: MessageCost;
 }
 
 export const MessageSchema = SchemaFactory.createForClass(Message);
 
 // Index for efficient querying
 MessageSchema.index({ conversation: 1, createdAt: 1 });
+MessageSchema.index({ 'whatsapp.messageId': 1 }, { sparse: true });

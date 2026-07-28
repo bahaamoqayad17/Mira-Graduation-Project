@@ -99,4 +99,33 @@ export class MessagesService {
       .exec();
     return result.deletedCount ?? 0;
   }
+
+  async getConversationCostSummary(conversationId: Types.ObjectId): Promise<{
+    conversationId: string;
+    messageCount: number;
+    aiUsd: number;
+    twilioUsd: number;
+    totalUsd: number;
+  }> {
+    const [summary] = await this.messageModel.aggregate([
+      { $match: { conversation: conversationId } },
+      {
+        $group: {
+          _id: '$conversation',
+          messageCount: { $sum: 1 },
+          aiUsd: { $sum: { $ifNull: ['$cost.aiUsd', 0] } },
+          twilioUsd: { $sum: { $ifNull: ['$cost.twilioUsd', 0] } },
+          totalUsd: { $sum: { $ifNull: ['$cost.totalUsd', 0] } },
+        },
+      },
+    ]);
+
+    return {
+      conversationId: conversationId.toString(),
+      messageCount: Number(summary?.messageCount ?? 0),
+      aiUsd: Number(summary?.aiUsd ?? 0),
+      twilioUsd: Number(summary?.twilioUsd ?? 0),
+      totalUsd: Number(summary?.totalUsd ?? 0),
+    };
+  }
 }

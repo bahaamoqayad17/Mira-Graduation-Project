@@ -67,7 +67,6 @@ type ProviderFeedbackTokenPayload = {
   v: 1;
   type: 'provider_feedback';
   businessId?: string;
-  providerUserId?: string;
   providerMemberId?: string;
   source: 'qr_code' | 'manual_link' | 'public_link' | 'dashboard';
   issuedAt: string;
@@ -236,7 +235,6 @@ export class FeedbackService {
       ...(decodedToken
         ? {
             business: decodedToken.businessId,
-            providerUser: decodedToken.providerUserId,
             providerMember: decodedToken.providerMemberId,
             source: decodedToken.source || dto.source,
           }
@@ -267,9 +265,7 @@ export class FeedbackService {
         valid: true,
         source: payload.source,
         businessSpecific: Boolean(payload.businessId),
-        providerSpecific: Boolean(
-          payload.providerUserId || payload.providerMemberId,
-        ),
+        providerSpecific: Boolean(payload.providerMemberId),
       };
     } catch {
       return {
@@ -283,7 +279,6 @@ export class FeedbackService {
 
   async createProviderFeedbackToken(params: {
     businessId: Types.ObjectId;
-    providerUserId?: string;
     providerMemberId?: string;
     source?: string;
   }): Promise<{ token: string; url: string }> {
@@ -292,12 +287,6 @@ export class FeedbackService {
       !['qr_code', 'manual_link', 'public_link', 'dashboard'].includes(source)
     ) {
       throw new BadRequestException('Invalid provider feedback source');
-    }
-    if (
-      params.providerUserId &&
-      !Types.ObjectId.isValid(params.providerUserId)
-    ) {
-      throw new BadRequestException('Invalid provider user ID');
     }
     if (
       params.providerMemberId &&
@@ -319,28 +308,10 @@ export class FeedbackService {
         );
       }
     }
-    if (params.providerUserId) {
-      const member = await this.memberModel
-        .exists({
-          user: new Types.ObjectId(params.providerUserId),
-          business: params.businessId,
-          status: 'active',
-        })
-        .exec();
-      if (!member) {
-        throw new BadRequestException(
-          'Provider user does not belong to this business',
-        );
-      }
-    }
-
     const payload: ProviderFeedbackTokenPayload = {
       v: 1,
       type: 'provider_feedback',
       businessId: params.businessId.toString(),
-      ...(params.providerUserId
-        ? { providerUserId: params.providerUserId }
-        : {}),
       ...(params.providerMemberId
         ? { providerMemberId: params.providerMemberId }
         : {}),
@@ -565,7 +536,6 @@ export class FeedbackService {
       'business',
       'customer',
       'conversation',
-      'providerUser',
       'providerMember',
     ]) {
       const value = normalized[key];
@@ -800,8 +770,6 @@ export class FeedbackService {
       payload.v !== 1 ||
       payload.type !== 'provider_feedback' ||
       (payload.businessId && !Types.ObjectId.isValid(payload.businessId)) ||
-      (payload.providerUserId &&
-        !Types.ObjectId.isValid(payload.providerUserId)) ||
       (payload.providerMemberId &&
         !Types.ObjectId.isValid(payload.providerMemberId)) ||
       !['qr_code', 'manual_link', 'public_link', 'dashboard'].includes(

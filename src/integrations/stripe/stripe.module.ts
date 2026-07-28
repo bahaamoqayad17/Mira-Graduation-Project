@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { StripeService } from './stripe.service';
@@ -28,6 +28,15 @@ import {
 } from 'src/modules/customers/schemas/customer.schema';
 import { SharedModule } from '../../shared/shared.module';
 import { ContextModule } from 'src/modules/ai/context/context.module';
+import { BusinessesModule } from 'src/modules/businesses/businesses.module';
+import {
+  BusinessInvoice,
+  BusinessInvoiceSchema,
+} from 'src/modules/businesses/schemas/business-invoice.schema';
+import {
+  BusinessPaymentAttempt,
+  BusinessPaymentAttemptSchema,
+} from 'src/modules/businesses/schemas/business-payment-attempt.schema';
 
 @Module({
   imports: [
@@ -35,6 +44,7 @@ import { ContextModule } from 'src/modules/ai/context/context.module';
     TwilioModule,
     SharedModule,
     ContextModule,
+    forwardRef(() => BusinessesModule),
     MongooseModule.forFeature([
       { name: Payment.name, schema: PaymentSchema },
       { name: Booking.name, schema: BookingSchema },
@@ -44,6 +54,11 @@ import { ContextModule } from 'src/modules/ai/context/context.module';
       {
         name: BusinessSubscription.name,
         schema: BusinessSubscriptionSchema,
+      },
+      { name: BusinessInvoice.name, schema: BusinessInvoiceSchema },
+      {
+        name: BusinessPaymentAttempt.name,
+        schema: BusinessPaymentAttemptSchema,
       },
     ]),
   ],

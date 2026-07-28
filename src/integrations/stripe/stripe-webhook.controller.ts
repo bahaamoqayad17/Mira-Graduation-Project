@@ -15,7 +15,6 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import Stripe from 'stripe';
 import { StripeService } from './stripe.service';
-import { TwilioService } from '../twilio/twilio.service';
 import {
   Payment,
   PaymentDocument,
@@ -39,11 +38,19 @@ import {
 } from 'src/modules/customers/schemas/customer.schema';
 import { ContextService } from 'src/modules/ai/context/context.service';
 import { AuditLogsService } from 'src/shared/services/audit-logs.service';
+import { BusinessBillingPaymentService } from 'src/modules/businesses/billing/business-billing-payment.service';
 import {
   AUDIT_ACTIONS,
   AUDIT_RESOURCES,
   AUDIT_SOURCES,
 } from 'src/shared/constants/audit.constants';
+
+const QUIET_PLATFORM_WEBHOOK_EVENT_TYPES = new Set([
+  'charge.succeeded',
+  'charge.updated',
+  'payment_intent.created',
+  'customer.updated',
+]);
 
 @Controller('webhooks/stripe')
 export class StripeWebhookController {
@@ -54,7 +61,6 @@ export class StripeWebhookController {
   constructor(
     private readonly configService: ConfigService,
     private readonly stripeService: StripeService,
-    private readonly twilioService: TwilioService,
     @InjectModel(Payment.name)
     private readonly paymentModel: Model<PaymentDocument>,
     @InjectModel(Booking.name)
@@ -69,6 +75,7 @@ export class StripeWebhookController {
     private readonly customerModel: Model<CustomerDocument>,
     private readonly contextService: ContextService,
     private readonly auditLogsService: AuditLogsService,
+    private readonly businessBillingPaymentService: BusinessBillingPaymentService,
   ) {
     this.platformWebhookSecret = this.configService.get<string>(
       'integrations.stripe.webhookSecretPlatform',
@@ -203,7 +210,27 @@ export class StripeWebhookController {
         await this.handlePlatformCheckoutSessionFailed(event.data.object);
         return;
       }
+      case 'payment_intent.succeeded': {
+        await this.businessBillingPaymentService.handleInvoicePaymentIntentSucceeded(
+          event.data.object,
+          event.id,
+        );
+        return;
+      }
+      case 'payment_intent.payment_failed': {
+        await this.businessBillingPaymentService.handleInvoicePaymentIntentFailed(
+          event.data.object,
+          event.id,
+        );
+        return;
+      }
       default: {
+        if (QUIET_PLATFORM_WEBHOOK_EVENT_TYPES.has(event.type)) {
+          this.logger.debug(
+            `Ignoring expected Stripe platform webhook event type: ${event.type} (${event.id})`,
+          );
+          return;
+        }
         this.logger.log(
           `Unhandled Stripe platform webhook event type: ${event.type}`,
         );
@@ -249,6 +276,15 @@ export class StripeWebhookController {
     return (
       session.mode === 'payment' &&
       session.metadata?.flow === 'saas_plan_payment'
+    );
+  }
+
+  private isBusinessInvoicePaymentSession(
+    session: Stripe.Checkout.Session,
+  ): boolean {
+    return (
+      session.mode === 'payment' &&
+      session.metadata?.flow === 'business_invoice_payment'
     );
   }
 
@@ -314,6 +350,13 @@ export class StripeWebhookController {
   private async handlePlatformCheckoutSessionPaid(
     session: Stripe.Checkout.Session,
   ): Promise<void> {
+    if (this.isBusinessInvoicePaymentSession(session)) {
+      await this.businessBillingPaymentService.handleInvoiceCheckoutSessionPaid(
+        session,
+      );
+      return;
+    }
+
     if (!this.isSaasPlanPaymentSession(session)) {
       return;
     }
@@ -456,228 +499,21 @@ export class StripeWebhookController {
       correlationId: session.id || undefined,
     });
 
-    await this.ensureBusinessTwilioProvisioned(localSubscription.business);
-
     this.logger.log(
       `SaaS plan payment captured for subscription ${localSubscription._id.toString()}`,
     );
   }
 
-  private hasCompleteTwilioSetup(business: {
-    twilio?: {
-      sid?: string;
-      authToken?: string;
-      mobileNumber?: string;
-      messagingServiceSid?: string;
-    };
-  }): boolean {
-    return Boolean(
-      business.twilio?.sid &&
-      business.twilio?.authToken &&
-      business.twilio?.mobileNumber,
-    );
-  }
-
-  private async ensureBusinessTwilioProvisioned(
-    businessId: Types.ObjectId,
-  ): Promise<void> {
-    const claimed = await this.businessModel
-      .findOneAndUpdate(
-        {
-          _id: businessId,
-          'twilio.provisionStatus': { $ne: 'provisioning' },
-          $or: [
-            { 'twilio.sid': { $exists: false } },
-            { 'twilio.sid': '' },
-            { 'twilio.authToken': { $exists: false } },
-            { 'twilio.authToken': '' },
-            { 'twilio.mobileNumber': { $exists: false } },
-            { 'twilio.mobileNumber': '' },
-          ],
-        },
-        {
-          $set: {
-            'twilio.provisionStatus': 'provisioning',
-            'twilio.provisionError': '',
-          },
-        },
-        { new: true },
-      )
-      .select(
-        'name mobile_number twilio.sid twilio.authToken twilio.mobileNumber twilio.messagingServiceSid twilio.provisionStatus',
-      )
-      .exec();
-
-    if (!claimed) {
-      const existing = await this.businessModel
-        .findById(businessId)
-        .select(
-          'mobile_number twilio.sid twilio.authToken twilio.mobileNumber twilio.messagingServiceSid twilio.provisionStatus',
-        )
-        .lean()
-        .exec();
-      if (!existing) return;
-
-      if (this.hasCompleteTwilioSetup(existing)) {
-        if (existing.twilio?.provisionStatus !== 'ready') {
-          await this.businessModel
-            .updateOne(
-              { _id: businessId },
-              {
-                $set: {
-                  'twilio.provisionStatus': 'ready',
-                  'twilio.provisionError': '',
-                },
-              },
-            )
-            .exec();
-        }
-      }
-      return;
-    }
-
-    const hasCoreTwilioSetup = Boolean(
-      claimed.twilio?.sid && claimed.twilio?.authToken,
-    );
-    if (
-      hasCoreTwilioSetup &&
-      !claimed.twilio?.mobileNumber &&
-      claimed.mobile_number
-    ) {
-      await this.businessModel
-        .updateOne(
-          { _id: businessId },
-          {
-            $set: {
-              'twilio.mobileNumber': claimed.mobile_number,
-              'twilio.provisionStatus': 'ready',
-              'twilio.provisionError': '',
-            },
-          },
-        )
-        .exec();
-      this.auditLogsService.log({
-        business: businessId,
-        actorType: 'system',
-        action: AUDIT_ACTIONS.twilioMobileBackfilled,
-        resource: AUDIT_RESOURCES.business,
-        resourceId: businessId,
-        after: {
-          mobileNumber: claimed.mobile_number,
-        },
-        source: AUDIT_SOURCES.stripeWebhookPlatform,
-      });
-      this.logger.log(
-        `Backfilled twilio.mobileNumber from business.mobile_number for business ${businessId.toString()}`,
-      );
-      return;
-    }
-
-    if (!claimed.mobile_number) {
-      await this.businessModel
-        .updateOne(
-          { _id: businessId },
-          {
-            $set: {
-              'twilio.provisionStatus': 'failed',
-              'twilio.provisionError': 'Missing business mobile_number',
-            },
-          },
-        )
-        .exec();
-      this.auditLogsService.log({
-        business: businessId,
-        actorType: 'system',
-        action: AUDIT_ACTIONS.twilioProvisionFailed,
-        resource: AUDIT_RESOURCES.business,
-        resourceId: businessId,
-        outcome: 'failed',
-        after: {
-          reason: 'Missing business mobile_number',
-        },
-        source: AUDIT_SOURCES.stripeWebhookPlatform,
-      });
-      this.logger.warn(
-        `Twilio provisioning skipped for business ${businessId.toString()}: missing mobile_number`,
-      );
-      return;
-    }
-
-    try {
-      const twilioSetup = await this.twilioService.setupBusinessOnboarding({
-        businessName: claimed.name || 'Business',
-        ownerName: 'Owner',
-        mobileNumber: claimed.mobile_number,
-        fallbackToSimilar: process.env.TWILIO_ONBOARDING_FALLBACK === 'true',
-      });
-
-      await this.businessModel
-        .updateOne(
-          { _id: businessId },
-          {
-            $set: {
-              'twilio.sid': twilioSetup.accountSid,
-              'twilio.authToken': twilioSetup.authToken,
-              'twilio.mobileNumber': twilioSetup.twilioMobileNumber,
-              'twilio.messagingServiceSid': twilioSetup.messagingServiceSid,
-              'twilio.provisionStatus': 'ready',
-              'twilio.provisionError': '',
-            },
-          },
-        )
-        .exec();
-      this.auditLogsService.log({
-        business: businessId,
-        actorType: 'system',
-        action: AUDIT_ACTIONS.twilioProvisionSucceeded,
-        resource: AUDIT_RESOURCES.business,
-        resourceId: businessId,
-        after: {
-          accountSid: twilioSetup.accountSid,
-          twilioMobileNumber: twilioSetup.twilioMobileNumber,
-          messagingServiceSid: twilioSetup.messagingServiceSid,
-        },
-        source: AUDIT_SOURCES.stripeWebhookPlatform,
-      });
-
-      this.logger.log(
-        `Twilio provisioning completed for business ${businessId.toString()} using number ${twilioSetup.twilioMobileNumber}`,
-      );
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : 'Unknown Twilio error';
-      await this.businessModel
-        .updateOne(
-          { _id: businessId },
-          {
-            $set: {
-              'twilio.provisionStatus': 'failed',
-              'twilio.provisionError': message.slice(0, 500),
-            },
-          },
-        )
-        .exec();
-      this.auditLogsService.log({
-        business: businessId,
-        actorType: 'system',
-        action: AUDIT_ACTIONS.twilioProvisionFailed,
-        resource: AUDIT_RESOURCES.business,
-        resourceId: businessId,
-        outcome: 'failed',
-        after: {
-          reason: message.slice(0, 500),
-        },
-        source: AUDIT_SOURCES.stripeWebhookPlatform,
-      });
-      this.logger.error(
-        `Twilio provisioning failed for business ${businessId.toString()}: ${message}`,
-      );
-    }
-  }
-
   private async handlePlatformCheckoutSessionFailed(
     session: Stripe.Checkout.Session,
   ): Promise<void> {
+    if (this.isBusinessInvoicePaymentSession(session)) {
+      await this.businessBillingPaymentService.handleInvoiceCheckoutSessionFailed(
+        session,
+      );
+      return;
+    }
+
     if (!this.isSaasPlanPaymentSession(session)) {
       return;
     }

@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 
 export type BackgroundJobPriority = 1 | 2 | 3;
+type QueueLaneName = 'default' | 'smsReply';
 
 type BackgroundJob = {
   id: string;
@@ -12,6 +13,15 @@ type BackgroundJob = {
   dedupeKey?: string;
   handler: () => Promise<void>;
   createdAt: number;
+  enqueuedAt: number;
+};
+
+type QueueLaneState = {
+  name: QueueLaneName;
+  queue: BackgroundJob[];
+  processing: number;
+  concurrency: number;
+  wakeupTimer?: NodeJS.Timeout;
 };
 
 type EnqueueOptions = {
@@ -24,18 +34,33 @@ type EnqueueOptions = {
 const DEFAULT_MAX_ATTEMPTS = 3;
 const DEDUPE_TTL_MS = 60_000;
 const BASE_RETRY_DELAY_MS = 250;
+const DEFAULT_LANE_CONCURRENCY = 1;
+const SMS_REPLY_LANE_CONCURRENCY = 2;
 
 @Injectable()
 export class AIBackgroundQueueService implements OnModuleDestroy {
   private readonly logger = new Logger(AIBackgroundQueueService.name);
-  private readonly queue: BackgroundJob[] = [];
   private readonly dedupe = new Map<string, number>();
-  private processing = false;
-  private wakeupTimer?: NodeJS.Timeout;
+  private readonly lanes: Record<QueueLaneName, QueueLaneState> = {
+    default: {
+      name: 'default',
+      queue: [],
+      processing: 0,
+      concurrency: DEFAULT_LANE_CONCURRENCY,
+    },
+    smsReply: {
+      name: 'smsReply',
+      queue: [],
+      processing: 0,
+      concurrency: SMS_REPLY_LANE_CONCURRENCY,
+    },
+  };
 
   onModuleDestroy(): void {
-    if (this.wakeupTimer) clearTimeout(this.wakeupTimer);
-    this.wakeupTimer = undefined;
+    for (const lane of Object.values(this.lanes)) {
+      if (lane.wakeupTimer) clearTimeout(lane.wakeupTimer);
+      lane.wakeupTimer = undefined;
+    }
   }
 
   enqueue(
@@ -55,6 +80,7 @@ export class AIBackgroundQueueService implements OnModuleDestroy {
       this.dedupe.set(dedupeKey, now + DEDUPE_TTL_MS);
     }
 
+    const lane = this.resolveLane(label);
     const job: BackgroundJob = {
       id: `${label}-${now}-${Math.random().toString(36).slice(2, 8)}`,
       label,
@@ -65,11 +91,15 @@ export class AIBackgroundQueueService implements OnModuleDestroy {
       dedupeKey,
       handler,
       createdAt: now,
+      enqueuedAt: now,
     };
 
-    this.queue.push(job);
-    this.sortQueue();
-    this.scheduleDrain(0);
+    lane.queue.push(job);
+    this.logger.log(
+      `[Timing] BGQueue enqueue ${job.label}: lane=${lane.name}, q=${lane.queue.length}, priority=${job.priority}, delayMs=${Math.max(0, opts?.delayMs ?? 0)}`,
+    );
+    this.sortQueue(lane.queue);
+    this.maybeStartLane(lane.name);
   }
 
   private normalizePriority(priority?: number): BackgroundJobPriority {
@@ -77,42 +107,75 @@ export class AIBackgroundQueueService implements OnModuleDestroy {
     return 2;
   }
 
-  private scheduleDrain(delayMs: number): void {
-    if (this.processing) return;
-    if (this.wakeupTimer) clearTimeout(this.wakeupTimer);
-    this.wakeupTimer = setTimeout(
+  private resolveLane(label: string): QueueLaneState {
+    if (label.startsWith('sms.reply.')) {
+      return this.lanes.smsReply;
+    }
+    return this.lanes.default;
+  }
+
+  private maybeStartLane(laneName: QueueLaneName): void {
+    const lane = this.lanes[laneName];
+    if (!lane.queue.length) return;
+
+    const now = Date.now();
+    this.cleanupDedupe(now);
+    this.sortQueue(lane.queue);
+    const next = lane.queue[0];
+    if (!next) return;
+
+    if (next.nextRunAt > now) {
+      this.scheduleLaneWakeup(lane, next.nextRunAt - now);
+      return;
+    }
+
+    while (lane.processing < lane.concurrency && this.hasReadyJob(lane)) {
+      lane.processing += 1;
+      void this.drainLaneWorker(laneName);
+    }
+  }
+
+  private hasReadyJob(lane: QueueLaneState): boolean {
+    const next = lane.queue[0];
+    return !!next && next.nextRunAt <= Date.now();
+  }
+
+  private scheduleLaneWakeup(lane: QueueLaneState, delayMs: number): void {
+    if (lane.processing >= lane.concurrency) return;
+    if (lane.wakeupTimer) clearTimeout(lane.wakeupTimer);
+    lane.wakeupTimer = setTimeout(
       () => {
-        this.wakeupTimer = undefined;
-        void this.drain();
+        lane.wakeupTimer = undefined;
+        this.maybeStartLane(lane.name);
       },
       Math.max(0, delayMs),
     );
   }
 
-  private async drain(): Promise<void> {
-    if (this.processing) return;
-    this.processing = true;
+  private async drainLaneWorker(laneName: QueueLaneName): Promise<void> {
+    const lane = this.lanes[laneName];
     try {
-      while (this.queue.length > 0) {
+      while (lane.queue.length > 0) {
         const now = Date.now();
         this.cleanupDedupe(now);
-        this.sortQueue();
+        this.sortQueue(lane.queue);
 
-        const next = this.queue[0];
+        const next = lane.queue[0];
         if (!next) return;
         if (next.nextRunAt > now) {
-          this.scheduleDrain(next.nextRunAt - now);
+          this.scheduleLaneWakeup(lane, next.nextRunAt - now);
           return;
         }
 
-        this.queue.shift();
+        lane.queue.shift();
         const startedAt = process.hrtime.bigint();
+        const waitMs = now - next.enqueuedAt;
         try {
           await next.handler();
           const elapsedMs =
             Number(process.hrtime.bigint() - startedAt) / 1_000_000;
           this.logger.log(
-            `[Timing] BGQueue ${next.label}#${next.attempts + 1}: ${elapsedMs.toFixed(2)}ms (ok)`,
+            `[Timing] BGQueue ${next.label}#${next.attempts + 1}: lane=${lane.name}, wait=${waitMs}ms, run=${elapsedMs.toFixed(2)}ms (ok)`,
           );
         } catch (err) {
           const elapsedMs =
@@ -121,26 +184,27 @@ export class AIBackgroundQueueService implements OnModuleDestroy {
           if (next.attempts < next.maxAttempts) {
             const backoffMs = BASE_RETRY_DELAY_MS * 2 ** (next.attempts - 1);
             next.nextRunAt = Date.now() + backoffMs;
-            this.queue.push(next);
-            this.sortQueue();
+            lane.queue.push(next);
+            this.sortQueue(lane.queue);
             this.logger.warn(
-              `[Timing] BGQueue ${next.label}#${next.attempts}: ${elapsedMs.toFixed(2)}ms (retry in ${backoffMs}ms)`,
+              `[Timing] BGQueue ${next.label}#${next.attempts}: lane=${lane.name}, wait=${waitMs}ms, run=${elapsedMs.toFixed(2)}ms (retry in ${backoffMs}ms)`,
             );
           } else {
             this.logger.warn(
-              `[Timing] BGQueue ${next.label}#${next.attempts}: ${elapsedMs.toFixed(2)}ms (dropped)`,
+              `[Timing] BGQueue ${next.label}#${next.attempts}: lane=${lane.name}, wait=${waitMs}ms, run=${elapsedMs.toFixed(2)}ms (dropped)`,
             );
             this.logger.log(`Background job failed: ${next.label}`, err);
           }
         }
       }
     } finally {
-      this.processing = false;
+      lane.processing = Math.max(0, lane.processing - 1);
+      this.maybeStartLane(lane.name);
     }
   }
 
-  private sortQueue(): void {
-    this.queue.sort((a, b) => {
+  private sortQueue(queue: BackgroundJob[]): void {
+    queue.sort((a, b) => {
       if (a.nextRunAt !== b.nextRunAt) return a.nextRunAt - b.nextRunAt;
       if (a.priority !== b.priority) return a.priority - b.priority;
       return a.createdAt - b.createdAt;

@@ -9,6 +9,10 @@ import {
   BusinessSchema,
 } from 'src/modules/businesses/schemas/business.schema';
 import {
+  BusinessChannel,
+  BusinessChannelSchema,
+} from 'src/modules/businesses/schemas/business-channel.schema';
+import {
   AISettings,
   AISettingsSchema,
 } from 'src/modules/businesses/schemas/ai-settings.schema';
@@ -25,18 +29,21 @@ import {
   ConversationSchema,
 } from 'src/modules/conversations/schemas/conversation.schema';
 import { FeedbackModule } from 'src/modules/feedback/feedback.module';
+import { MiraCentralModule } from 'src/modules/mira-central/mira-central.module';
 
 @Module({
   imports: [
     ConfigModule.forFeature(integrationsConfig),
     MongooseModule.forFeature([
       { name: Business.name, schema: BusinessSchema },
+      { name: BusinessChannel.name, schema: BusinessChannelSchema },
       { name: AISettings.name, schema: AISettingsSchema },
       { name: Message.name, schema: MessageSchema },
       { name: Customer.name, schema: CustomerSchema },
       { name: Conversation.name, schema: ConversationSchema },
     ]),
     FeedbackModule,
+    MiraCentralModule,
   ],
   controllers: [TwilioSmsWebhookController],
   providers: [TwilioService],

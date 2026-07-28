@@ -3,10 +3,10 @@ import { IsIn, IsOptional } from 'class-validator';
 import { AdminListQueryDto } from '../../common/dto';
 
 export class AdminGuestConversationsQueryDto extends AdminListQueryDto {
-  @ApiPropertyOptional({ enum: ['sms', 'dashboard'] })
+  @ApiPropertyOptional({ enum: ['sms', 'dashboard', 'whatsapp'] })
   @IsOptional()
-  @IsIn(['sms', 'dashboard'])
-  channel?: 'sms' | 'dashboard';
+  @IsIn(['sms', 'dashboard', 'whatsapp'])
+  channel?: 'sms' | 'dashboard' | 'whatsapp';
 
   @ApiPropertyOptional({ enum: ['active', 'resolved', 'archived'] })
   @IsOptional()

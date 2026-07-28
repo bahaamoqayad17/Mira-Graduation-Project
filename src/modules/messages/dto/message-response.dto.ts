@@ -24,15 +24,6 @@ export class MessageResponseDto {
   content: string;
 
   @ApiProperty({ required: false })
-  meta?: {
-    responseKey?: string;
-    intent?: string;
-    responseKind?: string;
-    pathTier?: string;
-    humanizationMode?: string;
-  };
-
-  @ApiProperty({ required: false })
   aiUsage?: {
     status?: string;
     triggeredByMessage?: string;
@@ -78,6 +69,15 @@ export class MessageResponseDto {
     messageSid?: string;
     status?: string;
     cost?: number;
+  };
+
+  @ApiProperty({ required: false })
+  cost?: {
+    currency?: string;
+    aiUsd?: number;
+    twilioUsd?: number;
+    totalUsd?: number;
+    calculatedAt?: Date;
   };
 
   @ApiProperty()

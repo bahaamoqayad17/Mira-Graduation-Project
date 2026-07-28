@@ -4,6 +4,7 @@ import { AvailabilityService } from '../../../bookings/availability.service';
 import { BusinessesService } from '../../../businesses/businesses.service';
 import { ServicesService } from '../../../services/services.service';
 import { SquareApiClient } from '../../../../integrations/square/square-api.client';
+import { ContextService } from '../../context/context.service';
 import {
   IToolHandler,
   ToolDefinition,
@@ -15,17 +16,173 @@ type AvailabilityTimeSlot = {
   startTime: string | null;
   endTime: string | null;
   available: boolean;
+  providerId?: string;
+  providerName?: string;
+  groupedSlotId?: string;
+  multiProvider?: boolean;
   raw?: unknown;
   location_id?: string;
   serviceSlots?: Array<{
     serviceVariationId?: string;
     serviceId?: string;
     serviceName?: string;
+    price?: number;
+    providerId?: string;
+    providerName?: string;
     teamMemberId?: string;
     durationMins?: number;
     startAt?: string;
     endAt?: string;
+    startTime?: string;
+    endTime?: string;
   }>;
+};
+
+type AvailabilityRequestedService = {
+  id: string;
+  name: string;
+  price?: number | null;
+  durationMins?: number | null;
+};
+
+type AvailabilityProviderSummary = {
+  id?: string;
+  name?: string;
+};
+
+type AvailabilityOpeningSegment = {
+  serviceId?: string;
+  serviceName?: string;
+  price?: number | null;
+  providerId?: string;
+  providerName?: string;
+  startTime?: string;
+  endTime?: string;
+  startAt?: string;
+  endAt?: string;
+  durationMins?: number | null;
+};
+
+type AvailabilityOpening = {
+  startTime: string;
+  endTime?: string;
+  startAt?: string;
+  endAt?: string;
+  provider?: AvailabilityProviderSummary | null;
+  grouped?: boolean;
+  multiProvider?: boolean;
+  services?: AvailabilityOpeningSegment[];
+};
+
+type AvailabilityDayRow = {
+  date: string;
+  slots?: AvailabilityTimeSlot[];
+  businessHours?: {
+    open: string;
+    close: string;
+  };
+  serviceId?: string;
+  serviceIds?: string[];
+  totalDuration?: number;
+  services?: Array<{
+    id: string;
+    name: string;
+    price?: number | null;
+    durationMins?: number | null;
+  }>;
+  providerId?: string;
+};
+
+type AvailabilityPresentationDay = {
+  date: string;
+  mode:
+    | 'simple'
+    | 'single_provider'
+    | 'multi_provider'
+    | 'grouped_services'
+    | 'grouped_multi_provider';
+  slotCount: number;
+  slots: string[];
+  windows: Array<{ start: string; end: string }>;
+  providerWindows: Array<{
+    provider: string;
+    slotCount: number;
+    windows: Array<{ start: string; end: string }>;
+  }>;
+  openings: Array<{
+    start: string;
+    end?: string;
+    provider?: string | null;
+    grouped?: boolean;
+    multiProvider?: boolean;
+    services: Array<{
+      service: string;
+      price?: number | null;
+      provider?: string | null;
+      start?: string;
+      end?: string;
+      durationMins?: number | null;
+    }>;
+  }>;
+};
+
+type AvailabilityToolData = {
+  source: 'native' | 'square';
+  scope: 'day' | 'range';
+  startDate: string;
+  endDate: string;
+  request: {
+    serviceIds: string[];
+    providerId?: string;
+  };
+  services: AvailabilityRequestedService[];
+  primaryService?: AvailabilityRequestedService;
+  provider?: AvailabilityProviderSummary | null;
+  days: Array<{
+    date: string;
+    businessHours?: {
+      open: string;
+      close: string;
+    };
+    openings: AvailabilityOpening[];
+  }>;
+  presentation: {
+    kind: 'availability';
+    replyCase:
+      | 'simple'
+      | 'single_provider_week'
+      | 'multi_provider_week'
+      | 'grouped_services'
+      | 'grouped_multi_provider';
+    service: string;
+    price?: number | null;
+    provider?: string | null;
+    hasOpenings: boolean;
+    header: {
+      service: string;
+      price?: number | null;
+      provider?: string | null;
+      services?: Array<{
+        service: string;
+        price?: number | null;
+      }>;
+    };
+    guidance: {
+      useWarmOpener: true;
+      openerStyle: 'short_hospitality_acknowledgement';
+      closingStyle: 'guided_selection';
+      preferredClosing: string;
+    };
+    renderHints: {
+      omitClosedDays: true;
+      omitNoOpeningDays: true;
+      useWeekdayDateLabels: true;
+      useProviderWindowsWhenPresent: boolean;
+      useGroupedSegmentsWhenPresent: boolean;
+      compressDenseAvailability: boolean;
+    };
+    days: AvailabilityPresentationDay[];
+  };
 };
 
 @Injectable()
@@ -72,7 +229,7 @@ export class AvailabilityTool implements IToolHandler {
           providerId: {
             type: 'string',
             description:
-              'Provider userId when a specific staff provider is selected. Omit only for any-provider or grouped multi-provider openings.',
+              'Provider memberId when a specific staff provider is selected. Omit only for any-provider or grouped multi-provider openings.',
           },
         },
         required: [],
@@ -85,6 +242,7 @@ export class AvailabilityTool implements IToolHandler {
     private businessesService: BusinessesService,
     private servicesService: ServicesService,
     private squareApiClient: SquareApiClient,
+    private contextService: ContextService,
   ) {}
 
   async execute(args: any, context: ToolContext): Promise<ToolResult> {
@@ -124,6 +282,11 @@ export class AvailabilityTool implements IToolHandler {
 
       // Get business to check calendar provider
       const business = await this.businessesService.findOne(businessId);
+      const requestedServices = await this.loadRequestedServices(
+        normalizedServiceIds,
+        businessId,
+      );
+      const providerNameLookup = await this.buildProviderNameLookup(businessId);
       const implicitWeekRange =
         !hasExplicitRange && !requestedDate
           ? this.buildDefaultWeekRange(this.extractText(business?.timezone))
@@ -144,14 +307,19 @@ export class AvailabilityTool implements IToolHandler {
             effectiveRange!.endDate,
             serviceIdOrIds,
             requestedProviderId,
+            requestedServices,
+            providerNameLookup,
           );
         }
-        return this.getNativeAvailabilityRange(
+      return this.getNativeAvailabilityRange(
           businessId,
           effectiveRange!.startDate,
           effectiveRange!.endDate,
           serviceIdOrIds,
           requestedProviderId,
+          requestedServices,
+          providerNameLookup,
+          this.extractText(business?.timezone) || 'UTC',
         );
       }
 
@@ -164,6 +332,8 @@ export class AvailabilityTool implements IToolHandler {
           date,
           serviceIdOrIds,
           requestedProviderId,
+          requestedServices,
+          providerNameLookup,
         );
       }
 
@@ -175,10 +345,17 @@ export class AvailabilityTool implements IToolHandler {
         requestedProviderId,
       );
 
-      return {
-        success: true,
-        data: availability,
-      };
+      return this.buildAvailabilityToolResult({
+        source: 'native',
+        scope: 'day',
+        startDate: date,
+        endDate: date,
+        requestedProviderId,
+        requestedServices,
+        days: [availability],
+        providerNameLookup,
+        timezone: this.extractText(business?.timezone) || 'UTC',
+      });
     } catch (error) {
       this.logger.error('Failed to get availability', error);
       return {
@@ -195,6 +372,9 @@ export class AvailabilityTool implements IToolHandler {
     endDate: string,
     serviceIdOrIds: string | string[],
     providerId?: string,
+    requestedServices: AvailabilityRequestedService[] = [],
+    providerNameLookup: Map<string, string> = new Map(),
+    timezone = 'UTC',
   ): Promise<ToolResult> {
     const dates = this.getDateRange(startDate, endDate);
     const rows = await Promise.all(
@@ -208,24 +388,26 @@ export class AvailabilityTool implements IToolHandler {
       }),
     );
 
-    return {
-      success: true,
-      data: {
-        startDate,
-        endDate,
-        source: 'native',
-        days: rows.map((row) => ({
-          date: row.date,
-          slots: (row.slots ?? []).filter((slot) => slot.available !== false),
-          businessHours: row.businessHours,
-          serviceId: row.serviceId,
-          serviceIds: row.serviceIds,
-          totalDuration: row.totalDuration,
-          services: row.services,
-          providerId: row.providerId,
-        })),
-      },
-    };
+    return this.buildAvailabilityToolResult({
+      source: 'native',
+      scope: 'range',
+      startDate,
+      endDate,
+      requestedProviderId: providerId,
+      requestedServices,
+      providerNameLookup,
+      timezone,
+      days: rows.map((row) => ({
+        date: row.date,
+        slots: (row.slots ?? []).filter((slot) => slot.available !== false),
+        businessHours: row.businessHours,
+        serviceId: row.serviceId,
+        serviceIds: row.serviceIds,
+        totalDuration: row.totalDuration,
+        services: row.services,
+        providerId: row.providerId,
+      })),
+    });
   }
 
   /**
@@ -236,32 +418,18 @@ export class AvailabilityTool implements IToolHandler {
     date: string,
     serviceIdOrIds: string | string[],
     providerId?: string,
+    requestedServices: AvailabilityRequestedService[] = [],
+    providerNameLookup: Map<string, string> = new Map(),
   ): Promise<ToolResult> {
-    const rangeResult = await this.getSquareAvailabilityRange(
+    return this.getSquareAvailabilityRange(
       business,
       date,
       date,
       serviceIdOrIds,
       providerId,
+      requestedServices,
+      providerNameLookup,
     );
-    if (!rangeResult.success) return rangeResult;
-
-    const data = rangeResult.data as
-      | {
-          days?: Array<{ date: string; slots?: AvailabilityTimeSlot[] }>;
-          source?: string;
-        }
-      | undefined;
-    const day = data?.days?.find((row) => row.date === date);
-
-    return {
-      success: true,
-      data: {
-        date,
-        slots: day?.slots ?? [],
-        source: data?.source ?? 'square',
-      },
-    };
   }
 
   /**
@@ -273,6 +441,8 @@ export class AvailabilityTool implements IToolHandler {
     endDate: string,
     serviceIdOrIds: string | string[],
     providerId?: string,
+    requestedServices: AvailabilityRequestedService[] = [],
+    providerNameLookup: Map<string, string> = new Map(),
   ): Promise<ToolResult> {
     const context = this.squareApiClient.buildContextFromBusiness(business);
     if (!context) {
@@ -349,25 +519,661 @@ export class AvailabilityTool implements IToolHandler {
     const mappedSlots = this.mapSquareSlots(
       response.data?.availabilities ?? [],
       segmentPayload.variationToService,
+      providerNameLookup,
     );
     for (const row of mappedSlots) {
       if (!byDate.has(row.date)) continue;
       byDate.get(row.date)!.push(row.slot);
     }
 
-    return {
-      success: true,
-      data: {
-        startDate,
-        endDate,
-        source: 'square',
-        days: requestedDates.map((date) => ({
-          date,
-          slots: byDate.get(date) ?? [],
-          providerId: effectiveProviderId,
-        })),
+    return this.buildAvailabilityToolResult({
+      source: 'square',
+      scope: startDate === endDate ? 'day' : 'range',
+      startDate,
+      endDate,
+      requestedProviderId: effectiveProviderId,
+      requestedServices,
+      timezone: this.extractText(business?.timezone) || 'UTC',
+      days: requestedDates.map((date) => ({
+        date,
+        slots: byDate.get(date) ?? [],
+        providerId: effectiveProviderId,
+      })),
+    });
+  }
+
+  private async loadRequestedServices(
+    serviceIds: string[],
+    businessId: Types.ObjectId,
+  ): Promise<AvailabilityRequestedService[]> {
+    const services = await Promise.all(
+      serviceIds.map((serviceId) => this.servicesService.findOne(serviceId, businessId)),
+    );
+
+    return services.map((service) => ({
+      id: service._id?.toString?.() ?? '',
+      name: service.name,
+      price: typeof service.price === 'number' ? service.price : null,
+      durationMins:
+        typeof service.durationMins === 'number' ? service.durationMins : null,
+    }));
+  }
+
+  private buildAvailabilityToolResult(params: {
+    source: 'native' | 'square';
+    scope: 'day' | 'range';
+    startDate: string;
+    endDate: string;
+    requestedProviderId?: string;
+    requestedServices: AvailabilityRequestedService[];
+    days: AvailabilityDayRow[];
+    providerNameLookup?: Map<string, string>;
+    timezone: string;
+  }): ToolResult {
+    const providerNameLookup = params.providerNameLookup ?? new Map();
+    const normalizedDays = params.days.map((day) =>
+      this.normalizeAvailabilityDay(
+        day,
+        params.requestedServices,
+        providerNameLookup,
+        params.timezone,
+      ),
+    );
+    const sharedProvider = this.resolveSharedProvider(normalizedDays);
+    const nonEmptyPresentationDays = normalizedDays
+      .filter((day) => day.openings.length > 0)
+      .map((day) => this.buildPresentationDay(day, sharedProvider));
+    const primaryService = params.requestedServices[0];
+    const presentationService =
+      params.requestedServices.length > 1
+        ? this.buildCombinedServiceLabel(params.requestedServices)
+        : primaryService?.name ??
+          this.buildCombinedServiceLabel(params.requestedServices);
+    const presentationPrice =
+      params.requestedServices.length === 1 ? (primaryService?.price ?? null) : null;
+    const presentationProvider = sharedProvider?.name ?? null;
+    const replyCase = this.resolvePresentationReplyCase(nonEmptyPresentationDays);
+
+    const data: AvailabilityToolData = {
+      source: params.source,
+      scope: params.scope,
+      startDate: params.startDate,
+      endDate: params.endDate,
+      request: {
+        serviceIds: params.requestedServices.map((service) => service.id),
+        providerId: params.requestedProviderId,
+      },
+      services: params.requestedServices,
+      primaryService,
+      provider: sharedProvider,
+      days: normalizedDays,
+      presentation: {
+        kind: 'availability',
+        replyCase,
+        service: presentationService,
+        price: presentationPrice,
+        provider: presentationProvider,
+        hasOpenings: nonEmptyPresentationDays.length > 0,
+        header: {
+          service: presentationService,
+          price: presentationPrice,
+          provider: presentationProvider,
+          services: params.requestedServices.map((service) => ({
+            service: service.name,
+            price:
+              typeof service.price === 'number' ? service.price : null,
+          })),
+        },
+        guidance: {
+          useWarmOpener: true,
+          openerStyle: 'short_hospitality_acknowledgement',
+          closingStyle: 'guided_selection',
+          preferredClosing:
+            "If one of those times suits you, let me know which one works best and I'll take care of it.",
+        },
+        renderHints: {
+          omitClosedDays: true,
+          omitNoOpeningDays: true,
+          useWeekdayDateLabels: true,
+          useProviderWindowsWhenPresent: nonEmptyPresentationDays.some(
+            (day) => day.providerWindows.length > 0,
+          ),
+          useGroupedSegmentsWhenPresent: nonEmptyPresentationDays.some((day) =>
+            day.openings.some(
+              (opening) =>
+                opening.grouped || (opening.services?.length ?? 0) > 1,
+            ),
+          ),
+          compressDenseAvailability: true,
+        },
+        days: nonEmptyPresentationDays,
       },
     };
+
+    return {
+      success: true,
+      data,
+    };
+  }
+
+  private normalizeAvailabilityDay(
+    day: AvailabilityDayRow,
+    requestedServices: AvailabilityRequestedService[],
+    providerNameLookup: Map<string, string>,
+    timezone: string,
+  ): AvailabilityToolData['days'][number] {
+    const openings = (day.slots ?? [])
+      .filter(
+        (slot): slot is AvailabilityTimeSlot & { startTime: string } =>
+          slot.available !== false && typeof slot.startTime === 'string',
+      )
+      .sort((left, right) => left.startTime.localeCompare(right.startTime))
+      .map((slot) =>
+        this.normalizeAvailabilityOpening(
+          slot,
+          requestedServices,
+          day,
+          providerNameLookup,
+          timezone,
+        ),
+      );
+
+    return {
+      date: day.date,
+      businessHours: day.businessHours,
+      openings,
+    };
+  }
+
+  private normalizeAvailabilityOpening(
+    slot: AvailabilityTimeSlot & { startTime: string },
+    requestedServices: AvailabilityRequestedService[],
+    day: AvailabilityDayRow,
+    providerNameLookup: Map<string, string>,
+    timezone: string,
+  ): AvailabilityOpening {
+    const providerId =
+      slot.providerId ||
+      slot.serviceSlots?.find((serviceSlot) => !!serviceSlot.providerId)?.providerId ||
+      day.providerId;
+    const providerName =
+      slot.providerName ||
+      slot.serviceSlots?.find((serviceSlot) => !!serviceSlot.providerName)
+        ?.providerName ||
+      (providerId ? providerNameLookup.get(providerId) : undefined);
+
+    const services =
+      slot.serviceSlots?.map((serviceSlot) => ({
+        serviceId: serviceSlot.serviceId,
+        serviceName: serviceSlot.serviceName,
+        price:
+          typeof serviceSlot.price === 'number'
+            ? serviceSlot.price
+            : this.findRequestedServicePrice(
+                requestedServices,
+                serviceSlot.serviceId,
+                serviceSlot.serviceName,
+              ),
+        providerId: serviceSlot.providerId ?? serviceSlot.teamMemberId,
+        providerName:
+          serviceSlot.providerName ??
+          (serviceSlot.providerId
+            ? providerNameLookup.get(serviceSlot.providerId)
+            : undefined) ??
+          (serviceSlot.teamMemberId
+            ? providerNameLookup.get(serviceSlot.teamMemberId)
+            : undefined) ??
+          providerName ??
+          undefined,
+        startTime: serviceSlot.startTime ?? this.isoToHHmm(serviceSlot.startAt),
+        endTime: serviceSlot.endTime ?? this.isoToHHmm(serviceSlot.endAt),
+        startAt:
+          serviceSlot.startAt ??
+          this.localDateTimeToUtcIso(
+            day.date,
+            serviceSlot.startTime ?? this.isoToHHmm(serviceSlot.startAt),
+            timezone,
+          ),
+        endAt:
+          serviceSlot.endAt ??
+          this.localDateTimeToUtcIso(
+            day.date,
+            serviceSlot.endTime ?? this.isoToHHmm(serviceSlot.endAt),
+            timezone,
+          ),
+        durationMins:
+          typeof serviceSlot.durationMins === 'number'
+            ? serviceSlot.durationMins
+            : null,
+      })) ?? [];
+
+    const openingStartAt =
+      services.find((service) => typeof service.startAt === 'string')?.startAt ??
+      this.localDateTimeToUtcIso(day.date, slot.startTime, timezone);
+    const openingEndAt =
+      services.find((service) => typeof service.endAt === 'string')?.endAt ??
+      this.localDateTimeToUtcIso(day.date, slot.endTime ?? undefined, timezone);
+
+    return {
+      startTime: slot.startTime,
+      endTime: slot.endTime ?? undefined,
+      startAt: openingStartAt,
+      endAt: openingEndAt,
+      provider:
+        providerId || providerName
+          ? {
+              id: providerId,
+              name: providerName,
+            }
+          : null,
+      grouped: !!slot.groupedSlotId,
+      multiProvider: !!slot.multiProvider,
+      services,
+    };
+  }
+
+  private resolveSharedProvider(
+    days: AvailabilityToolData['days'],
+  ): AvailabilityProviderSummary | null {
+    const providers = new Map<string, AvailabilityProviderSummary>();
+
+    for (const day of days) {
+      for (const opening of day.openings) {
+        if (opening.provider?.name) {
+          const key = `${opening.provider.id ?? ''}:${opening.provider.name}`;
+          providers.set(key, opening.provider);
+        }
+      }
+    }
+
+    if (providers.size === 1) {
+      return Array.from(providers.values())[0];
+    }
+
+    return null;
+  }
+
+  private buildPresentationDay(
+    day: AvailabilityToolData['days'][number],
+    sharedProvider: AvailabilityProviderSummary | null,
+  ): AvailabilityPresentationDay {
+    const slotTimes = day.openings.map((opening) => opening.startTime);
+    const providerWindows = this.buildProviderWindows(day.openings);
+    const hasGroupedServices = day.openings.some(
+      (opening) => (opening.services?.length ?? 0) > 1 || opening.grouped,
+    );
+    const uniqueProviders = new Set(
+      day.openings
+        .flatMap((opening) => {
+          const names: string[] = [];
+          if (opening.provider?.name) {
+            names.push(opening.provider.name);
+          }
+
+          for (const service of opening.services ?? []) {
+            if (service.providerName) {
+              names.push(service.providerName);
+            }
+          }
+
+          return names;
+        })
+        .filter(Boolean),
+    );
+
+    let mode: AvailabilityPresentationDay['mode'] = 'simple';
+    if (hasGroupedServices && uniqueProviders.size > 1) {
+      mode = 'grouped_multi_provider';
+    } else if (hasGroupedServices) {
+      mode = 'grouped_services';
+    } else if (uniqueProviders.size > 1) {
+      mode = 'multi_provider';
+    } else if (sharedProvider?.name || uniqueProviders.size === 1) {
+      mode = 'single_provider';
+    }
+
+    return {
+      date: day.date,
+      mode,
+      slotCount: day.openings.length,
+      slots: slotTimes,
+      windows:
+        mode === 'simple' ||
+        mode === 'single_provider' ||
+        mode === 'grouped_services'
+          ? this.buildTimeWindows(slotTimes)
+          : [],
+      providerWindows,
+      openings: day.openings.map((opening) => ({
+        start: opening.startTime,
+        end: opening.endTime,
+        provider: opening.provider?.name ?? null,
+        grouped: opening.grouped,
+        multiProvider: opening.multiProvider,
+        services: (opening.services ?? []).map((service) => ({
+          service: service.serviceName ?? 'Service',
+          price: service.price ?? null,
+          provider: service.providerName ?? null,
+          start: service.startTime,
+          end: service.endTime,
+          durationMins: service.durationMins ?? null,
+        })),
+      })),
+    };
+  }
+
+  private resolvePresentationReplyCase(
+    days: AvailabilityPresentationDay[],
+  ): AvailabilityToolData['presentation']['replyCase'] {
+    if (days.some((day) => day.mode === 'grouped_multi_provider')) {
+      return 'grouped_multi_provider';
+    }
+
+    if (days.some((day) => day.mode === 'grouped_services')) {
+      return 'grouped_services';
+    }
+
+    if (days.some((day) => day.mode === 'multi_provider')) {
+      return 'multi_provider_week';
+    }
+
+    if (days.some((day) => day.mode === 'single_provider')) {
+      return 'single_provider_week';
+    }
+
+    return 'simple';
+  }
+
+  private buildProviderWindows(
+    openings: AvailabilityOpening[],
+  ): AvailabilityPresentationDay['providerWindows'] {
+    const byProvider = new Map<string, string[]>();
+
+    for (const opening of openings) {
+      const providerName = opening.provider?.name;
+      if (!providerName) {
+        continue;
+      }
+
+      if (!byProvider.has(providerName)) {
+        byProvider.set(providerName, []);
+      }
+
+      byProvider.get(providerName)!.push(opening.startTime);
+    }
+
+    return Array.from(byProvider.entries()).map(([provider, slots]) => ({
+      provider,
+      slotCount: slots.length,
+      windows: this.buildTimeWindows(slots),
+    }));
+  }
+
+  private buildCombinedServiceLabel(
+    services: AvailabilityRequestedService[],
+  ): string {
+    const labels = services
+      .map((service) => service.name?.trim())
+      .filter((value): value is string => !!value);
+
+    if (labels.length === 0) {
+      return 'Service';
+    }
+
+    if (labels.length === 1) {
+      return labels[0];
+    }
+
+    return labels.join(' + ');
+  }
+
+  private findRequestedServicePrice(
+    services: AvailabilityRequestedService[],
+    serviceId?: string,
+    serviceName?: string,
+  ): number | null {
+    const match = services.find((service) => {
+      if (serviceId && service.id === serviceId) {
+        return true;
+      }
+
+      if (serviceName && service.name === serviceName) {
+        return true;
+      }
+
+      return false;
+    });
+
+    return typeof match?.price === 'number' ? match.price : null;
+  }
+
+  private buildTimeWindows(
+    slots: string[],
+  ): Array<{ start: string; end: string }> {
+    const orderedSlots = Array.from(new Set(slots))
+      .filter((slot) => typeof slot === 'string' && /^\d{2}:\d{2}$/.test(slot))
+      .sort((left, right) => left.localeCompare(right));
+
+    if (orderedSlots.length === 0) {
+      return [];
+    }
+
+    const stepMins = this.detectSlotStepMinutes(orderedSlots);
+    const windows: Array<{ start: string; end: string }> = [];
+    let currentStart = orderedSlots[0];
+    let currentEnd = orderedSlots[0];
+
+    for (let index = 1; index < orderedSlots.length; index += 1) {
+      const slot = orderedSlots[index];
+      const expectedNext = this.addMinutesToTime(currentEnd, stepMins);
+      if (slot === expectedNext) {
+        currentEnd = slot;
+        continue;
+      }
+
+      windows.push({ start: currentStart, end: currentEnd });
+      currentStart = slot;
+      currentEnd = slot;
+    }
+
+    windows.push({ start: currentStart, end: currentEnd });
+    return windows;
+  }
+
+  private detectSlotStepMinutes(slots: string[]): number {
+    let smallestGap: number | null = null;
+
+    for (let index = 1; index < slots.length; index += 1) {
+      const previous = this.timeToMinutes(slots[index - 1]);
+      const current = this.timeToMinutes(slots[index]);
+      const diff = current - previous;
+      if (diff <= 0) {
+        continue;
+      }
+
+      if (smallestGap === null || diff < smallestGap) {
+        smallestGap = diff;
+      }
+    }
+
+    return smallestGap && smallestGap > 0 ? smallestGap : 15;
+  }
+
+  private addMinutesToTime(time: string, minutes: number): string {
+    const totalMinutes = this.timeToMinutes(time) + minutes;
+    const normalizedMinutes = ((totalMinutes % 1440) + 1440) % 1440;
+    const hours = Math.floor(normalizedMinutes / 60);
+    const mins = normalizedMinutes % 60;
+    return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+  }
+
+  private timeToMinutes(time: string): number {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+  }
+
+  private isoToHHmm(value?: string): string | undefined {
+    if (!value) {
+      return undefined;
+    }
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return undefined;
+    }
+
+    return this.hhmm(date);
+  }
+
+  private localDateTimeToUtcIso(
+    date?: string,
+    time?: string,
+    timezone?: string,
+  ): string | undefined {
+    if (!date || !time) {
+      return undefined;
+    }
+
+    const dateMatch = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const timeMatch = time.match(/^(\d{2}):(\d{2})$/);
+    if (!dateMatch || !timeMatch) {
+      return undefined;
+    }
+
+    const [, year, month, day] = dateMatch;
+    const [, hour, minute] = timeMatch;
+
+    try {
+      return this.zonedTimeToUtc(
+        Number(year),
+        Number(month),
+        Number(day),
+        Number(hour),
+        Number(minute),
+        0,
+        this.resolveTimezone(timezone),
+      ).toISOString();
+    } catch {
+      return undefined;
+    }
+  }
+
+  private resolveTimezone(timezone?: string): string {
+    const candidate = timezone?.trim() || 'UTC';
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: candidate }).format(
+        new Date(),
+      );
+      return candidate;
+    } catch {
+      return 'UTC';
+    }
+  }
+
+  private getDatePartsInTimezone(
+    date: Date,
+    timezone: string,
+  ): {
+    year: number;
+    month: number;
+    day: number;
+    hour: number;
+    minute: number;
+    second: number;
+  } {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+
+    const parts = formatter.formatToParts(date);
+    const pick = (type: string) =>
+      Number(parts.find((part) => part.type === type)?.value ?? '0');
+
+    return {
+      year: pick('year'),
+      month: pick('month'),
+      day: pick('day'),
+      hour: pick('hour'),
+      minute: pick('minute'),
+      second: pick('second'),
+    };
+  }
+
+  private getTimezoneOffsetMs(date: Date, timezone: string): number {
+    const parts = this.getDatePartsInTimezone(date, timezone);
+    const asUtc = Date.UTC(
+      parts.year,
+      parts.month - 1,
+      parts.day,
+      parts.hour,
+      parts.minute,
+      parts.second,
+    );
+    return asUtc - date.getTime();
+  }
+
+  private zonedTimeToUtc(
+    year: number,
+    month: number,
+    day: number,
+    hour: number,
+    minute: number,
+    second: number,
+    timezone: string,
+  ): Date {
+    const utcGuess = Date.UTC(year, month - 1, day, hour, minute, second);
+    const offset = this.getTimezoneOffsetMs(new Date(utcGuess), timezone);
+    return new Date(utcGuess - offset);
+  }
+
+  private formatShortDateLabel(date: string, timezone: string): string {
+    const startOfDay = this.localDateTimeToUtcIso(date, '00:00', timezone);
+    if (!startOfDay) {
+      return date;
+    }
+
+    const parsed = new Date(startOfDay);
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    }).format(parsed);
+  }
+
+  private formatWeekdayLabel(date: string, timezone: string): string | undefined {
+    const startOfDay = this.localDateTimeToUtcIso(date, '00:00', timezone);
+    if (!startOfDay) {
+      return undefined;
+    }
+
+    const parsed = new Date(startOfDay);
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      weekday: 'short',
+    }).format(parsed);
+  }
+
+  private toDisplayTime(time: string): string {
+    const [hoursRaw, minutesRaw] = time.split(':');
+    const hours = Number(hoursRaw);
+    const minutes = Number(minutesRaw);
+    if (Number.isNaN(hours) || Number.isNaN(minutes)) {
+      return time;
+    }
+
+    const suffix = hours >= 12 ? 'pm' : 'am';
+    const hour12 = hours % 12 || 12;
+    return minutes === 0
+      ? `${hour12}${suffix}`
+      : `${hour12}:${String(minutes).padStart(2, '0')}${suffix}`;
   }
 
   private async buildSquareSegmentFilters(
@@ -424,6 +1230,7 @@ export class AvailabilityTool implements IToolHandler {
   private mapSquareSlots(
     availabilities: Array<Record<string, any>>,
     variationToService: Record<string, { id: string; name: string }>,
+    providerNameLookup: Map<string, string>,
   ): Array<{ date: string; slot: AvailabilityTimeSlot }> {
     const out: Array<{ date: string; slot: AvailabilityTimeSlot }> = [];
     for (const slot of availabilities) {
@@ -455,6 +1262,8 @@ export class AvailabilityTool implements IToolHandler {
           serviceVariationId: variationId,
           serviceId: mapped?.id,
           serviceName: mapped?.name,
+          providerId: seg.team_member_id,
+          providerName: providerNameLookup.get(seg.team_member_id),
           teamMemberId: seg.team_member_id,
           durationMins: duration,
           startAt: segStart.toISOString(),
@@ -467,6 +1276,18 @@ export class AvailabilityTool implements IToolHandler {
       const endDate = new Date(startDate);
       endDate.setMinutes(endDate.getMinutes() + totalDuration);
       const dateKey = this.dateToYmd(startDate);
+      const uniqueProviderIds = Array.from(
+        new Set(
+          serviceSlots
+            .map((serviceSlot) => serviceSlot.providerId)
+            .filter((value): value is string => !!value),
+        ),
+      );
+      const sharedProviderId =
+        uniqueProviderIds.length === 1 ? uniqueProviderIds[0] : undefined;
+      const sharedProviderName = sharedProviderId
+        ? providerNameLookup.get(sharedProviderId)
+        : undefined;
 
       out.push({
         date: dateKey,
@@ -474,6 +1295,9 @@ export class AvailabilityTool implements IToolHandler {
           startTime: this.hhmm(startDate),
           endTime: this.hhmm(endDate),
           available: true,
+          providerId: sharedProviderId,
+          providerName: sharedProviderName,
+          multiProvider: uniqueProviderIds.length > 1,
           raw: slot,
           location_id: slot.location_id,
           serviceSlots: serviceSlots.length ? serviceSlots : undefined,
@@ -481,6 +1305,29 @@ export class AvailabilityTool implements IToolHandler {
       });
     }
     return out;
+  }
+
+  private async buildProviderNameLookup(
+    businessId: Types.ObjectId,
+  ): Promise<Map<string, string>> {
+    try {
+      const context = await this.contextService.buildContext(businessId);
+      const lookup = new Map<string, string>();
+
+      for (const provider of context.providers ?? []) {
+        if (provider._id) {
+          lookup.set(provider._id, provider.name);
+        }
+        if (provider.squareTeamMemberId) {
+          lookup.set(provider.squareTeamMemberId, provider.name);
+        }
+      }
+
+      return lookup;
+    } catch (error) {
+      this.logger.log('Failed building provider name lookup for availability', error);
+      return new Map();
+    }
   }
 
   private normalizeRangeInput(

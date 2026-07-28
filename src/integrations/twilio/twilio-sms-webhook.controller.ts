@@ -15,13 +15,19 @@ import {
   BusinessDocument,
 } from 'src/modules/businesses/schemas/business.schema';
 import {
+  BusinessChannel,
+  BusinessChannelDocument,
+} from 'src/modules/businesses/schemas/business-channel.schema';
+import {
   AISettings,
   AISettingsDocument,
 } from 'src/modules/businesses/schemas/ai-settings.schema';
 import {
   Message,
   MessageDocument,
+  MessageAiUsage,
 } from 'src/modules/messages/schemas/message.schema';
+import { buildMessageCostSummary } from '../../modules/messages/utils/message-cost.util';
 import {
   Customer,
   CustomerDocument,
@@ -32,6 +38,11 @@ import {
 } from 'src/modules/conversations/schemas/conversation.schema';
 import { FeedbackService } from 'src/modules/feedback/feedback.service';
 import { MiraDemoLimitService } from 'src/modules/businesses/mira-demo-limit.service';
+import { MiraCentralRuntimeService } from 'src/modules/mira-central/mira-central-runtime.service';
+import {
+  MIRA_CENTRAL_DEFAULT_SMS_NUMBER,
+  MIRA_CENTRAL_SMS_NUMBER_ENV_KEY,
+} from 'src/shared/constants/mira-central.constants';
 
 type AsyncSmsReplyJobInput = {
   traceId: string;
@@ -43,16 +54,14 @@ type AsyncSmsReplyJobInput = {
   inboundFrom: string;
   inboundTo: string;
   inboundBody: string;
-  twilioSid?: string;
-  twilioAuthToken?: string;
   twilioMobileNumber?: string;
-  twilioMessagingServiceSid?: string;
 };
 
 type TwilioStatusCallbackPayload = {
   messageSid: string;
   status: string;
   errorCode?: string;
+  cost?: number;
 };
 
 type DeliveryStatusCheckJobInput = {
@@ -64,9 +73,6 @@ type DeliveryStatusCheckJobInput = {
   to: string;
   from: string;
   body: string;
-  twilioSid: string;
-  twilioAuthToken: string;
-  twilioMessagingServiceSid?: string;
   checksRemaining: number;
   allowDirectRetry: boolean;
 };
@@ -89,6 +95,8 @@ export class TwilioSmsWebhookController {
     private readonly twilioService: TwilioService,
     private readonly moduleRef: ModuleRef,
     @InjectModel(Business.name) private businessModel: Model<BusinessDocument>,
+    @InjectModel(BusinessChannel.name)
+    private businessChannelModel: Model<BusinessChannelDocument>,
     @InjectModel(AISettings.name)
     private aiSettingsModel: Model<AISettingsDocument>,
     @InjectModel(Message.name) private messageModel: Model<MessageDocument>,
@@ -113,6 +121,9 @@ export class TwilioSmsWebhookController {
       const AccountSid = this.toNonEmptyString(
         (req.body as Record<string, unknown>)?.AccountSid,
       );
+      const MessagingServiceSid = this.toNonEmptyString(
+        (req.body as Record<string, unknown>)?.MessagingServiceSid,
+      );
       traceId = MessageSid || traceId;
       this.logIncomingRequestDebug(
         req,
@@ -126,35 +137,66 @@ export class TwilioSmsWebhookController {
         `[SMS:${traceId}] Step 1 lookup business by destination number`,
       );
 
+      if (this.isMiraSystemSmsNumber(To)) {
+        this.logVerbose(
+          `[SMS:${traceId}] Mira system SMS number matched, routing to central gateway flow`,
+        );
+        return this.handleCentralIncomingSms({
+          req,
+          res,
+          traceId,
+          from: From,
+          to: To,
+          body: Body,
+          startedAt,
+        });
+      }
+
+      if (await this.isMiraManagedInboundSenderNumber(From)) {
+        this.logger.warn(
+          `[SMS:${traceId}] Inbound SMS came from a Mira-managed/internal number ${this.maskPhoneNumber(From)}. Acknowledging webhook without reply to prevent loop.`,
+        );
+        this.emitConsoleLog(
+          'warn',
+          `[SMS:${traceId}] Internal sender SMS acknowledged without reply`,
+          {
+            traceId,
+            from: this.maskPhoneNumber(From),
+            to: this.maskPhoneNumber(To),
+            messageSid: MessageSid,
+            reason: 'internal_managed_sender_guard',
+          },
+        );
+        return res.status(200).type('text/xml').send('<Response></Response>');
+      }
+
       // 1. Find business by "To" phone number
-      const business = await this.findBusinessForWebhook({
-        to: To,
-        from: From,
-        accountSid: AccountSid,
-      });
+      const business = await this.findBusinessForInboundWebhook(To);
 
       if (!business) {
         this.logger.warn(
-          `[SMS:${traceId}] No business found for destination ${this.maskPhoneNumber(To)}`,
+          `[SMS:${traceId}] No business found for destination ${this.maskPhoneNumber(To)}. Acknowledging webhook without reply.`,
         );
-        return res.status(404).send('Not found');
+        this.emitConsoleLog(
+          'warn',
+          `[SMS:${traceId}] Unmapped inbound SMS acknowledged without reply`,
+          {
+            traceId,
+            from: this.maskPhoneNumber(From),
+            to: this.maskPhoneNumber(To),
+            messageSid: MessageSid,
+            reason: 'unmapped_destination_number',
+          },
+        );
+        return res.status(200).type('text/xml').send('<Response></Response>');
       }
       this.logVerbose(
         `[SMS:${traceId}] Matched business=${business._id.toString()} calendarProvider=${business.calendar_provider ?? 'n/a'}`,
       );
 
-      const twilioConfig = business.twilio;
-      if (!twilioConfig?.authToken) {
-        this.logger.warn(
-          `[SMS:${traceId}] Business ${business._id.toString()} missing Twilio subaccount auth token`,
-        );
-        return res.status(400).send('Twilio subaccount is not configured');
-      }
-      this.logVerbose(
-        `[SMS:${traceId}] Twilio config status sid=${!!twilioConfig.sid} authToken=${!!twilioConfig.authToken} messagingServiceSid=${!!twilioConfig.messagingServiceSid}`,
-      );
+      const twilioMobileNumber = business.twilioMobileNumber;
 
-      // 2. Verify Twilio signature using the BUSINESS subaccount token
+      // 2. Verify Twilio signature using the MAIN account token from env
       let isValid = false;
       const twilioSignature = req.get('X-Twilio-Signature') || '';
       const candidateUrls = this.buildWebhookUrlCandidates(req);
@@ -164,8 +206,7 @@ export class TwilioSmsWebhookController {
       try {
         for (const url of candidateUrls) {
           if (
-            this.twilioService.verifyWebhookSignature(
-              twilioConfig.authToken,
+            this.verifyMainAccountWebhookSignature(
               twilioSignature,
               url,
               req.body as Record<string, string>,
@@ -187,7 +228,7 @@ export class TwilioSmsWebhookController {
 
       if (!isValid) {
         this.logger.warn(
-          `[SMS:${traceId}] Invalid Twilio signature. Checked URLs: ${candidateUrls.join(', ')}`,
+          `[SMS:${traceId}] Invalid Twilio signature for business=${business._id.toString()} to=${this.maskPhoneNumber(To)} from=${this.maskPhoneNumber(From)} accountSid=${AccountSid ?? 'n/a'} messagingServiceSid=${MessagingServiceSid ?? 'n/a'}. Checked URLs: ${candidateUrls.join(', ')}`,
         );
         return res.status(401).send('Unauthorized');
       }
@@ -280,7 +321,6 @@ export class TwilioSmsWebhookController {
               businessId: business._id,
               conversationId: conversation._id,
               content: messageLimit.message,
-              responseKey: 'demo.limit.reached',
             });
             await demoLimitService.markLimitNoticeSent({
               businessId: business._id,
@@ -332,10 +372,7 @@ export class TwilioSmsWebhookController {
         inboundFrom: From,
         inboundTo: To,
         inboundBody: Body ?? '',
-        twilioSid: twilioConfig.sid,
-        twilioAuthToken: twilioConfig.authToken,
-        twilioMobileNumber: twilioConfig.mobileNumber || To,
-        twilioMessagingServiceSid: twilioConfig.messagingServiceSid,
+        twilioMobileNumber: twilioMobileNumber || To,
       });
 
       this.logger.log(
@@ -378,25 +415,27 @@ export class TwilioSmsWebhookController {
         `[SMS:${traceId}] Status endpoint lookup business from callback payload`,
       );
 
-      const business = await this.findBusinessForWebhook({
+      const business = await this.findBusinessForStatusCallback({
         to,
         from,
-        accountSid,
       });
 
       if (!business) {
         this.logger.warn(
-          `[SMS:${traceId}] No business found for status callback from=${this.maskPhoneNumber(from)} to=${this.maskPhoneNumber(to)}`,
+          `[SMS:${traceId}] No business found for status callback from=${this.maskPhoneNumber(from)} to=${this.maskPhoneNumber(to)}. Acknowledging webhook without processing.`,
         );
-        return res.status(404).send('Not found');
-      }
-
-      const twilioConfig = business.twilio;
-      if (!twilioConfig?.authToken) {
-        this.logger.warn(
-          `[SMS:${traceId}] Business ${business._id.toString()} missing Twilio subaccount auth token for status callback`,
+        this.emitConsoleLog(
+          'warn',
+          `[SMS:${traceId}] Unmapped Twilio status callback acknowledged without processing`,
+          {
+            traceId,
+            from: this.maskPhoneNumber(from),
+            to: this.maskPhoneNumber(to),
+            messageSid: messageSid,
+            reason: 'unmapped_destination_number',
+          },
         );
-        return res.status(400).send('Twilio subaccount is not configured');
+        return res.status(200).type('text/xml').send('<Response></Response>');
       }
 
       let isValid = false;
@@ -408,8 +447,7 @@ export class TwilioSmsWebhookController {
       try {
         for (const url of candidateUrls) {
           if (
-            this.twilioService.verifyWebhookSignature(
-              twilioConfig.authToken,
+            this.verifyMainAccountWebhookSignature(
               twilioSignature,
               url,
               req.body as Record<string, string>,
@@ -498,6 +536,73 @@ export class TwilioSmsWebhookController {
     });
   }
 
+  private async handleCentralIncomingSms(input: {
+    req: Request;
+    res: Response;
+    traceId: string;
+    from?: string;
+    to?: string;
+    body?: string;
+    startedAt: number;
+  }): Promise<Response> {
+    const twilioSignature = input.req.get('X-Twilio-Signature') || '';
+    const candidateUrls = this.buildWebhookUrlCandidates(input.req);
+    const isValid = candidateUrls.some((url) =>
+      this.verifyMainAccountWebhookSignature(
+        twilioSignature,
+        url,
+        input.req.body as Record<string, string>,
+      ),
+    );
+    if (!isValid) {
+      this.logger.warn(
+        `[SMS:${input.traceId}] Invalid Twilio signature for central SMS number`,
+      );
+      return input.res.status(401).send('Unauthorized');
+    }
+
+    const runtimeService = this.getMiraCentralRuntimeService();
+    const reply = runtimeService
+      ? await runtimeService.handleMessage({
+          message: input.body ?? '',
+          channel: 'sms',
+          source: 'twilio_central',
+          phoneNumber: input.from,
+          twilio: {
+            inboundMessageSid: input.traceId,
+            from: input.from,
+            to: input.to,
+          },
+        })
+      : {
+          flow: 'unknown',
+          responseKey: 'central.gateway.unavailable',
+          response:
+            "Hi, I'm Mira. The central assistant is not ready yet, but you've reached the right number. Please try again shortly.",
+          currentAgent: 'central_manager',
+          channel: 'sms' as const,
+          conversationId: '',
+          trace: {
+            runtime: 'mira_central' as const,
+            scope: 'central' as const,
+            step: 'gateway' as const,
+            agent: 'central_manager',
+          },
+        };
+
+    this.logVerbose(
+      `[SMS:${input.traceId}] Central SMS reply flow=${reply.flow} responseKey=${reply.responseKey}`,
+    );
+
+    this.logger.log(
+      `[SMS:${input.traceId}] Central SMS webhook ack in ${Date.now() - input.startedAt}ms`,
+    );
+    return input.res
+      .status(200)
+      .type('text/xml')
+      .send(this.buildTwimlMessageResponse(reply.response));
+  }
+
   private async processAsyncSmsReply(
     job: AsyncSmsReplyJobInput,
   ): Promise<void> {
@@ -506,7 +611,6 @@ export class TwilioSmsWebhookController {
     // 1. Call Mira runtime conversation service to generate a response
     let aiResponse: {
       response: string;
-      responseMeta?: ChatResponse['responseMeta'];
       toolCalls?: ChatResponse['toolCalls'];
       usage?: ChatResponse['usage'];
       usageCalls?: ChatResponse['usageCalls'];
@@ -525,17 +629,10 @@ export class TwilioSmsWebhookController {
           conversationId: job.conversationId,
         });
         const generated = (result.response ?? '').trim();
-        const fallbackResponseMeta = {
-          responseKey: 'system.fallback.empty',
-          intent: 'general',
-          responseKind: 'error',
-          humanizationMode: 'skip',
-        } as const;
         aiResponse = {
           response:
             generated ||
             (await this.resolveAiFallbackMessage(job.businessId, 'empty')),
-          responseMeta: generated ? result.responseMeta : fallbackResponseMeta,
           toolCalls: generated ? result.toolCalls : undefined,
           usage: result.usage,
           usageCalls: result.usageCalls,
@@ -553,12 +650,6 @@ export class TwilioSmsWebhookController {
       );
       aiResponse = {
         response: await this.resolveAiFallbackMessage(job.businessId, 'error'),
-        responseMeta: {
-          responseKey: 'system.fallback.error',
-          intent: 'general',
-          responseKind: 'error',
-          humanizationMode: 'skip',
-        },
         usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
         usageCalls: [],
         status: 'failed',
@@ -568,6 +659,15 @@ export class TwilioSmsWebhookController {
     // 2. Save outbound AI message
     const aiFinishedAt = new Date();
     const costService = this.getAICostService();
+    const aiUsage = costService?.buildMessageUsage({
+      status: aiResponse.status,
+      triggeredByMessage: job.inboundMessageId,
+      startedAt: aiStartedAt,
+      finishedAt: aiFinishedAt,
+      usage: aiResponse.usage,
+      usageCalls: aiResponse.usageCalls,
+      toolCalls: aiResponse.toolCalls,
+    });
     const outboundMessage = await this.messageModel.create({
       business: job.businessId,
       conversation: job.conversationId,
@@ -577,16 +677,8 @@ export class TwilioSmsWebhookController {
         label: 'Mira',
       },
       content: aiResponse.response,
-      meta: aiResponse.responseMeta,
-      aiUsage: costService?.buildMessageUsage({
-        status: aiResponse.status,
-        triggeredByMessage: job.inboundMessageId,
-        startedAt: aiStartedAt,
-        finishedAt: aiFinishedAt,
-        usage: aiResponse.usage,
-        usageCalls: aiResponse.usageCalls,
-        toolCalls: aiResponse.toolCalls,
-      }),
+      aiUsage,
+      cost: aiUsage ? buildMessageCostSummary({ aiUsage }) : undefined,
       twilio: {
         status: 'pending',
       },
@@ -596,96 +688,25 @@ export class TwilioSmsWebhookController {
       `[SMS:${job.traceId}] Async outbound message saved: ${outboundMessage._id.toString()}`,
     );
 
-    // 3. Send SMS reply via SUBACCOUNT credentials
-    let sentMessage: { sid?: string; status?: string } | null = null;
+    // 3. Send SMS reply via main account credentials
+    let sentMessage: { sid?: string; status?: string; cost?: number } | null =
+      null;
     const configuredFromNumber = job.twilioMobileNumber || job.inboundTo;
     const directFromNumber = job.inboundTo || configuredFromNumber;
     try {
-      if (!job.twilioSid || !job.twilioAuthToken) {
-        throw new Error('Twilio subaccount credentials are missing');
-      }
-      let lastSendError: unknown;
-
-      if (job.twilioMessagingServiceSid?.trim()) {
-        try {
-          this.logVerbose(
-            `[SMS:${job.traceId}] Async step 3 send attempt #1 via messaging service sid=${job.twilioSid.slice(0, 6)}... messagingService=true from=${this.maskPhoneNumber(configuredFromNumber)} to=${this.maskPhoneNumber(job.inboundFrom)}`,
-          );
-          this.emitConsoleLog(
-            'log',
-            `[SMS:${job.traceId}] Messaging service send attempt`,
-            {
-              traceId: job.traceId,
-              businessId: job.businessId.toString(),
-              conversationId: job.conversationId.toString(),
-              from: this.maskPhoneNumber(configuredFromNumber),
-              to: this.maskPhoneNumber(job.inboundFrom),
-              messagingServiceSid: job.twilioMessagingServiceSid,
-              bodyLength: aiResponse.response.length,
-            },
-          );
-          const result = await this.twilioService.sendSmsViaSubaccount(
-            job.twilioSid,
-            job.twilioAuthToken,
-            configuredFromNumber,
-            job.inboundFrom,
-            aiResponse.response,
-            job.twilioMessagingServiceSid,
-          );
-          sentMessage = result as { sid?: string; status?: string };
-        } catch (error) {
-          lastSendError = error;
-          this.logger.warn(
-            `[SMS:${job.traceId}] Messaging service send failed (${this.describeError(error)}); retrying with direct from number ${this.maskPhoneNumber(directFromNumber)}`,
-          );
-          this.emitConsoleLog(
-            'warn',
-            `[SMS:${job.traceId}] Messaging service send failed`,
-            {
-              traceId: job.traceId,
-              from: this.maskPhoneNumber(configuredFromNumber),
-              to: this.maskPhoneNumber(job.inboundFrom),
-              retryFrom: this.maskPhoneNumber(directFromNumber),
-              messagingServiceSid: job.twilioMessagingServiceSid,
-              errorMessage: this.describeError(error),
-              error: this.serializeError(error),
-            },
-          );
-        }
-      }
+      const sendResult = await this.sendSmsReplyUsingPreferredNumber({
+        traceId: job.traceId,
+        businessId: job.businessId,
+        conversationId: job.conversationId,
+        configuredFromNumber,
+        directFromNumber,
+        to: job.inboundFrom,
+        body: aiResponse.response,
+      });
+      sentMessage = sendResult.message;
 
       if (!sentMessage) {
-        this.logVerbose(
-          `[SMS:${job.traceId}] Async step 3 send attempt #2 direct from number sid=${job.twilioSid.slice(0, 6)}... from=${this.maskPhoneNumber(directFromNumber)} to=${this.maskPhoneNumber(job.inboundFrom)}`,
-        );
-        this.emitConsoleLog(
-          'log',
-          `[SMS:${job.traceId}] Direct from-number send attempt`,
-          {
-            traceId: job.traceId,
-            from: this.maskPhoneNumber(directFromNumber),
-            to: this.maskPhoneNumber(job.inboundFrom),
-            bodyLength: aiResponse.response.length,
-          },
-        );
-        try {
-          const result = await this.twilioService.sendSmsViaSubaccount(
-            job.twilioSid,
-            job.twilioAuthToken,
-            directFromNumber,
-            job.inboundFrom,
-            aiResponse.response,
-          );
-          sentMessage = result as { sid?: string; status?: string };
-        } catch (error) {
-          lastSendError = error;
-        }
-      }
-
-      if (!sentMessage) {
-        throw lastSendError instanceof Error
-          ? lastSendError
-          : new Error('Twilio send did not return message SID');
+        throw new Error('Twilio send did not return message SID');
       }
 
       this.logVerbose(
@@ -705,13 +726,11 @@ export class TwilioSmsWebhookController {
       );
 
       if (sentMessage?.sid) {
-        await this.messageModel.updateOne(
-          { _id: outboundMessage._id },
-          {
-            'twilio.messageSid': sentMessage.sid,
-            'twilio.status': sentMessage.status || 'sent',
-          },
-        );
+        await this.updateMessageTwilioState(outboundMessage._id, {
+          messageSid: sentMessage.sid,
+          status: sentMessage.status || 'sent',
+          cost: sentMessage.cost,
+        });
         this.enqueueDeliveryStatusCheck({
           traceId: job.traceId,
           outboundMessageId: outboundMessage._id,
@@ -721,11 +740,8 @@ export class TwilioSmsWebhookController {
           to: job.inboundFrom,
           from: directFromNumber,
           body: aiResponse.response,
-          twilioSid: job.twilioSid,
-          twilioAuthToken: job.twilioAuthToken,
-          twilioMessagingServiceSid: job.twilioMessagingServiceSid,
           checksRemaining: 3,
-          allowDirectRetry: !!job.twilioMessagingServiceSid,
+          allowDirectRetry: sendResult.usedMessagingService,
         });
         await this.enqueueFeedbackFollowUpIfEligible(
           job,
@@ -749,17 +765,15 @@ export class TwilioSmsWebhookController {
           inboundTo: this.maskPhoneNumber(job.inboundTo),
           configuredFromNumber: this.maskPhoneNumber(configuredFromNumber),
           directFromNumber: this.maskPhoneNumber(directFromNumber),
-          messagingServiceSid: job.twilioMessagingServiceSid,
+          messagingServiceSid:
+            this.twilioService.getDefaultMessagingServiceSid(),
           errorMessage: this.describeError(twilioError),
           error: this.serializeError(twilioError),
         },
       );
-      await this.messageModel.updateOne(
-        { _id: outboundMessage._id },
-        {
-          'twilio.status': 'failed',
-        },
-      );
+      await this.updateMessageTwilioState(outboundMessage._id, {
+        status: 'failed',
+      });
     }
 
     // 4. Update conversation metadata
@@ -771,9 +785,9 @@ export class TwilioSmsWebhookController {
       },
     );
 
-      this.logger.log(
-        `[SMS:${job.traceId}] Async flow finished in ${Date.now() - startedAt}ms`,
-      );
+    this.logger.log(
+      `[SMS:${job.traceId}] Async flow finished in ${Date.now() - startedAt}ms`,
+    );
   }
 
   private async enqueueFeedbackFollowUpIfEligible(
@@ -781,7 +795,6 @@ export class TwilioSmsWebhookController {
     fromNumber: string,
     aiResponse: {
       response: string;
-      responseMeta?: ChatResponse['responseMeta'];
       toolCalls?: ChatResponse['toolCalls'];
     },
   ): Promise<void> {
@@ -830,10 +843,6 @@ export class TwilioSmsWebhookController {
     fromNumber: string,
     prompt: FeedbackFollowUpPrompt,
   ): Promise<void> {
-    if (!job.twilioSid || !job.twilioAuthToken) {
-      throw new Error('Twilio subaccount credentials are missing');
-    }
-
     const outboundMessage = new this.messageModel({
       business: job.businessId,
       conversation: job.conversationId,
@@ -856,59 +865,33 @@ export class TwilioSmsWebhookController {
     await outboundMessage.save();
 
     const configuredFromNumber = job.twilioMobileNumber || job.inboundTo;
-    const directFromNumber = fromNumber || job.inboundTo || configuredFromNumber;
-    let sentMessage: { sid?: string; status?: string } | null = null;
-    let lastSendError: unknown;
-
-    if (job.twilioMessagingServiceSid?.trim()) {
-      try {
-        sentMessage = (await this.twilioService.sendSmsViaSubaccount(
-          job.twilioSid,
-          job.twilioAuthToken,
-          configuredFromNumber,
-          job.inboundFrom,
-          prompt.message,
-          job.twilioMessagingServiceSid,
-        )) as { sid?: string; status?: string };
-      } catch (error) {
-        lastSendError = error;
-        this.logger.warn(
-          `[SMS:${job.traceId}] Feedback follow-up messaging service send failed (${this.describeError(error)}); retrying direct`,
-        );
-      }
-    }
-
-    if (!sentMessage) {
-      try {
-        sentMessage = (await this.twilioService.sendSmsViaSubaccount(
-          job.twilioSid,
-          job.twilioAuthToken,
-          directFromNumber,
-          job.inboundFrom,
-          prompt.message,
-        )) as { sid?: string; status?: string };
-      } catch (error) {
-        lastSendError = error;
-      }
-    }
+    const directFromNumber =
+      fromNumber || job.inboundTo || configuredFromNumber;
+    const sendResult = await this.sendSmsReplyUsingPreferredNumber({
+      traceId: job.traceId,
+      businessId: job.businessId,
+      conversationId: job.conversationId,
+      configuredFromNumber,
+      directFromNumber,
+      to: job.inboundFrom,
+      body: prompt.message,
+    });
+    const sentMessage = sendResult.message;
 
     if (!sentMessage?.sid) {
-      await this.messageModel.updateOne(
-        { _id: outboundMessage._id },
-        { 'twilio.status': 'failed' },
+      await this.updateMessageTwilioState(outboundMessage._id, {
+        status: 'failed',
+      });
+      throw new Error(
+        'Twilio feedback follow-up send did not return message SID',
       );
-      throw lastSendError instanceof Error
-        ? lastSendError
-        : new Error('Twilio feedback follow-up send did not return message SID');
     }
 
-    await this.messageModel.updateOne(
-      { _id: outboundMessage._id },
-      {
-        'twilio.messageSid': sentMessage.sid,
-        'twilio.status': sentMessage.status || 'sent',
-      },
-    );
+    await this.updateMessageTwilioState(outboundMessage._id, {
+      messageSid: sentMessage.sid,
+      status: sentMessage.status || 'sent',
+      cost: sentMessage.cost,
+    });
     this.enqueueDeliveryStatusCheck({
       traceId: job.traceId,
       outboundMessageId: outboundMessage._id,
@@ -918,11 +901,8 @@ export class TwilioSmsWebhookController {
       to: job.inboundFrom,
       from: directFromNumber,
       body: prompt.message,
-      twilioSid: job.twilioSid,
-      twilioAuthToken: job.twilioAuthToken,
-      twilioMessagingServiceSid: job.twilioMessagingServiceSid,
       checksRemaining: 3,
-      allowDirectRetry: !!job.twilioMessagingServiceSid,
+      allowDirectRetry: sendResult.usedMessagingService,
     });
     await this.conversationModel.updateOne(
       { _id: job.conversationId },
@@ -972,17 +952,15 @@ export class TwilioSmsWebhookController {
   private async processDeliveryStatusCheck(
     job: DeliveryStatusCheckJobInput,
   ): Promise<void> {
-    const twilioMessage = await this.twilioService.fetchMessageViaSubaccount(
-      job.twilioSid,
-      job.twilioAuthToken,
+    const twilioMessage = await this.twilioService.fetchMessageViaMainAccount(
       job.outboundMessageSid,
     );
     const remoteStatus = (twilioMessage.status ?? '').toLowerCase();
 
-    await this.messageModel.updateOne(
-      { _id: job.outboundMessageId },
-      { 'twilio.status': remoteStatus || twilioMessage.status || 'unknown' },
-    );
+    await this.updateMessageTwilioState(job.outboundMessageId, {
+      status: remoteStatus || twilioMessage.status || 'unknown',
+      cost: twilioMessage.cost,
+    });
 
     this.logVerbose(
       `[SMS:${job.traceId}] Delivery check sid=${job.outboundMessageSid} status=${remoteStatus || 'unknown'} errorCode=${twilioMessage.errorCode ?? 'n/a'}`,
@@ -1002,7 +980,7 @@ export class TwilioSmsWebhookController {
 
     if (this.isTwilioPendingStatus(remoteStatus)) {
       if (job.checksRemaining <= 0) {
-        if (job.allowDirectRetry && job.twilioMessagingServiceSid?.trim()) {
+        if (job.allowDirectRetry) {
           this.logger.warn(
             `[SMS:${job.traceId}] Delivery stayed pending via messaging service; retrying direct from-number sid=${job.outboundMessageSid} status=${remoteStatus}`,
           );
@@ -1060,7 +1038,7 @@ export class TwilioSmsWebhookController {
       return;
     }
 
-    if (!job.allowDirectRetry || !job.twilioMessagingServiceSid?.trim()) {
+    if (!job.allowDirectRetry) {
       this.logger.warn(
         `[SMS:${job.traceId}] Delivery failed sid=${job.outboundMessageSid} status=${remoteStatus} errorCode=${twilioMessage.errorCode ?? 'n/a'}`,
       );
@@ -1094,7 +1072,7 @@ export class TwilioSmsWebhookController {
         errorMessage: twilioMessage.errorMessage,
         from: this.maskPhoneNumber(job.from),
         to: this.maskPhoneNumber(job.to),
-        messagingServiceSid: job.twilioMessagingServiceSid,
+        messagingServiceSid: this.twilioService.getDefaultMessagingServiceSid(),
       },
     );
     await this.retryDirectFromNumber(job, 'delivery_failed');
@@ -1131,21 +1109,17 @@ export class TwilioSmsWebhookController {
           bodyLength: job.body.length,
         },
       );
-      const retryResult = await this.twilioService.sendSmsViaSubaccount(
-        job.twilioSid,
-        job.twilioAuthToken,
+      const retryResult = await this.twilioService.sendSmsViaMainAccount(
         job.from,
         job.to,
         job.body,
       );
 
-      await this.messageModel.updateOne(
-        { _id: retryMessage._id },
-        {
-          'twilio.messageSid': retryResult.sid,
-          'twilio.status': retryResult.status || 'sent',
-        },
-      );
+      await this.updateMessageTwilioState(retryMessage._id, {
+        messageSid: retryResult.sid,
+        status: retryResult.status || 'sent',
+        cost: retryResult.cost,
+      });
 
       this.logger.log(
         `[SMS:${job.traceId}] Direct from-number retry sent sid=${retryResult.sid} status=${retryResult.status ?? 'unknown'}`,
@@ -1174,8 +1148,6 @@ export class TwilioSmsWebhookController {
           to: job.to,
           from: job.from,
           body: job.body,
-          twilioSid: job.twilioSid,
-          twilioAuthToken: job.twilioAuthToken,
           checksRemaining: 2,
           allowDirectRetry: false,
         });
@@ -1197,47 +1169,131 @@ export class TwilioSmsWebhookController {
           error: this.serializeError(retryError),
         },
       );
-      await this.messageModel.updateOne(
-        { _id: retryMessage._id },
-        {
-          'twilio.status': 'failed',
-        },
-      );
+      await this.updateMessageTwilioState(retryMessage._id, {
+        status: 'failed',
+      });
     }
   }
 
-  private async findBusinessForWebhook(input: {
+  private async findBusinessForInboundWebhook(
+    to?: string,
+  ): Promise<BusinessDocument | null> {
+    const destinationNumber = this.toNonEmptyString(to);
+    if (!destinationNumber) {
+      return null;
+    }
+
+    return this.findBusinessByOwnedSmsNumber(destinationNumber);
+  }
+
+  private async findBusinessForStatusCallback(input: {
     to?: string;
     from?: string;
-    accountSid?: string;
   }): Promise<BusinessDocument | null> {
-    const to = this.toNonEmptyString(input.to);
-    const from = this.toNonEmptyString(input.from);
-    const accountSid = this.toNonEmptyString(input.accountSid);
-
-    const orConditions: Record<string, string>[] = [];
-    if (to) {
-      orConditions.push({ 'twilio.mobileNumber': to });
-      // Legacy fallback for records that stored Twilio number in mobile_number.
-      orConditions.push({ mobile_number: to });
-    }
-    if (from) {
-      // Helpful for Twilio status callbacks where `From` is the business Twilio number.
-      orConditions.push({ 'twilio.mobileNumber': from });
-    }
-    if (accountSid) {
-      orConditions.push({ 'twilio.sid': accountSid });
+    const destinationNumber = this.toNonEmptyString(input.to);
+    if (destinationNumber) {
+      const destinationBusiness =
+        await this.findBusinessByOwnedSmsNumber(destinationNumber);
+      if (destinationBusiness) {
+        return destinationBusiness;
+      }
     }
 
-    if (orConditions.length === 0) {
+    const senderNumber = this.toNonEmptyString(input.from);
+    if (senderNumber) {
+      return this.findBusinessByOwnedSmsNumber(senderNumber);
+    }
+
+    return null;
+  }
+
+  private async findBusinessByOwnedSmsNumber(
+    phoneNumber: string,
+  ): Promise<BusinessDocument | null> {
+    const phoneVariants = this.buildPhoneVariants(phoneNumber);
+    if (phoneVariants.length === 0) {
       return null;
+    }
+
+    const channel = await this.businessChannelModel
+      .findOne({
+        provider: 'twilio',
+        type: 'sms',
+        status: 'active',
+        phoneNumber: { $in: phoneVariants },
+      })
+      .sort({ createdAt: -1 })
+      .lean()
+      .exec();
+
+    if (!channel?.business) {
+      return null;
+    }
+
+    if (channel?.business) {
+      return this.businessModel.findById(channel.business).exec();
     }
 
     return this.businessModel
       .findOne({
-        $or: orConditions,
+        twilioMobileNumber: { $in: phoneVariants },
       })
       .exec();
+  }
+
+  private async sendSmsReplyUsingPreferredNumber(input: {
+    traceId: string;
+    businessId: Types.ObjectId;
+    conversationId: Types.ObjectId;
+    configuredFromNumber?: string;
+    directFromNumber?: string;
+    to: string;
+    body: string;
+  }): Promise<{
+    message: { sid?: string; status?: string; cost?: number } | null;
+    usedMessagingService: boolean;
+  }> {
+    const directFromNumber = this.toNonEmptyString(input.directFromNumber);
+    const configuredFromNumber = this.toNonEmptyString(
+      input.configuredFromNumber,
+    );
+    const effectiveFromNumber = directFromNumber || configuredFromNumber;
+
+    if (!effectiveFromNumber) {
+      throw new Error(
+        'No direct sender number is available for this SMS conversation.',
+      );
+    }
+
+    const directSendStartedAt = Date.now();
+    this.logVerbose(
+      `[SMS:${input.traceId}] Async step 3 direct send from=${this.maskPhoneNumber(effectiveFromNumber)} to=${this.maskPhoneNumber(input.to)}`,
+    );
+    this.emitConsoleLog(
+      'log',
+      `[SMS:${input.traceId}] Direct from-number send attempt`,
+      {
+        traceId: input.traceId,
+        businessId: input.businessId.toString(),
+        conversationId: input.conversationId.toString(),
+        from: this.maskPhoneNumber(effectiveFromNumber),
+        to: this.maskPhoneNumber(input.to),
+        bodyLength: input.body.length,
+      },
+    );
+
+    const result = await this.twilioService.sendSmsViaMainAccount(
+      effectiveFromNumber,
+      input.to,
+      input.body,
+    );
+    this.logVerbose(
+      `[SMS:${input.traceId}] Async step 3 direct send completed in ${Date.now() - directSendStartedAt}ms`,
+    );
+    return {
+      message: result as { sid?: string; status?: string },
+      usedMessagingService: false,
+    };
   }
 
   private extractTwilioStatusCallbackPayload(
@@ -1259,6 +1315,7 @@ export class TwilioSmsWebhookController {
       messageSid,
       status: messageStatus,
       errorCode: this.toNonEmptyString(payload.ErrorCode),
+      cost: this.toTwilioCost(payload.Price),
     };
   }
 
@@ -1266,12 +1323,13 @@ export class TwilioSmsWebhookController {
     payload: TwilioStatusCallbackPayload,
     traceId: string,
   ): Promise<void> {
-    const updateResult = await this.messageModel.updateOne(
-      { 'twilio.messageSid': payload.messageSid },
-      { 'twilio.status': payload.status },
-    );
+    const existingMessage = await this.messageModel
+      .findOne({ 'twilio.messageSid': payload.messageSid })
+      .select('_id')
+      .lean()
+      .exec();
 
-    if (updateResult.matchedCount === 0) {
+    if (!existingMessage?._id) {
       this.logVerbose(
         `[SMS:${traceId}] Status callback has no matching message for sid=${payload.messageSid}`,
       );
@@ -1285,6 +1343,18 @@ export class TwilioSmsWebhookController {
           errorCode: payload.errorCode,
         },
       );
+      return;
+    }
+
+    const updateResult = await this.updateMessageTwilioState(
+      existingMessage._id,
+      {
+        status: payload.status,
+        cost: payload.cost,
+      },
+    );
+
+    if (updateResult.matchedCount === 0) {
       return;
     }
 
@@ -1313,6 +1383,14 @@ export class TwilioSmsWebhookController {
     }
   }
 
+  private getMiraCentralRuntimeService(): MiraCentralRuntimeService | null {
+    try {
+      return this.moduleRef.get(MiraCentralRuntimeService, { strict: false });
+    } catch {
+      return null;
+    }
+  }
+
   private getMiraDemoLimitService(): MiraDemoLimitService | null {
     try {
       return this.moduleRef.get(MiraDemoLimitService, { strict: false });
@@ -1325,7 +1403,6 @@ export class TwilioSmsWebhookController {
     businessId: Types.ObjectId;
     conversationId: Types.ObjectId;
     content: string;
-    responseKey?: string;
   }): Promise<void> {
     await this.messageModel.create({
       business: input.businessId,
@@ -1336,14 +1413,6 @@ export class TwilioSmsWebhookController {
         label: 'Mira',
       },
       content: input.content,
-      meta: input.responseKey
-        ? {
-            responseKey: input.responseKey,
-            intent: 'demo_limit',
-            responseKind: 'transactional',
-            humanizationMode: 'skip',
-          }
-        : undefined,
       twilio: {
         status: 'twiml',
       },
@@ -1358,8 +1427,72 @@ export class TwilioSmsWebhookController {
     );
   }
 
+  private async updateMessageTwilioState(
+    messageId: Types.ObjectId,
+    patch: {
+      messageSid?: string;
+      status?: string;
+      cost?: number;
+    },
+  ): Promise<{ matchedCount: number; modifiedCount: number }> {
+    const existing = await this.messageModel
+      .findById(messageId)
+      .select('aiUsage twilio')
+      .lean()
+      .exec();
+
+    if (!existing) {
+      return { matchedCount: 0, modifiedCount: 0 };
+    }
+
+    const nextTwilio = {
+      messageSid: patch.messageSid ?? existing.twilio?.messageSid,
+      status: patch.status ?? existing.twilio?.status,
+      cost: patch.cost ?? existing.twilio?.cost,
+    };
+
+    const set: Record<string, unknown> = {
+      cost: buildMessageCostSummary({
+        aiUsage: existing.aiUsage as MessageAiUsage | undefined,
+        twilio: nextTwilio,
+      }),
+    };
+
+    if (patch.messageSid !== undefined) {
+      set['twilio.messageSid'] = patch.messageSid;
+    }
+    if (patch.status !== undefined) {
+      set['twilio.status'] = patch.status;
+    }
+    if (patch.cost !== undefined) {
+      set['twilio.cost'] = patch.cost;
+    }
+
+    const result = await this.messageModel
+      .updateOne({ _id: messageId }, { $set: set })
+      .exec();
+
+    return {
+      matchedCount: Number(result.matchedCount ?? 0),
+      modifiedCount: Number(result.modifiedCount ?? 0),
+    };
+  }
+
   private buildTwimlMessageResponse(message: string): string {
     return `<Response><Message>${this.escapeXml(message)}</Message></Response>`;
+  }
+
+  private toTwilioCost(value: unknown): number | undefined {
+    if (typeof value !== 'number' && typeof value !== 'string') {
+      return undefined;
+    }
+
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) {
+      return undefined;
+    }
+
+    return Math.round((Math.abs(parsed) + Number.EPSILON) * 1000000) / 1000000;
   }
 
   private async resolveAiFallbackMessage(
@@ -1388,33 +1521,216 @@ export class TwilioSmsWebhookController {
   }
 
   private buildWebhookUrlCandidates(req: Request): string[] {
-    const path = req.originalUrl || req.url || '/webhooks/twilio/sms';
-    const forwardedProtoRaw = req.get('x-forwarded-proto')?.split(',')[0];
-    const forwardedHostRaw = req.get('x-forwarded-host')?.split(',')[0];
+    const pathCandidates = [
+      req.originalUrl,
+      req.url,
+      req.get('x-original-uri'),
+      req.get('x-forwarded-uri'),
+      req.get('x-rewrite-url'),
+      '/api/v1/webhooks/twilio/sms',
+      '/webhooks/twilio/sms',
+    ]
+      .map((value) => this.normalizeWebhookPathCandidate(value))
+      .filter((value): value is string => !!value);
+
     const protoCandidates = [
-      forwardedProtoRaw?.trim(),
+      ...this.splitHeaderValues(req.get('x-forwarded-proto')),
       req.protocol?.trim(),
       'https',
       'http',
     ].filter((value): value is string => !!value);
+
     const hostCandidates = [
-      forwardedHostRaw?.trim(),
+      ...this.splitHeaderValues(req.get('x-forwarded-host')),
+      req.get('x-original-host')?.trim(),
       req.get('host')?.trim(),
+    ]
+      .map((value) => value?.trim())
+      .filter((value): value is string => !!value);
+
+    const configuredUrlCandidates = [
+      process.env.TWILIO_SMS_WEBHOOK_URL?.trim(),
+      process.env.PUBLIC_API_BASE_URL?.trim()
+        ? `${process.env.PUBLIC_API_BASE_URL.trim().replace(/\/+$/, '')}/api/v1/webhooks/twilio/sms`
+        : undefined,
+      process.env.API_BASE_URL?.trim()
+        ? `${process.env.API_BASE_URL.trim().replace(/\/+$/, '')}/api/v1/webhooks/twilio/sms`
+        : undefined,
     ].filter((value): value is string => !!value);
 
     const set = new Set<string>();
+
+    for (const configured of configuredUrlCandidates) {
+      this.addWebhookUrlVariants(set, configured);
+    }
+
     for (const proto of protoCandidates) {
       for (const host of hostCandidates) {
-        set.add(`${proto}://${host}${path}`);
+        for (const path of pathCandidates) {
+          this.addWebhookUrlVariants(set, `${proto}://${host}${path}`);
+        }
       }
     }
 
-    const configuredWebhookUrl = process.env.TWILIO_SMS_WEBHOOK_URL?.trim();
-    if (configuredWebhookUrl) {
-      set.add(configuredWebhookUrl);
+    return Array.from(set);
+  }
+
+  private splitHeaderValues(value?: string): string[] {
+    return (value ?? '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  private normalizeWebhookPathCandidate(value?: string): string | undefined {
+    if (!value) {
+      return undefined;
     }
 
-    return Array.from(set);
+    const trimmed = value.trim();
+    if (!trimmed) {
+      return undefined;
+    }
+
+    if (/^https?:\/\//i.test(trimmed)) {
+      try {
+        const parsed = new URL(trimmed);
+        return `${parsed.pathname}${parsed.search}`;
+      } catch {
+        return undefined;
+      }
+    }
+
+    return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  }
+
+  private addWebhookUrlVariants(target: Set<string>, rawUrl?: string): void {
+    if (!rawUrl) {
+      return;
+    }
+
+    const trimmed = rawUrl.trim();
+    if (!trimmed) {
+      return;
+    }
+
+    const normalized = trimmed.replace(/(?<!:)\/{2,}/g, '/');
+    target.add(normalized);
+
+    if (normalized.endsWith('/')) {
+      target.add(normalized.replace(/\/+$/, ''));
+      return;
+    }
+
+    target.add(`${normalized}/`);
+  }
+
+  private verifyMainAccountWebhookSignature(
+    signature: string,
+    url: string,
+    params: Record<string, string>,
+  ): boolean {
+    const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
+
+    if (!authToken || !signature || !url) {
+      return false;
+    }
+
+    try {
+      return this.twilioService.verifyWebhookSignature(
+        authToken,
+        signature,
+        url,
+        params,
+      );
+    } catch (error) {
+      this.logger.error('[SMS] Main webhook verification error', error);
+    }
+
+    return false;
+  }
+
+  private isMiraSystemSmsNumber(phone?: string): boolean {
+    const normalizedPhone = this.normalizePhoneForComparison(phone);
+    if (!normalizedPhone) {
+      return false;
+    }
+
+    const centralNumber = this.normalizePhoneForComparison(
+      process.env[MIRA_CENTRAL_SMS_NUMBER_ENV_KEY] ??
+        MIRA_CENTRAL_DEFAULT_SMS_NUMBER,
+    );
+    return Boolean(centralNumber) && normalizedPhone === centralNumber;
+  }
+
+  private async isMiraManagedInboundSenderNumber(
+    phone?: string,
+  ): Promise<boolean> {
+    const normalizedPhone = this.normalizePhoneForComparison(phone);
+    if (!normalizedPhone) {
+      return false;
+    }
+
+    if (
+      this.getConfiguredInternalManagedSmsNumbers().includes(normalizedPhone)
+    ) {
+      return true;
+    }
+
+    const phoneVariants = Array.from(
+      new Set(
+        [phone, normalizedPhone, normalizedPhone ? `+${normalizedPhone}` : '']
+          .map((value) => this.toNonEmptyString(value))
+          .filter((value): value is string => !!value),
+      ),
+    );
+
+    if (phoneVariants.length === 0) {
+      return false;
+    }
+
+    const [channelExists, businessExists] = await Promise.all([
+      this.businessChannelModel.exists({
+        provider: 'twilio',
+        type: 'sms',
+        status: 'active',
+        phoneNumber: { $in: phoneVariants },
+      }),
+      this.businessModel.exists({
+        twilioMobileNumber: { $in: phoneVariants },
+      }),
+    ]);
+
+    return Boolean(channelExists || businessExists);
+  }
+
+  private getConfiguredInternalManagedSmsNumbers(): string[] {
+    return [
+      process.env[MIRA_CENTRAL_SMS_NUMBER_ENV_KEY],
+      MIRA_CENTRAL_DEFAULT_SMS_NUMBER,
+    ]
+      .join(',')
+      .split(',')
+      .map((value) => this.normalizePhoneForComparison(value))
+      .filter((value): value is string => !!value);
+  }
+
+  private normalizePhoneForComparison(phone?: string): string {
+    return (phone ?? '').replace(/\D/g, '');
+  }
+
+  private buildPhoneVariants(phone?: string): string[] {
+    const original = this.toNonEmptyString(phone);
+    const normalized = this.normalizePhoneForComparison(phone);
+    return Array.from(
+      new Set(
+        [
+          original,
+          normalized,
+          normalized ? `+${normalized}` : undefined,
+        ].filter((value): value is string => !!value),
+      ),
+    );
   }
 
   private logIncomingRequestDebug(

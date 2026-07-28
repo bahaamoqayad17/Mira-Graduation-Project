@@ -5,9 +5,6 @@ export class AdminBillingInvoiceProviderItemDto {
   @ApiProperty({ required: false, nullable: true })
   memberId?: string | null;
 
-  @ApiProperty({ required: false, nullable: true })
-  providerUserId?: string | null;
-
   @ApiProperty()
   providerName: string;
 
@@ -69,6 +66,18 @@ export class AdminBillingInvoiceItemDto {
 
   @ApiProperty({ required: false, nullable: true })
   periodEnd?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  servicePeriodStart?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  servicePeriodEnd?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  usagePeriodStart?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  usagePeriodEnd?: string | null;
 
   @ApiProperty()
   estimated: boolean;

@@ -25,10 +25,10 @@ export class AdminProvidersQueryDto extends AdminListQueryDto {
   @IsString()
   businessId?: string;
 
-  @ApiPropertyOptional({ enum: ['admin', 'owner', 'manager', 'staff'] })
+  @ApiPropertyOptional({ enum: ['admin', 'owner', 'manager', 'staff', 'provider'] })
   @IsOptional()
-  @IsIn(['admin', 'owner', 'manager', 'staff'])
-  role?: 'admin' | 'owner' | 'manager' | 'staff';
+  @IsIn(['admin', 'owner', 'manager', 'staff', 'provider'])
+  role?: 'admin' | 'owner' | 'manager' | 'staff' | 'provider';
 
   @ApiPropertyOptional({ enum: ['active', 'invited', 'removed'] })
   @IsOptional()

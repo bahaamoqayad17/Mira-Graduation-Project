@@ -12,9 +12,6 @@ export class ProviderFeedback {
   @Prop({ type: Types.ObjectId, ref: 'Business' })
   business?: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' })
-  providerUser?: Types.ObjectId;
-
   @Prop({ type: Types.ObjectId, ref: 'Member' })
   providerMember?: Types.ObjectId;
 
@@ -98,7 +95,6 @@ export const ProviderFeedbackSchema =
   SchemaFactory.createForClass(ProviderFeedback);
 
 ProviderFeedbackSchema.index({ business: 1, createdAt: -1 });
-ProviderFeedbackSchema.index({ business: 1, providerUser: 1, createdAt: -1 });
 ProviderFeedbackSchema.index({
   business: 1,
   providerMember: 1,

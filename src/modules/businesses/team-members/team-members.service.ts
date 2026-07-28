@@ -11,6 +11,7 @@ import {
   StaffAvailability,
   StaffAvailabilityDocument,
 } from '../../users/schemas/staff-availability.schema';
+import { BusinessHoursService } from '../business-hours.service';
 import {
   Booking,
   BookingDocument,
@@ -30,6 +31,7 @@ import {
   AUDIT_RESOURCES,
   AUDIT_SOURCES,
 } from '../../../shared/constants/audit.constants';
+import { normalizeTeamMemberRoleInput } from '../../../auth/utils/member-access.util';
 import type {
   TeamMemberDetailResponseDto,
   MostServiceUsedDto,
@@ -71,6 +73,7 @@ export class TeamMembersService {
     @InjectModel(Booking.name) private bookingModel: Model<BookingDocument>,
     @InjectModel(Service.name) private serviceModel: Model<ServiceDocument>,
     private usersService: UsersService,
+    private readonly businessHoursService: BusinessHoursService,
     private readonly auditLogsService: AuditLogsService,
   ) {}
 
@@ -96,7 +99,7 @@ export class TeamMembersService {
     const member = new this.memberModel({
       user: user._id,
       business: businessId,
-      role: dto.role,
+      role: normalizeTeamMemberRoleInput(dto.role),
       permissions: dto.permissions ?? [],
       status: 'active',
       isBookableProvider: dto.isBookableProvider ?? true,
@@ -105,6 +108,7 @@ export class TeamMembersService {
       bookingPriority: dto.bookingPriority ?? 100,
     });
     const saved = await member.save();
+    await this.ensureProviderAvailabilityInitialized(saved);
     this.auditLogsService.log({
       business: businessId,
       actorType: 'system',
@@ -144,11 +148,7 @@ export class TeamMembersService {
       );
     }
 
-    const userId = getUserIdFromMember(member);
-    if (!Types.ObjectId.isValid(userId)) {
-      throw new BadRequestException('Team member has an invalid user link.');
-    }
-    const providerId = new Types.ObjectId(userId);
+    const providerId = new Types.ObjectId(memberId);
 
     const [stats, availability] = await Promise.all([
       this.getMemberBookingStats(businessId, providerId),
@@ -258,7 +258,9 @@ export class TeamMembersService {
     }
 
     const memberUpdate: Record<string, unknown> = {};
-    if (dto.role !== undefined) memberUpdate.role = dto.role;
+    if (dto.role !== undefined) {
+      memberUpdate.role = normalizeTeamMemberRoleInput(dto.role);
+    }
     if (dto.permissions !== undefined)
       memberUpdate.permissions = dto.permissions;
     if (dto.status !== undefined) memberUpdate.status = dto.status;
@@ -286,6 +288,12 @@ export class TeamMembersService {
     }
 
     const updated = await this.findOne(businessId, memberId);
+    if (updated.isBookableProvider !== false) {
+      await this.ensureProviderAvailabilityInitializedByIds(
+        businessId,
+        new Types.ObjectId(memberId),
+      );
+    }
     this.auditLogsService.log({
       business: businessId,
       actorType: 'system',
@@ -314,7 +322,7 @@ export class TeamMembersService {
       .exec();
 
     await this.staffAvailabilityModel
-      .deleteOne({ provider: new Types.ObjectId(userId) })
+      .deleteOne({ provider: new Types.ObjectId(memberId) })
       .exec();
     try {
       await this.usersService.remove(userId);
@@ -341,11 +349,10 @@ export class TeamMembersService {
     businessId: Types.ObjectId,
     memberId: string,
   ): Promise<StaffAvailabilityDocument | null> {
-    const member = await this.findOne(businessId, memberId);
-    const userId = getUserIdFromMember(member);
+    await this.findOne(businessId, memberId);
 
     return this.staffAvailabilityModel
-      .findOne({ provider: new Types.ObjectId(userId) })
+      .findOne({ provider: new Types.ObjectId(memberId) })
       .exec();
   }
 
@@ -354,9 +361,8 @@ export class TeamMembersService {
     memberId: string,
     dto: UpdateAvailabilityDto,
   ): Promise<StaffAvailabilityDocument> {
-    const member = await this.findOne(businessId, memberId);
-    const userId = getUserIdFromMember(member);
-    const providerId = new Types.ObjectId(userId);
+    await this.findOne(businessId, memberId);
+    const providerId = new Types.ObjectId(memberId);
 
     const doc = await this.staffAvailabilityModel
       .findOneAndUpdate(
@@ -388,5 +394,65 @@ export class TeamMembersService {
     return (values ?? [])
       .filter((value) => Types.ObjectId.isValid(value))
       .map((value) => new Types.ObjectId(value));
+  }
+
+  private async ensureProviderAvailabilityInitialized(
+    member: MemberDocument,
+  ): Promise<void> {
+    if (member.isBookableProvider === false) {
+      return;
+    }
+
+    await this.ensureProviderAvailabilityInitializedByIds(
+      member.business,
+      member._id as Types.ObjectId,
+    );
+  }
+
+  private async ensureProviderAvailabilityInitializedByIds(
+    businessId: Types.ObjectId,
+    memberId: Types.ObjectId,
+  ): Promise<void> {
+    const existing = await this.staffAvailabilityModel
+      .findOne({ provider: memberId })
+      .select('_id')
+      .lean()
+      .exec();
+
+    if (existing) {
+      return;
+    }
+
+    const businessHours = await this.businessHoursService.findOne(businessId);
+    const weekly = (businessHours.weekly ?? []).map((day) => ({
+      day: this.dayNumberToName(day.day),
+      enabled: day.enabled !== false,
+      startTime: day.open,
+      endTime: day.close,
+      breaks: (day.breaks ?? []).map((breakItem) => ({
+        label: breakItem.label,
+        startTime: breakItem.start,
+        endTime: breakItem.end,
+      })),
+    }));
+
+    await this.staffAvailabilityModel.create({
+      provider: memberId,
+      weekly,
+    });
+  }
+
+  private dayNumberToName(day: number): string {
+    return (
+      [
+        'sunday',
+        'monday',
+        'tuesday',
+        'wednesday',
+        'thursday',
+        'friday',
+        'saturday',
+      ][day] ?? 'monday'
+    );
   }
 }

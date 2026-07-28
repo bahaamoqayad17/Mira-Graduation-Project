@@ -49,6 +49,9 @@ export class AdminBusinessOnboardingStatusDto {
   availabilityConfigured: boolean;
 
   @ApiProperty()
+  businessHoursSeeded: boolean;
+
+  @ApiProperty()
   aiSettingsCreated: boolean;
 
   @ApiProperty()
@@ -72,10 +75,19 @@ export class AdminBusinessOnboardingDto {
   ownerRole?: string | null;
 
   @ApiProperty({ required: false, nullable: true })
+  state?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
   availabilityPreset?: string | null;
 
   @ApiProperty({ type: [String] })
   preferences: string[];
+
+  @ApiProperty({ required: false, nullable: true })
+  businessHoursSeededAt?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  activationRequestedAt?: string | null;
 
   @ApiProperty({
     type: AdminBusinessOnboardingStatusDto,
@@ -86,6 +98,90 @@ export class AdminBusinessOnboardingDto {
 
   @ApiProperty({ required: false, nullable: true })
   activatedAt?: string | null;
+}
+
+export class AdminBusinessLatestActivationInvoiceDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty()
+  status: string;
+
+  @ApiProperty()
+  invoiceType: string;
+
+  @ApiProperty()
+  amountUsd: number;
+
+  @ApiProperty({ required: false, nullable: true })
+  dueAt?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  paidAt?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  paymentIntentId?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  paymentLinkUrl?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  lastFailureMessage?: string | null;
+}
+
+export class AdminBusinessLatestActivationPaymentAttemptDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty()
+  status: string;
+
+  @ApiProperty()
+  trigger: string;
+
+  @ApiProperty()
+  amountUsd: number;
+
+  @ApiProperty()
+  attemptedAt: string;
+
+  @ApiProperty({ required: false, nullable: true })
+  completedAt?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  paymentIntentId?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  paymentMethodId?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  failureCode?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  failureMessage?: string | null;
+}
+
+export class AdminBusinessTwilioProvisioningDto {
+  @ApiProperty()
+  status: string;
+
+  @ApiProperty({ required: false, nullable: true })
+  phoneNumber?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  phoneNumberSid?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  messagingServiceSid?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  campaignLinkedAt?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  provisionedAt?: string | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  failureMessage?: string | null;
 }
 
 export class AdminBusinessIntegrationSnapshotDto {
@@ -199,6 +295,29 @@ export class AdminBusinessDetailResponseDto {
     nullable: true,
   })
   integrations?: AdminBusinessIntegrationSnapshotDto | null;
+
+  @ApiProperty({
+    type: AdminBusinessLatestActivationInvoiceDto,
+    required: false,
+    nullable: true,
+  })
+  latestActivationInvoice?: AdminBusinessLatestActivationInvoiceDto | null;
+
+  @ApiProperty({
+    type: AdminBusinessLatestActivationPaymentAttemptDto,
+    required: false,
+    nullable: true,
+  })
+  latestActivationPaymentAttempt?:
+    | AdminBusinessLatestActivationPaymentAttemptDto
+    | null;
+
+  @ApiProperty({
+    type: AdminBusinessTwilioProvisioningDto,
+    required: false,
+    nullable: true,
+  })
+  twilioProvisioning?: AdminBusinessTwilioProvisioningDto | null;
 
   @ApiProperty({ required: false, nullable: true })
   createdAt?: string | null;

@@ -3,13 +3,6 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateProviderFeedbackTokenDto {
   @ApiPropertyOptional({
-    description: 'Optional provider user ID for provider-specific links.',
-  })
-  @IsOptional()
-  @IsMongoId()
-  providerUserId?: string;
-
-  @ApiPropertyOptional({
     description: 'Optional provider member ID for provider-specific links.',
   })
   @IsOptional()

@@ -30,10 +30,10 @@ export class AdminConversationsQueryDto extends AdminListQueryDto {
   @IsString()
   customerId?: string;
 
-  @ApiPropertyOptional({ enum: ['sms', 'dashboard'] })
+  @ApiPropertyOptional({ enum: ['sms', 'dashboard', 'whatsapp'] })
   @IsOptional()
-  @IsIn(['sms', 'dashboard'])
-  channel?: 'sms' | 'dashboard';
+  @IsIn(['sms', 'dashboard', 'whatsapp'])
+  channel?: 'sms' | 'dashboard' | 'whatsapp';
 
   @ApiPropertyOptional({ enum: ['active', 'resolved', 'archived'] })
   @IsOptional()

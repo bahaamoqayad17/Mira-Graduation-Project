@@ -21,11 +21,25 @@ import {
   BusinessDocument,
 } from '../../businesses/schemas/business.schema';
 import {
+  BusinessBillingUsageEvent,
+  BusinessBillingUsageEventDocument,
+} from '../../businesses/schemas/billing-usage-event.schema';
+import {
+  BusinessInvoice,
+  BusinessInvoiceDocument,
+} from '../../businesses/schemas/business-invoice.schema';
+import {
   BusinessSubscription,
   BusinessSubscriptionDocument,
 } from '../../businesses/schemas/subscription.schema';
-import { Customer, CustomerDocument } from '../../customers/schemas/customer.schema';
-import { Payment, PaymentDocument } from '../../payments/schemas/payment.schema';
+import {
+  Customer,
+  CustomerDocument,
+} from '../../customers/schemas/customer.schema';
+import {
+  Payment,
+  PaymentDocument,
+} from '../../payments/schemas/payment.schema';
 import { Member, MemberDocument } from '../../users/schemas/member.schema';
 import { User, UserDocument } from '../../users/schemas/user.schema';
 import {
@@ -49,8 +63,8 @@ import {
 const STATIC_PRICING = {
   code: 'mira_basic',
   name: 'MIRA Basic',
-  baseAmountUsd: 0,
-  providerSeatAmountUsd: 50,
+  baseAmountUsd: 50,
+  providerSeatAmountUsd: 0,
   confirmedBookingUsageAmountUsd: 0.75,
   currency: 'USD',
   interval: 'month',
@@ -61,6 +75,10 @@ export class AdminBillingService {
   constructor(
     @InjectModel(Business.name)
     private readonly businessModel: Model<BusinessDocument>,
+    @InjectModel(BusinessInvoice.name)
+    private readonly businessInvoiceModel: Model<BusinessInvoiceDocument>,
+    @InjectModel(BusinessBillingUsageEvent.name)
+    private readonly billingUsageEventModel: Model<BusinessBillingUsageEventDocument>,
     @InjectModel(BusinessSubscription.name)
     private readonly subscriptionModel: Model<BusinessSubscriptionDocument>,
     @InjectModel(Customer.name)
@@ -125,7 +143,10 @@ export class AdminBillingService {
             name: row.businessDoc?.name ?? 'Unknown business',
           },
           status: row.status,
-          mrr: this.resolveSeatChargeUsd(row, billableProvidersCount),
+          mrr: this.resolveRecurringMonthlyAmountUsd(
+            row,
+            billableProvidersCount,
+          ),
           billableProvidersCount,
           providerSeatAmountUsd,
           usageAmountPerConfirmedBookingUsd: this.resolveUsageAmountUsd(row),
@@ -167,16 +188,15 @@ export class AdminBillingService {
     return {
       id: String(subscription._id),
       business: {
-        id: business?._id ? String(business._id) : String(subscription.business),
+        id: business?._id
+          ? String(business._id)
+          : String(subscription.business),
         name: business?.name ?? 'Unknown business',
       },
       status: subscription.status,
       planCode: subscription.planSnapshot?.code ?? STATIC_PRICING.code,
       planName: subscription.planSnapshot?.name ?? STATIC_PRICING.name,
-      baseAmountUsd: this.resolveSeatChargeUsd(
-        subscription,
-        billableProvidersCount,
-      ),
+      baseAmountUsd: this.resolveBaseAmountUsd(subscription),
       billableProvidersCount,
       providerSeatAmountUsd,
       confirmedBookingUsageAmountUsd: this.resolveUsageAmountUsd(subscription),
@@ -191,7 +211,9 @@ export class AdminBillingService {
       paymentMethodType: subscription.stripe?.paymentMethodType ?? null,
       lastPaymentIntentId: subscription.stripe?.lastPaymentIntentId ?? null,
       lastPaymentStatus: subscription.stripe?.lastPaymentStatus ?? null,
-      autoChargeReadyAt: this.toIsoOrNull(subscription.stripe?.autoChargeReadyAt),
+      autoChargeReadyAt: this.toIsoOrNull(
+        subscription.stripe?.autoChargeReadyAt,
+      ),
       paymentMethodCard: subscription.stripe?.paymentMethodCard
         ? {
             brand: subscription.stripe.paymentMethodCard.brand ?? null,
@@ -280,8 +302,16 @@ export class AdminBillingService {
   ): Promise<AdminBillingPaymentDetailResponseDto> {
     const payment = await this.requirePayment(paymentId);
     const [business, customer, booking] = await Promise.all([
-      this.businessModel.findById(payment.business).select('name').lean().exec(),
-      this.customerModel.findById(payment.customer).select('name email').lean().exec(),
+      this.businessModel
+        .findById(payment.business)
+        .select('name')
+        .lean()
+        .exec(),
+      this.customerModel
+        .findById(payment.customer)
+        .select('name email')
+        .lean()
+        .exec(),
       this.bookingModel
         .findById(payment.booking)
         .select('status paymentStatus')
@@ -336,7 +366,9 @@ export class AdminBillingService {
       });
 
       const nextPaymentStatus = result.succeeded ? 'succeeded' : 'failed';
-      const nextBookingStatus = result.succeeded ? 'paid' : booking.paymentStatus;
+      const nextBookingStatus = result.succeeded
+        ? 'paid'
+        : booking.paymentStatus;
 
       await this.paymentModel
         .updateOne(
@@ -452,12 +484,138 @@ export class AdminBillingService {
       match.status = query.status;
     }
 
+    const invoiceMatch: Record<string, unknown> = { ...match };
+    if (from || to) {
+      invoiceMatch.periodStart = {};
+      if (from) {
+        (invoiceMatch.periodStart as Record<string, Date>).$gte = from;
+      }
+      if (to) {
+        (invoiceMatch.periodStart as Record<string, Date>).$lt = to;
+      }
+    }
+
+    const storedInvoices = await this.businessInvoiceModel
+      .find(invoiceMatch)
+      .sort({ periodStart: -1, _id: -1 })
+      .lean()
+      .exec();
+
+    const invoiceBusinessIds = Array.from(
+      new Set(storedInvoices.map((invoice: any) => String(invoice.business))),
+    );
+    const storedInvoiceBusinesses = await this.businessModel
+      .find(
+        invoiceBusinessIds.length > 0
+          ? {
+              _id: {
+                $in: invoiceBusinessIds.map((id) => new Types.ObjectId(id)),
+              },
+            }
+          : { _id: null },
+      )
+      .select('name')
+      .lean()
+      .exec();
+
+    if (storedInvoices.length > 0) {
+      const businessMap = new Map(
+        storedInvoiceBusinesses.map((business: any) => [
+          String(business._id),
+          business,
+        ]),
+      );
+      const filteredStored = storedInvoices.filter((invoice: any) => {
+        if (!query.search?.trim()) {
+          return true;
+        }
+        const businessName =
+          businessMap.get(String(invoice.business))?.name ?? 'Unknown business';
+        return businessName.match(
+          new RegExp(this.escapeRegex(query.search.trim()), 'i'),
+        );
+      });
+
+      const paged = filteredStored.slice(skip, skip + limit);
+      return {
+        data: paged.map((invoice: any) => {
+          const businessId = String(invoice.business);
+          const businessName =
+            businessMap.get(businessId)?.name ?? 'Unknown business';
+          return {
+            id: String(invoice._id),
+            business: {
+              id: businessId,
+              name: businessName,
+            },
+            subscriptionId: invoice.subscription
+              ? String(invoice.subscription)
+              : '',
+            status: invoice.status,
+            currency: invoice.currency ?? 'USD',
+            baseAmountUsd: Number(invoice.totals?.baseChargeUsd ?? 0),
+            billableProvidersCount: Number(
+              invoice.summary?.billableProvidersCount ??
+                invoice.seatSnapshot?.billableProvidersCount ??
+                0,
+            ),
+            providerSeatAmountUsd: Number(
+              invoice.summary?.providerSeatAmountUsd ??
+                invoice.seatSnapshot?.providerSeatAmountUsd ??
+                0,
+            ),
+            providerSeatChargeUsd: Number(
+              invoice.totals?.providerSeatChargeUsd ??
+                invoice.seatSnapshot?.providerSeatChargeUsd ??
+                0,
+            ),
+            usageAmountUsd: Number(
+              invoice.totals?.usageChargeUsd ??
+                invoice.usageSnapshot?.usageAmountUsd ??
+                0,
+            ),
+            totalAmountUsd: Number(invoice.totals?.totalUsd ?? 0),
+            confirmedBookings: Number(
+              invoice.summary?.billableBookingsCount ??
+                invoice.usageSnapshot?.billableBookingsCount ??
+                0,
+            ),
+            providerBreakdown: Array.isArray(invoice.providerBreakdown)
+              ? invoice.providerBreakdown.map((provider: any) => ({
+                  memberId: provider.memberId ?? null,
+                  providerName: provider.providerName,
+                  confirmedBookings: Number(provider.billableBookings ?? 0),
+                  seatChargeUsd: Number(provider.seatChargeUsd ?? 0),
+                  usageChargeUsd: Number(provider.usageChargeUsd ?? 0),
+                  totalAmountUsd: Number(provider.totalAmountUsd ?? 0),
+                }))
+              : [],
+            periodStart: this.toIsoOrNull(invoice.periodStart),
+            periodEnd: this.toIsoOrNull(invoice.periodEnd),
+            servicePeriodStart: this.toIsoOrNull(invoice.servicePeriodStart),
+            servicePeriodEnd: this.toIsoOrNull(invoice.servicePeriodEnd),
+            usagePeriodStart: this.toIsoOrNull(invoice.usagePeriodStart),
+            usagePeriodEnd: this.toIsoOrNull(invoice.usagePeriodEnd),
+            estimated: false,
+          };
+        }),
+        pagination: buildAdminPagination(
+          { page, limit },
+          filteredStored.length,
+          paged.length,
+        ),
+        hasEstimatedMetrics: false,
+      };
+    }
+
     const subscriptions = await this.subscriptionModel
       .find(match)
       .sort({ createdAt: -1, _id: -1 })
       .lean()
       .exec();
-    const businessIds = subscriptions.map((subscription) => subscription.business);
+    const businessIds = subscriptions.map(
+      (subscription) => subscription.business,
+    );
     const [businesses, providerCountMap] = await Promise.all([
       this.businessModel
         .find({ _id: { $in: businessIds } })
@@ -481,14 +639,20 @@ export class AdminBillingService {
           subscription.currentPeriodEnd ??
           to ??
           new Date(periodStart.getFullYear(), periodStart.getMonth() + 1, 1);
+        const usagePeriodStart = periodStart;
+        const usagePeriodEnd = periodEnd;
+        const servicePeriodStart = periodEnd;
+        const servicePeriodEnd = new Date(servicePeriodStart);
+        servicePeriodEnd.setMonth(servicePeriodEnd.getMonth() + 1);
         const billableProvidersCount =
           providerCountMap.get(String(subscription.business)) ?? 0;
         const providerSeatAmountUsd =
           this.resolveProviderSeatAmountUsd(subscription);
+        const baseAmountUsd = this.resolveBaseAmountUsd(subscription);
         const providerBreakdown = await this.getInvoiceProviderBreakdown(
           subscription.business,
-          periodStart,
-          periodEnd,
+          usagePeriodStart,
+          usagePeriodEnd,
           providerSeatAmountUsd,
           this.resolveUsageAmountUsd(subscription),
         );
@@ -516,16 +680,21 @@ export class AdminBillingService {
           subscriptionId: String(subscription._id),
           status: this.mapInvoiceStatus(subscription.status),
           currency: this.resolveCurrency(subscription),
-          baseAmountUsd: providerSeatChargeUsd,
+          baseAmountUsd,
           billableProvidersCount,
           providerSeatAmountUsd,
           providerSeatChargeUsd,
           usageAmountUsd,
-          totalAmountUsd: providerSeatChargeUsd + usageAmountUsd,
+          totalAmountUsd:
+            baseAmountUsd + providerSeatChargeUsd + usageAmountUsd,
           confirmedBookings,
           providerBreakdown,
-          periodStart: this.toIsoOrNull(periodStart),
-          periodEnd: this.toIsoOrNull(periodEnd),
+          periodStart: this.toIsoOrNull(usagePeriodStart),
+          periodEnd: this.toIsoOrNull(usagePeriodEnd),
+          servicePeriodStart: this.toIsoOrNull(servicePeriodStart),
+          servicePeriodEnd: this.toIsoOrNull(servicePeriodEnd),
+          usagePeriodStart: this.toIsoOrNull(usagePeriodStart),
+          usagePeriodEnd: this.toIsoOrNull(usagePeriodEnd),
           estimated: true,
           createdAt: periodStart,
           name:
@@ -537,9 +706,7 @@ export class AdminBillingService {
 
     const search = query.search?.trim();
     const filtered = invoiceItems.filter((row) =>
-      search
-        ? row.name.match(new RegExp(this.escapeRegex(search), 'i'))
-        : true,
+      search ? row.name.match(new RegExp(this.escapeRegex(search), 'i')) : true,
     );
 
     filtered.sort((left, right) => {
@@ -557,7 +724,9 @@ export class AdminBillingService {
     const paged = filtered.slice(skip, skip + limit);
 
     return {
-      data: paged.map(({ createdAt: _createdAt, name: _name, ...rest }) => rest),
+      data: paged.map(
+        ({ createdAt: _createdAt, name: _name, ...rest }) => rest,
+      ),
       pagination: buildAdminPagination(
         { page, limit },
         filtered.length,
@@ -579,12 +748,12 @@ export class AdminBillingService {
         currency: STATIC_PRICING.currency,
         interval: STATIC_PRICING.interval,
         billingEntity: 'business_owner',
-        invoiceStrategy: 'single_invoice_with_provider_breakdown',
+        invoiceStrategy: 'next_cycle_base_plus_closed_cycle_usage',
         notes: [
           'Single static SaaS plan',
-          'Each active bookable provider is billed as a monthly seat',
-          'Confirmed booking usage is charged per provider booking activity',
-          'The business owner receives one invoice with provider-level breakdown',
+          'Base monthly platform fee is charged in advance for the upcoming cycle',
+          'Confirmed booking usage is charged in arrears for the cycle that just closed',
+          'The business owner receives one invoice that combines upcoming access and prior-cycle usage',
         ],
       },
       generatedAt: new Date().toISOString(),
@@ -830,7 +999,12 @@ export class AdminBillingService {
   private resolveRetryContext(
     payment: Record<string, any>,
     business: Record<string, any>,
-  ): { supported: boolean; customerId?: string; paymentMethodId?: string; reason?: string } {
+  ): {
+    supported: boolean;
+    customerId?: string;
+    paymentMethodId?: string;
+    reason?: string;
+  } {
     const customerId =
       payment.stripe?.customerId ??
       business.billing?.stripeCustomerId ??
@@ -850,8 +1024,7 @@ export class AdminBillingService {
     if (!customerId || !paymentMethodId) {
       return {
         supported: false,
-        reason:
-          'Retry requires a Stripe customer and default payment method',
+        reason: 'Retry requires a Stripe customer and default payment method',
       };
     }
 
@@ -870,15 +1043,23 @@ export class AdminBillingService {
     );
   }
 
+  private resolveBaseAmountUsd(subscription: Record<string, any> | null): number {
+    if (subscription?.baseMonthlyFeeUsd != null) {
+      return Number(subscription.baseMonthlyFeeUsd);
+    }
+
+    if (subscription?.planSnapshot?.baseAmountCents != null) {
+      return Number(subscription.planSnapshot.baseAmountCents) / 100;
+    }
+
+    return STATIC_PRICING.baseAmountUsd;
+  }
+
   private resolveProviderSeatAmountUsd(
     subscription: Record<string, any> | null,
   ): number {
     if (subscription?.planSnapshot?.providerSeatAmountCents != null) {
       return Number(subscription.planSnapshot.providerSeatAmountCents) / 100;
-    }
-
-    if (subscription?.planSnapshot?.baseAmountCents != null) {
-      return Number(subscription.planSnapshot.baseAmountCents) / 100;
     }
 
     return STATIC_PRICING.providerSeatAmountUsd;
@@ -888,12 +1069,28 @@ export class AdminBillingService {
     subscription: Record<string, any> | null,
     billableProvidersCount: number,
   ): number {
-    return this.resolveProviderSeatAmountUsd(subscription) * billableProvidersCount;
+    return (
+      this.resolveProviderSeatAmountUsd(subscription) * billableProvidersCount
+    );
   }
 
-  private resolveUsageAmountUsd(subscription: Record<string, any> | null): number {
+  private resolveRecurringMonthlyAmountUsd(
+    subscription: Record<string, any> | null,
+    billableProvidersCount: number,
+  ): number {
+    return (
+      this.resolveBaseAmountUsd(subscription) +
+      this.resolveSeatChargeUsd(subscription, billableProvidersCount)
+    );
+  }
+
+  private resolveUsageAmountUsd(
+    subscription: Record<string, any> | null,
+  ): number {
     if (subscription?.planSnapshot?.confirmedBookingUsageAmountCents != null) {
-      return Number(subscription.planSnapshot.confirmedBookingUsageAmountCents) / 100;
+      return (
+        Number(subscription.planSnapshot.confirmedBookingUsageAmountCents) / 100
+      );
     }
 
     return STATIC_PRICING.confirmedBookingUsageAmountUsd;
@@ -956,7 +1153,6 @@ export class AdminBillingService {
   ): Promise<
     Array<{
       memberId: string | null;
-      providerUserId: string | null;
       providerName: string;
       confirmedBookings: number;
       seatChargeUsd: number;
@@ -974,61 +1170,135 @@ export class AdminBillingService {
       .select('user providerDisplayName')
       .lean()
       .exec();
-    const providerUserIds = (members as any[])
-      .map((member) => member.user)
-      .filter(Boolean);
-    const [users, bookingRows] = await Promise.all([
-      this.userModel
-        .find({ _id: { $in: providerUserIds } })
-        .select('name')
-        .lean()
-        .exec(),
-      this.bookingModel
+    const usageEventMatch = {
+      business: businessObjectId,
+      billable: true,
+      provider: { $exists: true, $ne: null },
+      subscriptionPeriodStart: periodStart,
+      subscriptionPeriodEnd: periodEnd,
+    };
+
+    const [usageEventRows, usageEventBookingIds] = await Promise.all([
+      this.billingUsageEventModel
         .aggregate([
-          {
-            $match: {
-              business: businessObjectId,
-              status: { $in: ['confirmed', 'completed'] },
-              startAt: { $gte: periodStart, $lt: periodEnd },
-              provider: { $exists: true, $ne: null },
-            },
-          },
+          { $match: usageEventMatch },
           {
             $group: {
               _id: '$provider',
-              confirmedBookings: { $sum: 1 },
+              bookingCount: { $sum: 1 },
+              providerNameSnapshot: { $first: '$providerNameSnapshot' },
             },
           },
         ])
         .exec(),
+      this.billingUsageEventModel.distinct('booking', usageEventMatch).exec(),
     ]);
 
-    const userMap = new Map(
-      users.map((user: any) => [String(user._id), user.name ?? null]),
-    );
-    const bookingMap = new Map(
-      (bookingRows as any[]).map((row) => [
-        String(row._id),
-        Number(row.confirmedBookings ?? 0),
+    const legacyBookingRows = await this.bookingModel
+      .aggregate([
+        {
+          $match: {
+            business: businessObjectId,
+            createdAt: { $gte: periodStart, $lt: periodEnd },
+            provider: { $exists: true, $ne: null },
+            ...(Array.isArray(usageEventBookingIds) &&
+            usageEventBookingIds.length > 0
+              ? { _id: { $nin: usageEventBookingIds } }
+              : {}),
+          },
+        },
+        {
+          $group: {
+            _id: '$provider',
+            bookingCount: { $sum: 1 },
+          },
+        },
+      ])
+      .exec();
+
+    const memberMap = new Map(
+      (members as any[]).map((member) => [
+        String(member._id),
+        {
+          memberId: member._id ? String(member._id) : null,
+          providerDisplayName: member.providerDisplayName ?? null,
+          userId: member.user ? String(member.user) : null,
+        },
       ]),
     );
 
-    return (members as any[]).map((member) => {
-      const providerUserId = member.user ? String(member.user) : null;
-      const confirmedBookings = providerUserId
-        ? bookingMap.get(providerUserId) ?? 0
-        : 0;
+    const usageMap = new Map<
+      string,
+      { bookingCount: number; providerNameSnapshot?: string | null }
+    >();
+
+    for (const row of usageEventRows as any[]) {
+      const providerMemberId = row?._id ? String(row._id) : null;
+      if (!providerMemberId) {
+        continue;
+      }
+
+      usageMap.set(providerMemberId, {
+        bookingCount: Number(row.bookingCount ?? 0),
+        providerNameSnapshot: row.providerNameSnapshot ?? null,
+      });
+    }
+
+    for (const row of legacyBookingRows as any[]) {
+      const providerMemberId = row?._id ? String(row._id) : null;
+      if (!providerMemberId) {
+        continue;
+      }
+
+      const current = usageMap.get(providerMemberId);
+      usageMap.set(providerMemberId, {
+        bookingCount:
+          (current?.bookingCount ?? 0) + Number(row.bookingCount ?? 0),
+        providerNameSnapshot: current?.providerNameSnapshot ?? null,
+      });
+    }
+
+    const providerMemberIds = Array.from(
+      new Set([
+        ...Array.from(memberMap.keys()),
+        ...Array.from(usageMap.keys()),
+      ]),
+    );
+    const providerUserIds = Array.from(
+      new Set(
+        Array.from(memberMap.values())
+          .map((member) => member.userId)
+          .filter((value): value is string => Boolean(value)),
+      ),
+    );
+    const users = providerUserIds.length
+      ? await this.userModel
+          .find({
+            _id: { $in: providerUserIds.map((id) => new Types.ObjectId(id)) },
+          })
+          .select('name')
+          .lean()
+          .exec()
+      : [];
+    const userMap = new Map(
+      users.map((user: any) => [String(user._id), user.name ?? null]),
+    );
+
+    return providerMemberIds.map((providerMemberId) => {
+      const member = memberMap.get(providerMemberId);
+      const usage = usageMap.get(providerMemberId);
+      const confirmedBookings = usage?.bookingCount ?? 0;
       const providerName =
-        member.providerDisplayName ||
-        userMap.get(providerUserId ?? '') ||
+        member?.providerDisplayName ||
+        usage?.providerNameSnapshot ||
+        (member?.userId ? userMap.get(member.userId) : null) ||
         'Unknown provider';
-      const seatChargeUsd = providerSeatAmountUsd;
+      const seatChargeUsd = member ? providerSeatAmountUsd : 0;
       const usageChargeUsd =
         confirmedBookings * usageAmountPerConfirmedBookingUsd;
 
       return {
-        memberId: member._id ? String(member._id) : null,
-        providerUserId,
+        memberId: member?.memberId ?? null,
         providerName,
         confirmedBookings,
         seatChargeUsd,
@@ -1045,7 +1315,9 @@ export class AdminBillingService {
       throw new BadRequestException('Invalid subscriptionId');
     }
 
-    const subscription = await this.subscriptionModel.findById(subscriptionId).exec();
+    const subscription = await this.subscriptionModel
+      .findById(subscriptionId)
+      .exec();
     if (!subscription) {
       throw new NotFoundException('Subscription not found');
     }

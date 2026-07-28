@@ -11,9 +11,6 @@ export class AdminFeedbackProviderItemDto {
   businessName?: string | null;
 
   @ApiProperty({ required: false, nullable: true })
-  providerUserId?: string | null;
-
-  @ApiProperty({ required: false, nullable: true })
   providerMemberId?: string | null;
 
   @ApiProperty()

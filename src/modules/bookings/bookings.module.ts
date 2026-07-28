@@ -10,13 +10,23 @@ import {
   Business,
   BusinessSchema,
 } from '../businesses/schemas/business.schema';
+import {
+  BusinessBillingUsageEvent,
+  BusinessBillingUsageEventSchema,
+} from '../businesses/schemas/billing-usage-event.schema';
+import {
+  BusinessSubscription,
+  BusinessSubscriptionSchema,
+} from '../businesses/schemas/subscription.schema';
 import { Service, ServiceSchema } from '../services/schemas/service.schema';
 import {
   StaffAvailability,
   StaffAvailabilitySchema,
 } from '../users/schemas/staff-availability.schema';
 import { Member, MemberSchema } from '../users/schemas/member.schema';
+import { User, UserSchema } from '../users/schemas/user.schema';
 import { BookingsService } from './bookings.service';
+import { BookingsScheduler } from './bookings.scheduler';
 import { AvailabilityService } from './availability.service';
 import { WaitlistService } from './waitlist.service';
 import { BookingsController } from './bookings.controller';
@@ -32,16 +42,30 @@ import { CustomersModule } from '../customers/customers.module';
       { name: Waitlist.name, schema: WaitlistSchema },
       { name: BusinessHours.name, schema: BusinessHoursSchema },
       { name: Business.name, schema: BusinessSchema },
+      {
+        name: BusinessBillingUsageEvent.name,
+        schema: BusinessBillingUsageEventSchema,
+      },
+      {
+        name: BusinessSubscription.name,
+        schema: BusinessSubscriptionSchema,
+      },
       { name: Service.name, schema: ServiceSchema },
       { name: StaffAvailability.name, schema: StaffAvailabilitySchema },
       { name: Member.name, schema: MemberSchema },
+      { name: User.name, schema: UserSchema },
     ]),
     AuthModule,
     UsersModule,
     CustomersModule,
   ],
   controllers: [BookingsController, WaitlistController],
-  providers: [BookingsService, AvailabilityService, WaitlistService],
+  providers: [
+    BookingsService,
+    BookingsScheduler,
+    AvailabilityService,
+    WaitlistService,
+  ],
   exports: [
     BookingsService,
     AvailabilityService,

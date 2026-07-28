@@ -19,6 +19,14 @@ import {
   BusinessSubscriptionDocument,
 } from '../../businesses/schemas/subscription.schema';
 import {
+  BusinessInvoice,
+  BusinessInvoiceDocument,
+} from '../../businesses/schemas/business-invoice.schema';
+import {
+  BusinessPaymentAttempt,
+  BusinessPaymentAttemptDocument,
+} from '../../businesses/schemas/business-payment-attempt.schema';
+import {
   Conversation,
   ConversationDocument,
 } from '../../conversations/schemas/conversation.schema';
@@ -71,6 +79,10 @@ export class AdminBusinessesService {
     private readonly userModel: Model<UserDocument>,
     @InjectModel(BusinessSubscription.name)
     private readonly subscriptionModel: Model<BusinessSubscriptionDocument>,
+    @InjectModel(BusinessInvoice.name)
+    private readonly businessInvoiceModel: Model<BusinessInvoiceDocument>,
+    @InjectModel(BusinessPaymentAttempt.name)
+    private readonly paymentAttemptModel: Model<BusinessPaymentAttemptDocument>,
     @InjectModel(Booking.name)
     private readonly bookingModel: Model<BookingDocument>,
     @InjectModel(Conversation.name)
@@ -826,18 +838,43 @@ export class AdminBusinessesService {
   private async buildDetailResponse(
     business: Record<string, any>,
   ): Promise<AdminBusinessDetailResponseDto> {
-    const [owner, subscription, billableProvidersCount] = await Promise.all([
+    const [
+      owner,
+      subscription,
+      billableProvidersCount,
+      latestActivationInvoice,
+      latestActivationPaymentAttempt,
+    ] = await Promise.all([
       business.owner
         ? this.userModel.findById(business.owner).lean().exec()
         : Promise.resolve(null),
       business.activeSubscription
-        ? this.subscriptionModel.findById(business.activeSubscription).lean().exec()
+        ? this.subscriptionModel
+            .findById(business.activeSubscription)
+            .lean()
+            .exec()
         : Promise.resolve(null),
       this.memberModel.countDocuments({
         business: business._id,
         status: 'active',
         isBookableProvider: true,
       }),
+      this.businessInvoiceModel
+        .findOne({
+          business: business._id,
+          invoiceType: 'activation',
+        })
+        .sort({ createdAt: -1, _id: -1 })
+        .lean()
+        .exec(),
+      this.paymentAttemptModel
+        .findOne({
+          business: business._id,
+          trigger: 'activation',
+        })
+        .sort({ attemptedAt: -1, _id: -1 })
+        .lean()
+        .exec(),
     ]);
     const providerSeatAmountUsd = this.resolveProviderSeatAmountUsd(subscription);
 
@@ -906,14 +943,24 @@ export class AdminBusinessesService {
         ? {
             source: business.onboarding.source ?? null,
             ownerRole: business.onboarding.ownerRole ?? null,
+            state: business.onboarding.state ?? null,
             availabilityPreset: business.onboarding.availabilityPreset ?? null,
             preferences: business.onboarding.preferences ?? [],
+            businessHoursSeededAt: this.toIsoOrNull(
+              business.onboarding.businessHoursSeededAt,
+            ),
+            activationRequestedAt: this.toIsoOrNull(
+              business.onboarding.activationRequestedAt,
+            ),
             setupStatus: business.onboarding.setupStatus
               ? {
                   businessCreated:
                     business.onboarding.setupStatus.businessCreated === true,
                   availabilityConfigured:
                     business.onboarding.setupStatus.availabilityConfigured ===
+                    true,
+                  businessHoursSeeded:
+                    business.onboarding.setupStatus.businessHoursSeeded ===
                     true,
                   aiSettingsCreated:
                     business.onboarding.setupStatus.aiSettingsCreated === true,
@@ -933,12 +980,69 @@ export class AdminBusinessesService {
         : null,
       integrations: {
         stripeConnectAccountId: business.stripeConnectAccountId ?? null,
-        twilioMobileNumber: business.twilio?.mobileNumber ?? null,
-        twilioProvisionStatus: business.twilio?.provisionStatus ?? null,
+        twilioMobileNumber: business.twilioMobileNumber ?? null,
+        twilioProvisionStatus: subscription?.twilioProvisioningStatus ?? null,
         squareMerchantId: business.square?.merchant_id ?? null,
         squareLocationId: business.square?.location_id ?? null,
         squareEnvironment: business.square?.environment ?? null,
       },
+      latestActivationInvoice: latestActivationInvoice
+        ? {
+            id: String(latestActivationInvoice._id),
+            status: latestActivationInvoice.status,
+            invoiceType: latestActivationInvoice.invoiceType,
+            amountUsd: Number(
+              latestActivationInvoice.totals?.totalUsd ??
+                latestActivationInvoice.summary?.totalUsd ??
+                0,
+            ),
+            dueAt: this.toIsoOrNull(latestActivationInvoice.dueAt),
+            paidAt: this.toIsoOrNull(latestActivationInvoice.paidAt),
+            paymentIntentId:
+              latestActivationInvoice.stripe?.paymentIntentId ?? null,
+            paymentLinkUrl:
+              latestActivationInvoice.manualPayment?.paymentLinkUrl ?? null,
+            lastFailureMessage:
+              latestActivationInvoice.payment?.lastFailureMessage ?? null,
+          }
+        : null,
+      latestActivationPaymentAttempt: latestActivationPaymentAttempt
+        ? {
+            id: String(latestActivationPaymentAttempt._id),
+            status: latestActivationPaymentAttempt.status,
+            trigger: latestActivationPaymentAttempt.trigger,
+            amountUsd: Number(latestActivationPaymentAttempt.amountUsd ?? 0),
+            attemptedAt: new Date(
+              latestActivationPaymentAttempt.attemptedAt,
+            ).toISOString(),
+            completedAt: this.toIsoOrNull(
+              latestActivationPaymentAttempt.completedAt,
+            ),
+            paymentIntentId:
+              latestActivationPaymentAttempt.stripe?.paymentIntentId ?? null,
+            paymentMethodId:
+              latestActivationPaymentAttempt.stripe?.paymentMethodId ?? null,
+            failureCode: latestActivationPaymentAttempt.failureCode ?? null,
+            failureMessage:
+              latestActivationPaymentAttempt.failureMessage ?? null,
+          }
+        : null,
+      twilioProvisioning: subscription
+        ? {
+            status: subscription.twilioProvisioningStatus ?? 'not_started',
+            phoneNumber: subscription.twilioNumberProvisioned ?? null,
+            phoneNumberSid: subscription.twilioPhoneNumberSid ?? null,
+            messagingServiceSid:
+              subscription.twilioMessagingServiceSid ?? null,
+            campaignLinkedAt: this.toIsoOrNull(
+              subscription.campaignLinkedAt,
+            ),
+            provisionedAt: this.toIsoOrNull(
+              subscription.twilioProvisionedAt,
+            ),
+            failureMessage: subscription.twilioProvisioningError ?? null,
+          }
+        : null,
       createdAt: this.toIsoOrNull(business.createdAt),
       updatedAt: this.toIsoOrNull(business.updatedAt),
     };

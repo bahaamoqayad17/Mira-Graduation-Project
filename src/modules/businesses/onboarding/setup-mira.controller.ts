@@ -58,7 +58,7 @@ export class SetupMiraOnboardingController {
   @ApiOperation({
     summary: 'Create the Set Up MIRA business',
     description:
-      'Creates the business, availability, owner membership, and default AI settings in one onboarding step.',
+      'Creates the business, seeds default business hours, creates the owner membership, and creates default AI settings in one onboarding step.',
   })
   @ApiResponse({ status: 201, type: SetupMiraBusinessResponseDto })
   async createBusiness(
@@ -95,7 +95,7 @@ export class SetupMiraOnboardingController {
   @ApiOperation({
     summary: 'Activate Set Up MIRA',
     description:
-      'Verifies the saved payment method, creates the static MIRA Basic subscription, and activates the business.',
+      'Verifies the saved payment method, creates the local MIRA billing subscription record, and activates the business.',
   })
   @ApiResponse({ status: 201, type: SetupMiraActivateResponseDto })
   async activate(
@@ -112,7 +112,7 @@ export class SetupMiraOnboardingController {
   @ApiOperation({
     summary: 'Get Set Up MIRA setup status',
     description:
-      'Returns the current onboarding readiness and live booking checklist for the authenticated user.',
+      'Returns the current onboarding readiness, billing status, Twilio status, and live booking checklist for the authenticated user.',
   })
   @ApiResponse({ status: 200, type: SetupMiraStatusResponseDto })
   async getStatus(

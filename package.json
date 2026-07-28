@@ -22,8 +22,13 @@
     "ai:reset-conversation": "ts-node scripts/reset-mira-conversation-by-customer.ts",
     "ai:estimate-cost": "ts-node scripts/estimate-conversation-cost.ts",
     "mira:prepare-demo-business": "ts-node scripts/prepare-mira-demo-business.ts",
+    "billing:create-sandbox-business": "ts-node scripts/create-billing-sandbox-business.ts",
+    "billing:inspect-sandbox": "ts-node scripts/inspect-billing-sandbox.ts",
+    "twilio:migrate-business-mobile-number": "ts-node scripts/migrate-business-twilio-mobile-number.ts",
     "support-ticket:action": "ts-node scripts/support-ticket-action.ts",
-    "knowledge:backfill-vectors": "ts-node -r tsconfig-paths/register scripts/backfill-knowledge-vectors.ts"
+    "knowledge:backfill-vectors": "ts-node -r tsconfig-paths/register scripts/backfill-knowledge-vectors.ts",
+    "openwa:register-test-webhook": "ts-node scripts/register-openwa-test-webhook.ts",
+    "openwa:send-test-text": "ts-node scripts/openwa-send-test-text.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

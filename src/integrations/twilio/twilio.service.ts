@@ -2,26 +2,6 @@ import { Injectable, BadRequestException, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { BaseIntegrationService } from '../common/base-integration.service';
 import twilio from 'twilio';
-import {
-  parsePhoneNumberFromString,
-  type CountryCode,
-} from 'libphonenumber-js';
-import { CreateSubAccountDto } from './dto/create-sub-account.dto';
-import { TwilioSubAccount } from './interfaces/twilio-config.interface';
-
-export interface TwilioBusinessOnboardingSetupDto {
-  businessName: string;
-  ownerName: string;
-  mobileNumber: string;
-  fallbackToSimilar?: boolean;
-}
-
-export interface TwilioBusinessOnboardingSetupResult {
-  accountSid: string;
-  authToken: string;
-  twilioMobileNumber: string;
-  messagingServiceSid: string;
-}
 
 @Injectable()
 export class TwilioService
@@ -31,6 +11,7 @@ export class TwilioService
   private twilioClient: twilio.Twilio;
   private accountSid: string;
   private authToken: string;
+  private messagingServiceSid?: string;
   private isEnabled: boolean;
   private isInitialized: boolean = false;
   private initializationPromise: Promise<void> | null = null;
@@ -41,14 +22,9 @@ export class TwilioService
     process.env.TWILIO_SMS_WEBHOOK_URL?.trim();
   private readonly voiceWebhookUrl =
     process.env.TWILIO_VOICE_WEBHOOK_URL?.trim();
-  private readonly defaultPhoneCountry?: string;
 
   constructor(configService: ConfigService) {
     super(configService, 'Twilio');
-    this.defaultPhoneCountry = configService
-      .get<string>('TWILIO_DEFAULT_COUNTRY')
-      ?.trim()
-      .toUpperCase();
     // Do NOT initialize here - wait for onModuleInit
   }
 
@@ -84,6 +60,7 @@ export class TwilioService
     const config = this.configService.get<{
       accountSid: string;
       authToken: string;
+      messagingServiceSid?: string;
       enabled: boolean;
     }>('integrations.twilio');
 
@@ -96,6 +73,7 @@ export class TwilioService
     // Trim whitespace from credentials (common issue)
     this.accountSid = config.accountSid?.trim();
     this.authToken = config.authToken?.trim();
+    this.messagingServiceSid = config.messagingServiceSid?.trim();
 
     if (!this.isEnabled) {
       this.logInfo('Twilio integration is disabled');
@@ -186,482 +164,116 @@ export class TwilioService
     }
   }
 
-  /**
-   * Create a Twilio sub-account for a business
-   * @param createSubAccountDto - Sub-account creation data
-   * @returns Created sub-account information
-   */
-  async createSubAccount(
-    createSubAccountDto: CreateSubAccountDto,
-  ): Promise<TwilioSubAccount> {
-    if (!this.isEnabled) {
-      throw new BadRequestException('Twilio integration is not enabled');
-    }
-
-    // Ensure client is initialized (should already be initialized via onModuleInit)
-    if (!this.twilioClient) {
-      // If not initialized, try to initialize now (shouldn't happen in normal flow)
-      await this.initialize();
-      if (!this.twilioClient) {
-        throw new BadRequestException(
-          'Twilio integration failed to initialize. Please check your credentials (TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN) in your environment variables.',
-        );
-      }
-    }
-
-    try {
-      this.logInfo(
-        `Creating Twilio sub-account: ${createSubAccountDto.friendlyName}`,
-      );
-
-      const account = await this.twilioClient.api.v2010.accounts.create({
-        friendlyName: createSubAccountDto.friendlyName,
-      });
-
-      this.logInfo(`Twilio sub-account created successfully: ${account.sid}`);
-
-      const subAccountInfo = {
-        accountSid: account.sid,
-        friendlyName: account.friendlyName,
-        authToken: account.authToken || '',
-        status: account.status,
-        dateCreated: account.dateCreated?.toISOString() || '',
-        dateUpdated: account.dateUpdated?.toISOString() || '',
-      };
-
-      // Log auth token (first 4 and last 4 chars) for debugging
-      if (subAccountInfo.authToken) {
-        this.logInfo(
-          `Sub-account auth token: ${subAccountInfo.authToken.substring(0, 4)}...${subAccountInfo.authToken.substring(subAccountInfo.authToken.length - 4)}`,
-        );
-      }
-
-      return subAccountInfo;
-    } catch (error: unknown) {
-      this.logError('Failed to create Twilio sub-account', error);
-
-      // Provide more helpful error messages
-      let errorMessage = 'Unknown error';
-      let errorCode = '';
-      let errorDetails = '';
-
-      if (error && typeof error === 'object') {
-        if ('message' in error) {
-          errorMessage = String(error.message);
-        }
-        if ('code' in error) {
-          errorCode = String(error.code);
-        }
-        if ('moreInfo' in error) {
-          errorDetails = String(error.moreInfo);
-        }
-        if ('status' in error) {
-          errorDetails += ` Status: ${String(error.status)}`;
-        }
-      }
-
-      // Check for specific Twilio error codes
-      if (
-        errorMessage.includes('Authenticate') ||
-        errorCode === '20003' ||
-        errorMessage.includes('20003')
-      ) {
-        errorMessage =
-          'Twilio authentication failed. Please verify your TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN are correct in your environment variables.';
-        if (errorDetails) {
-          errorMessage += ` Details: ${errorDetails}`;
-        }
-      } else if (errorCode === '20001' || errorMessage.includes('20001')) {
-        errorMessage =
-          'Twilio account not found. Please verify your TWILIO_ACCOUNT_SID is correct.';
-      }
-
-      throw new BadRequestException(
-        `Failed to create Twilio sub-account: ${errorMessage}${errorCode ? ` (Code: ${errorCode})` : ''}`,
-      );
-    }
+  getDefaultMessagingServiceSid(): string | undefined {
+    return this.messagingServiceSid?.trim() || undefined;
   }
 
-  /**
-   * Get Twilio client instance for a sub-account
-   * @param subAccountSid - Sub-account SID
-   * @param subAccountAuthToken - Sub-account auth token
-   * @returns Twilio client instance for the sub-account
-   */
-  getSubAccountClient(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-  ): twilio.Twilio {
-    return twilio(subAccountSid, subAccountAuthToken);
-  }
-
-  /**
-   * Purchase a phone number for a business sub-account
-   * @param subAccountSid - Sub-account SID
-   * @param subAccountAuthToken - Sub-account auth token
-   * @param phoneNumber - Phone number in E.164 format to purchase (optional)
-   * @param areaCode - Area code to search for available numbers (optional)
-   * @param countryCode - Country code to search (default: 'US')
-   * @returns Purchased phone number information
-   */
-  async purchasePhoneNumber(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-    phoneNumber?: string,
-    areaCode?: string,
-    countryCode: string = 'US',
-    friendlyName?: string,
-  ): Promise<{
-    sid: string;
-    phoneNumber: string;
+  async provisionBusinessNumber(params: {
     friendlyName: string;
-    capabilities: { sms: boolean; voice: boolean };
+    countryCode?: string;
+    areaCode?: string;
+    smsWebhookUrl?: string;
+    statusWebhookUrl?: string;
+    voiceWebhookUrl?: string;
+    messagingServiceSid?: string;
+  }): Promise<{
+    phoneNumber: string;
+    phoneNumberSid: string;
+    messagingServiceSid?: string;
+    senderPoolAssociationSid?: string;
   }> {
     if (!this.isEnabled) {
       throw new BadRequestException('Twilio integration is not enabled');
     }
 
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
+    if (!this.twilioClient) {
+      await this.initialize();
+      if (!this.twilioClient) {
+        throw new BadRequestException(
+          'Twilio integration failed to initialize',
+        );
+      }
+    }
+
+    const countryCode = (params.countryCode || 'US').trim().toUpperCase();
+    const effectiveAreaCode = params.areaCode?.trim() || undefined;
+    const areaCodeNumber = effectiveAreaCode
+      ? Number.parseInt(effectiveAreaCode, 10)
+      : undefined;
+    const effectiveMessagingServiceSid =
+      params.messagingServiceSid?.trim() ||
+      this.getDefaultMessagingServiceSid() ||
+      undefined;
 
     try {
-      let incomingPhoneNumber;
+      const selectedPhoneNumber = await this.findAvailableLocalPhoneNumber({
+        countryCode,
+        areaCode: Number.isFinite(areaCodeNumber) ? areaCodeNumber : undefined,
+      });
 
-      if (phoneNumber) {
-        // Purchase specific phone number
-        this.logInfo(`Purchasing phone number: ${phoneNumber}`);
-        incomingPhoneNumber =
-          await subAccountClient.incomingPhoneNumbers.create({
-            phoneNumber: phoneNumber,
-            ...(friendlyName ? { friendlyName } : {}),
-          });
-      } else {
-        // Search for available numbers
-        this.logInfo(
-          `Searching for available numbers in ${countryCode}${areaCode ? ` area code ${areaCode}` : ''}`,
-        );
-        const availableNumbers = await subAccountClient
-          .availablePhoneNumbers(countryCode)
-          .local.list({
-            areaCode: areaCode ? parseInt(areaCode) : undefined,
-            smsEnabled: true,
-            limit: 1,
-          });
+      const incomingPhoneNumber =
+        await this.twilioClient.incomingPhoneNumbers.create({
+          phoneNumber: selectedPhoneNumber,
+          friendlyName: params.friendlyName,
+          smsUrl: params.smsWebhookUrl?.trim() || this.smsWebhookUrl,
+          smsMethod: 'POST',
+          statusCallback:
+            params.statusWebhookUrl?.trim() || this.statusWebhookUrl,
+          statusCallbackMethod: 'POST',
+          voiceUrl: params.voiceWebhookUrl?.trim() || this.voiceWebhookUrl,
+          voiceMethod: 'POST',
+        });
 
-        if (!availableNumbers || availableNumbers.length === 0) {
-          throw new BadRequestException(
-            'No available phone numbers found for the specified criteria',
-          );
-        }
-
-        // Purchase the first available number
-        const numberToPurchase = availableNumbers[0].phoneNumber;
-        this.logInfo(`Purchasing phone number: ${numberToPurchase}`);
-        incomingPhoneNumber =
-          await subAccountClient.incomingPhoneNumbers.create({
-            phoneNumber: numberToPurchase,
-            ...(friendlyName ? { friendlyName } : {}),
+      let senderPoolAssociationSid: string | undefined;
+      if (effectiveMessagingServiceSid) {
+        const senderPoolAssociation = await this.twilioClient.messaging.v1
+          .services(effectiveMessagingServiceSid)
+          .phoneNumbers.create({
+            phoneNumberSid: incomingPhoneNumber.sid,
           });
+        senderPoolAssociationSid = senderPoolAssociation.sid;
       }
-
-      this.logInfo(
-        `Phone number purchased successfully: ${incomingPhoneNumber.phoneNumber} (SID: ${incomingPhoneNumber.sid})`,
-      );
 
       return {
-        sid: incomingPhoneNumber.sid,
         phoneNumber: incomingPhoneNumber.phoneNumber,
-        friendlyName: incomingPhoneNumber.friendlyName || '',
-        capabilities: {
-          sms: incomingPhoneNumber.capabilities?.sms || false,
-          voice: incomingPhoneNumber.capabilities?.voice || false,
-        },
+        phoneNumberSid: incomingPhoneNumber.sid,
+        messagingServiceSid: effectiveMessagingServiceSid,
+        senderPoolAssociationSid,
       };
     } catch (error: unknown) {
-      this.logError('Failed to purchase phone number', error);
-      const errorMessage =
-        error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage = this.describeTwilioError(error);
+      this.logError(
+        `Failed to provision Twilio business number: ${errorMessage}`,
+        error,
+      );
       throw new BadRequestException(
-        `Failed to purchase phone number: ${errorMessage}`,
+        `Failed to provision Twilio business number: ${errorMessage}`,
       );
     }
   }
 
-  private parseMobileNumber(mobileNumber: string): {
-    e164: string;
-    countryCode: string;
-    digits: string;
-  } {
-    const parsed = parsePhoneNumberFromString(
-      mobileNumber,
-      this.defaultPhoneCountry as CountryCode | undefined,
-    );
-
-    if (!parsed || !parsed.isValid()) {
-      throw new BadRequestException(
-        'Invalid mobile number. Provide a valid E.164 number (example: +15551234567).',
-      );
-    }
-
-    if (!parsed.country) {
-      throw new BadRequestException(
-        'Could not determine country from mobile number. Use E.164 format with country code.',
-      );
-    }
-
-    return {
-      e164: parsed.number,
-      countryCode: parsed.country,
-      digits: parsed.number.replace(/\D/g, ''),
-    };
-  }
-
-  private getFallbackAreaCode(
-    phoneNumberE164: string,
-    countryCode: string,
-  ): string | undefined {
-    if (countryCode !== 'US') {
-      return undefined;
-    }
-
-    const digits = phoneNumberE164.replace(/\D/g, '');
-    if (digits.length === 10) {
-      return digits.slice(0, 3);
-    }
-    if (digits.length === 11 && digits.startsWith('1')) {
-      return digits.slice(1, 4);
-    }
-
-    return undefined;
-  }
-
-  private async configureIncomingPhoneNumberWebhooks(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-    phoneNumberSid: string,
-  ): Promise<void> {
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
-
-    const updatePayload: {
-      voiceUrl?: string;
-      voiceMethod?: 'POST';
-    } = {
-      ...(this.voiceWebhookUrl
-        ? {
-            voiceUrl: this.voiceWebhookUrl,
-            voiceMethod: 'POST',
-          }
-        : {}),
-    };
-
-    if (!updatePayload.voiceUrl) {
-      return;
-    }
-
-    await subAccountClient
-      .incomingPhoneNumbers(phoneNumberSid)
-      .update(updatePayload);
-  }
-
-  private async createMessagingService(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-    friendlyName: string,
-  ): Promise<{ sid: string }> {
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
-    const service = await subAccountClient.messaging.v1.services.create({
-      friendlyName,
-    });
-    return { sid: service.sid };
-  }
-
-  private async attachPhoneNumberToMessagingService(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-    messagingServiceSid: string,
-    phoneNumberSid: string,
-  ): Promise<void> {
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
-
-    await subAccountClient.messaging.v1
-      .services(messagingServiceSid)
-      .phoneNumbers.create({
-        phoneNumberSid,
-      });
-  }
-
-  private async configureMessagingServiceWebhook(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-    messagingServiceSid: string,
-  ): Promise<void> {
-    if (!this.smsWebhookUrl && !this.statusWebhookUrl) {
-      this.logInfo(
-        'TWILIO_SMS_WEBHOOK_URL and TWILIO_STATUS_WEBHOOK_URL are not set, skipping Messaging Service webhook configuration',
-      );
-      return;
-    }
-
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
-
-    const updatePayload: {
-      inboundRequestUrl?: string;
-      inboundMethod?: 'POST';
-      statusCallback?: string;
-    } = {};
-
-    if (this.smsWebhookUrl) {
-      updatePayload.inboundRequestUrl = this.smsWebhookUrl;
-      updatePayload.inboundMethod = 'POST';
-    }
-
-    if (this.statusWebhookUrl) {
-      updatePayload.statusCallback = this.statusWebhookUrl;
-    }
-
-    await subAccountClient.messaging.v1
-      .services(messagingServiceSid)
-      .update(updatePayload);
-  }
-
-  private async configureIncomingPhoneNumberVoiceWebhook(
-    subAccountSid: string,
-    subAccountAuthToken: string,
-    phoneNumberSid: string,
-  ): Promise<void> {
-    await this.configureIncomingPhoneNumberWebhooks(
-      subAccountSid,
-      subAccountAuthToken,
-      phoneNumberSid,
-    );
-  }
-
-  async setupBusinessOnboarding(
-    setupDto: TwilioBusinessOnboardingSetupDto,
-  ): Promise<TwilioBusinessOnboardingSetupResult> {
-    const parsedMobile = this.parseMobileNumber(setupDto.mobileNumber);
-    const friendlyName = `${setupDto.businessName} - ${setupDto.ownerName}`;
-    const createdSubAccount = await this.createSubAccount({ friendlyName });
-
-    const preferredAreaCode = this.getFallbackAreaCode(
-      parsedMobile.e164,
-      parsedMobile.countryCode,
-    );
-
-    // Script flow: try to purchase the requested business number first.
-    // Optional fallback: if unavailable and fallback enabled, get a similar local number.
-    const purchased = await this.purchasePhoneNumber(
-      createdSubAccount.accountSid,
-      createdSubAccount.authToken,
-      parsedMobile.e164,
-      undefined,
-      parsedMobile.countryCode,
-      'Lucien AI Line',
-    ).catch(async (error: unknown) => {
-      if (!setupDto.fallbackToSimilar) {
-        throw error;
-      }
-
-      this.logInfo(
-        `Requested number ${parsedMobile.e164} is unavailable; retrying with available local number in ${parsedMobile.countryCode}`,
-      );
-
-      return this.purchasePhoneNumber(
-        createdSubAccount.accountSid,
-        createdSubAccount.authToken,
-        undefined,
-        preferredAreaCode,
-        parsedMobile.countryCode,
-        'Lucien AI Line',
-      );
-    });
-
-    const messagingService = await this.createMessagingService(
-      createdSubAccount.accountSid,
-      createdSubAccount.authToken,
-      `${friendlyName} Messaging Service`,
-    );
-
-    await this.attachPhoneNumberToMessagingService(
-      createdSubAccount.accountSid,
-      createdSubAccount.authToken,
-      messagingService.sid,
-      purchased.sid,
-    );
-
-    await this.configureMessagingServiceWebhook(
-      createdSubAccount.accountSid,
-      createdSubAccount.authToken,
-      messagingService.sid,
-    );
-
-    await this.configureIncomingPhoneNumberVoiceWebhook(
-      createdSubAccount.accountSid,
-      createdSubAccount.authToken,
-      purchased.sid,
-    );
-
-    return {
-      accountSid: createdSubAccount.accountSid,
-      authToken: createdSubAccount.authToken,
-      twilioMobileNumber: purchased.phoneNumber,
-      messagingServiceSid: messagingService.sid,
-    };
-  }
-
-  /**
-   * Send SMS via a sub-account
-   * @param subAccountSid - Sub-account SID
-   * @param subAccountAuthToken - Sub-account auth token
-   * @param from - From phone number (must be owned by sub-account)
-   * @param to - To phone number (customer)
-   * @param body - SMS message body
-   * @returns Sent message details
-   */
-  async sendSmsViaSubaccount(
-    subAccountSid: string,
-    subAccountAuthToken: string,
+  async sendSmsViaMainAccount(
     from: string,
     to: string,
     body: string,
     messagingServiceSid?: string,
-  ): Promise<{ sid?: string; status?: string }> {
+  ): Promise<{ sid?: string; status?: string; cost?: number }> {
     if (!this.isEnabled) {
       throw new BadRequestException('Twilio integration is not enabled');
     }
 
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
+    if (!this.twilioClient) {
+      await this.initialize();
+      if (!this.twilioClient) {
+        throw new BadRequestException(
+          'Twilio integration failed to initialize',
+        );
+      }
+    }
 
     try {
-      this.logInfo(
-        `[SMS] Sending via subaccount ${subAccountSid.substring(0, 10)}... from ${messagingServiceSid ? `messagingService:${messagingServiceSid}` : from} to ${to}`,
-      );
-      this.emitConsoleLog('log', '[TwilioService] SMS send attempt', {
-        subAccountSid: this.maskSecret(subAccountSid),
-        from: this.maskPhoneValue(from),
-        to: this.maskPhoneValue(to),
-        messagingServiceSid: messagingServiceSid || undefined,
-        bodyLength: body.length,
-        hasStatusCallback: !!this.statusWebhookUrl,
-      });
-
+      const effectiveFrom = from?.trim() || '';
+      const effectiveMessagingServiceSid = messagingServiceSid?.trim();
       const payload: {
         from?: string;
         to: string;
@@ -669,79 +281,63 @@ export class TwilioService
         messagingServiceSid?: string;
         statusCallback?: string;
       } = {
-        to: to,
-        body: body,
+        to,
+        body,
       };
 
-      if (messagingServiceSid?.trim()) {
-        payload.messagingServiceSid = messagingServiceSid.trim();
+      if (effectiveMessagingServiceSid) {
+        payload.messagingServiceSid = effectiveMessagingServiceSid;
       } else {
-        payload.from = from;
+        payload.from = effectiveFrom;
       }
 
       if (this.statusWebhookUrl) {
         payload.statusCallback = this.statusWebhookUrl;
       }
 
-      const message = await subAccountClient.messages.create(payload);
-
-      this.logInfo(
-        `[SMS] Message sent successfully via subaccount. SID: ${message.sid}, Status: ${message.status}`,
-      );
-      this.emitConsoleLog('log', '[TwilioService] SMS send success', {
-        subAccountSid: this.maskSecret(subAccountSid),
-        messageSid: message.sid,
+      const message = await this.twilioClient.messages.create(payload);
+      return {
+        sid: message.sid,
         status: message.status,
-        from: this.maskPhoneValue(payload.from),
-        to: this.maskPhoneValue(payload.to),
-        messagingServiceSid: payload.messagingServiceSid,
-      });
-
-      return message;
+        cost: this.parseTwilioPrice(message.price),
+      };
     } catch (error: unknown) {
       const errorMessage = this.describeTwilioError(error);
       this.logError(
-        `Failed to send SMS via subaccount ${subAccountSid}: ${errorMessage}`,
+        `Failed to send SMS via main account from ${from} to ${to}: ${errorMessage}`,
         error,
       );
-      this.emitConsoleLog('error', '[TwilioService] SMS send failed', {
-        subAccountSid: this.maskSecret(subAccountSid),
-        from: this.maskPhoneValue(from),
-        to: this.maskPhoneValue(to),
-        messagingServiceSid: messagingServiceSid || undefined,
-        bodyLength: body.length,
-        errorMessage,
-        error: this.serializeError(error),
-      });
       throw new BadRequestException(
-        `Failed to send SMS via subaccount: ${errorMessage}`,
+        `Failed to send SMS via main account: ${errorMessage}`,
       );
     }
   }
 
-  async fetchMessageViaSubaccount(
-    subAccountSid: string,
-    subAccountAuthToken: string,
+  async fetchMessageViaMainAccount(
     messageSid: string,
   ): Promise<{
     sid: string;
     status?: string;
     errorCode?: number | null;
     errorMessage?: string | null;
+    cost?: number;
   }> {
     if (!this.isEnabled) {
       throw new BadRequestException('Twilio integration is not enabled');
     }
 
-    const subAccountClient = this.getSubAccountClient(
-      subAccountSid,
-      subAccountAuthToken,
-    );
+    if (!this.twilioClient) {
+      await this.initialize();
+      if (!this.twilioClient) {
+        throw new BadRequestException(
+          'Twilio integration failed to initialize',
+        );
+      }
+    }
 
     try {
-      const message = await subAccountClient.messages(messageSid).fetch();
+      const message = await this.twilioClient.messages(messageSid).fetch();
       this.emitConsoleLog('log', '[TwilioService] SMS status fetch success', {
-        subAccountSid: this.maskSecret(subAccountSid),
         messageSid,
         status: message.status,
         errorCode: message.errorCode,
@@ -752,15 +348,15 @@ export class TwilioService
         status: message.status,
         errorCode: message.errorCode,
         errorMessage: message.errorMessage,
+        cost: this.parseTwilioPrice(message.price),
       };
     } catch (error: unknown) {
       const errorMessage = this.describeTwilioError(error);
       this.logError(
-        `Failed to fetch SMS status via subaccount ${subAccountSid} sid=${messageSid}: ${errorMessage}`,
+        `Failed to fetch SMS status via main account sid=${messageSid}: ${errorMessage}`,
         error,
       );
       this.emitConsoleLog('error', '[TwilioService] SMS status fetch failed', {
-        subAccountSid: this.maskSecret(subAccountSid),
         messageSid,
         errorMessage,
         error: this.serializeError(error),
@@ -943,5 +539,56 @@ export class TwilioService
     }
 
     return `${value.slice(0, 4)}...${value.slice(-4)}`;
+  }
+
+  private parseTwilioPrice(value: unknown): number | undefined {
+    if (typeof value !== 'number' && typeof value !== 'string') {
+      return undefined;
+    }
+
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) {
+      return undefined;
+    }
+
+    return Math.round((Math.abs(parsed) + Number.EPSILON) * 1000000) / 1000000;
+  }
+
+  private async findAvailableLocalPhoneNumber(params: {
+    countryCode: string;
+    areaCode?: number;
+  }): Promise<string> {
+    const preferredResults = await this.twilioClient
+      .availablePhoneNumbers(params.countryCode)
+      .local.list({
+        areaCode: params.areaCode,
+        smsEnabled: true,
+        voiceEnabled: true,
+        limit: 1,
+      });
+
+    if (preferredResults[0]?.phoneNumber) {
+      return preferredResults[0].phoneNumber;
+    }
+
+    if (params.areaCode) {
+      const fallbackResults = await this.twilioClient
+        .availablePhoneNumbers(params.countryCode)
+        .local.list({
+          smsEnabled: true,
+          voiceEnabled: true,
+          limit: 1,
+        });
+
+      if (fallbackResults[0]?.phoneNumber) {
+        return fallbackResults[0].phoneNumber;
+      }
+    }
+
+    throw new Error(
+      params.areaCode
+        ? `No Twilio SMS/voice local number is available for area code ${params.areaCode}`
+        : `No Twilio SMS/voice local number is available for country ${params.countryCode}`,
+    );
   }
 }

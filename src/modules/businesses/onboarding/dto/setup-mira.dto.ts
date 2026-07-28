@@ -1,29 +1,17 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   ArrayMaxSize,
-  IsArray,
   IsBoolean,
   IsEmail,
-  IsEnum,
-  IsIn,
-  IsNumber,
+  IsArray,
   IsObject,
   IsOptional,
   IsString,
   IsUrl,
   Length,
-  Max,
-  Min,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-
-export const SETUP_MIRA_AVAILABILITY_PRESETS = [
-  'standard',
-  'extended',
-  'weekend_friendly',
-  'custom',
-] as const;
 
 class SetupMiraRegisterUserDto {
   @ApiProperty({ example: 'Sara Ali' })
@@ -73,73 +61,6 @@ class SetupMiraBusinessAddressDto {
   country?: string;
 }
 
-class SetupMiraBusinessWeeklyBreakDto {
-  @ApiPropertyOptional({ example: 'Lunch' })
-  @IsOptional()
-  @IsString()
-  label?: string;
-
-  @ApiProperty({ example: '12:00' })
-  @IsString()
-  start: string;
-
-  @ApiProperty({ example: '13:00' })
-  @IsString()
-  end: string;
-}
-
-class SetupMiraBusinessWeeklyDayDto {
-  @ApiProperty({ example: 1, description: '0 = Sunday, 6 = Saturday' })
-  @IsNumber()
-  @Min(0)
-  @Max(6)
-  day: number;
-
-  @ApiProperty({ example: true, required: false })
-  @IsOptional()
-  @IsBoolean()
-  enabled?: boolean;
-
-  @ApiProperty({ example: '09:00' })
-  @IsString()
-  open: string;
-
-  @ApiProperty({ example: '18:00' })
-  @IsString()
-  close: string;
-
-  @ApiProperty({ type: [SetupMiraBusinessWeeklyBreakDto], required: false })
-  @IsOptional()
-  @IsArray()
-  @ValidateNested({ each: true })
-  @Type(() => SetupMiraBusinessWeeklyBreakDto)
-  breaks?: SetupMiraBusinessWeeklyBreakDto[];
-}
-
-class SetupMiraAvailabilityDto {
-  @ApiProperty({
-    enum: SETUP_MIRA_AVAILABILITY_PRESETS,
-    example: 'standard',
-  })
-  @IsEnum(SETUP_MIRA_AVAILABILITY_PRESETS)
-  preset: (typeof SETUP_MIRA_AVAILABILITY_PRESETS)[number];
-
-  @ApiProperty({ example: 'America/New_York' })
-  @IsString()
-  timezone: string;
-
-  @ApiPropertyOptional({
-    type: [SetupMiraBusinessWeeklyDayDto],
-    description: 'Required when preset is custom',
-  })
-  @IsOptional()
-  @IsArray()
-  @ArrayMaxSize(7)
-  @ValidateNested({ each: true })
-  @Type(() => SetupMiraBusinessWeeklyDayDto)
-  weekly?: SetupMiraBusinessWeeklyDayDto[];
-}
-
 class SetupMiraBusinessDto {
   @ApiProperty({ example: 'Sara\'s Studio' })
   @IsString()
@@ -173,12 +94,6 @@ class SetupMiraBusinessDto {
   @ApiProperty({ example: 'America/New_York' })
   @IsString()
   timezone: string;
-
-  @ApiProperty({ type: () => SetupMiraAvailabilityDto })
-  @IsObject()
-  @ValidateNested()
-  @Type(() => SetupMiraAvailabilityDto)
-  availability: SetupMiraAvailabilityDto;
 
   @ApiPropertyOptional({ example: 'owner' })
   @IsOptional()
@@ -296,9 +211,11 @@ export class SetupMiraBusinessResponseDto {
   };
 
   @ApiProperty()
-  availability: {
-    preset: string;
+  businessHours: {
+    seeded: boolean;
+    source: string;
     timezone: string;
+    summary: string;
   };
 
   @ApiProperty()
@@ -311,7 +228,7 @@ export class SetupMiraBusinessResponseDto {
   @ApiProperty()
   setupStatus: {
     billing: boolean;
-    availability: boolean;
+    businessHours: boolean;
     aiSettings: boolean;
     services: boolean;
     providers: boolean;
@@ -332,6 +249,33 @@ export class SetupMiraBillingSetupIntentResponseDto {
 }
 
 export class SetupMiraActivateResponseDto {
+  @ApiProperty()
+  status: string;
+
+  @ApiProperty()
+  businessId: string;
+
+  @ApiProperty()
+  billingSetupCompleted: boolean;
+
+  @ApiProperty()
+  activationPaymentSucceeded: boolean;
+
+  @ApiProperty()
+  businessActivated: boolean;
+
+  @ApiProperty()
+  twilioProvisioningSucceeded: boolean;
+
+  @ApiProperty()
+  requiresManualTwilioSetup: boolean;
+
+  @ApiProperty({ required: false, nullable: true })
+  twilioPhoneNumber?: string | null;
+
+  @ApiProperty()
+  message: string;
+
   @ApiProperty()
   business: {
     id: string;
@@ -354,6 +298,22 @@ export class SetupMiraActivateResponseDto {
   };
 
   @ApiProperty()
+  activationInvoice: {
+    id: string;
+    status: string;
+    amountUsd: number;
+    paymentIntentId?: string | null;
+  };
+
+  @ApiProperty()
+  twilioProvisioning: {
+    status: string;
+    phoneNumber?: string | null;
+    messagingServiceSid?: string | null;
+    failureMessage?: string | null;
+  };
+
+  @ApiProperty()
   redirectTo: string;
 }
 
@@ -362,16 +322,48 @@ export class SetupMiraStatusResponseDto {
   businessId: string;
 
   @ApiProperty()
+  status: string;
+
+  @ApiProperty()
   activationStatus: string;
 
   @ApiProperty()
   liveBookingReady: boolean;
 
   @ApiProperty()
-  tasks: {
+  requiresManualTwilioSetup: boolean;
+
+  @ApiProperty()
+  message: string;
+
+  @ApiProperty()
+  setupStatus: {
+    business: boolean;
+    businessHours: boolean;
     billing: boolean;
-    availability: boolean;
+    miraStandard: boolean;
+    activated: boolean;
+  };
+
+  @ApiProperty()
+  billing: {
+    stripeCustomerId: string | null;
+    setupIntentId: string | null;
+    paymentMethodSaved: boolean;
+  };
+
+  @ApiProperty()
+  twilio: {
+    provisioned: boolean;
+    requiresManualSetup: boolean;
+    phoneNumber: string | null;
+  };
+
+  @ApiProperty()
+  tasks: {
+    businessHours: boolean;
     aiSettings: boolean;
+    billing: boolean;
     services: boolean;
     providers: boolean;
     calendar: boolean;
@@ -382,10 +374,7 @@ export class SetupMiraStatusResponseDto {
 export {
   SetupMiraRegisterUserDto,
   SetupMiraBusinessDto,
-  SetupMiraAvailabilityDto,
   SetupMiraBillingSetupIntentDto,
   SetupMiraActivateDto,
   SetupMiraBusinessAddressDto,
-  SetupMiraBusinessWeeklyDayDto,
-  SetupMiraBusinessWeeklyBreakDto,
 };

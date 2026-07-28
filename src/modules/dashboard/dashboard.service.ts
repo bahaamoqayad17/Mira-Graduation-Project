@@ -369,7 +369,11 @@ export class DashboardService {
       .limit(limit)
       .populate('customer', 'name')
       .populate('service', 'name')
-      .populate('provider', 'name')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: { path: 'user', select: 'name' },
+      })
       .lean()
       .exec();
 
@@ -379,7 +383,8 @@ export class DashboardService {
       serviceName: row.service?.name || 'Service',
       startAt: new Date(row.startAt).toISOString(),
       durationMins: Number(row.durationMins || 0),
-      providerName: row.provider?.name || undefined,
+      providerName:
+        row.provider?.providerDisplayName || row.provider?.user?.name || undefined,
       status: row.status || undefined,
       amount: typeof row.amount === 'number' ? row.amount : undefined,
     }));
@@ -398,7 +403,7 @@ export class DashboardService {
           .find({
             business: businessId,
             updatedAt: { $gte: from },
-            status: { $in: ['pending', 'confirmed', 'completed'] },
+            status: { $in: ['pending', 'confirmed', 'in_progress', 'completed'] },
           })
           .sort({ updatedAt: -1 })
           .limit(queryLimit)
@@ -455,6 +460,18 @@ export class DashboardService {
           type: 'booking_reschedule_requested',
           status: 'pending',
           label: `${customerName} booking needs confirmation`,
+          entityType: 'booking',
+          entityId: row._id.toString(),
+        };
+      }
+      if (row.status === 'in_progress') {
+        return {
+          id: `booking:${row._id.toString()}`,
+          occurredAt,
+          customer: { id: customerId, name: customerName },
+          type: 'appointment_in_progress',
+          status: 'info',
+          label: `${customerName} appointment started`,
           entityType: 'booking',
           entityId: row._id.toString(),
         };

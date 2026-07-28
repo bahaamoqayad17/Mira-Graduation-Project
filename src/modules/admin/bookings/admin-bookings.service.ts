@@ -24,6 +24,7 @@ import {
 import { Message, MessageDocument } from '../../messages/schemas/message.schema';
 import { Payment, PaymentDocument } from '../../payments/schemas/payment.schema';
 import { Service, ServiceDocument } from '../../services/schemas/service.schema';
+import { Member, MemberDocument } from '../../users/schemas/member.schema';
 import { User, UserDocument } from '../../users/schemas/user.schema';
 import {
   buildAdminPagination,
@@ -46,6 +47,8 @@ export class AdminBookingsService {
     private readonly businessModel: Model<BusinessDocument>,
     @InjectModel(Customer.name)
     private readonly customerModel: Model<CustomerDocument>,
+    @InjectModel(Member.name)
+    private readonly memberModel: Model<MemberDocument>,
     @InjectModel(User.name)
     private readonly userModel: Model<UserDocument>,
     @InjectModel(Service.name)
@@ -97,8 +100,11 @@ export class AdminBookingsService {
         },
         provider: {
           id: row.providerDoc?._id ? String(row.providerDoc._id) : null,
-          name: row.providerDoc?.name ?? null,
-          email: row.providerDoc?.email ?? null,
+          name:
+            row.providerDoc?.providerDisplayName ??
+            row.providerUserDoc?.name ??
+            null,
+          email: row.providerUserDoc?.email ?? null,
         },
         service: {
           id: row.serviceDoc?._id ? String(row.serviceDoc._id) : '',
@@ -227,7 +233,8 @@ export class AdminBookingsService {
     const [
       business,
       customer,
-      provider,
+      providerMember,
+      providerUser,
       service,
       payment,
       relatedConversation,
@@ -235,7 +242,14 @@ export class AdminBookingsService {
       this.businessModel.findById(booking.business).lean().exec(),
       this.customerModel.findById(booking.customer).lean().exec(),
       booking.provider
-        ? this.userModel.findById(booking.provider).lean().exec()
+        ? this.memberModel.findById(booking.provider).lean().exec()
+        : Promise.resolve(null),
+      booking.provider
+        ? this.memberModel
+            .findById(booking.provider)
+            .populate('user', 'name email')
+            .lean()
+            .exec()
         : Promise.resolve(null),
       this.serviceModel.findById(booking.service).lean().exec(),
       this.paymentModel.findOne({ booking: booking._id }).lean().exec(),
@@ -295,9 +309,11 @@ export class AdminBookingsService {
         email: customer?.email ?? null,
       },
       provider: {
-        id: provider?._id ? String(provider._id) : null,
-        name: provider?.name ?? null,
-        email: provider?.email ?? null,
+        id: providerMember?._id ? String(providerMember._id) : null,
+        name:
+          (providerUser as any)?.providerDisplayName ??
+          ((providerUser as any)?.user?.name ?? null),
+        email: ((providerUser as any)?.user?.email as string | null) ?? null,
       },
       service: {
         id: service?._id ? String(service._id) : String(booking.service),
@@ -413,7 +429,7 @@ export class AdminBookingsService {
       },
       {
         $lookup: {
-          from: 'users',
+          from: 'members',
           localField: 'provider',
           foreignField: '_id',
           as: 'providerDoc',
@@ -474,6 +490,19 @@ export class AdminBookingsService {
           },
         },
       },
+      {
+        $lookup: {
+          from: 'users',
+          localField: 'providerDoc.user',
+          foreignField: '_id',
+          as: 'providerUserDoc',
+        },
+      },
+      {
+        $addFields: {
+          providerUserDoc: { $arrayElemAt: ['$providerUserDoc', 0] },
+        },
+      },
     ];
 
     if (regex) {
@@ -486,8 +515,9 @@ export class AdminBookingsService {
             { 'customerDoc.name': regex },
             { 'customerDoc.mobile_number': regex },
             { 'customerDoc.email': regex },
-            { 'providerDoc.name': regex },
-            { 'providerDoc.email': regex },
+            { 'providerDoc.providerDisplayName': regex },
+            { 'providerUserDoc.name': regex },
+            { 'providerUserDoc.email': regex },
             { 'serviceDoc.name': regex },
           ],
         } as any,

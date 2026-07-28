@@ -36,7 +36,7 @@ export class CheckPaymentStatusTool implements IToolHandler {
           bookingId: {
             type: 'string',
             description:
-              'Pending booking ID. If unsure: get_bookings upcomingOnly',
+              'Pending booking ID. If unsure: use get_customer_bookings first.',
           },
         },
         required: ['bookingId'],

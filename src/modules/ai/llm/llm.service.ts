@@ -6,6 +6,9 @@ import { LLMMessage } from './interfaces/llm-message.interface';
 export type LLMChatScope =
   | 'default'
   | 'manager'
+  | 'router'
+  | 'specialist'
+  | 'specialist_new_booking'
   | 'formatter'
   | 'voice'
   | 'memory';
@@ -31,6 +34,9 @@ type LLMScopeDefaults = {
   cacheSystemPrompt?: boolean;
 };
 
+const SPECIALIST_NEW_BOOKING_PRIMARY_MODEL = 'moonshotai/kimi-k2.7-code';
+const SPECIALIST_NEW_BOOKING_FALLBACK_MODEL = 'moonshotai/kimi-k2.6';
+
 const DEFAULT_LLM_SCOPE_CONFIG: Record<LLMChatScope, LLMScopeDefaults> = {
   default: {
     model: 'moonshotai/kimi-k2.6',
@@ -42,15 +48,39 @@ const DEFAULT_LLM_SCOPE_CONFIG: Record<LLMChatScope, LLMScopeDefaults> = {
   },
   manager: {
     model: 'moonshotai/kimi-k2.6',
-    routing: 'throughput',
+    routing: 'latency',
     requireParameters: true,
     allowFallbacks: true,
     zdr: true,
     cacheSystemPrompt: true,
   },
+  router: {
+    model: 'openai/gpt-5.4-nano',
+    routing: 'latency',
+    requireParameters: true,
+    allowFallbacks: false,
+    zdr: false,
+    cacheSystemPrompt: true,
+  },
+  specialist: {
+    model: 'openai/gpt-5.4-nano',
+    routing: 'latency',
+    requireParameters: true,
+    allowFallbacks: false,
+    zdr: false,
+    cacheSystemPrompt: true,
+  },
+  specialist_new_booking: {
+    model: 'moonshotai/kimi-k2.7-code',
+    routing: 'latency',
+    requireParameters: true,
+    allowFallbacks: false,
+    zdr: false,
+    cacheSystemPrompt: true,
+  },
   formatter: {
     model: 'openai/gpt-5.4-nano',
-    routing: 'throughput',
+    routing: 'latency',
     requireParameters: false,
     allowFallbacks: false,
     zdr: true,
@@ -58,7 +88,7 @@ const DEFAULT_LLM_SCOPE_CONFIG: Record<LLMChatScope, LLMScopeDefaults> = {
   },
   voice: {
     model: 'openai/gpt-5.4-nano',
-    routing: 'throughput',
+    routing: 'latency',
     requireParameters: false,
     allowFallbacks: false,
     zdr: true,
@@ -85,13 +115,21 @@ import { MessageFormatter } from './utils/message-formatter';
 export class LLMService {
   private readonly logger = new Logger(LLMService.name);
   private readonly openrouterClient: Promise<OpenRouterClient>;
+  private readonly openrouterApiKey: string;
+  private readonly openrouterHttpReferer?: string;
+  private readonly openrouterAppTitle?: string;
   private readonly openrouterMaxTokens: number;
   private readonly openrouterTemperature: number;
 
   constructor(private configService: ConfigService) {
-    this.openrouterClient = this.createOpenRouterClient(
-      this.getRequiredConfig('OPENROUTER_API_KEY'),
-    );
+    this.openrouterApiKey = this.getRequiredConfig('OPENROUTER_API_KEY');
+    this.openrouterHttpReferer =
+      this.configService.get<string>('OPENROUTER_HTTP_REFERER')?.trim() ||
+      undefined;
+    this.openrouterAppTitle =
+      this.configService.get<string>('OPENROUTER_APP_TITLE')?.trim() ||
+      undefined;
+    this.openrouterClient = this.createOpenRouterClient(this.openrouterApiKey);
     this.openrouterMaxTokens = this.getNumericConfig(
       'OPENROUTER_MAX_TOKENS',
       2000,
@@ -141,46 +179,48 @@ export class LLMService {
     try {
       const model = this.getOpenRouterModelForScope(scope);
       const startTime = Date.now();
+      let usedModel = model;
       this.logger.log(
         `Calling openrouter API with model:${model} scope:${scope}`,
       );
 
-      const request: Record<string, unknown> = {
-        model,
-        messages: this.formatOpenRouterMessages(messages, scope, model),
-        maxTokens: Number(maxCompletionTokens ?? this.openrouterMaxTokens),
-      };
-
-      if (this.shouldSendTemperature(model)) {
-        request.temperature = Number(this.openrouterTemperature);
-      }
-
-      const reasoningEffort =
-        options?.reasoningEffort ??
-        this.getOpenRouterReasoningEffortForScope(scope);
-      if (reasoningEffort) {
-        request.reasoning = { effort: reasoningEffort };
-      }
-
-      if (tools?.length) {
-        request.tools = tools;
-        request.toolChoice = toolChoice ?? 'auto';
-      }
-
-      const providerPreferences = this.buildOpenRouterProviderPreferences(
-        scope,
-        model,
+      const request = this.buildOpenRouterRequest(
+        messages,
         tools,
-      );
-      if (providerPreferences) {
-        request.provider = providerPreferences;
-      }
-
-      const response = await this.sendOpenRouterChatRequest(
-        client,
-        request,
+        toolChoice,
+        maxCompletionTokens,
         scope,
+        model,
+        options,
       );
+
+      let response: any;
+      try {
+        response = await this.sendOpenRouterChatRequest(client, request, scope);
+      } catch (error) {
+        if (!this.shouldFallbackSpecialistNewBooking(scope, model, error)) {
+          throw error;
+        }
+
+        usedModel = SPECIALIST_NEW_BOOKING_FALLBACK_MODEL;
+        this.logger.warn(
+          `Primary specialist_new_booking model failed (${model}). Falling back to ${usedModel}.`,
+        );
+        const fallbackRequest = this.buildOpenRouterRequest(
+          messages,
+          tools,
+          toolChoice,
+          maxCompletionTokens,
+          scope,
+          usedModel,
+          options,
+        );
+        response = await this.sendOpenRouterChatRequest(
+          client,
+          fallbackRequest,
+          scope,
+        );
+      }
 
       const duration = Date.now() - startTime;
       this.logger.log(`openrouter API call completed in ${duration}ms`);
@@ -204,7 +244,7 @@ export class LLMService {
         promptTokens: response.usage?.promptTokens || 0,
         completionTokens: response.usage?.completionTokens || 0,
         totalTokens: response.usage?.totalTokens || 0,
-        model: model,
+        model: usedModel,
         provider: 'openrouter',
         durationMs: duration,
       };
@@ -239,6 +279,64 @@ export class LLMService {
     }
   }
 
+  private buildOpenRouterRequest(
+    messages: LLMMessage[],
+    tools: any[] | undefined,
+    toolChoice:
+      | 'auto'
+      | 'required'
+      | 'none'
+      | { type: 'function'; function: { name: string } },
+    maxCompletionTokens: number | undefined,
+    scope: LLMChatScope,
+    model: string,
+    options?: LLMChatOptions,
+  ): Record<string, unknown> {
+    const request: Record<string, unknown> = {
+      model,
+      messages: this.formatOpenRouterMessages(messages, scope, model),
+      maxTokens: Number(maxCompletionTokens ?? this.openrouterMaxTokens),
+    };
+
+    if (this.shouldSendTemperature(model)) {
+      request.temperature = Number(this.openrouterTemperature);
+    }
+
+    const reasoningEffort =
+      options?.reasoningEffort ??
+      this.getOpenRouterReasoningEffortForScope(scope);
+    if (reasoningEffort) {
+      request.reasoning = { effort: reasoningEffort };
+    }
+
+    if (tools?.length) {
+      request.tools = tools;
+      request.toolChoice = toolChoice ?? 'auto';
+    }
+
+    const providerPreferences = this.buildOpenRouterProviderPreferences(
+      scope,
+      model,
+      tools,
+    );
+    if (providerPreferences) {
+      request.provider = providerPreferences;
+    }
+
+    return request;
+  }
+
+  private shouldFallbackSpecialistNewBooking(
+    scope: LLMChatScope,
+    model: string,
+    _error: unknown,
+  ): boolean {
+    return (
+      scope === 'specialist_new_booking' &&
+      model === SPECIALIST_NEW_BOOKING_PRIMARY_MODEL
+    );
+  }
+
   private async sendOpenRouterChatRequest(
     client: OpenRouterClient,
     request: Record<string, unknown>,
@@ -246,13 +344,26 @@ export class LLMService {
   ): Promise<any> {
     const timeoutMs = this.getOpenRouterTimeoutMs(scope);
     const controller = new AbortController();
-    const requestPromise = client.chat.send(
-      {
-        chatRequest: request as any,
-        xOpenRouterExperimentalMetadata: 'all',
-      } as any,
-      { fetchOptions: { signal: controller.signal } } as any,
-    );
+    const requestPromise = (async () => {
+      try {
+        return await client.chat.send(
+          {
+            chatRequest: request as any,
+            xOpenRouterExperimentalMetadata: 'all',
+          } as any,
+          { fetchOptions: { signal: controller.signal } } as any,
+        );
+      } catch (error) {
+        if (!this.isOpenRouterResponseValidationError(error)) {
+          throw error;
+        }
+
+        this.logger.warn(
+          `OpenRouter SDK validation failed for scope:${scope}. Falling back to raw HTTP request.`,
+        );
+        return this.sendOpenRouterRawChatRequest(request, controller.signal);
+      }
+    })();
 
     // If our timeout wins the race, the abort rejects the SDK promise later.
     // Attach a handler now so Node does not surface that rejection as uncaught.
@@ -265,8 +376,16 @@ export class LLMService {
     let timeout: ReturnType<typeof setTimeout> | undefined;
     const timeoutPromise = new Promise<never>((_, reject) => {
       timeout = setTimeout(() => {
-        controller.abort();
         reject(new Error(`timed out after ${timeoutMs}ms`));
+        try {
+          controller.abort();
+        } catch (abortError) {
+          this.logger.warn(
+            `OpenRouter abort raised after timeout for scope:${scope}. Continuing with fallback/timeout handling. ${this.getErrorMessage(
+              abortError,
+            )}`,
+          );
+        }
       }, timeoutMs);
     });
 
@@ -282,6 +401,157 @@ export class LLMService {
         clearTimeout(timeout);
       }
     }
+  }
+
+  private isOpenRouterResponseValidationError(error: unknown): boolean {
+    const message = this.getErrorMessage(error);
+    return message.includes('Response validation failed');
+  }
+
+  private async sendOpenRouterRawChatRequest(
+    request: Record<string, unknown>,
+    signal: AbortSignal,
+  ): Promise<any> {
+    const response = await fetch(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${this.openrouterApiKey}`,
+          'Content-Type': 'application/json',
+          ...(this.openrouterHttpReferer
+            ? { 'HTTP-Referer': this.openrouterHttpReferer }
+            : {}),
+          ...(this.openrouterAppTitle
+            ? { 'X-Title': this.openrouterAppTitle }
+            : {}),
+        },
+        body: JSON.stringify(this.toOpenRouterHttpRequest(request)),
+        signal,
+      },
+    );
+
+    const responseText = await response.text();
+    if (!response.ok) {
+      throw new Error(
+        `OpenRouter HTTP ${response.status}: ${responseText.slice(0, 500)}`,
+      );
+    }
+
+    let parsed: any;
+    try {
+      parsed = responseText ? JSON.parse(responseText) : {};
+    } catch (error) {
+      throw new Error(
+        `OpenRouter raw response JSON parse failed: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+    }
+
+    return this.normalizeOpenRouterRawResponse(parsed, request);
+  }
+
+  private toOpenRouterHttpRequest(
+    request: Record<string, unknown>,
+  ): Record<string, unknown> {
+    const payload: Record<string, unknown> = {
+      model: request.model,
+      messages: request.messages,
+    };
+
+    if (request.maxTokens !== undefined) {
+      payload.max_tokens = request.maxTokens;
+    }
+    if (request.temperature !== undefined) {
+      payload.temperature = request.temperature;
+    }
+    if (request.reasoning !== undefined) {
+      payload.reasoning = request.reasoning;
+    }
+    if (request.tools !== undefined) {
+      payload.tools = request.tools;
+    }
+    if (request.toolChoice !== undefined) {
+      payload.tool_choice = request.toolChoice;
+    }
+    if (request.provider !== undefined) {
+      payload.provider = this.toOpenRouterHttpProviderPreferences(
+        request.provider,
+      );
+    }
+
+    return payload;
+  }
+
+  private toOpenRouterHttpProviderPreferences(
+    provider: unknown,
+  ): Record<string, unknown> | undefined {
+    if (!provider || typeof provider !== 'object' || Array.isArray(provider)) {
+      return undefined;
+    }
+
+    const source = provider as Record<string, unknown>;
+    const normalized: Record<string, unknown> = {};
+
+    if (source.sort !== undefined) {
+      normalized.sort = source.sort;
+    }
+    if (source.requireParameters !== undefined) {
+      normalized.require_parameters = source.requireParameters;
+    }
+    if (source.allowFallbacks !== undefined) {
+      normalized.allow_fallbacks = source.allowFallbacks;
+    }
+    if (source.zdr !== undefined) {
+      normalized.zdr = source.zdr;
+    }
+
+    return Object.keys(normalized).length > 0 ? normalized : undefined;
+  }
+
+  private normalizeOpenRouterRawResponse(
+    response: any,
+    request: Record<string, unknown>,
+  ): any {
+    const choices = Array.isArray(response?.choices) ? response.choices : [];
+    const normalizedChoices = choices.map((choice: any) => {
+      const message = choice?.message ?? {};
+      const toolCalls = Array.isArray(message?.tool_calls)
+        ? message.tool_calls.map((toolCall: any) => ({
+            id: toolCall?.id,
+            type: toolCall?.type,
+            function: toolCall?.function,
+          }))
+        : undefined;
+
+      return {
+        ...choice,
+        finishReason: choice?.finish_reason,
+        message: {
+          ...message,
+          content: message?.content ?? '',
+          toolCalls,
+        },
+      };
+    });
+
+    return {
+      ...response,
+      choices: normalizedChoices,
+      usage: {
+        promptTokens: response?.usage?.prompt_tokens ?? 0,
+        completionTokens: response?.usage?.completion_tokens ?? 0,
+        totalTokens: response?.usage?.total_tokens ?? 0,
+        promptTokensDetails: {
+          cachedTokens:
+            response?.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+          cacheWriteTokens:
+            response?.usage?.prompt_tokens_details?.cache_write_tokens ?? 0,
+        },
+      },
+      model: response?.model ?? request.model,
+    };
   }
 
   private normalizeToolArguments(args: unknown): Record<string, unknown> {
@@ -491,17 +761,12 @@ export class LLMService {
   }
 
   private createOpenRouterClient(apiKey: string): Promise<OpenRouterClient> {
-    const httpReferer = this.configService.get<string>(
-      'OPENROUTER_HTTP_REFERER',
-    );
-    const appTitle = this.configService.get<string>('OPENROUTER_APP_TITLE');
-
     return this.importOpenRouterSdk().then(
       ({ OpenRouter }) =>
         new OpenRouter({
           apiKey,
-          httpReferer,
-          appTitle,
+          httpReferer: this.openrouterHttpReferer,
+          appTitle: this.openrouterAppTitle,
           timeoutMs: 0,
         }),
     );

@@ -27,8 +27,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
         ? exception.getResponse()
         : 'Internal server error';
 
-    console.log('Here is the request body', request.body);
-
     const errorResponse = {
       statusCode: status,
       timestamp: new Date().toISOString(),

@@ -39,7 +39,7 @@ export class CreateBookingDto {
 
   @ApiProperty({
     description:
-      'Provider ID. Use "any" for auto-assignment to any available provider',
+      'Provider member ID. Use "any" for auto-assignment to any available provider',
   })
   @ValidateIf((o) => !o.segments || o.segments.length === 0)
   @IsString()
@@ -89,11 +89,25 @@ export class CreateBookingDto {
   startAt: Date;
 
   @ApiProperty({
-    enum: ['pending', 'confirmed', 'completed', 'cancelled', 'no_show'],
+    enum: [
+      'pending',
+      'confirmed',
+      'in_progress',
+      'completed',
+      'cancelled',
+      'no_show',
+    ],
     required: false,
   })
   @IsOptional()
-  @IsEnum(['pending', 'confirmed', 'completed', 'cancelled', 'no_show'])
+  @IsEnum([
+    'pending',
+    'confirmed',
+    'in_progress',
+    'completed',
+    'cancelled',
+    'no_show',
+  ])
   status?: string;
 
   @ApiProperty({ enum: ['sms', 'dashboard', 'walk_in', 'ai'], required: false })

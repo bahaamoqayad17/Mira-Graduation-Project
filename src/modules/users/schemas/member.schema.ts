@@ -12,7 +12,7 @@ export class Member {
   business: Types.ObjectId;
 
   @Prop({
-    enum: ['admin', 'owner', 'manager', 'staff'],
+    enum: ['admin', 'owner', 'manager', 'staff', 'provider'],
     required: true,
   })
   role: string;

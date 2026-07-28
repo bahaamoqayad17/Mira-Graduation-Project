@@ -20,9 +20,7 @@ import {
 @UseGuards(JwtAuthGuard, AdminRoleGuard)
 @ApiBearerAuth()
 export class AdminAuditLogsController {
-  constructor(
-    private readonly adminAuditLogsService: AdminAuditLogsService,
-  ) {}
+  constructor(private readonly adminAuditLogsService: AdminAuditLogsService) {}
 
   @Get()
   @ApiOperation({ summary: 'List platform audit logs' })

@@ -27,7 +27,7 @@ export class TeamMemberResponseDto {
   @ApiProperty({ type: TeamMemberUserDto, description: 'User (populated)' })
   user: TeamMemberUserDto;
 
-  @ApiProperty({ enum: ['admin', 'owner', 'manager', 'staff'] })
+  @ApiProperty({ enum: ['owner', 'provider'] })
   role: string;
 
   @ApiPropertyOptional({ type: [String] })

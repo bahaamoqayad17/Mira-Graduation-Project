@@ -113,7 +113,11 @@ export class WaitlistTool implements IToolHandler {
           const waitlistEntries = await this.waitlistModel
             .find(query)
             .populate('service', 'name price durationMins')
-            .populate('provider', 'name email')
+            .populate({
+              path: 'provider',
+              select: 'providerDisplayName user',
+              populate: { path: 'user', select: 'name email' },
+            })
             .sort({ createdAt: 1 })
             .lean()
             .exec();

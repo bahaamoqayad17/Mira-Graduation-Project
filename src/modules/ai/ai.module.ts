@@ -21,18 +21,24 @@ import {
   AIBackgroundQueueService,
   BookingProviderRegistry,
   MiraAgentStateService,
+  MiraBusinessInfoSpecialistAgent,
+  MiraCentralSmsService,
+  MiraConciergeOrchestratorService,
   MiraConversationService,
+  MiraExistingBookingSpecialistAgent,
   MiraFormatterAgent,
-  MiraManagerAgent,
+  MiraNewBookingSpecialistAgent,
+  MiraRouterAgent,
   MiraRunnerService,
+  MiraSpecialistExecutionService,
   MiraToolRegistryService,
   MiraTraceService,
   MiraVoiceService,
+  MiraWaitlistPaymentSpecialistAgent,
   NativeBookingProvider,
   SquareBookingProvider,
 } from './agent-runtime';
 import { AICostService } from './cost/ai-cost.service';
-
 
 @Module({
   imports: [
@@ -56,12 +62,19 @@ import { AICostService } from './cost/ai-cost.service';
     NativeBookingProvider,
     SquareBookingProvider,
     BookingProviderRegistry,
+    MiraCentralSmsService,
+    MiraRouterAgent,
+    MiraSpecialistExecutionService,
+    MiraNewBookingSpecialistAgent,
+    MiraExistingBookingSpecialistAgent,
+    MiraBusinessInfoSpecialistAgent,
+    MiraWaitlistPaymentSpecialistAgent,
+    MiraConciergeOrchestratorService,
     MiraAgentStateService,
     MiraTraceService,
     MiraConversationService,
     MiraToolRegistryService,
     MiraFormatterAgent,
-    MiraManagerAgent,
     MiraVoiceService,
     MiraRunnerService,
     AICostService,
@@ -69,6 +82,7 @@ import { AICostService } from './cost/ai-cost.service';
   ],
   exports: [
     AIService,
+    MiraCentralSmsService,
     MiraConversationService,
     MiraRunnerService,
     AICostService,
@@ -76,6 +90,5 @@ import { AICostService } from './cost/ai-cost.service';
     ToolsModule,
     ContextModule,
   ],
-
 })
 export class AIModule {}

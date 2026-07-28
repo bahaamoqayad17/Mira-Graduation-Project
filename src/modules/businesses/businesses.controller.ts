@@ -6,6 +6,8 @@ import {
   Patch,
   Delete,
   UseGuards,
+  Param,
+  Query,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -15,6 +17,7 @@ import {
   ApiHeader,
 } from '@nestjs/swagger';
 import { BusinessesService } from './businesses.service';
+import { BusinessBillingPaymentService } from './billing/business-billing-payment.service';
 import { CreateBusinessDto } from './dto/create-business.dto';
 import { UpdateBusinessDto } from './dto/update-business.dto';
 import { BusinessResponseDto } from './dto/business-response.dto';
@@ -31,7 +34,10 @@ import { Types } from 'mongoose';
 @UseGuards(JwtAuthGuard, MemberRolesGuard)
 @ApiBearerAuth()
 export class BusinessesController {
-  constructor(private readonly businessesService: BusinessesService) {}
+  constructor(
+    private readonly businessesService: BusinessesService,
+    private readonly businessBillingPaymentService: BusinessBillingPaymentService,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Create a new business' })
@@ -92,5 +98,101 @@ export class BusinessesController {
   })
   remove(@GetBusinessId() businessId: Types.ObjectId) {
     return this.businessesService.remove(businessId);
+  }
+
+  @Get('billing/summary')
+  @MemberRoles('admin', 'owner', 'manager')
+  @ApiOperation({ summary: 'Get billing summary for the current business' })
+  @ApiHeader({
+    name: 'X-Business-ID',
+    description: 'Business ID',
+    required: true,
+  })
+  getBillingSummary(@GetBusinessId() businessId: Types.ObjectId) {
+    return this.businessBillingPaymentService.getBillingSummary(businessId);
+  }
+
+  @Get('billing/invoices')
+  @MemberRoles('admin', 'owner', 'manager')
+  @ApiOperation({ summary: 'List billing invoices for the current business' })
+  @ApiHeader({
+    name: 'X-Business-ID',
+    description: 'Business ID',
+    required: true,
+  })
+  listBillingInvoices(
+    @GetBusinessId() businessId: Types.ObjectId,
+    @Query('status') status?: string | string[],
+  ) {
+    const statuses = Array.isArray(status)
+      ? status
+      : status
+        ? status
+            .split(',')
+            .map((value) => value.trim())
+            .filter(Boolean)
+        : undefined;
+    return this.businessBillingPaymentService.listInvoices(
+      businessId,
+      statuses,
+    );
+  }
+
+  @Get('billing/invoices/:invoiceId')
+  @MemberRoles('admin', 'owner', 'manager')
+  @ApiOperation({ summary: 'Get one billing invoice for the current business' })
+  @ApiHeader({
+    name: 'X-Business-ID',
+    description: 'Business ID',
+    required: true,
+  })
+  getBillingInvoice(
+    @GetBusinessId() businessId: Types.ObjectId,
+    @Param('invoiceId') invoiceId: string,
+  ) {
+    return this.businessBillingPaymentService.getInvoiceDetail(
+      businessId,
+      invoiceId,
+    );
+  }
+
+  @Post('billing/invoices/:invoiceId/pay-now')
+  @MemberRoles('admin', 'owner')
+  @ApiOperation({
+    summary: 'Create or reuse a pay-now link for an unpaid business invoice',
+  })
+  @ApiHeader({
+    name: 'X-Business-ID',
+    description: 'Business ID',
+    required: true,
+  })
+  payBusinessInvoiceNow(
+    @GetBusinessId() businessId: Types.ObjectId,
+    @Param('invoiceId') invoiceId: string,
+  ) {
+    return this.businessBillingPaymentService.createManualPaymentLinkForInvoice(
+      businessId,
+      invoiceId,
+    );
+  }
+
+  @Post('billing/invoices/:invoiceId/retry-charge')
+  @MemberRoles('admin', 'owner')
+  @ApiOperation({
+    summary: 'Retry charging the saved card for an unpaid business invoice',
+  })
+  @ApiHeader({
+    name: 'X-Business-ID',
+    description: 'Business ID',
+    required: true,
+  })
+  retryBusinessInvoiceCharge(
+    @GetBusinessId() businessId: Types.ObjectId,
+    @Param('invoiceId') invoiceId: string,
+  ) {
+    return this.businessBillingPaymentService.attemptAutoChargeForInvoice(
+      invoiceId,
+      { businessId, trigger: 'manual' },
+    );
   }
 }

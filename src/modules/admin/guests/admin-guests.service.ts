@@ -681,7 +681,6 @@ export class AdminGuestsService {
                 aiCostUsd: { $sum: { $ifNull: ['$aiUsage.estimatedCostUsd', 0] } },
                 aiTotalTokens: { $sum: { $ifNull: ['$aiUsage.totalTokens', 0] } },
                 messageCount: { $sum: 1 },
-                lastIntent: { $last: '$meta.intent' },
               },
             },
           ],
@@ -694,7 +693,7 @@ export class AdminGuestsService {
           aiCostUsd: { $ifNull: ['$messageStats.aiCostUsd', 0] },
           aiTotalTokens: { $ifNull: ['$messageStats.aiTotalTokens', 0] },
           messageCount: { $ifNull: ['$messageStats.messageCount', 0] },
-          intentEstimate: '$messageStats.lastIntent',
+          intentEstimate: null,
           lastActivityAt: { $ifNull: ['$lastMessageAt', '$createdAt'] },
         },
       },
@@ -797,7 +796,7 @@ export class AdminGuestsService {
       { $match: match as any },
       {
         $lookup: {
-          from: 'users',
+          from: 'members',
           localField: 'provider',
           foreignField: '_id',
           as: 'providerDoc',
@@ -839,6 +838,19 @@ export class AdminGuestsService {
           relatedConversationDoc: { $arrayElemAt: ['$relatedConversationDoc', 0] },
         },
       },
+      {
+        $lookup: {
+          from: 'users',
+          localField: 'providerDoc.user',
+          foreignField: '_id',
+          as: 'providerUserDoc',
+        },
+      },
+      {
+        $addFields: {
+          providerUserDoc: { $arrayElemAt: ['$providerUserDoc', 0] },
+        },
+      },
     ];
 
     if (regex) {
@@ -846,7 +858,8 @@ export class AdminGuestsService {
         $match: {
           $or: [
             { notes: regex },
-            { 'providerDoc.name': regex },
+            { 'providerDoc.providerDisplayName': regex },
+            { 'providerUserDoc.name': regex },
             { 'serviceDoc.name': regex },
           ],
         } as any,
@@ -872,7 +885,10 @@ export class AdminGuestsService {
         id: String(row._id),
         provider: {
           id: row.providerDoc?._id ? String(row.providerDoc._id) : null,
-          name: row.providerDoc?.name ?? null,
+          name:
+            row.providerDoc?.providerDisplayName ??
+            row.providerUserDoc?.name ??
+            null,
         },
         service: {
           id: row.serviceDoc?._id ? String(row.serviceDoc._id) : '',

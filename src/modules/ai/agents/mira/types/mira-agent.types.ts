@@ -28,6 +28,9 @@ export interface MiraAgentMemoryState {
   lastServiceDiscussed?: string;
   lastServiceIdsDiscussed?: string[];
   lastCategoryDiscussed?: string;
+  lastSelectedBookingId?: string;
+  lastSelectedBookingStartAt?: string;
+  lastSelectedBookingLabel?: string;
   providerKind?: BookingProviderKind;
   pendingAction?: string | null;
   updatedAt?: string;
@@ -80,6 +83,18 @@ export interface MiraManagerRunResult {
   toolExecutions: MiraToolExecutionRecord[];
   memory: MiraAgentMemoryState;
   finalizedInRuntime?: boolean;
+}
+
+export type MiraSpecialistRoute =
+  | 'new_booking'
+  | 'existing_booking'
+  | 'business_info'
+  | 'waitlist_payment'
+  | 'general_assistance';
+
+export interface MiraRouteDecision {
+  route: MiraSpecialistRoute;
+  reason: string;
 }
 
 export interface MiraManagerTool {

@@ -133,7 +133,6 @@ export class AdminConversationsService {
                 aiCostUsd: { $sum: { $ifNull: ['$aiUsage.estimatedCostUsd', 0] } },
                 aiTotalTokens: { $sum: { $ifNull: ['$aiUsage.totalTokens', 0] } },
                 messageCount: { $sum: 1 },
-                lastIntent: { $last: '$meta.intent' },
               },
             },
           ],
@@ -198,7 +197,7 @@ export class AdminConversationsService {
           aiCostUsd: { $ifNull: ['$messageStats.aiCostUsd', 0] },
           aiTotalTokens: { $ifNull: ['$messageStats.aiTotalTokens', 0] },
           messageCount: { $ifNull: ['$messageStats.messageCount', 0] },
-          intentEstimate: '$messageStats.lastIntent',
+          intentEstimate: null,
           escalated: {
             $gt: [{ $ifNull: ['$supportStats.supportTicketCount', 0] }, 0],
           },
@@ -386,9 +385,9 @@ export class AdminConversationsService {
           message.aiUsage?.durationMs != null
             ? Number(message.aiUsage.durationMs)
             : null,
-        intent: message.meta?.intent ?? null,
-        responseKind: message.meta?.responseKind ?? null,
-        pathTier: message.meta?.pathTier ?? null,
+        intent: null,
+        responseKind: null,
+        pathTier: null,
         aiCostUsd: Number(message.aiUsage?.estimatedCostUsd ?? 0),
         aiTotalTokens: Number(message.aiUsage?.totalTokens ?? 0),
         modelCallCount: Number(message.aiUsage?.modelCallCount ?? 0),

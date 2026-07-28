@@ -25,23 +25,18 @@ export class CreateMessageDto {
   content: string;
 
   @ApiPropertyOptional({
-    description: 'AI response metadata for personalization and analytics',
-  })
-  @IsOptional()
-  @IsObject()
-  meta?: {
-    responseKey?: string;
-    intent?: string;
-    responseKind?: string;
-    pathTier?: string;
-    humanizationMode?: string;
-  };
-
-  @ApiPropertyOptional({
     description:
       'Embedded AI usage and estimated cost details for outbound AI messages',
   })
   @IsOptional()
   @IsObject()
   aiUsage?: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    description:
+      'Normalized operational cost summary for this message (AI, Twilio, total)',
+  })
+  @IsOptional()
+  @IsObject()
+  cost?: Record<string, unknown>;
 }

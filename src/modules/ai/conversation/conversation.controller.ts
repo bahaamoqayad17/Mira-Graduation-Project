@@ -23,6 +23,7 @@ import { ConversationsService } from '../../conversations/conversations.service'
 import { MessagesService } from '../../messages/messages.service';
 import { CustomersService } from '../../customers/customers.service';
 import { BusinessesService } from '../../businesses/businesses.service';
+import { buildMessageCostSummary } from '../../messages/utils/message-cost.util';
 import { ChatRequestDto } from './dto/chat-request.dto';
 import { ChatResponseDto } from './dto/chat-response.dto';
 import { ResetConversationDto } from './dto/reset-conversation.dto';
@@ -135,24 +136,20 @@ export class ConversationController {
 
       const aiText = await this.resolveAiFallbackMessage(businessId, 'error');
       const fallbackFinishedAt = new Date();
+      const aiUsage = this.aiCostService.buildZeroUsage({
+        status: 'failed',
+        triggeredByMessage: inboundMessage._id,
+        startedAt: aiStartedAt,
+        finishedAt: fallbackFinishedAt,
+      });
       await this.messagesService.create(
         {
           conversation: conversationId,
           direction: 'outbound',
           sender: { kind: 'ai' },
           content: aiText,
-          meta: {
-            responseKey: 'system.fallback.error',
-            intent: 'general',
-            responseKind: 'error',
-            humanizationMode: 'skip',
-          },
-          aiUsage: this.aiCostService.buildZeroUsage({
-            status: 'failed',
-            triggeredByMessage: inboundMessage._id,
-            startedAt: aiStartedAt,
-            finishedAt: fallbackFinishedAt,
-          }),
+          aiUsage,
+          cost: buildMessageCostSummary({ aiUsage }),
         },
         businessId,
       );
@@ -161,12 +158,6 @@ export class ConversationController {
         response: aiText,
         usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
         conversationId,
-        responseMeta: {
-          responseKey: 'system.fallback.error',
-          intent: 'general',
-          responseKind: 'error',
-          humanizationMode: 'skip',
-        },
         customerId: effectiveCustomerId,
       };
     }
@@ -176,36 +167,24 @@ export class ConversationController {
     const aiText =
       rawResponseText ||
       (await this.resolveAiFallbackMessage(businessId, 'empty'));
-    const resolvedResponseMeta = rawResponseText
-      ? (response.responseMeta ?? {
-          responseKey: 'general.informational.full',
-          intent: 'general',
-          responseKind: 'informational',
-          humanizationMode: 'full',
-        })
-      : {
-          responseKey: 'system.fallback.empty',
-          intent: 'general',
-          responseKind: 'error',
-          humanizationMode: 'skip',
-        };
     const aiFinishedAt = new Date();
+    const aiUsage = this.aiCostService.buildMessageUsage({
+      status: rawResponseText ? 'success' : 'partial',
+      triggeredByMessage: inboundMessage._id,
+      startedAt: aiStartedAt,
+      finishedAt: aiFinishedAt,
+      usage: response.usage,
+      usageCalls: response.usageCalls,
+      toolCalls: response.toolCalls,
+    });
     await this.messagesService.create(
       {
         conversation: new Types.ObjectId(conversationId),
         direction: 'outbound',
         sender: { kind: 'ai' },
         content: aiText,
-        meta: resolvedResponseMeta,
-        aiUsage: this.aiCostService.buildMessageUsage({
-          status: rawResponseText ? 'success' : 'partial',
-          triggeredByMessage: inboundMessage._id,
-          startedAt: aiStartedAt,
-          finishedAt: aiFinishedAt,
-          usage: response.usage,
-          usageCalls: response.usageCalls,
-          toolCalls: response.toolCalls,
-        }),
+        aiUsage,
+        cost: buildMessageCostSummary({ aiUsage }),
       },
       businessId,
     );
@@ -215,7 +194,6 @@ export class ConversationController {
     return {
       ...response,
       response: aiText,
-      responseMeta: resolvedResponseMeta,
       conversationId: conversationId,
       customerId: effectiveCustomerId,
     };

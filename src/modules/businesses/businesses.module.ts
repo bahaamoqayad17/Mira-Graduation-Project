@@ -15,6 +15,18 @@ import {
   BusinessSubscription,
   BusinessSubscriptionSchema,
 } from './schemas/subscription.schema';
+import {
+  BusinessBillingUsageEvent,
+  BusinessBillingUsageEventSchema,
+} from './schemas/billing-usage-event.schema';
+import {
+  BusinessInvoice,
+  BusinessInvoiceSchema,
+} from './schemas/business-invoice.schema';
+import {
+  BusinessPaymentAttempt,
+  BusinessPaymentAttemptSchema,
+} from './schemas/business-payment-attempt.schema';
 import { Member, MemberSchema } from '../users/schemas/member.schema';
 import { Booking, BookingSchema } from '../bookings/schemas/booking.schema';
 import { Service, ServiceSchema } from '../services/schemas/service.schema';
@@ -35,11 +47,17 @@ import { TeamMembersService } from './team-members/team-members.service';
 import { AuthModule } from '../../auth/auth.module';
 import { UsersModule } from '../users/users.module';
 import { StripeModule } from '../../integrations/stripe/stripe.module';
+import { TwilioModule } from '../../integrations/twilio/twilio.module';
 import { SquareModule } from '../../integrations/square/square.module';
 import { SharedModule } from '../../shared/shared.module';
 import { ContextModule } from '../ai/context/context.module';
 import { MiraDemoLimitService } from './mira-demo-limit.service';
 import { FeedbackModule } from '../feedback/feedback.module';
+import { BusinessBillingComputationService } from './billing/business-billing-computation.service';
+import { BusinessBillingScheduler } from './billing/business-billing.scheduler';
+import { BusinessBillingPaymentService } from './billing/business-billing-payment.service';
+import { BusinessBillingCollectionScheduler } from './billing/business-billing-collection.scheduler';
+import { BusinessTwilioNumberMigrationService } from './business-twilio-number-migration.service';
 
 @Module({
   imports: [
@@ -53,6 +71,18 @@ import { FeedbackModule } from '../feedback/feedback.module';
         name: BusinessSubscription.name,
         schema: BusinessSubscriptionSchema,
       },
+      {
+        name: BusinessBillingUsageEvent.name,
+        schema: BusinessBillingUsageEventSchema,
+      },
+      {
+        name: BusinessInvoice.name,
+        schema: BusinessInvoiceSchema,
+      },
+      {
+        name: BusinessPaymentAttempt.name,
+        schema: BusinessPaymentAttemptSchema,
+      },
       { name: Member.name, schema: MemberSchema },
       { name: Booking.name, schema: BookingSchema },
       { name: Service.name, schema: ServiceSchema },
@@ -61,7 +91,8 @@ import { FeedbackModule } from '../feedback/feedback.module';
     ]),
     forwardRef(() => AuthModule), // Use forwardRef to break circular dependency
     UsersModule, // Import UsersModule to get access to Member model for MemberRolesGuard
-    StripeModule,
+    forwardRef(() => StripeModule),
+    TwilioModule,
     SquareModule,
     SharedModule,
     ContextModule,
@@ -83,11 +114,18 @@ import { FeedbackModule } from '../feedback/feedback.module';
     BusinessHoursService,
     TeamMembersService,
     MiraDemoLimitService,
+    BusinessBillingComputationService,
+    BusinessBillingScheduler,
+    BusinessBillingPaymentService,
+    BusinessBillingCollectionScheduler,
+    BusinessTwilioNumberMigrationService,
   ],
   exports: [
     BusinessesService,
     BusinessHoursService,
     MiraDemoLimitService,
+    BusinessBillingComputationService,
+    BusinessBillingPaymentService,
     MongooseModule,
   ],
 })

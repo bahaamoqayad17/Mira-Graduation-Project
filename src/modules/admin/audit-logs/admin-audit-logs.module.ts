@@ -1,8 +1,14 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../../../auth/auth.module';
-import { AuditLog, AuditLogSchema } from '../../../shared/schemas/audit-log.schema';
-import { Business, BusinessSchema } from '../../businesses/schemas/business.schema';
+import {
+  AuditLog,
+  AuditLogSchema,
+} from '../../../shared/schemas/audit-log.schema';
+import {
+  Business,
+  BusinessSchema,
+} from '../../businesses/schemas/business.schema';
 import { User, UserSchema } from '../../users/schemas/user.schema';
 import { AdminRoleGuard } from '../common/guards/admin-role.guard';
 import { AdminAuditLogsController } from './admin-audit-logs.controller';

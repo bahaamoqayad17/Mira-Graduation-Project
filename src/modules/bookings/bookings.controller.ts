@@ -180,6 +180,44 @@ export class BookingsController {
     return this.bookingsService.update(id, updateBookingDto, businessId);
   }
 
+  @Patch(':id/check-in')
+  @MemberRoles('admin', 'owner', 'manager', 'staff')
+  @ApiOperation({
+    summary:
+      'Check in a booking and mark the appointment as in progress',
+  })
+  @ApiResponse({ status: 200, type: BookingResponseDto })
+  @ApiResponse({
+    status: 400,
+    description: 'Booking cannot be checked in from its current status',
+  })
+  @ApiResponse({ status: 404, description: 'Booking not found' })
+  checkIn(
+    @GetBusinessId() businessId: Types.ObjectId,
+    @Param('id') id: string,
+  ) {
+    return this.bookingsService.checkIn(id, businessId);
+  }
+
+  @Patch(':id/check-out')
+  @MemberRoles('admin', 'owner', 'manager', 'staff')
+  @ApiOperation({
+    summary:
+      'Check out a booking, mark it completed, and store the finish timestamp',
+  })
+  @ApiResponse({ status: 200, type: BookingResponseDto })
+  @ApiResponse({
+    status: 400,
+    description: 'Booking must be checked in before it can be checked out',
+  })
+  @ApiResponse({ status: 404, description: 'Booking not found' })
+  checkOut(
+    @GetBusinessId() businessId: Types.ObjectId,
+    @Param('id') id: string,
+  ) {
+    return this.bookingsService.checkOut(id, businessId);
+  }
+
   @Delete(':id')
   @MemberRoles('admin', 'owner')
   @ApiOperation({ summary: 'Cancel/Delete a booking' })

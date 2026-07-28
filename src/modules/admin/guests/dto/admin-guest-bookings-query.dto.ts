@@ -4,11 +4,31 @@ import { AdminListQueryDto } from '../../common/dto';
 
 export class AdminGuestBookingsQueryDto extends AdminListQueryDto {
   @ApiPropertyOptional({
-    enum: ['pending', 'confirmed', 'completed', 'cancelled', 'no_show'],
+    enum: [
+      'pending',
+      'confirmed',
+      'in_progress',
+      'completed',
+      'cancelled',
+      'no_show',
+    ],
   })
   @IsOptional()
-  @IsIn(['pending', 'confirmed', 'completed', 'cancelled', 'no_show'])
-  status?: 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'no_show';
+  @IsIn([
+    'pending',
+    'confirmed',
+    'in_progress',
+    'completed',
+    'cancelled',
+    'no_show',
+  ])
+  status?:
+    | 'pending'
+    | 'confirmed'
+    | 'in_progress'
+    | 'completed'
+    | 'cancelled'
+    | 'no_show';
 
   @ApiPropertyOptional({ enum: ['sms', 'dashboard', 'walk_in', 'ai'] })
   @IsOptional()

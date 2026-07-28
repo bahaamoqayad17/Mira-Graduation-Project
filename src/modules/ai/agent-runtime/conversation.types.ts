@@ -8,20 +8,6 @@ export interface ChatRequest {
   conversationId?: Types.ObjectId;
 }
 
-export interface ResponseMeta {
-  responseKey: string;
-  intent?: string;
-  responseKind?: string;
-  pathTier?: string;
-  humanizationMode?: string;
-  feedbackPrompt?: {
-    source: string;
-    token: string;
-    completedBookingFlows: number;
-    message?: string;
-  };
-}
-
 export interface ChatResponse {
   response: string;
   toolCalls?: Array<{
@@ -36,5 +22,4 @@ export interface ChatResponse {
   };
   usageCalls?: MiraModelUsageCall[];
   conversationId?: Types.ObjectId;
-  responseMeta?: ResponseMeta;
 }

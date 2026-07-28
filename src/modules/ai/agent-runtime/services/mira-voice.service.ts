@@ -11,6 +11,7 @@ import { VectorStyleService } from '../../vector-style/vector-style.service';
 import { MiraTraceService } from './mira-trace.service';
 
 const MAX_VOICE_REWRITE_TOKENS = 350;
+const VOICE_CONVERSATION_WINDOW = 12;
 
 type VoiceRewriteResult = {
   response: string;
@@ -304,9 +305,9 @@ export class MiraVoiceService {
       return undefined;
     }
 
-    const greetingOverride = (
-      input.context.aiSettings.greetingMessage ?? ''
-    ).trim();
+    const greetingOverride = this.buildBuiltInGreetingSeed(
+      input.context.business.name,
+    );
     if (!greetingOverride) {
       return undefined;
     }
@@ -317,6 +318,17 @@ export class MiraVoiceService {
     }
 
     return greetingOverride;
+  }
+
+  private buildBuiltInGreetingSeed(businessName: string): string {
+    const normalized = businessName.trim();
+    const possessive = normalized
+      ? normalized.endsWith('s')
+        ? `${normalized}'`
+        : `${normalized}'s`
+      : 'the business';
+
+    return `Hi - I'm Mira, ${possessive} personal assistant. How can I help?`;
   }
 
   private buildPrompt(
@@ -385,8 +397,8 @@ If the draft contains a booking confirmation block, a numbered list, service opt
 - do not turn it into a paragraph
 - only make minimal wording cleanup if truly needed
 
-Business tone: ${input.context.aiSettings.tone || 'professional'}
-Business instructions: ${input.context.aiSettings.customPrompt || 'None'}
+Business tone: hospitality
+Business instructions: use Mira's built-in hospitality behavior
 Conversation stage: ${hasPriorAssistantMessage ? 'ongoing' : 'first assistant reply'}
 Specific greeting from user: ${specificGreeting || 'None'}
 
@@ -457,7 +469,11 @@ your rewritten message here
           return false;
         }
 
-        if (execution.name === 'schedule_booking') {
+        if (
+          ['schedule_booking', 'reschedule_booking', 'cancel_booking'].includes(
+            execution.name,
+          )
+        ) {
           return true;
         }
 
@@ -502,7 +518,7 @@ your rewritten message here
   }
 
   private formatConversation(priorMessages: LLMMessage[] | undefined): string {
-    const rows = (priorMessages ?? []).slice(-4);
+    const rows = (priorMessages ?? []).slice(-VOICE_CONVERSATION_WINDOW);
     if (!rows.length) return '';
 
     return rows
@@ -521,35 +537,38 @@ your rewritten message here
     for (const execution of toolExecutions) {
       if (!execution.result?.success) continue;
 
-      if (execution.name === 'schedule_booking') {
-        const action = String(execution.arguments?.action ?? '').trim();
+      if (
+        ['schedule_booking', 'reschedule_booking', 'cancel_booking'].includes(
+          execution.name,
+        )
+      ) {
         const data = this.asRecord(execution.result.data);
         const paymentRequired = data?.paymentRequired === true;
         const requiresSavedCardConfirmation =
           data?.requiresSavedCardConfirmation === true;
         const chargedSavedCard = data?.chargedSavedCard === true;
 
-        if (action === 'schedule' && requiresSavedCardConfirmation) {
+        if (execution.name === 'schedule_booking' && requiresSavedCardConfirmation) {
           warnings.push(
             'A saved card is available, but the customer must approve the charge first. Do not say the booking is confirmed or paid yet.',
           );
-        } else if (action === 'schedule' && paymentRequired) {
+        } else if (execution.name === 'schedule_booking' && paymentRequired) {
           warnings.push(
             'A booking was created but payment is still required. Send the payment link flow clearly and do not say it is fully confirmed unless payment is verified.',
           );
-        } else if (action === 'schedule' && chargedSavedCard) {
+        } else if (execution.name === 'schedule_booking' && chargedSavedCard) {
           warnings.push(
             'The saved card was charged successfully. The reply should reflect that the booking is paid and confirmed.',
           );
-        } else if (action === 'schedule') {
+        } else if (execution.name === 'schedule_booking') {
           warnings.push(
             'The booking was successfully created. Keep the final reply as a real confirmation block with service, date, time range, and booking status. Do not rewrite it into placeholder language or future-tense setup wording.',
           );
-        } else if (action === 'reschedule') {
+        } else if (execution.name === 'reschedule_booking') {
           warnings.push(
             'A booking was rescheduled. Make sure the reply reflects a change to an existing booking, not a brand new booking.',
           );
-        } else if (action === 'cancel') {
+        } else if (execution.name === 'cancel_booking') {
           warnings.push(
             'A booking was cancelled. Do not describe it as still active.',
           );

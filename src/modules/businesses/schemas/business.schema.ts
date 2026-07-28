@@ -95,34 +95,42 @@ export class Business {
     type: {
       source: String,
       ownerRole: String,
+      state: String,
       availabilityPreset: String,
       preferences: [String],
+      businessHoursSeededAt: Date,
       setupStatus: {
         businessCreated: { type: Boolean, default: false },
         availabilityConfigured: { type: Boolean, default: false },
+        businessHoursSeeded: { type: Boolean, default: false },
         aiSettingsCreated: { type: Boolean, default: false },
         billingMethodSaved: { type: Boolean, default: false },
         billingConsentAccepted: { type: Boolean, default: false },
         miraStandardAccepted: { type: Boolean, default: false },
         activated: { type: Boolean, default: false },
       },
+      activationRequestedAt: Date,
       activatedAt: Date,
     },
   })
   onboarding?: {
     source?: string;
     ownerRole?: string;
+    state?: string;
     availabilityPreset?: string;
+    businessHoursSeededAt?: Date;
     preferences?: string[];
     setupStatus?: {
       businessCreated?: boolean;
       availabilityConfigured?: boolean;
+      businessHoursSeeded?: boolean;
       aiSettingsCreated?: boolean;
       billingMethodSaved?: boolean;
       billingConsentAccepted?: boolean;
       miraStandardAccepted?: boolean;
       activated?: boolean;
     };
+    activationRequestedAt?: Date;
     activatedAt?: Date;
   };
 
@@ -180,28 +188,8 @@ export class Business {
   })
   miraStatus?: string;
 
-  @Prop({
-    type: {
-      sid: String,
-      authToken: String,
-      mobileNumber: { type: String },
-      messagingServiceSid: String,
-      provisionStatus: {
-        type: String,
-        enum: ['pending', 'provisioning', 'ready', 'failed'],
-        default: 'pending',
-      },
-      provisionError: String,
-    },
-  })
-  twilio?: {
-    sid?: string;
-    authToken?: string;
-    mobileNumber?: string;
-    messagingServiceSid?: string;
-    provisionStatus?: 'pending' | 'provisioning' | 'ready' | 'failed';
-    provisionError?: string;
-  };
+  @Prop()
+  twilioMobileNumber?: string;
 
   @Prop()
   stripeConnectAccountId?: string;
@@ -240,4 +228,4 @@ export class Business {
 export const BusinessSchema = SchemaFactory.createForClass(Business);
 
 BusinessSchema.index({ 'square.merchant_id': 1 }, { sparse: true });
-BusinessSchema.index({ 'twilio.mobileNumber': 1 }, { sparse: true });
+BusinessSchema.index({ twilioMobileNumber: 1 }, { sparse: true });

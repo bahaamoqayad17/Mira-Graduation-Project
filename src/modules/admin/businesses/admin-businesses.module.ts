@@ -13,6 +13,14 @@ import {
   BusinessSubscriptionSchema,
 } from '../../businesses/schemas/subscription.schema';
 import {
+  BusinessInvoice,
+  BusinessInvoiceSchema,
+} from '../../businesses/schemas/business-invoice.schema';
+import {
+  BusinessPaymentAttempt,
+  BusinessPaymentAttemptSchema,
+} from '../../businesses/schemas/business-payment-attempt.schema';
+import {
   Conversation,
   ConversationSchema,
 } from '../../conversations/schemas/conversation.schema';
@@ -38,6 +46,11 @@ import { AdminBusinessesService } from './admin-businesses.service';
       { name: Business.name, schema: BusinessSchema },
       { name: User.name, schema: UserSchema },
       { name: BusinessSubscription.name, schema: BusinessSubscriptionSchema },
+      { name: BusinessInvoice.name, schema: BusinessInvoiceSchema },
+      {
+        name: BusinessPaymentAttempt.name,
+        schema: BusinessPaymentAttemptSchema,
+      },
       { name: Booking.name, schema: BookingSchema },
       { name: Conversation.name, schema: ConversationSchema },
       { name: Message.name, schema: MessageSchema },

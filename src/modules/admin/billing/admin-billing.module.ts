@@ -12,6 +12,18 @@ import {
   BusinessSchema,
 } from '../../businesses/schemas/business.schema';
 import {
+  BusinessBillingUsageEvent,
+  BusinessBillingUsageEventSchema,
+} from '../../businesses/schemas/billing-usage-event.schema';
+import {
+  BusinessInvoice,
+  BusinessInvoiceSchema,
+} from '../../businesses/schemas/business-invoice.schema';
+import {
+  BusinessPaymentAttempt,
+  BusinessPaymentAttemptSchema,
+} from '../../businesses/schemas/business-payment-attempt.schema';
+import {
   BusinessSubscription,
   BusinessSubscriptionSchema,
 } from '../../businesses/schemas/subscription.schema';
@@ -30,6 +42,15 @@ import { AdminBillingService } from './admin-billing.service';
     StripeModule,
     MongooseModule.forFeature([
       { name: Business.name, schema: BusinessSchema },
+      {
+        name: BusinessBillingUsageEvent.name,
+        schema: BusinessBillingUsageEventSchema,
+      },
+      { name: BusinessInvoice.name, schema: BusinessInvoiceSchema },
+      {
+        name: BusinessPaymentAttempt.name,
+        schema: BusinessPaymentAttemptSchema,
+      },
       { name: BusinessSubscription.name, schema: BusinessSubscriptionSchema },
       { name: Customer.name, schema: CustomerSchema },
       { name: Booking.name, schema: BookingSchema },

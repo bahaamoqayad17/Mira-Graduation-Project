@@ -9,6 +9,10 @@ import {
   BusinessHours,
   BusinessHoursDocument,
 } from '../businesses/schemas/business-hours.schema';
+import {
+  Business,
+  BusinessDocument,
+} from '../businesses/schemas/business.schema';
 import { Booking, BookingDocument } from './schemas/booking.schema';
 import { Service, ServiceDocument } from '../services/schemas/service.schema';
 import {
@@ -53,7 +57,6 @@ interface StaffSchedule {
 
 interface ProviderProfile {
   memberId: string;
-  userId: string;
   name: string;
   serviceIds: string[];
   bookingPriority: number;
@@ -64,6 +67,8 @@ export class AvailabilityService {
   constructor(
     @InjectModel(BusinessHours.name)
     private businessHoursModel: Model<BusinessHoursDocument>,
+    @InjectModel(Business.name)
+    private businessModel: Model<BusinessDocument>,
     @InjectModel(Booking.name)
     private bookingModel: Model<BookingDocument>,
     @InjectModel(Service.name)
@@ -83,6 +88,7 @@ export class AvailabilityService {
     date: string,
     serviceIdOrIds: string | string[],
     providerId?: string,
+    businessTimezone?: string,
   ): Promise<{
     date: string;
     serviceId?: string;
@@ -124,6 +130,8 @@ export class AvailabilityService {
     const serviceIdArray = Array.isArray(serviceIdOrIds)
       ? serviceIdOrIds
       : [serviceIdOrIds];
+    const resolvedBusinessTimezone =
+      businessTimezone || (await this.getBusinessTimezone(businessId));
 
     if (serviceIdArray.length === 0) {
       throw new BadRequestException('At least one service ID is required');
@@ -164,6 +172,7 @@ export class AvailabilityService {
     const serviceSummaries = validServices.map((s) => ({
       id: s._id.toString(),
       name: s.name,
+      price: s.price,
       durationMins: s.durationMins,
     }));
 
@@ -197,18 +206,19 @@ export class AvailabilityService {
             businessId,
             date,
             serviceIdOrIds,
-            provider.userId,
+            provider.memberId,
+            resolvedBusinessTimezone,
           );
 
           return availability.slots
             .filter((slot) => slot.available)
             .map((slot) => ({
               ...slot,
-              providerId: provider.userId,
+              providerId: provider.memberId,
               providerName: provider.name,
               serviceSlots: slot.serviceSlots?.map((serviceSlot) => ({
                 ...serviceSlot,
-                providerId: provider.userId,
+                providerId: provider.memberId,
                 providerName: provider.name,
               })),
             }));
@@ -273,25 +283,48 @@ export class AvailabilityService {
       : null;
 
     // 4. Determine effective working hours
-    const effectiveOpen = staffSchedule?.startTime || daySchedule.open;
-    const effectiveClose = staffSchedule?.endTime || daySchedule.close;
+    const effectiveOpen = staffSchedule?.startTime
+      ? this.maxTime(daySchedule.open, staffSchedule.startTime)
+      : daySchedule.open;
+    const effectiveClose = staffSchedule?.endTime
+      ? this.minTime(daySchedule.close, staffSchedule.endTime)
+      : daySchedule.close;
+
+    if (this.timeToMinutes(effectiveOpen) >= this.timeToMinutes(effectiveClose)) {
+      return {
+        date,
+        serviceId: serviceIdArray.length === 1 ? serviceIdArray[0] : undefined,
+        serviceIds: serviceIdArray.length > 1 ? serviceIdArray : undefined,
+        totalDuration,
+        services: serviceSummaries,
+        providerId: providerId || undefined,
+        slots: [],
+        businessHours: {
+          open: daySchedule.open,
+          close: daySchedule.close,
+        },
+      };
+    }
 
     // Normalize breaks format - staff availability uses startTime/endTime, business hours uses start/end
-    const effectiveBreaks = (
-      staffSchedule?.breaks ||
-      daySchedule.breaks ||
-      []
-    ).map((breakItem: any) => ({
+    const businessBreaks = (daySchedule.breaks || []).map((breakItem: any) => ({
       label: breakItem.label,
       start: breakItem.start || breakItem.startTime,
       end: breakItem.end || breakItem.endTime,
     }));
+    const staffBreaks = (staffSchedule?.breaks || []).map((breakItem: any) => ({
+      label: breakItem.label,
+      start: breakItem.start || breakItem.startTime,
+      end: breakItem.end || breakItem.endTime,
+    }));
+    const effectiveBreaks = [...businessBreaks, ...staffBreaks];
 
     // 5. Get existing bookings
     const bookings = await this.getExistingBookings(
       businessId,
       date,
       providerId,
+      resolvedBusinessTimezone,
     );
 
     // 6. Generate slots with total duration
@@ -303,6 +336,7 @@ export class AvailabilityService {
       totalDuration, // Use total duration for multiple services
       bufferBefore,
       bufferAfter,
+      resolvedBusinessTimezone,
     );
 
     // 7. For each slot, calculate individual service timing (if multiple services)
@@ -323,6 +357,7 @@ export class AvailabilityService {
         const serviceSlot = {
           serviceId: service._id.toString(),
           serviceName: service.name,
+          price: service.price,
           providerId,
           startTime: currentServiceStart,
           endTime: serviceEndTime,
@@ -383,11 +418,12 @@ export class AvailabilityService {
     }
 
     const serviceFilter = serviceId ? [serviceId] : [];
+    const businessTimezone = await this.getBusinessTimezone(businessId);
     const members = await this.memberModel
       .find({
         business: businessId,
         status: 'active',
-        role: { $in: ['owner', 'manager', 'staff'] },
+        role: { $in: ['owner', 'manager', 'staff', 'provider'] },
         isBookableProvider: { $ne: false },
       })
       .populate('user', 'name email')
@@ -400,7 +436,6 @@ export class AvailabilityService {
         if (!userId) return null;
         const providerProfile: ProviderProfile = {
           memberId: member._id.toString(),
-          userId: userId._id.toString(),
           name: member.providerDisplayName || userId.name,
           serviceIds: (member.serviceIds ?? []).map((id) => id.toString()),
           bookingPriority: member.bookingPriority ?? 100,
@@ -411,12 +446,11 @@ export class AvailabilityService {
 
         // Get staff availability if exists
         const staffAvailability = await this.staffAvailabilityModel
-          .findOne({ provider: userId._id })
+          .findOne({ provider: member._id })
           .exec();
 
         // Check if provider has availability for this date
-        const requestedDate = new Date(date);
-        const dayOfWeek = requestedDate.getDay();
+        const dayOfWeek = this.getDayOfWeekFromDate(date);
         const dayNames = [
           'sunday',
           'monday',
@@ -444,7 +478,8 @@ export class AvailabilityService {
                 businessId,
                 date,
                 serviceId,
-                userId._id.toString(),
+                member._id.toString(),
+                businessTimezone,
               );
               availableSlots = slots.slots.length;
             } else {
@@ -455,12 +490,13 @@ export class AvailabilityService {
         } else {
           // No staff availability configured, use business hours
           if (serviceId) {
-            const slots = await this.getAvailableSlots(
-              businessId,
-              date,
-              serviceId,
-              userId._id.toString(),
-            );
+              const slots = await this.getAvailableSlots(
+                businessId,
+                date,
+                serviceId,
+                member._id.toString(),
+                businessTimezone,
+              );
             availableSlots = slots.slots.length;
           } else {
             availableSlots = 1; // Placeholder
@@ -468,7 +504,7 @@ export class AvailabilityService {
         }
 
         return {
-          _id: userId._id.toString(),
+          _id: member._id.toString(),
           memberId: member._id.toString(),
           name: member.providerDisplayName || userId.name,
           email: userId.email,
@@ -495,7 +531,7 @@ export class AvailabilityService {
       .find({
         business: businessId,
         status: 'active',
-        role: { $in: ['owner', 'manager', 'staff'] },
+        role: { $in: ['owner', 'manager', 'staff', 'provider'] },
         isBookableProvider: { $ne: false },
       })
       .populate('user', 'name email')
@@ -515,7 +551,6 @@ export class AvailabilityService {
 
         return {
           memberId: member._id.toString(),
-          userId,
           name: member.providerDisplayName || userName || 'Provider',
           serviceIds: (member.serviceIds ?? []).map((serviceId) =>
             serviceId.toString(),
@@ -586,15 +621,16 @@ export class AvailabilityService {
               params.businessId,
               params.date,
               serviceId,
-              provider.userId,
+              provider.memberId,
             );
             return availability.slots
               .filter((slot) => slot.available)
               .map((slot) => ({
                 serviceId,
                 serviceName: service.name,
+                price: service.price,
                 durationMins: service.durationMins,
-                providerId: provider.userId,
+                providerId: provider.memberId,
                 providerName: provider.name,
                 startTime: slot.startTime,
                 endTime: slot.endTime,
@@ -682,8 +718,7 @@ export class AvailabilityService {
     businessId: Types.ObjectId,
     date: string,
   ): Promise<DaySchedule | null> {
-    const requestedDate = new Date(date);
-    const dayOfWeek = requestedDate.getDay();
+    const dayOfWeek = this.getDayOfWeekFromDate(date);
 
     const businessHours = await this.businessHoursModel
       .findOne({ business: businessId })
@@ -701,8 +736,7 @@ export class AvailabilityService {
     providerId: string,
     date: string,
   ): Promise<StaffSchedule | null> {
-    const requestedDate = new Date(date);
-    const dayOfWeek = requestedDate.getDay();
+    const dayOfWeek = this.getDayOfWeekFromDate(date);
     const dayNames = [
       'sunday',
       'monday',
@@ -735,15 +769,19 @@ export class AvailabilityService {
     businessId: Types.ObjectId,
     date: string,
     providerId?: string,
+    businessTimezone?: string,
   ): Promise<BookingDocument[]> {
-    const startOfDay = new Date(date);
-    startOfDay.setHours(0, 0, 0, 0);
-    const endOfDay = new Date(date);
-    endOfDay.setHours(23, 59, 59, 999);
+    const timezone = businessTimezone || 'UTC';
+    const startOfDay = this.localDateTimeToUtc(date, '00:00', timezone);
+    const endOfDay = this.localDateTimeToUtc(
+      this.addDaysToDateString(date, 1),
+      '00:00',
+      timezone,
+    );
 
     const query: any = {
       business: businessId,
-      startAt: { $gte: startOfDay, $lte: endOfDay },
+      startAt: { $gte: startOfDay, $lt: endOfDay },
       status: { $nin: ['cancelled', 'no_show'] },
     };
 
@@ -762,6 +800,7 @@ export class AvailabilityService {
     serviceDuration: number,
     bufferBefore: number,
     bufferAfter: number,
+    businessTimezone?: string,
     slotIntervalMins: number = 15,
   ): TimeSlot[] {
     const slots: TimeSlot[] = [];
@@ -810,8 +849,14 @@ export class AvailabilityService {
 
       // Check if slot conflicts with existing bookings
       const conflictsWithBooking = bookings.some((booking) => {
-        const bookingStart = this.dateToTimeString(booking.startAt);
-        const bookingEnd = this.dateToTimeString(booking.endAt);
+        const bookingStart = this.dateToTimeString(
+          booking.startAt,
+          businessTimezone,
+        );
+        const bookingEnd = this.dateToTimeString(
+          booking.endAt,
+          businessTimezone,
+        );
         // Add buffers to booking times
         const bufferedStart = this.subtractMinutes(bookingStart, bufferBefore);
         const bufferedEnd = this.addMinutes(bookingEnd, bufferAfter);
@@ -859,16 +904,119 @@ export class AvailabilityService {
     return time1Start < time2End && time1End > time2Start;
   }
 
+  private timeToMinutes(value: string): number {
+    const [hours, minutes] = value.split(':').map(Number);
+    return hours * 60 + minutes;
+  }
+
   private diffMinutes(start: string, end: string): number {
     const [startHour, startMin] = start.split(':').map(Number);
     const [endHour, endMin] = end.split(':').map(Number);
     return endHour * 60 + endMin - (startHour * 60 + startMin);
   }
 
-  private dateToTimeString(date: Date): string {
+  private dateToTimeString(date: Date, timeZone?: string): string {
+    if (timeZone) {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(date);
+
+      const hours = parts.find((part) => part.type === 'hour')?.value ?? '00';
+      const minutes =
+        parts.find((part) => part.type === 'minute')?.value ?? '00';
+      return `${hours}:${minutes}`;
+    }
+
     const hours = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
     return `${hours}:${minutes}`;
+  }
+
+  private async getBusinessTimezone(
+    businessId: Types.ObjectId,
+  ): Promise<string> {
+    const business = await this.businessModel
+      .findById(businessId)
+      .select('timezone')
+      .lean()
+      .exec();
+    return business?.timezone || 'UTC';
+  }
+
+  private getDayOfWeekFromDate(date: string): number {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      throw new BadRequestException('Date must be YYYY-MM-DD');
+    }
+
+    return new Date(`${date}T00:00:00.000Z`).getUTCDay();
+  }
+
+  private maxTime(left: string, right: string): string {
+    return this.timeToMinutes(left) >= this.timeToMinutes(right) ? left : right;
+  }
+
+  private minTime(left: string, right: string): string {
+    return this.timeToMinutes(left) <= this.timeToMinutes(right) ? left : right;
+  }
+
+  private localDateTimeToUtc(
+    date: string,
+    time: string,
+    timeZone: string,
+  ): Date {
+    const [year, month, day] = date.split('-').map(Number);
+    const [hour, minute] = time.split(':').map(Number);
+    const utcGuess = Date.UTC(year, month - 1, day, hour, minute, 0, 0);
+    const offsetMs = this.getTimezoneOffsetMs(new Date(utcGuess), timeZone);
+    return new Date(utcGuess - offsetMs);
+  }
+
+  private getTimezoneOffsetMs(date: Date, timeZone: string): number {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+
+    const parts = formatter.formatToParts(date);
+    const lookup = (type: string, fallback: string) =>
+      Number(parts.find((part) => part.type === type)?.value ?? fallback);
+
+    const zonedYear = lookup('year', '1970');
+    const zonedMonth = lookup('month', '1');
+    const zonedDay = lookup('day', '1');
+    const zonedHour = lookup('hour', '0');
+    const zonedMinute = lookup('minute', '0');
+    const zonedSecond = lookup('second', '0');
+
+    const reconstructedUtc = Date.UTC(
+      zonedYear,
+      zonedMonth - 1,
+      zonedDay,
+      zonedHour,
+      zonedMinute,
+      zonedSecond,
+      0,
+    );
+
+    return reconstructedUtc - date.getTime();
+  }
+
+  private addDaysToDateString(date: string, days: number): string {
+    const seed = new Date(`${date}T00:00:00.000Z`);
+    seed.setUTCDate(seed.getUTCDate() + days);
+    const year = seed.getUTCFullYear();
+    const month = String(seed.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(seed.getUTCDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
   private addMinutes(time: string, minutes: number): string {

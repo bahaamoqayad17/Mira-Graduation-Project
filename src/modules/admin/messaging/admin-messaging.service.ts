@@ -462,8 +462,8 @@ export class AdminMessagingService {
       data: (rows as any[]).map((row) => ({
         id: String(row._id),
         name: row.businessDoc?.name ?? 'Unknown business',
-        messagingServiceSid: row.businessDoc?.twilio?.messagingServiceSid ?? null,
-        phoneNumber: row.businessDoc?.twilio?.mobileNumber ?? null,
+        messagingServiceSid: null,
+        phoneNumber: row.businessDoc?.twilioMobileNumber ?? null,
         totalMessages: Number(row.messageCount ?? 0),
         inboundMessages: Number(row.inboundMessages ?? 0),
         outboundMessages: Number(row.outboundMessages ?? 0),

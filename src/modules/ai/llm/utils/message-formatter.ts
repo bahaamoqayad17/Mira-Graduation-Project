@@ -74,7 +74,7 @@ export class MessageFormatter {
       if (renderedDays.length > 0) {
         return [
           'Only the following dates have real openings. Omitted dates must not be mentioned.',
-          'Apply sparse vs dense display rules. Dense days must be grouped into ranges instead of long slot lists.',
+          'The exact openings below are the live source of truth.',
           ...renderedDays,
         ].join('\n');
       }
@@ -90,7 +90,7 @@ export class MessageFormatter {
       if (renderedDay) {
         return [
           'Only the following dates have real openings. Omitted dates must not be mentioned.',
-          'Apply sparse vs dense display rules. Dense days must be grouped into ranges instead of long slot lists.',
+          'The exact openings below are the live source of truth.',
           renderedDay,
         ].join('\n');
       }
@@ -133,7 +133,7 @@ export class MessageFormatter {
     const label = singleProviderName
       ? `${this.formatDateLabel(date)} (Provider: ${singleProviderName})`
       : this.formatDateLabel(date);
-    const detail = this.formatAvailabilityWindows(
+    const detail = this.formatExactAvailabilityWindows(
       availableSlots,
       singleProviderName,
     );
@@ -144,7 +144,7 @@ export class MessageFormatter {
     return `${label}: ${detail.join(', ')}`;
   }
 
-  private static formatAvailabilityWindows(
+  private static formatExactAvailabilityWindows(
     slots: NormalizedAvailabilitySlot[],
     singleProviderName?: string,
   ): string[] {
@@ -156,30 +156,7 @@ export class MessageFormatter {
       return sorted.map((slot) => this.renderDetailedAvailabilitySlot(slot));
     }
 
-    const runs: NormalizedAvailabilitySlot[][] = [];
-
-    for (const slot of sorted) {
-      const previousRun = runs[runs.length - 1];
-      if (!previousRun) {
-        runs.push([slot]);
-        continue;
-      }
-
-      const previous = previousRun[previousRun.length - 1];
-      if (this.belongsToSameAvailabilityRun(previous, slot)) {
-        previousRun.push(slot);
-      } else {
-        runs.push([slot]);
-      }
-    }
-
-    return runs.map((run) => {
-      if (run.length >= 5) {
-        return `${this.to12Hour(run[0].startTime)} to ${this.to12Hour(run[run.length - 1].startTime)}`;
-      }
-
-      return run.map((slot) => this.to12Hour(slot.startTime)).join(', ');
-    });
+    return sorted.map((slot) => this.to12Hour(slot.startTime));
   }
 
   private static renderDetailedAvailabilitySlot(
@@ -194,7 +171,7 @@ export class MessageFormatter {
       return `${time} (${serviceDetails.join('; ')})`;
     }
 
-    return slot.providerName ? `${time} with ${slot.providerName}` : time;
+    return slot.providerName ? `${time} By ${slot.providerName}` : time;
   }
 
   private static renderServiceSlotDetails(
@@ -216,7 +193,7 @@ export class MessageFormatter {
             : '';
 
         if (serviceName && providerName) {
-          return `${serviceName} with ${providerName}${time}`;
+          return `${serviceName} By ${providerName}${time}`;
         }
 
         if (serviceName) {
@@ -273,24 +250,6 @@ export class MessageFormatter {
     return trimmed ? trimmed : undefined;
   }
 
-  private static belongsToSameAvailabilityRun(
-    previous: NormalizedAvailabilitySlot,
-    current: NormalizedAvailabilitySlot,
-  ): boolean {
-    const previousStart = this.hhmmToMinutes(previous.startTime);
-    const currentStart = this.hhmmToMinutes(current.startTime);
-    const previousEnd = previous.endTime
-      ? this.hhmmToMinutes(previous.endTime)
-      : undefined;
-
-    if (previousEnd !== undefined && currentStart <= previousEnd) {
-      return true;
-    }
-
-    const gapFromStart = currentStart - previousStart;
-    return gapFromStart > 0 && gapFromStart <= 15;
-  }
-
   private static formatDateLabel(date: string): string {
     const parsed = new Date(`${date}T00:00:00`);
     if (Number.isNaN(parsed.getTime())) {
@@ -302,11 +261,6 @@ export class MessageFormatter {
       month: 'short',
       day: 'numeric',
     }).format(parsed);
-  }
-
-  private static hhmmToMinutes(value: string): number {
-    const [hours, minutes] = value.split(':').map(Number);
-    return hours * 60 + minutes;
   }
 
   private static to12Hour(value: string): string {

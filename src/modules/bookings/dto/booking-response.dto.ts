@@ -34,6 +34,12 @@ export class BookingResponseDto {
   @ApiProperty({ required: false })
   notes?: string;
 
+  @ApiProperty({ required: false, nullable: true })
+  checkedInAt?: Date | null;
+
+  @ApiProperty({ required: false, nullable: true })
+  checkedOutAt?: Date | null;
+
   @ApiProperty()
   amount: number;
 

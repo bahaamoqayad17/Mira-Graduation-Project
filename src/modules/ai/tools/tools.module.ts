@@ -2,8 +2,12 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ToolsService } from './tools.service';
 import { AvailabilityTool } from './handlers/availability.tool';
-import { BookingTool } from './handlers/booking.tool';
+import { BookingToolSupportService } from './handlers/booking-tool-support.service';
+import { CancelBookingTool } from './handlers/cancel-booking.tool';
 import { CheckPaymentStatusTool } from './handlers/check-payment-status.tool';
+import { GetCustomerBookingsTool } from './handlers/get-customer-bookings.tool';
+import { RescheduleBookingTool } from './handlers/reschedule-booking.tool';
+import { ScheduleBookingTool } from './handlers/schedule-booking.tool';
 import { UpdateCustomerIdentityTool } from './handlers/update-customer-identity.tool';
 import { WaitlistTool } from './handlers/waitlist.tool';
 import { Service, ServiceSchema } from '../../services/schemas/service.schema';
@@ -49,7 +53,11 @@ import { TwilioModule } from '../../../integrations/twilio/twilio.module';
   providers: [
     ToolsService,
     AvailabilityTool,
-    BookingTool,
+    BookingToolSupportService,
+    ScheduleBookingTool,
+    GetCustomerBookingsTool,
+    RescheduleBookingTool,
+    CancelBookingTool,
     CheckPaymentStatusTool,
     UpdateCustomerIdentityTool,
     WaitlistTool,

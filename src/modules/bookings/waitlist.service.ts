@@ -45,7 +45,11 @@ export class WaitlistService {
       .find({ business: businessId })
       .populate('customer', 'name mobile_number email')
       .populate('service', 'name price durationMins')
-      .populate('provider', 'name email')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: { path: 'user', select: 'name email' },
+      })
       .sort({ order: 1, createdAt: 1 })
       .exec();
   }
@@ -58,7 +62,11 @@ export class WaitlistService {
       .findOne({ _id: id, business: businessId })
       .populate('customer', 'name mobile_number email')
       .populate('service', 'name price durationMins')
-      .populate('provider', 'name email')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: { path: 'user', select: 'name email' },
+      })
       .exec();
     if (!entry) {
       throw new NotFoundException(
@@ -81,7 +89,11 @@ export class WaitlistService {
       )
       .populate('customer', 'name mobile_number email')
       .populate('service', 'name price durationMins')
-      .populate('provider', 'name email')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: { path: 'user', select: 'name email' },
+      })
       .exec();
     if (!entry) {
       throw new NotFoundException(
@@ -125,7 +137,11 @@ export class WaitlistService {
       .findById(entry._id)
       .populate('customer', 'name mobile_number email')
       .populate('service', 'name price durationMins')
-      .populate('provider', 'name email')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: { path: 'user', select: 'name email' },
+      })
       .exec();
     return updated as WaitlistDocument;
   }

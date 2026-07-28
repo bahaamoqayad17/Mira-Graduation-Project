@@ -11,7 +11,7 @@ export class Booking {
   @Prop({ type: Types.ObjectId, ref: 'Customer', required: true })
   customer: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' })
+  @Prop({ type: Types.ObjectId, ref: 'Member' })
   provider: Types.ObjectId;
 
   @Prop({ type: Types.ObjectId, ref: 'Service', required: true })
@@ -27,7 +27,14 @@ export class Booking {
   durationMins: number;
 
   @Prop({
-    enum: ['pending', 'confirmed', 'completed', 'cancelled', 'no_show'],
+    enum: [
+      'pending',
+      'confirmed',
+      'in_progress',
+      'completed',
+      'cancelled',
+      'no_show',
+    ],
     default: 'pending',
   })
   status: string;
@@ -40,6 +47,12 @@ export class Booking {
 
   @Prop()
   notes?: string;
+
+  @Prop()
+  checkedInAt?: Date;
+
+  @Prop()
+  checkedOutAt?: Date;
 
   @Prop({ required: true })
   amount: number;
@@ -72,6 +85,7 @@ export const BookingSchema = SchemaFactory.createForClass(Booking);
 // Index for efficient querying
 BookingSchema.index({ business: 1, startAt: 1 });
 BookingSchema.index({ business: 1, customer: 1, startAt: -1 });
+BookingSchema.index({ status: 1, endAt: 1, checkedOutAt: 1 });
 
 // Index for Square booking lookup
 BookingSchema.index({ squareBookingId: 1 }, { sparse: true });

@@ -95,7 +95,6 @@ export class FeedbackController {
       type: 'object',
       properties: {
         business: { type: 'string' },
-        providerUser: { type: 'string' },
         providerMember: { type: 'string' },
         feedbackToken: { type: 'string' },
         firstName: { type: 'string' },
@@ -148,7 +147,6 @@ export class FeedbackController {
       type: 'object',
       properties: {
         business: { type: 'string' },
-        providerUser: { type: 'string' },
         providerMember: { type: 'string' },
         feedbackToken: { type: 'string' },
         firstName: { type: 'string' },

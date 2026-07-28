@@ -15,6 +15,7 @@ import { AdminFeedbackModule } from './feedback/admin-feedback.module';
 import { AdminAuditLogsModule } from './audit-logs/admin-audit-logs.module';
 import { AdminSettingsModule } from './settings/admin-settings.module';
 import { AdminSearchModule } from './search/admin-search.module';
+import { AdminMiraCentralModule } from './mira-central/admin-mira-central.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { AdminSearchModule } from './search/admin-search.module';
     AdminAuditLogsModule,
     AdminSettingsModule,
     AdminSearchModule,
+    AdminMiraCentralModule,
   ],
 })
 export class AdminModule {}

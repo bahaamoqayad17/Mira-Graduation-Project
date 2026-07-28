@@ -30,7 +30,7 @@ export class Conversation {
   customer: Types.ObjectId;
 
   @Prop({
-    enum: ['sms', 'dashboard'],
+    enum: ['sms', 'dashboard', 'whatsapp'],
     default: 'sms',
   })
   channel: string;

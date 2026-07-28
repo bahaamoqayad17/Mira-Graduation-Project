@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { Logger } from 'nestjs-pino';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { json, static as expressStatic, urlencoded } from 'express';
+import type { Request, Response } from 'express';
 import * as path from 'path';
 import helmet from 'helmet';
 import compression from 'compression';
@@ -24,7 +25,27 @@ async function bootstrap() {
   app.useLogger(app.get(Logger));
 
   // Security: Helmet for HTTP headers
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          baseUri: ["'self'"],
+          fontSrc: ["'self'", 'https:', 'data:'],
+          formAction: ["'self'"],
+          frameAncestors: ["'self'"],
+          imgSrc: ["'self'", 'data:'],
+          objectSrc: ["'none'"],
+          scriptSrc: ["'self'", 'https://js.stripe.com'],
+          scriptSrcAttr: ["'none'"],
+          styleSrc: ["'self'", 'https:', "'unsafe-inline'"],
+          connectSrc: ["'self'", 'https://api.stripe.com'],
+          frameSrc: ["'self'", 'https://js.stripe.com', 'https://hooks.stripe.com'],
+          upgradeInsecureRequests: [],
+        },
+      },
+    }),
+  );
 
   // Compression middleware
   app.use(compression());
@@ -40,8 +61,29 @@ async function bootstrap() {
 
   // Body parser configuration (built-in with Express)
   // Increase JSON payload limit
-  app.use(json({ limit: '10mb' }));
-  app.use(urlencoded({ extended: true, limit: '10mb' }));
+  const preserveRawBody = (
+    req: Request & { rawBody?: Buffer },
+    _res: Response,
+    buffer: Buffer,
+  ) => {
+    if (buffer?.length) {
+      req.rawBody = Buffer.from(buffer);
+    }
+  };
+
+  app.use(
+    json({
+      limit: '10mb',
+      verify: preserveRawBody,
+    }),
+  );
+  app.use(
+    urlencoded({
+      extended: true,
+      limit: '10mb',
+      verify: preserveRawBody,
+    }),
+  );
   app.use('/uploads', expressStatic(path.join(process.cwd(), 'uploads')));
 
   // Global exception filter

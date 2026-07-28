@@ -54,6 +54,17 @@ export interface CustomerContextData {
     categoryConsistencyScore?: number;
     lastBookingStatus?: string;
   };
+  recentBookings?: Array<{
+    bookingId: string;
+    serviceName?: string;
+    providerName?: string;
+    startAt: string;
+    endAt: string;
+    status: string;
+    paymentStatus?: string;
+    amount?: number;
+    currency?: string;
+  }>;
 }
 
 @Injectable()
@@ -83,6 +94,26 @@ export class CustomerContextBuilder {
       })
       .select('amount startAt paymentStatus')
       .sort({ startAt: -1 })
+      .lean()
+      .exec();
+
+    const upcomingBookings = await this.bookingModel
+      .find({
+        customer: customerId,
+        business: businessId,
+        status: { $in: ['pending', 'confirmed', 'in_progress'] },
+      })
+      .populate('service', 'name')
+      .populate({
+        path: 'provider',
+        select: 'providerDisplayName user',
+        populate: { path: 'user', select: 'name' },
+      })
+      .select(
+        'service provider startAt endAt status paymentStatus amount currency',
+      )
+      .sort({ startAt: -1 })
+      .limit(5)
       .lean()
       .exec();
 
@@ -124,6 +155,47 @@ export class CustomerContextBuilder {
       decisionDrivers: customer.decisionDrivers,
       engagementLevel: customer.engagementLevel,
       bookingInsights: customer.bookingInsights,
+      recentBookings: upcomingBookings.map((booking: any) => ({
+        bookingId: booking._id.toString(),
+        serviceName:
+          booking.service &&
+          typeof booking.service === 'object' &&
+          'name' in booking.service
+            ? String(booking.service.name)
+            : undefined,
+        providerName:
+          booking.provider &&
+          typeof booking.provider === 'object' &&
+          (('providerDisplayName' in booking.provider &&
+            typeof booking.provider.providerDisplayName === 'string' &&
+            booking.provider.providerDisplayName) ||
+            ('user' in booking.provider &&
+            booking.provider.user &&
+            typeof booking.provider.user === 'object' &&
+            'name' in booking.provider.user &&
+            typeof booking.provider.user.name === 'string'
+              ? booking.provider.user.name
+              : undefined))
+            ? String(
+                ('providerDisplayName' in booking.provider &&
+                typeof booking.provider.providerDisplayName === 'string' &&
+                booking.provider.providerDisplayName) ||
+                  ('user' in booking.provider &&
+                  booking.provider.user &&
+                  typeof booking.provider.user === 'object' &&
+                  'name' in booking.provider.user &&
+                  typeof booking.provider.user.name === 'string'
+                    ? booking.provider.user.name
+                    : ''),
+              )
+            : undefined,
+        startAt: booking.startAt.toISOString(),
+        endAt: booking.endAt.toISOString(),
+        status: booking.status,
+        paymentStatus: booking.paymentStatus,
+        amount: booking.amount,
+        currency: booking.currency,
+      })),
     };
   }
 }
