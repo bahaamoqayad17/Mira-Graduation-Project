@@ -32,7 +32,7 @@ const staggerContainer = {
   },
 };
 
-interface AdminOverviewClientProps extends AdminOverviewPageData {}
+type AdminOverviewClientProps = AdminOverviewPageData;
 
 export default function AdminOverview({
   stats,

@@ -3,6 +3,12 @@ import { getCategories, getServices } from "@/actions/service-actions";
 import type { ApiServiceCategory } from "@/types/service";
 import { getTranslations } from "next-intl/server";
 
+type ServiceCategorySummary = {
+  _id: string;
+  name: string;
+  description?: string;
+};
+
 const mergeCategories = (
   primary: ApiServiceCategory[],
   fallback: ApiServiceCategory[],
@@ -32,7 +38,7 @@ export default async function ServicesPage() {
   }
 
   const categoriesFromServices =
-    result.categories?.map((category: any) => ({
+    result.categories?.map((category: ServiceCategorySummary) => ({
       _id: category._id,
       name: category.name,
       description: category.description,

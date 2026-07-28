@@ -1,6 +1,8 @@
-import { ReactNode } from 'react';
-import { motion, AnimatePresence, Transition } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
+"use client";
+
+import { ReactNode } from "react";
+import { motion, AnimatePresence, Transition } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -17,12 +19,12 @@ const fastTransition: Transition = {
 };
 
 export const PageTransition = ({ children }: PageTransitionProps) => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={location.pathname}
+        key={pathname}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -36,12 +38,12 @@ export const PageTransition = ({ children }: PageTransitionProps) => {
 
 // Fade transition for simpler pages
 export const FadeTransition = ({ children }: PageTransitionProps) => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={location.pathname}
+        key={pathname}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -55,12 +57,12 @@ export const FadeTransition = ({ children }: PageTransitionProps) => {
 
 // Slide transition for dashboard pages
 export const SlideTransition = ({ children }: PageTransitionProps) => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={location.pathname}
+        key={pathname}
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -20 }}

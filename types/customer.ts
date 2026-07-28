@@ -19,7 +19,7 @@ export interface ApiCustomer {
     totalAmountSpent: number;
     lastVisit: string;
     totalVisits: number;
-    bookings: any[];
+    bookings: unknown[];
     createdAt: string;
     updatedAt: string;
 }

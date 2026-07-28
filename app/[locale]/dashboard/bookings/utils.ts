@@ -9,6 +9,8 @@ export interface DisplayBooking {
   status: string;
   price: number;
   startAt: string; // Keep original ISO datetime for filtering
+  checkedInAt?: string | null;
+  checkedOutAt?: string | null;
 }
 
 const FALLBACK_CUSTOMER_NAME = "Unknown customer";
@@ -39,6 +41,8 @@ export function transformBooking(booking: ApiBooking): DisplayBooking {
     status: booking.status,
     price: booking.amount ?? booking.service?.price ?? 0,
     startAt: booking.startAt, // Keep for date filtering
+    checkedInAt: booking.checkedInAt ?? null,
+    checkedOutAt: booking.checkedOutAt ?? null,
   };
 }
 

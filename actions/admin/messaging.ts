@@ -8,7 +8,7 @@ import {
 } from "@/lib/admin/data";
 import {
   mapMessagingPageData,
-} from "./core";
+} from "./core-analytics";
 export async function getAdminMessagingPageData(): Promise<
   ActionResult<AdminMessagingPageData>
 > {

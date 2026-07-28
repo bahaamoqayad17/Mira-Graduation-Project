@@ -1,9 +1,35 @@
 import { getPayments } from "@/actions/payment-actions";
+import { getBusinessBillingInvoiceDetail } from "@/actions/business-actions";
 import Client from "./client";
 import { getTranslations } from "next-intl/server";
 
-export default async function PaymentsPage() {
-  const result = await getPayments();
+type PaymentsPageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export default async function PaymentsPage({ searchParams }: PaymentsPageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const invoiceIdValue = resolvedSearchParams?.invoiceId;
+  const paymentValue = resolvedSearchParams?.payment;
+  const sessionIdValue = resolvedSearchParams?.session_id;
+
+  const invoiceId =
+    typeof invoiceIdValue === "string" && invoiceIdValue.trim()
+      ? invoiceIdValue.trim()
+      : null;
+  const payment =
+    typeof paymentValue === "string" && paymentValue.trim()
+      ? paymentValue.trim()
+      : null;
+  const sessionId =
+    typeof sessionIdValue === "string" && sessionIdValue.trim()
+      ? sessionIdValue.trim()
+      : null;
+
+  const [result, invoiceResult] = await Promise.all([
+    getPayments(),
+    invoiceId ? getBusinessBillingInvoiceDetail(invoiceId) : Promise.resolve(null),
+  ]);
   const t = await getTranslations("DashboardPayments.errors");
 
   if (result.error) {
@@ -16,5 +42,22 @@ export default async function PaymentsPage() {
     );
   }
 
-  return <Client data={result.data} />;
+  return (
+    <Client
+      data={result.data}
+      checkoutState={{
+        payment,
+        sessionId,
+        invoiceId,
+        invoiceDetail:
+          invoiceResult && "success" in invoiceResult && invoiceResult.success
+            ? invoiceResult.data
+            : null,
+        invoiceError:
+          invoiceResult && "error" in invoiceResult
+            ? (invoiceResult.error ?? null)
+            : null,
+      }}
+    />
+  );
 }

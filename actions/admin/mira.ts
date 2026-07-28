@@ -8,7 +8,7 @@ import {
 } from "@/lib/admin/data";
 import {
   mapMiraSummaryData,
-} from "./core";
+} from "./core-analytics";
 export async function getAdminMiraSummaryPageData(): Promise<
   ActionResult<AdminMiraSummaryPageData>
 > {

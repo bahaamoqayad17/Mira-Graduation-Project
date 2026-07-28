@@ -42,11 +42,13 @@ export default function DashboardFeedbackClient({
   providerFeedback,
   customerError,
   providerError,
+  allowLinkActions = true,
 }: {
   customerFeedback: ApiCustomerFeedback[];
   providerFeedback: ApiProviderFeedback[];
   customerError?: string;
   providerError?: string;
+  allowLinkActions?: boolean;
 }) {
   const t = useTranslations("DashboardFeedback");
   const locale = useLocale();
@@ -81,6 +83,10 @@ export default function DashboardFeedbackClient({
   };
 
   const generateBusinessCustomerLink = async () => {
+    if (!allowLinkActions) {
+      toast.info("Demo mode: feedback links are disabled.");
+      return;
+    }
     setLinkModalTitle(t("modal.customerTitle"));
     setLinkModalDescription(
       t("modal.customerDescription"),
@@ -102,6 +108,10 @@ export default function DashboardFeedbackClient({
   };
 
   const generateBusinessProviderLink = async () => {
+    if (!allowLinkActions) {
+      toast.info("Demo mode: feedback links are disabled.");
+      return;
+    }
     setLinkModalTitle(t("modal.providerTitle"));
     setLinkModalDescription(
       t("modal.providerDescription"),
@@ -161,7 +171,7 @@ export default function DashboardFeedbackClient({
             type="button"
             variant="outline"
             onClick={generateBusinessCustomerLink}
-            disabled={isGeneratingLink}
+            disabled={isGeneratingLink || !allowLinkActions}
           >
             {isGeneratingLink ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -174,7 +184,7 @@ export default function DashboardFeedbackClient({
             type="button"
             className="bg-gradient-to-r from-primary to-accent hover:opacity-90"
             onClick={generateBusinessProviderLink}
-            disabled={isGeneratingLink}
+            disabled={isGeneratingLink || !allowLinkActions}
           >
             {isGeneratingLink ? (
               <Loader2 className="h-4 w-4 animate-spin" />

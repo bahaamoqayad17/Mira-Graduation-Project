@@ -30,7 +30,6 @@ export async function getAdminGuestsPageData(
       },
     );
 
-    console.log("Fetched guests:", response.data);
     const guests = toList(response.data).map(mapGuestRow);
     const positiveCount = guests.filter(
       (guest) => guest.sentiment === "positive",

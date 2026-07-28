@@ -1,10 +1,10 @@
-import { getProfile } from "@/actions/auth-actions";
+import { getServerProfile } from "@/lib/auth/server-profile";
 import Client from "./client";
 
 export default async function Dashboard() {
-  const result = await getProfile();
+  const result = await getServerProfile();
 
-  if ("error" in result) {
+  if (!result.success) {
     return (
       <div className="p-6">
         <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">

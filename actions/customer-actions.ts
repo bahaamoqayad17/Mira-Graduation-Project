@@ -2,6 +2,7 @@
 
 import axios from "@/lib/axios";
 import { revalidateCustomersPages } from "@/actions/revalidate";
+import { getActionErrorMessage } from "@/lib/admin/data";
 
 // Create Customer
 export async function createCustomer(data: {
@@ -20,12 +21,9 @@ export async function createCustomer(data: {
     revalidateCustomersPages();
 
     return { success: true, data: response.data };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Create customer error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to create customer";
+    const errorMessage = getActionErrorMessage(error, "Failed to create customer");
     return { error: errorMessage };
   }
 }
@@ -38,12 +36,9 @@ export async function getCustomers(limit?: number) {
     );
 
     return { success: true, data: response.data };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get customers error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch customers";
+    const errorMessage = getActionErrorMessage(error, "Failed to fetch customers");
     return { error: errorMessage };
   }
 }
@@ -54,12 +49,9 @@ export async function getCustomerById(id: string) {
     const response = await axios.get(`customers/${id}`);
 
     return { success: true, data: response.data };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get customer error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch customer";
+    const errorMessage = getActionErrorMessage(error, "Failed to fetch customer");
     return { error: errorMessage };
   }
 }
@@ -79,12 +71,9 @@ export async function updateCustomer(
     revalidateCustomersPages();
 
     return { success: true, data: response.data };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Update customer error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to update customer";
+    const errorMessage = getActionErrorMessage(error, "Failed to update customer");
     return { error: errorMessage };
   }
 }
@@ -96,12 +85,9 @@ export async function deleteCustomer(id: string) {
     revalidateCustomersPages();
 
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Delete customer error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to delete customer";
+    const errorMessage = getActionErrorMessage(error, "Failed to delete customer");
     return { error: errorMessage };
   }
 }

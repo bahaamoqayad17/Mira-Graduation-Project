@@ -3,18 +3,19 @@
 import axios from "@/lib/axios";
 import { ApiAvailability, ApiDaySchedule } from "@/types/availability";
 import { revalidateAvailabilityPages } from "@/actions/revalidate";
+import { getActionErrorMessage } from "@/lib/admin/data";
 
 // Get Availability
 export async function getAvailability() {
   try {
     const response = await axios.get(`business/availability`);
     return { success: true, data: response.data as ApiAvailability };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get availability error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch availability";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to fetch availability",
+    );
     return { error: errorMessage };
   }
 }
@@ -27,12 +28,12 @@ export async function updateAvailability(data: { weekly: ApiDaySchedule[] }) {
     });
     revalidateAvailabilityPages();
     return { success: true, data: response.data as ApiAvailability };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Update availability error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to update availability";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to update availability",
+    );
     return { error: errorMessage };
   }
 }

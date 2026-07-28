@@ -4,6 +4,7 @@ import axios from "@/lib/axios";
 import type { ActionResult } from "@/types/actions";
 import {
   ApiBusiness,
+  ApiBusinessBillingInvoiceDetail,
   ApiBusinessBillingSummary,
   ApiBusinessSetupStatus,
   BusinessFormData,
@@ -46,13 +47,10 @@ export async function getBusiness() {
     const response = await axios.get(`businesses/info`);
     return { success: true, data: response.data as ApiBusiness };
   } catch (error: unknown) {
-    if (isUnauthorizedError(error)) {
-      redirect("/login");
-    }
-
     const err = error as UnauthorizedLikeError;
     console.error("Get business error:", error);
     const errorMessage =
+      (isUnauthorizedError(error) ? "Unauthorized" : undefined) ||
       err.response?.data?.message ||
       err.response?.data?.error ||
       "Failed to fetch business information";
@@ -88,13 +86,10 @@ export async function getDashboardData() {
     const response = await axios.get(`dashboard/overview`);
     return { success: true, data: response.data as ApiDashboardOverview };
   } catch (error: unknown) {
-    if (isUnauthorizedError(error)) {
-      redirect("/login");
-    }
-
     const err = error as UnauthorizedLikeError;
     console.error("Update business error:", error);
     const errorMessage =
+      (isUnauthorizedError(error) ? "Unauthorized" : undefined) ||
       err.response?.data?.message ||
       err.response?.data?.error ||
       "Failed to fetch dashboard information";
@@ -149,16 +144,37 @@ export async function getBusinessBillingSummary(): Promise<
       data: response.data as ApiBusinessBillingSummary,
     };
   } catch (error: unknown) {
+    const err = error as UnauthorizedLikeError;
+    console.error("Get business billing summary error:", error);
+    const errorMessage =
+      (isUnauthorizedError(error) ? "Unauthorized" : undefined) ||
+      err.response?.data?.message ||
+      err.response?.data?.error ||
+      "Failed to fetch business billing summary";
+    return { error: errorMessage };
+  }
+}
+
+export async function getBusinessBillingInvoiceDetail(
+  invoiceId: string,
+): Promise<ActionResult<ApiBusinessBillingInvoiceDetail>> {
+  try {
+    const response = await axios.get(`businesses/billing/invoices/${invoiceId}`);
+    return {
+      success: true,
+      data: response.data as ApiBusinessBillingInvoiceDetail,
+    };
+  } catch (error: unknown) {
     if (isUnauthorizedError(error)) {
       redirect("/login");
     }
 
     const err = error as UnauthorizedLikeError;
-    console.error("Get business billing summary error:", error);
+    console.error("Get business billing invoice detail error:", error);
     const errorMessage =
       err.response?.data?.message ||
       err.response?.data?.error ||
-      "Failed to fetch business billing summary";
+      "Failed to fetch business billing invoice";
     return { error: errorMessage };
   }
 }

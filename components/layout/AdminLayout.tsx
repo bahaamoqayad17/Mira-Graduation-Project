@@ -23,6 +23,7 @@ import {
   Ticket,
   UserRound,
   Users,
+  TestTube2,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -32,6 +33,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { useTranslations } from "next-intl";
 import NotificationCenter from "@/components/dashboard/NotificationCenter";
 import { logout } from "@/actions/auth-actions";
+import type { ApiProfile } from "@/types/auth";
+import { isActiveRoute } from "@/lib/routing/is-active-route";
+import { ADMIN_EXACT_ROUTES, APP_ROUTES } from "@/lib/routing/routes";
 
 type AdminNavigationItem = {
   name: string;
@@ -47,18 +51,24 @@ type AdminNavigationSection = {
 
 export default function AdminLayout({
   children,
+  profile,
 }: {
   children: React.ReactNode;
+  profile?: ApiProfile | null;
 }) {
   const t = useTranslations("AdminLayout");
   const pathname = usePathname();
   const router = useRouter();
+  const user = profile?.user;
+  const userName = user?.name?.trim() || t("user.name");
+  const userEmail = user?.email?.trim() || t("user.role");
+  const userInitial = userName.charAt(0).toUpperCase() || "A";
 
   const navigationSections: AdminNavigationSection[] = [
     {
       label: t("sections.platform"),
       items: [
-        { name: t("navigation.overview"), href: "/admin", icon: LayoutDashboard },
+        { name: t("navigation.overview"), href: APP_ROUTES.admin, icon: LayoutDashboard },
         { name: t("navigation.globalSearch"), href: "/admin/search", icon: SearchIcon },
       ],
     },
@@ -77,6 +87,7 @@ export default function AdminLayout({
       label: t("sections.mira"),
       items: [
         { name: t("navigation.miraOps"), href: "/admin/mira", icon: Bot },
+        { name: t("navigation.miraCentral"), href: "/admin/mira-central", icon: TestTube2 },
         { name: t("navigation.intelligenceCenter"), href: "/admin/intelligence", icon: Brain },
         { name: t("navigation.messaging"), href: "/admin/messaging", icon: Send },
       ],
@@ -99,13 +110,6 @@ export default function AdminLayout({
       ],
     },
   ];
-
-  const isActive = (href: string) => {
-    if (href === "/admin") {
-      return pathname === "/admin";
-    }
-    return pathname.startsWith(href);
-  };
 
   const handleLogout = async () => {
     const result = await logout();
@@ -179,7 +183,7 @@ export default function AdminLayout({
                     className={`
                       flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-all
                       ${
-                        isActive(item.href)
+                        isActiveRoute(pathname, item.href, ADMIN_EXACT_ROUTES)
                           ? "bg-gradient-to-r from-destructive/15 to-primary/10 text-sidebar-foreground border-l-2 border-destructive"
                           : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                       }
@@ -196,15 +200,15 @@ export default function AdminLayout({
         {/* User section */}
         <div className="px-4 py-4 border-t border-sidebar-border relative">
           <div className="flex items-center gap-3 px-3 py-2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-destructive/20 to-primary/20 flex items-center justify-center text-sm text-foreground">
-              <Shield className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-destructive/20 to-primary/20 flex items-center justify-center text-sm font-medium text-foreground">
+              {user ? userInitial : <Shield className="w-4 h-4" />}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-sidebar-foreground truncate">
-                {t("user.name")}
+                {userName}
               </p>
               <p className="text-xs text-muted-foreground truncate">
-                {t("user.role")}
+                {userEmail}
               </p>
             </div>
             <button

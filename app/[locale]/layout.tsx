@@ -82,18 +82,21 @@ export default async function LocaleLayout({
   const direction = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={direction}>
-      <body className="antialiased message-scrollbar">
-        <NextIntlClientProvider messages={messages}>
-          <TooltipProvider>
-            <ThemeProvider>
-              <Toaster />
-              <Sonner />
-              {children}
-            </ThemeProvider>
-          </TooltipProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <TooltipProvider>
+        <ThemeProvider>
+          <div
+            lang={locale}
+            dir={direction}
+            className="antialiased message-scrollbar"
+            suppressHydrationWarning
+          >
+            <Toaster />
+            <Sonner />
+            {children}
+          </div>
+        </ThemeProvider>
+      </TooltipProvider>
+    </NextIntlClientProvider>
   );
 }

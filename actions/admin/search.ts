@@ -11,7 +11,7 @@ import {
 } from "@/lib/admin/data";
 import {
   mapSearchResult,
-} from "./core";
+} from "./core-analytics";
 export async function getAdminSearchPageData(
   query?: AdminListQuery,
 ): Promise<ActionResult<AdminSearchPageData>> {

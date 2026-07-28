@@ -124,9 +124,13 @@ const uiToApiSchedule = (
 
 interface AvailabilityClientProps {
   initialData: ApiAvailability;
+  allowMutations?: boolean;
 }
 
-export default function AvailabilityClient({ initialData }: AvailabilityClientProps) {
+export default function AvailabilityClient({
+  initialData,
+  allowMutations = true,
+}: AvailabilityClientProps) {
   const t = useTranslations("DashboardAvailability");
   const router = useRouter();
   const [schedule, setSchedule] = useState<Record<string, DaySchedule>>(() =>
@@ -194,6 +198,10 @@ export default function AvailabilityClient({ initialData }: AvailabilityClientPr
   };
 
   const handleSave = async () => {
+    if (!allowMutations) {
+      toast.info("Demo mode: availability changes stay local to this demo.");
+      return;
+    }
     setIsSaving(true);
     try {
       const apiData = uiToApiSchedule(schedule);

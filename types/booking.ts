@@ -24,12 +24,20 @@ export interface ApiBooking {
   startAt: string; // ISO datetime
   endAt: string; // ISO datetime
   durationMins: number;
-  status: "pending" | "confirmed" | "completed" | "cancelled" | "no_show";
+  status:
+    | "pending"
+    | "confirmed"
+    | "in_progress"
+    | "completed"
+    | "cancelled"
+    | "no_show";
   source?: "sms" | "dashboard" | "walk_in" | "ai";
   amount: number;
   currency?: string;
   paymentStatus?: "unpaid" | "paid" | "partial" | "refunded";
   notes?: string;
+  checkedInAt?: string | null;
+  checkedOutAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }

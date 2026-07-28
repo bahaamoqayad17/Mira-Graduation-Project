@@ -18,6 +18,8 @@ interface CustomerDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
   customerId: string | null;
+  customer?: ApiCustomer | null;
+  onSaveNotes?: (customerId: string, notes: string) => Promise<ApiCustomer | void>;
 }
 
 type CustomerWithNotes = ApiCustomer & {
@@ -44,6 +46,8 @@ export default function CustomerDetailModal({
   isOpen,
   onClose,
   customerId,
+  customer: providedCustomer = null,
+  onSaveNotes,
 }: CustomerDetailModalProps) {
   const t = useTranslations("CustomerDetailModal");
   const locale = useLocale();
@@ -62,6 +66,13 @@ export default function CustomerDetailModal({
 
   // Fetch customer data when modal opens
   useEffect(() => {
+    if (providedCustomer) {
+      setCustomer(providedCustomer);
+      setNotesValue((providedCustomer as CustomerWithNotes).notes || "");
+      setIsLoading(false);
+      return;
+    }
+
     if (isOpen && customerId) {
       setIsLoading(true);
       getCustomerById(customerId)
@@ -83,7 +94,7 @@ export default function CustomerDetailModal({
       setEditingNotes(false);
       setNotesValue("");
     }
-  }, [isOpen, customerId]);
+  }, [isOpen, customerId, providedCustomer]);
 
   const handleSaveNotes = async () => {
     if (!customer || !customerId) return;
@@ -91,17 +102,25 @@ export default function CustomerDetailModal({
     setIsSavingNotes(true);
     try {
       // Note: If notes field is not supported by API, this will fail gracefully
-      const result = await updateCustomer(customerId, {
-        notes: notesValue,
-      } as Partial<ApiCustomer>);
+      const result = onSaveNotes
+        ? await onSaveNotes(customerId, notesValue)
+        : await updateCustomer(customerId, {
+            notes: notesValue,
+          } as Partial<ApiCustomer>);
 
-      if (result.error) {
+      if (result && typeof result === "object" && "error" in result) {
         console.error("Failed to save notes:", result.error);
         return;
       }
 
-      if (result.data) {
+      if (result && typeof result === "object" && "data" in result && result.data) {
         setCustomer(result.data);
+      } else if (result && typeof result === "object" && "_id" in result) {
+        setCustomer(result as CustomerWithNotes);
+      } else {
+        setCustomer((current) =>
+          current ? { ...current, notes: notesValue } : current,
+        );
       }
       setEditingNotes(false);
     } catch (err) {

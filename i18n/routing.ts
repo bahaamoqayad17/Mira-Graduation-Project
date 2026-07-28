@@ -7,12 +7,7 @@ export const routing = defineRouting({
   locales: ["en", "ar", "es"],
   defaultLocale: "en",
   localePrefix: "always",
-  localeCookie: {
-    name: localeCookieName,
-    maxAge: localeCookieMaxAge,
-    sameSite: "lax",
-    path: "/",
-  },
+  localeCookie: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

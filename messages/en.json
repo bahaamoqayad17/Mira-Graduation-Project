@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "defaultTitle": "Lucien AI | Powered by Mira",
-    "titleTemplate": "%s | Lucien AI",
-    "applicationName": "Lucien AI",
-    "description": "Lucien AI, powered by Mira, is an AI-powered SMS concierge for service businesses. Automate booking, customer conversations, payments, and follow-ups with human oversight.",
-    "keywords": "Lucien AI, Mira AI, Powered by Mira, AI SMS concierge, AI booking assistant, service business automation"
+    "defaultTitle": "MIRA",
+    "titleTemplate": "%s | MIRA",
+    "applicationName": "MIRA",
+    "description": "MIRA is an AI-powered SMS concierge for hospitality and service businesses. Automate booking, customer conversations, payments, and follow-ups with human oversight.",
+    "keywords": "MIRA, AI SMS concierge, AI concierge, hospitality AI, AI booking assistant, service business automation"
   },
   "DashboardLayout": {
     "navigation": {
@@ -34,10 +34,10 @@
     },
     "status": {
       "aiMobileNumber": "Your AI Texting Mobile Number is: {number}",
-      "lucienActive": "Lucien Active"
+      "lucienActive": "MIRA Active"
     },
     "brand": {
-      "poweredBy": "Powered by Mira"
+      "poweredBy": "MIRA"
     },
     "profile": {
       "fallbackInitial": "U"
@@ -212,10 +212,16 @@
     "description": "Manage your appointments and schedule.",
     "closed": "Closed",
     "errors": {
-      "failedToLoad": "Failed to load bookings. Please try again."
+      "failedToLoad": "Failed to load bookings. Please try again.",
+      "checkInFailed": "Failed to check in booking. Please try again.",
+      "checkOutFailed": "Failed to check out booking. Please try again."
     },
     "actions": {
-      "addBooking": "Add Booking"
+      "addBooking": "Add Booking",
+      "checkIn": "Check in",
+      "checkOut": "Check out",
+      "checkInSuccess": "Booking checked in",
+      "checkOutSuccess": "Booking checked out"
     },
     "dateNav": {
       "appointmentCount": "{count, plural, one {# appointment} other {# appointments}}",
@@ -242,8 +248,11 @@
     },
     "status": {
       "completed": "Completed",
+      "in_progress": "In progress",
       "confirmed": "Confirmed",
-      "pending": "Pending"
+      "pending": "Pending",
+      "cancelled": "Cancelled",
+      "no_show": "No show"
     },
     "summary": {
       "totalBookings": "Total bookings",
@@ -956,7 +965,7 @@
         },
         "native": {
           "name": "Native Calendar",
-          "description": "Sync with Google Calendar or Apple Calendar"
+          "description": "Sync with Our Native Calendar that build into our Ecosystem"
         }
       },
       "payments": {
@@ -1079,8 +1088,8 @@
     }
   },
   "Footer": {
-    "description": "AI-powered SMS concierge for service businesses. Human oversight, premium experience.",
-    "productOf": "MIRA is a product of Lucien AI LLC.",
+    "description": "AI-powered SMS concierge for hospitality and service businesses. Human oversight, premium experience.",
+    "productOf": "MIRA is operated by LUCIEN AI LLC.",
     "sections": {
       "product": "Product",
       "company": "Company",
@@ -1094,12 +1103,12 @@
       "privacy": "Privacy Policy"
     },
     "status": "All systems operational",
-    "copyright": "Lucien AI LLC"
+    "copyright": "LUCIEN AI LLC"
   },
   "LoginPage": {
     "brand": {
-      "name": "Lucien AI",
-      "poweredBy": "Powered by Mira"
+      "name": "MIRA",
+      "poweredBy": "Operated by LUCIEN AI LLC"
     },
     "form": {
       "title": "Welcome back",
@@ -1172,12 +1181,12 @@
       "privacy": "Privacy Policy"
     },
     "smsConsent": {
-      "text": "I agree to receive transactional SMS messages from Lucien AI LLC through Mira regarding account access, onboarding, account setup, booking setup, and service-related updates. Message frequency varies. Message and data rates may apply. Reply STOP to cancel. Reply HELP for help.",
+      "text": "I agree to receive transactional SMS messages from MIRA regarding account access, onboarding, account setup, booking setup, and service-related updates. Message frequency varies. Message and data rates may apply. Reply STOP to cancel. Reply HELP for help.",
       "seeOur": "See our",
       "terms": "Terms & Conditions",
       "and": "and",
       "privacy": "Privacy Policy",
-      "notice": "By requesting access, you understand that messaging may be handled by Mira on behalf of Lucien AI LLC."
+      "notice": "By requesting access, you understand that messaging may be handled by MIRA, which is operated by LUCIEN AI LLC."
     },
     "visual": {
       "badge": "Visible Public Opt-In Flow",
@@ -1194,8 +1203,8 @@
   },
   "ForgetPasswordPage": {
     "brand": {
-      "name": "Lucien AI",
-      "poweredBy": "Powered by Mira"
+      "name": "MIRA",
+      "poweredBy": "Operated by LUCIEN AI LLC"
     },
     "title": "Reset your password",
     "subtitle": "Enter your email address and we'll send you a link to reset your password.",
@@ -1218,8 +1227,8 @@
   },
   "ResetPasswordPage": {
     "brand": {
-      "name": "Lucien AI",
-      "poweredBy": "Powered by Mira"
+      "name": "MIRA",
+      "poweredBy": "Operated by LUCIEN AI LLC"
     },
     "validation": {
       "passwordsMismatch": "Passwords do not match",
@@ -1245,51 +1254,50 @@
   },
   "PricingPage": {
     "hero": {
-      "titlePrefix": "Simple pricing,",
-      "titleHighlight": "no surprises",
-      "subtitle": "Pay for active provider seats, then add usage only when bookings are confirmed or completed."
+      "titlePrefix": "Clear, simple",
+      "titleHighlight": "pricing",
+      "subtitle": "One monthly charge per active provider seat, with usage for confirmed or completed bookings."
     },
     "actions": {
       "requestAccess": "Set Up MIRA"
     },
     "model": {
-      "badge": "Provider-seat billing",
+      "badge": "Simple monthly billing",
       "name": "Mira Essential",
-      "description": "A simple billing model for the MIRA booking assistant: one monthly charge for each active bookable provider, plus usage only when MIRA helps create real booking outcomes.",
+      "description": "MIRA handles booking, rescheduling, cancellations, waitlists, reminders, and client conversations through text so you can stay behind the chair.",
       "base": {
         "label": "Active provider seat",
-        "value": "$50 / provider"
+        "value": "$50 / Active Provider",
+        "caption": "Full access to the MIRA platform. Usage-based billing applies, and we walk you through it before you finish setup."
       },
       "usage": {
         "label": "Confirmed/completed booking",
         "value": "$0.75 each"
       },
       "features": [
-        "Appointment booking, rescheduling, cancellations, waitlists, and preferred times",
-        "Natural client conversations through text",
-        "Business setup, service context, and availability preferences",
-        "Saved payment method for automatic monthly billing",
-        "Card details handled securely through Stripe"
+        "Full MIRA system access",
+        "No complicated plans, just one provider fee",
+        "Automatic monthly billing with a saved card"
       ]
     },
     "billing": {
-      "title": "How monthly billing works",
-      "description": "During setup, your card is saved through Stripe so MIRA can automatically charge for active provider seats plus booking usage each month.",
+      "title": "What to expect during setup",
+      "description": "Usage-based billing still applies, but the public pricing page stays focused on the provider fee. We explain the booking usage details clearly before you confirm payment.",
       "steps": {
         "card": {
           "title": "Save a card securely",
           "description": "Stripe stores the payment method. MIRA only keeps the customer and payment method references."
         },
         "usage": {
-          "title": "Track booking usage",
-          "description": "Only bookings that are confirmed or completed count toward the $0.75 usage fee."
+          "title": "Review usage-based billing",
+          "description": "Before you confirm payment, MIRA explains what counts as a confirmed or completed booking and how usage is billed."
         },
         "charge": {
           "title": "Charge monthly",
-          "description": "The monthly invoice combines provider-seat charges and confirmed/completed booking usage."
+          "description": "Your saved card is charged monthly for active provider seats plus the usage from that billing period."
         }
       },
-      "note": "This keeps onboarding simple: no plan picker, no manual invoice step, and no card data stored directly by MIRA."
+      "note": "Your payment information is securely stored through Stripe during setup."
     },
     "enterprise": {
       "note": "Need custom features or have multiple locations?",
@@ -1300,7 +1308,7 @@
       "items": [
         {
           "question": "How does MIRA pricing work?",
-          "answer": "MIRA bills $50/month for each active bookable provider seat, plus $0.75 for each confirmed or completed booking."
+          "answer": "MIRA bills one monthly charge for each active provider seat, with usage-based billing applied to confirmed or completed bookings."
         },
         {
           "question": "How is my card saved?",
@@ -1312,11 +1320,11 @@
         },
         {
           "question": "Do SMS messages cost extra?",
-          "answer": "No. The usage fee is tied to confirmed or completed bookings, not every message."
+          "answer": "No. Usage is tied to confirmed or completed bookings, not every message."
         },
         {
           "question": "When will I be charged?",
-          "answer": "Your saved card is charged monthly for active provider seats plus booking usage from the billing period."
+          "answer": "Your saved card is charged monthly for active provider seats plus usage from the billing period."
         }
       ]
     }
@@ -1324,19 +1332,19 @@
   "FaqPage": {
     "hero": {
       "title": "Frequently asked questions",
-      "subtitle": "Everything you need to know about Lucien AI. Can't find what you're looking for? Reach out to our team."
+      "subtitle": "Everything you need to know about MIRA. Can't find what you're looking for? Reach out to our team."
     },
     "categories": [
       {
         "title": "General",
         "questions": [
           {
-            "q": "What is Lucien AI?",
-            "a": "Lucien AI is an AI-powered SMS concierge for service-based businesses. It handles booking, payments, and customer conversations over text message - while you maintain full oversight and control."
+            "q": "What is MIRA?",
+            "a": "MIRA is an AI-powered SMS concierge for service-based businesses. It handles booking, payments, and customer conversations over text message while you maintain full oversight and control."
           },
           {
-            "q": "Who is Lucien AI for?",
-            "a": "Lucien AI is designed for barbers, salons, wellness centers, med spas, and other service businesses that want to provide a premium booking experience without requiring customers to download an app."
+            "q": "Who is MIRA for?",
+            "a": "MIRA is designed for barbers, salons, wellness centers, med spas, and other service businesses that want to provide a premium booking experience without requiring customers to download an app."
           },
           {
             "q": "Do my customers need to download an app?",
@@ -1353,15 +1361,15 @@
         "questions": [
           {
             "q": "How do payments work?",
-            "a": "Lucien AI integrates with Stripe. Customers can pay deposits or full amounts via secure SMS payment links. Funds go directly to your Stripe account."
+            "a": "MIRA integrates with Stripe. Customers can pay deposits or full amounts via secure SMS payment links. Funds go directly to your Stripe account."
           },
           {
             "q": "What are the payment processing fees?",
-            "a": "Stripe's standard processing fees apply (2.9% + $0.30 per transaction). Lucien AI doesn't add any additional payment fees."
+            "a": "Stripe's standard processing fees apply (2.9% + $0.30 per transaction). MIRA doesn't add any additional payment fees."
           },
           {
             "q": "Can I require deposits for bookings?",
-            "a": "Yes. You can set deposit requirements per service type. Lucien will automatically request and process deposits during booking."
+            "a": "Yes. You can set deposit requirements per service type. MIRA will automatically request and process deposits during booking."
           }
         ]
       },
@@ -1370,11 +1378,11 @@
         "questions": [
           {
             "q": "What does the AI actually do?",
-            "a": "Lucien handles routine conversations: checking availability, confirming bookings, sending reminders, processing payments, and answering common questions about your services."
+            "a": "MIRA handles routine conversations: checking availability, confirming bookings, sending reminders, processing payments, and answering common questions about your services."
           },
           {
             "q": "Can I customize how the AI responds?",
-            "a": "Yes. You can set the tone, customize responses for common questions, and define your business policies that Lucien will follow."
+            "a": "Yes. You can set the tone, customize responses for common questions, and define your business policies that MIRA will follow."
           },
           {
             "q": "What if the AI makes a mistake?",
@@ -1391,11 +1399,11 @@
         "questions": [
           {
             "q": "Can I pause the AI?",
-            "a": "Yes. You can pause Lucien at any time from your dashboard. During paused periods, you'll receive messages but Lucien won't auto-respond."
+            "a": "Yes. You can pause MIRA at any time from your dashboard. During paused periods, you'll receive messages but MIRA won't auto-respond."
           },
           {
             "q": "What happens with complex requests?",
-            "a": "When Lucien encounters something outside its training - like a complaint or unusual request - it flags the conversation for human review instead of guessing."
+            "a": "When MIRA encounters something outside its training - like a complaint or unusual request - it flags the conversation for human review instead of guessing."
           },
           {
             "q": "Who can access my dashboard?",
@@ -1407,16 +1415,16 @@
         "title": "SMS Compliance",
         "questions": [
           {
-            "q": "Is Lucien AI compliant with SMS regulations?",
-            "a": "Yes. We follow TCPA and carrier guidelines. Customers can opt out at any time by texting STOP, and we maintain proper consent records."
+            "q": "Is MIRA compliant with SMS regulations?",
+            "a": "Yes. We follow TCPA and carrier guidelines. Customers can opt out at any time by texting STOP, and we maintain appropriate consent records."
           },
           {
             "q": "Do customers need to consent to SMS?",
-            "a": "Yes. Initial consent is captured when customers first text your business or when they book through other channels and provide their number."
+            "a": "Yes. Consent is captured through a clear website or booking form disclosure before messaging begins, and customers can opt out at any time by replying STOP."
           },
           {
             "q": "What about HIPAA compliance?",
-            "a": "Lucien AI is designed with healthcare privacy in mind. Contact us for details about our HIPAA-ready configuration for medical and wellness businesses."
+            "a": "MIRA is designed with healthcare privacy in mind. Contact us for details about our HIPAA-ready configuration for medical and wellness businesses."
           }
         ]
       }
@@ -1439,7 +1447,7 @@
     },
     "hero": {
       "title": "Get in Touch",
-      "subtitle": "Have questions about Lucien AI? We're here to help. Reach out and our team will respond within 24 hours."
+      "subtitle": "Have questions about MIRA? We're here to help. Reach out and our team will respond within 24 hours."
     },
     "info": {
       "email": {
@@ -1491,14 +1499,14 @@
       {
         "title": "1. Agreement to Terms",
         "paragraphs": [
-          "These Terms & Conditions govern your access to and use of the Lucien AI website, services, and the Mira product operated by Lucien AI LLC. We may also use \"Powered by Mira\" as a branded marketing line in connection with Mira. By using the service, you agree to these Terms & Conditions and to our related policies."
+          "These Terms & Conditions govern your access to and use of the MIRA website and services operated by LUCIEN AI LLC. MIRA is the public-facing brand and service experience. By using the service, you agree to these Terms & Conditions and to our related policies."
         ]
       },
       {
         "title": "2. SMS Program Name and Description",
         "paragraphs": [
-          "Lucien AI LLC offers the Mira SMS Program. In branded materials, this experience may also be presented as \"Powered by Mira.\" This program sends conversational, transactional, and customer-care messages that may include onboarding updates, account notifications, booking coordination, appointment reminders, payment confirmations, and support follow-ups.",
-          "Message content depends on your relationship with Lucien AI LLC or with a business using Mira to communicate with you."
+          "LUCIEN AI LLC operates the MIRA SMS Program. This program sends conversational, transactional, and customer-care messages that may include onboarding updates, account notifications, booking coordination, appointment reminders, payment confirmations, and support follow-ups.",
+          "Message content depends on your relationship with MIRA or with a business using MIRA to communicate with you."
         ]
       },
       {
@@ -1513,7 +1521,7 @@
       {
         "title": "4. Consent to Receive SMS Messages",
         "paragraphs": [
-          "By checking an optional consent box, submitting a form with clear SMS disclosure, texting a business first, or otherwise providing express consent, you agree to receive messages covered by the Mira SMS Program.",
+          "By checking an optional consent box, submitting a form with clear SMS disclosure, or otherwise providing express consent through a documented opt-in flow, you agree to receive messages covered by the MIRA SMS Program.",
           "SMS consent is not a condition of purchase, registration, or use of non-SMS portions of the service unless messaging is strictly required to complete a requested service.",
           "You are responsible for providing accurate contact information and for ensuring that you have authority to consent to messages sent to your number."
         ]
@@ -1529,7 +1537,7 @@
         ],
         "contact": {
           "prefix": "If you need help, you may also contact us at",
-          "email": "lucien@lucienfaber.ai"
+          "email": "hello@textmira.com"
         }
       },
       {
@@ -1541,7 +1549,7 @@
       {
         "title": "7. Privacy and Data Handling",
         "paragraphs": [
-          "Your use of the Mira SMS Program is also governed by our Privacy Policy, which explains how Lucien AI LLC collects, uses, stores, and protects personal data, including mobile numbers and SMS consent records.",
+          "Your use of the MIRA SMS Program is also governed by our Privacy Policy, which explains how LUCIEN AI LLC collects, uses, stores, and protects personal data, including mobile numbers and SMS consent records.",
           "Additional SMS-specific disclosures are available in our SMS Consent Policy."
         ],
         "links": [
@@ -1576,11 +1584,11 @@
       {
         "title": "10. Contact Us",
         "paragraphs": [
-          "For questions about these Terms & Conditions or the Mira SMS Program, contact Lucien AI LLC."
+          "For questions about these Terms & Conditions or the MIRA SMS Program, contact LUCIEN AI LLC."
         ],
         "contact": {
           "prefix": "Email us at",
-          "email": "lucien@lucienfaber.ai"
+          "email": "hello@textmira.com"
         }
       }
     ]
@@ -1592,8 +1600,8 @@
       {
         "title": "1. Who We Are",
         "paragraphs": [
-          "Lucien AI LLC (\"Lucien AI LLC,\" \"we,\" \"our,\" or \"us\") operates Lucien AI and the Mira product. We may also use \"Powered by Mira\" as a branded marketing line in connection with Mira. This Privacy Policy explains how we collect, use, store, protect, and disclose personal data when you visit our website, create an account, request access, or use our AI-powered messaging and booking tools.",
-          "This page is publicly accessible and applies to website visitors, businesses using our services, and consumers who interact with a business through Mira."
+          "LUCIEN AI LLC (\"LUCIEN AI LLC,\" \"we,\" \"our,\" or \"us\") operates MIRA as its public-facing brand and service experience. This Privacy Policy explains how we collect, use, store, protect, and disclose personal data when you visit our website, create an account, request access, or use our AI-powered messaging and booking tools.",
+          "This page is publicly accessible and applies to website visitors, businesses using our services, and consumers who interact with a business through MIRA."
         ]
       },
       {
@@ -1618,7 +1626,7 @@
         ],
         "list": [
           "Submit a request-access, contact, booking, or onboarding form",
-          "Create or manage a Lucien AI account",
+          "Create or manage a MIRA account",
           "Opt in to receive SMS messages",
           "Send a message to a business using Mira",
           "Communicate with our support or operations team"
@@ -1633,7 +1641,7 @@
           "We use personal data to:"
         ],
         "list": [
-          "Provide, operate, maintain, and improve Lucien AI and Mira",
+          "Provide, operate, maintain, and improve MIRA",
           "Deliver appointment reminders, booking updates, operational notifications, and customer support messages",
           "Process onboarding, account setup, scheduling, and payments",
           "Maintain records of SMS consent, opt-outs, and compliance activity",
@@ -1705,11 +1713,11 @@
       {
         "title": "10. Contact Us",
         "paragraphs": [
-          "If you have questions about this Privacy Policy or our data handling practices, contact Lucien AI LLC."
+          "If you have questions about this Privacy Policy or our data handling practices, contact LUCIEN AI LLC."
         ],
         "contact": {
           "prefix": "Email us at",
-          "email": "lucien@lucienfaber.ai"
+          "email": "hello@textmira.com"
         }
       }
     ]
@@ -1721,7 +1729,7 @@
       {
         "title": "1. Overview",
         "paragraphs": [
-          "This SMS Consent Policy explains how Lucien AI LLC collects and manages consent for the Mira SMS Program. Mira is the Lucien AI LLC product used to send conversational, transactional, and customer-care SMS messages for onboarding, account updates, appointment reminders, booking coordination, payment confirmations, and support communications. We may also use \"Powered by Mira\" as a branded marketing line in connection with Mira."
+          "This SMS Consent Policy explains how LUCIEN AI LLC collects and manages consent for the MIRA SMS Program. MIRA is the public-facing brand used to send conversational, transactional, and customer-care SMS messages for onboarding, account updates, appointment reminders, booking coordination, payment confirmations, and support communications."
         ]
       },
       {
@@ -1732,7 +1740,7 @@
         "list": [
           "Consent cannot be bundled into unrelated terms or preselected by default",
           "Consumers must be able to complete registration or purchases without being forced to opt in to SMS, unless SMS is required to deliver the requested service",
-          "The opt-in disclosure must clearly identify Lucien AI LLC and the Mira program; branded materials may also reference Powered by Mira"
+          "The opt-in disclosure must clearly identify MIRA and, where required, LUCIEN AI LLC as the legal operator"
         ]
       },
       {
@@ -1749,7 +1757,7 @@
         "paragraphs": [
           "A compliant opt-in form should state the brand or program name, the types of messages that will be sent, message frequency, applicable rates, opt-out instructions, help instructions, and links to the Terms & Conditions and Privacy Policy."
         ],
-        "callout": "[ ] I agree to receive onboarding updates, appointment reminders, booking updates, and service notifications via SMS from Lucien AI LLC through Mira. Powered by Mira is a branded descriptor for this messaging experience. Message frequency varies. Message and data rates may apply. Reply STOP to cancel. Reply HELP for help. See our Terms & Conditions and Privacy Policy.",
+        "callout": "[ ] I agree to receive onboarding updates, appointment reminders, booking updates, and service notifications via SMS from MIRA, operated by LUCIEN AI LLC. Message frequency varies. Message and data rates may apply. Reply STOP to cancel. Reply HELP for help. See our Terms & Conditions and Privacy Policy.",
         "links": [
           {
             "href": "/terms",
@@ -1774,7 +1782,7 @@
       {
         "title": "6. Mobile Data Handling and Sharing",
         "paragraphs": [
-          "Lucien AI LLC collects and stores mobile numbers, message content, consent status, opt-in records, and opt-out records only as needed to operate the Mira SMS Program and to satisfy compliance and support obligations.",
+          "LUCIEN AI LLC collects and stores mobile numbers, message content, consent status, opt-in records, and opt-out records only as needed to operate the MIRA SMS Program and to satisfy compliance and support obligations.",
           "We may share mobile numbers and message data with service providers such as Twilio only to send and support the messages you requested. That operational sharing is disclosed in our Privacy Policy and, where required, at the point of opt-in."
         ],
         "emphasis": [
@@ -1796,7 +1804,7 @@
       {
         "title": "8. Related Policies and Contact",
         "paragraphs": [
-          "Review our Terms & Conditions and Privacy Policy for additional details about the Mira SMS Program and data handling."
+          "Review our Terms & Conditions and Privacy Policy for additional details about the MIRA SMS Program and data handling."
         ],
         "links": [
           {
@@ -1809,16 +1817,16 @@
           }
         ],
         "contact": {
-          "prefix": "For SMS consent questions, contact Lucien AI LLC at",
-          "email": "lucien@lucienfaber.ai"
+          "prefix": "For SMS consent questions, contact LUCIEN AI LLC at",
+          "email": "hello@textmira.com"
         }
       }
     ]
   },
   "RegisterOldPage": {
     "brand": {
-      "name": "Lucien AI",
-      "poweredBy": "Powered by Mira"
+      "name": "MIRA",
+      "poweredBy": "Operated by LUCIEN AI LLC"
     },
     "title": "Start your free trial",
     "subtitle": "No credit card required. Get started in minutes.",
@@ -1850,7 +1858,7 @@
       "and": "and",
       "privacy": "Privacy Policy"
     },
-    "smsConsent": "I authorize Lucien AI to use my business phone number for transactional SMS messaging with my customers. I understand this number will be provisioned through Twilio and must comply with carrier messaging regulations, including required opt-out functionality (STOP/HELP).",
+    "smsConsent": "I authorize MIRA to use my business phone number for transactional SMS messaging with my customers. I understand this number will be provisioned through Twilio and must comply with carrier messaging regulations, including required opt-out functionality (STOP/HELP).",
     "signin": {
       "prompt": "Already have an account?",
       "link": "Sign in"
@@ -1858,7 +1866,7 @@
     "visual": {
       "badge": "14-day free trial",
       "title": "Everything you need to transform customer bookings",
-      "description": "Join hundreds of service businesses already using Lucien AI to save time and delight customers."
+      "description": "Join hundreds of service businesses already using MIRA to save time and delight customers."
     },
     "benefits": {
       "sms": "Unlimited SMS conversations",
@@ -1869,8 +1877,8 @@
   },
   "OnboardingPage": {
     "brand": {
-      "name": "Lucien AI",
-      "poweredBy": "Powered by Mira"
+      "name": "MIRA",
+      "poweredBy": "Operated by LUCIEN AI LLC"
     },
     "steps": {
       "1": "Business Setup",
@@ -1896,7 +1904,7 @@
     },
     "business": {
       "title": "Set up your business",
-      "subtitle": "Tell us about your business so Lucien AI can communicate effectively with your customers",
+      "subtitle": "Tell us about your business so MIRA can communicate effectively with your customers",
       "name": "Business Name",
       "namePlaceholder": "Acme Barbershop",
       "email": "Business Email",
@@ -1919,7 +1927,7 @@
       "countryPlaceholder": "United States",
       "description": "Business Description",
       "descriptionPlaceholder": "Tell us about your business, services, and what makes you unique...",
-      "descriptionHelp": "This helps Lucien AI understand your business better",
+      "descriptionHelp": "This helps MIRA understand your business better",
       "types": [
         {
           "value": "Barbershop",
@@ -2189,8 +2197,35 @@
       "waitlistDemo": "Waitlist Demo",
       "preferredTitle": "Preferred Times (Locked In Automatically)",
       "preferredDescription": "When Mira recognizes your cadence, she can secure your next two visits instantly - so your schedule stays consistent without you thinking about it.",
-      "waitlistTitle": "Waitlist (That Actually Works)",
+      "waitlistTitle": "A cancellation doesn’t have to become an empty chair.",
       "waitlistDescription": "When the week is full, guests can join the waitlist - and the moment an opening appears, Mira reserves it automatically so your schedule stays tight.",
+      "waitlistIntro": {
+        "line1": "We’ve all had that last-minute cancellation.",
+        "line2": "And just like that-",
+        "line3": "it’s money lost."
+      },
+      "waitlistFlow": {
+        "title": "Waitlist Flow",
+        "caption": "Cancellation -> Waitlist -> Filled",
+        "dayLabel": "Thursday",
+        "cancelled": "Cancelled",
+        "notify": "Mira notifies the waitlist",
+        "accepted": "Alex accepts the opening",
+        "acceptedMessage": "11 works. Book me.",
+        "filled": "Filled",
+        "outgoingMessages": [
+          "11:00 just opened up. Want it?",
+          "A spot opened at 11:00 AM.",
+          "11:00 is available if you'd like it."
+        ]
+      },
+      "waitlistSupport": [
+        "To avoid this, Mira immediately uses our waitlist feature.",
+        "Interested clients are notified when an opening becomes available.",
+        "Your schedule keeps moving.",
+        "Your clients stop constantly checking for openings.",
+        "You save time and protect revenue."
+      ],
       "preferredConversation": {
         "aiQuestion": "Hi Michael - quick question.\nI noticed you've been booking around 1:00 PM every two weeks.\nWould you like me to lock that in and secure your next two visits?",
         "customerYes": "Yes, please.",
@@ -2225,7 +2260,7 @@
           "role": "Founder, The Gentleman's Cut"
         },
         "emma": {
-          "quote": "We went from spending 3 hours a day on booking calls to zero. Lucien handles everything, and I can focus on what I love - my clients.",
+          "quote": "We went from spending 3 hours a day on booking calls to zero. MIRA handles everything, and I can focus on what I love - my clients.",
           "author": "Emma Thompson",
           "role": "Owner, Serenity Spa"
         }
@@ -2303,19 +2338,150 @@
       "headingPrefix": "Clear,",
       "headingHighlight": "simple",
       "headingSuffix": "pricing",
-      "description": "One monthly charge per active provider seat, with usage only for confirmed or completed bookings.",
+      "description": "One monthly charge per active provider seat, with usage for confirmed or completed bookings.",
       "planName": "Mira Essential",
-      "planDescription": "Booking, rescheduling, cancellations, waitlist, and preferred times - handled through text.",
+      "planDescription": "MIRA handles booking, rescheduling, cancellations, waitlists, reminders, and client conversations through text so you can stay behind the chair.",
       "baseLabel": "Active provider seat",
-      "baseValue": "$50 / provider",
+      "baseValue": "$50 / Active Provider",
+      "baseCaption": "Full access to the MIRA platform. Usage-based billing applies, and we walk you through everything before you finish setting up your account.",
       "usageLabel": "Confirmed/completed booking",
       "usageValue": "$0.75 each",
+      "cta": "Set Up MIRA",
       "nextSteps": "Your card is saved securely through Stripe during setup.",
       "bullets": {
         "access": "Full MIRA system access",
-        "scales": "No plan picker, just provider-seat billing plus booking usage",
+        "scales": "No complicated plans, just one provider fee",
         "square": "Automatic monthly billing with a saved card"
       }
+    },
+    "costPerGuest": {
+      "badge": "Stage 2 | Business Intelligence",
+      "sectionTitle": "The Cost Behind Every Appointment",
+      "sectionSubtitle": "Stop guessing your profit.",
+      "sectionDescription": "Revenue is only half the story. MIRA estimates what each guest actually costs your business, so you can price with confidence and understand your true margins.",
+      "calloutTitle": "Know your numbers without becoming an accountant.",
+      "calloutSubtitle": "Practical insights. Better decisions.",
+      "calloutDescription": "MIRA estimates your operating costs so you can price services with confidence, protect your margins, and better understand the profit behind every appointment.",
+      "whyTitle": "Why this matters",
+      "whyItems": [
+        "Price services with more confidence.",
+        "Protect your margins before they quietly shrink.",
+        "See the profit behind every appointment in real terms."
+      ],
+      "analysisTitle": "Cost per guest analysis",
+      "analysisSubtitle": "Click calculate and watch MIRA build the answer.",
+      "calculate": "Calculate Cost Per Guest",
+      "calculating": "Calculating...",
+      "tableHeaders": {
+        "expense": "Expense",
+        "businessCost": "Business Cost",
+        "perGuest": "Per Guest"
+      },
+      "rows": [
+        {
+          "label": "Monthly Rent",
+          "businessCost": "$2,100"
+        },
+        {
+          "label": "Electricity",
+          "businessCost": "$500"
+        },
+        {
+          "label": "Internet",
+          "businessCost": "$200"
+        },
+        {
+          "label": "Business Phone",
+          "businessCost": "$150"
+        },
+        {
+          "label": "Insurance",
+          "businessCost": "$1,000/year"
+        },
+        {
+          "label": "Barber Chair",
+          "businessCost": "$2,000"
+        },
+        {
+          "label": "Barber Station",
+          "businessCost": "$3,000"
+        },
+        {
+          "label": "Clippers",
+          "businessCost": "$220"
+        },
+        {
+          "label": "Trimmers",
+          "businessCost": "$220"
+        },
+        {
+          "label": "Blades",
+          "businessCost": "$80"
+        },
+        {
+          "label": "Shampoo",
+          "businessCost": "$40"
+        },
+        {
+          "label": "Styling Products",
+          "businessCost": "$28"
+        },
+        {
+          "label": "Disinfectant",
+          "businessCost": "$8"
+        },
+        {
+          "label": "Cleaning Supplies",
+          "businessCost": "$25"
+        },
+        {
+          "label": "Card Processing",
+          "businessCost": "2.9% + $0.30"
+        },
+        {
+          "label": "MIRA Platform",
+          "businessCost": "$50/mo + $0.75 per booking"
+        }
+      ],
+      "estimatedCostLabel": "Estimated Cost Per Guest",
+      "servicePriceLabel": "Service Price",
+      "grossProfitLabel": "Estimated Gross Profit",
+      "footerNote": "This is one of the clearest ways MIRA shows its value: not by talking about intelligence, but by helping you see your numbers in real time.",
+      "headingPrefix": "Know what every guest actually",
+      "headingHighlight": "costs",
+      "description": "Most shops know what they charge. Very few know what each service actually costs to perform. MIRA estimates your cost per guest so you can price with more confidence.",
+      "mainTitle": "Cost Per Guest Analysis",
+      "mainSubtitle": "A major MIRA business tool built for pricing confidence.",
+      "body": {
+        "charge": "Most shops know what they charge. Very few know what each service actually costs to perform.",
+        "cost": "MIRA automatically calculates your estimated cost per guest by combining recurring business expenses with usage-based costs.",
+        "estimate": "Instead of guessing, you will know approximately what every haircut costs your business before you ever make a profit."
+      },
+      "notAccounting": {
+        "title": "Built for estimating, not bookkeeping",
+        "description": "This is not an accounting system. It is a practical operating estimate designed to help you price services, protect margins, and understand profit more clearly as costs and booking volume change."
+      },
+      "factorsTitle": "MIRA factors in costs such as",
+      "factors": [
+        "Clippers and trimmers",
+        "Blades and razors",
+        "Capes and towels",
+        "Shampoo and styling products",
+        "Cleaning and sanitation supplies",
+        "Rent and utilities",
+        "Equipment replacement",
+        "Payment processing fees (optional)",
+        "MIRA platform costs",
+        "And more"
+      ],
+      "unlocksTitle": "This becomes the foundation for",
+      "unlocks": [
+        "Automatic Price Adjustment",
+        "Margin Protection",
+        "Recommended Service Pricing",
+        "Profit Per Service",
+        "Monthly Profit Insights"
+      ]
     },
     "trust": {
       "headingPrefix": "Security",
@@ -2354,6 +2520,7 @@
       "bookings": "Bookings",
       "waitlist": "Waitlist",
       "miraOps": "Mira Ops",
+      "miraCentral": "Mira Central",
       "intelligenceCenter": "Intelligence Center",
       "feedback": "Feedback",
       "messaging": "Messaging",
@@ -3368,15 +3535,23 @@
         "sometimes_confusing": "Sometimes confusing"
       }
     },
-    "attachmentsDescription": "Optional. Up to 5 files, 10MB each. JPG, PNG, WEBP, or PDF.",
+    "attachmentsDescription": "Optional. Upload screenshots or a short test video if you want to report an issue or show what happened. Up to 5 files, 10MB each. JPG, PNG, WEBP, PDF, MP4, MOV, or WEBM.",
     "actions": {
+      "back": "Back",
+      "next": "Next",
       "sending": "Sending...",
       "submit": "Submit Provider Feedback"
+    },
+    "steps": {
+      "stepLabel": "Step",
+      "contact": "Contact details",
+      "feedback": "Feedback details",
+      "noContact": "Contact details are already tied to this feedback link. Continue to the feedback step."
     },
     "errors": {
       "maxFiles": "You can upload up to {count} files.",
       "fileTooLarge": "{file} is larger than 10MB.",
-      "unsupportedFile": "{file} is not supported. Please upload JPG, PNG, WEBP, or PDF files."
+      "unsupportedFile": "{file} is not supported. Please upload JPG, PNG, WEBP, PDF, MP4, MOV, or WEBM files."
     }
   },
   "Common": {
@@ -4348,6 +4523,102 @@
       "impact": "Expected impact: {impact}"
     }
   },
+  "AdminMiraCentral": {
+    "title": "Mira Central",
+    "subtitle": "Test production-facing Central flows, review transcripts, and monitor routing from the admin dashboard.",
+    "metrics": {
+      "totalConversations": "Total conversations",
+      "activeConversations": "{count} active",
+      "totalMessages": "Total messages",
+      "generatedAt": "Generated {time}",
+      "totalLeads": "Captured leads",
+      "qualifiedLeads": "{count} qualified",
+      "supportIntakes": "Support intakes",
+      "recommendations": "{count} recommendation-ready"
+    },
+    "analytics": {
+      "title": "Central analytics",
+      "leadCaptureRate": "Lead capture rate",
+      "recommendationRate": "Recommendation rate",
+      "averageLatency": "Average latency",
+      "averageCost": "Average AI cost"
+    },
+    "test": {
+      "title": "Testing Mira Central",
+      "phoneNumber": "Test phone number",
+      "displayName": "Display name",
+      "consoleTitle": "Central test console",
+      "newSession": "Start a new admin test session.",
+      "sessionId": "Session {id}",
+      "badge": "Admin test",
+      "empty": "Send a message to create a Central test conversation.",
+      "placeholder": "Type the message you want to send into Mira Central...",
+      "helper": "The first message creates a Central conversation. Later messages continue that same session."
+    },
+    "review": {
+      "title": "Central conversations",
+      "search": "Search by name, phone, or message preview",
+      "openDetail": "Open transcript"
+    },
+    "filters": {
+      "status": "Status",
+      "flow": "Flow",
+      "channel": "Channel",
+      "allStatuses": "All statuses",
+      "allFlows": "All flows",
+      "allChannels": "All channels"
+    },
+    "status": {
+      "active": "Active",
+      "resolved": "Resolved",
+      "archived": "Archived"
+    },
+    "channel": {
+      "sms": "SMS",
+      "admin_test": "Admin test"
+    },
+    "flow": {
+      "guest_marketplace": "Guest marketplace",
+      "business_setup": "Business setup",
+      "support": "Support",
+      "provider_help": "Provider help",
+      "unknown": "Unknown"
+    },
+    "actions": {
+      "send": "Send message",
+      "sending": "Sending...",
+      "sent": "Message sent",
+      "updateStatus": "Update status",
+      "overrideFlow": "Override flow",
+      "statusUpdated": "Conversation status updated",
+      "flowUpdated": "Conversation flow updated"
+    },
+    "errors": {
+      "sendFailed": "Mira Central could not send this message.",
+      "statusFailed": "Mira Central could not update the conversation status.",
+      "flowFailed": "Mira Central could not override the conversation flow."
+    },
+    "detail": {
+      "back": "Back to Mira Central",
+      "transcript": "Conversation transcript",
+      "replyPlaceholder": "Send another admin message into this Central conversation...",
+      "controls": "Admin controls",
+      "debugSummary": "Debug summary",
+      "aiResponses": "AI responses",
+      "totalTokens": "Total tokens",
+      "estimatedCost": "Estimated cost",
+      "averageLatency": "Average latency",
+      "models": "Models used",
+      "agents": "Agents used",
+      "aiState": "AI state",
+      "lastAiStatus": "Last AI status",
+      "lastAiFinishedAt": "Last AI finished at",
+      "routing": "Routing context",
+      "selectedBusinessId": "Selected business",
+      "selectedProviderId": "Selected provider",
+      "handoffTarget": "Handoff target"
+    }
+  },
   "AdminMessaging": {
     "title": "Messaging",
     "subtitle": "SMS delivery, provider status, message volume, failures, and cost visibility.",
@@ -4411,7 +4682,13 @@
     "phone": {
       "title": "MIRA",
       "subtitle": "Personal assistant",
+      "subject": "Subject",
+      "delivered": "Delivered",
       "input": "Message...",
+      "actions": {
+        "add": "Add attachment",
+        "send": "Send message"
+      },
       "time": "now",
       "messages": [
         {
@@ -4446,12 +4723,12 @@
         {
           "key": "setup",
           "label": "Set Up MIRA",
-          "description": "Connect your shop to MIRA for a real booking workflow."
+          "description": "Connect your shop to MIRA for real booking workflow."
         },
         {
           "key": "explore",
           "label": "Explore MIRA",
-          "description": "Take a deeper look at MIRA's features, capabilities, and roadmap."
+          "description": "Take a deeper look at MIRA's features, capabilities, and future roadmap."
         }
       ]
     },
@@ -4459,14 +4736,65 @@
       "attention": "Now that I have your attention, let me show you where most shops are quietly losing money."
     },
     "story": {
+      "transitions": [
+        {
+          "sentences": [
+            "But let's keep it real...",
+            "That's not the only way shops lose money."
+          ]
+        },
+        {
+          "sentences": [
+            "But even when your schedule is full...",
+            "Opportunities don't stop showing up.",
+            "And they don't stop just because you're busy."
+          ]
+        },
+        {
+          "sentences": [
+            "And even then...",
+            "A missed reply can still cost you the booking before the day is over."
+          ]
+        }
+      ],
       "sections": [
         {
           "eyebrow": "The hidden cost of interruptions",
           "title": "A few replies here. A few minutes there.",
           "body": [
-            "Do that enough times in a day, and you can lose the time of a full haircut or more.",
-            "If your average cut is $35-$75, that can become $700-$1,500 per month and $9,100-$19,500 per year.",
-            "That is real money left on the table."
+            "Do that enough times in a day, and you can lose the time of a full haircut or more."
+          ],
+          "revenueCard": {
+            "title": "Revenue impact",
+            "rows": [
+              {
+                "label": "3-5min per message x 10 messages a day."
+              },
+              {
+                "label": "≈ 1 Haircut Lost / Day"
+              },
+              {
+                "label": "$35-75 / Day",
+                "value": "$35-75"
+              },
+              {
+                "label": "$175-375 / Week",
+                "value": "$175-375"
+              },
+              {
+                "label": "$700-1,500 / Month",
+                "value": "$700-1,500"
+              },
+              {
+                "label": "$9,100-19,500 / Year",
+                "value": "$9,100-19,500"
+              }
+            ]
+          },
+          "conclusion": [
+            "But let's keep the math conservative.",
+            "That's not small change.",
+            "That's real money left on the table."
           ],
           "stats": [
             {
@@ -4518,10 +4846,54 @@
           "eyebrow": "Missed opportunities",
           "title": "Opportunities do not stop just because you are busy.",
           "body": [
-            "Maybe you are cutting. Maybe you are with a client. Maybe you are eating. Maybe you just did not see the message.",
-            "But your clients only know they did not get an answer.",
-            "Every missed conversation is a potential missed booking. MIRA keeps the conversation moving, even when you cannot."
+            "Maybe you are cutting.",
+            "Maybe you are with a client.",
+            "Maybe you are eating.",
+            "Maybe you just did not see the message."
           ],
+          "busyDemo": {
+            "activityLabel": "What your day looks like",
+            "phoneLabel": "What MIRA is handling",
+            "liveLabel": "Live booking in the background",
+            "supportingCopy": "While you're focused on your client, MIRA keeps the conversation moving.",
+            "confirmedLabel": "Appointment confirmed",
+            "scenes": [
+              {
+                "title": "Cutting a client's hair",
+                "subtitle": "Chair full. Clippers on. Focus locked in."
+              },
+              {
+                "title": "Speaking with a client",
+                "subtitle": "You're face to face, answering questions in real time."
+              },
+              {
+                "title": "Eating lunch",
+                "subtitle": "Even on a quick break, the messages keep coming."
+              }
+            ],
+            "messages": [
+              {
+                "sender": "client",
+                "name": "Client",
+                "text": "Hey, got anything after 5?"
+              },
+              {
+                "sender": "mira",
+                "name": "MIRA",
+                "text": "I have 5:30 PM and 6:15 PM available."
+              },
+              {
+                "sender": "client",
+                "name": "Client",
+                "text": "5:30 works."
+              },
+              {
+                "sender": "mira",
+                "name": "MIRA",
+                "text": "Perfect. You're booked."
+              }
+            ]
+          },
           "stats": [
             {
               "value": "78%",
@@ -4546,13 +4918,37 @@
     "final": {
       "badge": "MIRA Personal Assistant",
       "title": "Less time texting. More time behind the chair.",
-      "subtitle": "Bring the story full circle: fewer interruptions, fewer empty chairs, fewer missed bookings, and more money reaching the chair.",
-      "points": [
-        "Memory: MIRA remembers returning clients and their usual services.",
-        "Familiarity: messages feel natural, not like a stiff chatbot.",
-        "Continuity: the conversation moves from question to confirmed booking.",
-        "Real workflow: booking, waitlist, confirmation, and follow-up stay connected."
-      ]
+      "bridge": "Now let's bring everything full circle.",
+      "lines": [
+        "Less time texting.",
+        "More time behind the chair.",
+        "More money."
+      ],
+      "why": "This is why we built MIRA.",
+      "builtBy": "Built by a barber.",
+      "forBarbers": "for barbers.",
+      "cards": [
+        {
+          "title": "Text MIRA",
+          "subtitle": "Test a live booking flow and see how MIRA handles the conversation."
+        },
+        {
+          "title": "Set Up MIRA",
+          "subtitle": "Connect your shop to MIRA for real booking workflow."
+        },
+        {
+          "title": "Explore MIRA",
+          "subtitle": "Take a deeper look at MIRA's features, capabilities, and future roadmap."
+        }
+      ],
+      "brandCard": {
+        "eyebrow": "MIRA",
+        "title": "Personal Assistant",
+        "lines": [
+          "Less time texting.",
+          "More time behind the chair."
+        ]
+      }
     },
     "textMiraModal": {
       "title": "Text MIRA from your phone.",
@@ -4594,6 +4990,149 @@
         "MIRA tracks the demo through the SMS conversation itself.",
         "When the demo is ready for feedback, MIRA sends your secure feedback link by SMS."
       ]
+    },
+    "exploreModal": {
+      "badge": "Explore MIRA",
+      "title": "Everything you've seen so far was designed to give you back more time behind the chair - and more money in your pocket.",
+      "description": "One of the features you'll find inside is Cost Per Guest.",
+      "featureLabel": "Featured capability",
+      "featureTitle": "Cost Per Guest",
+      "featureBody": [
+        "From rent and software...",
+        "to clippers, razors, towels, to the alcohol you use.",
+        "MIRA helps you understand what every appointment actually costs.",
+        "Now let's show you what else it can do."
+      ],
+      "actions": {
+        "close": "Close",
+        "begin": "Begin Exploring"
+      }
+    },
+    "waitlistShowcase": {
+      "demo": {
+        "intro": [
+          "We've all had that last-minute cancellation.",
+          "And just like that - it's money lost."
+        ],
+        "time": "11:00 AM",
+        "notifyLabel": "MIRA notifies the waitlist",
+        "acceptedBy": "Alex accepts the opening",
+        "acceptedMessage": "11 works. Book me.",
+        "supportingCopy": [
+          "To avoid this, MIRA immediately uses your waitlist feature.",
+          "Interested clients are notified when an opening becomes available.",
+          "Your schedule keeps moving. Your clients stop constantly checking for openings.",
+          "You save time and protect revenue."
+        ],
+        "interestedGuests": [
+          "Alex",
+          "Jordan",
+          "Marco"
+        ]
+      },
+      "mobile": {
+        "steps": [
+          {
+            "stepLabel": "Step 1",
+            "title": "{time} Cancelled",
+            "body": "A cancellation opens the chair and MIRA catches it immediately.",
+            "details": [
+              "Open chair detected",
+              "System flags the opening in real time"
+            ]
+          },
+          {
+            "stepLabel": "Step 2",
+            "title": "MIRA notifies the waitlist",
+            "body": "Interested clients are notified right away so the opening does not sit empty.",
+            "details": [
+              "{guestCount} interested clients notified",
+              "{time} opening shared instantly"
+            ]
+          },
+          {
+            "stepLabel": "Step 3",
+            "title": "Alex accepts the opening",
+            "body": "11 works. Book me.",
+            "details": [
+              "Fastest response wins the opening",
+              "Chair is protected before someone else books"
+            ]
+          },
+          {
+            "stepLabel": "Step 4",
+            "title": "{time} Filled",
+            "body": "{acceptedName} confirms the opening and the chair is protected.",
+            "details": [
+              "{time} is back on the schedule",
+              "Revenue is protected instead of lost"
+            ]
+          }
+        ],
+        "statuses": {
+          "live": "Live",
+          "started": "Started",
+          "active": "Active",
+          "queued": "Queued"
+        }
+      },
+      "desktop": {
+        "leftTitle": "Cancellation to fill",
+        "appointmentSlot": "Appointment slot",
+        "states": {
+          "reserved": "{time} Reserved",
+          "filled": "{time} Filled",
+          "cancelled": "{time} Cancelled"
+        },
+        "badges": {
+          "cancelled": "Cancelled",
+          "confirmed": "Confirmed",
+          "holding": "Holding"
+        },
+        "miniCards": [
+          {
+            "subtitle": "Open chair detected"
+          },
+          {
+            "subtitle": "Messages sent instantly"
+          },
+          {
+            "subtitle": "Opening protected"
+          }
+        ],
+        "rightTitle": "Waitlist in motion",
+        "notifyDescription": "Interested clients get the opening in seconds.",
+        "waitlistLabel": "Waitlist",
+        "openingAvailable": "{time} opening available",
+        "acceptedByLabel": "{acceptedName}",
+        "filledConfirmed": "{acceptedName} is confirmed and the chair is protected.",
+        "waitingForGuest": "Waiting for a guest to claim the opening.",
+        "pendingDetails": [
+          "The spot stays visible to the waitlist",
+          "Next reply can still secure the chair"
+        ],
+        "step2": "Step 2",
+        "step4": "Step 4"
+      }
+    },
+    "ending": {
+      "badge": "Built by a barber, for barbers. Designed for the way you actually work.",
+      "title": "More than an AI receptionist.",
+      "subtitle": "A partner that helps grow your business.",
+      "messageLines": [
+        "We've spent years behind the chair.",
+        "We know what it's like to answer texts between appointments, stay late catching up with clients, and lose focus because your phone never stops buzzing.",
+        "That's why we built MIRA.",
+        "Not to change the way you cut.",
+        "To change everything that pulls you away from it."
+      ],
+      "outcomeLines": [
+        "Less time texting.",
+        "More time cutting.",
+        "More time growing."
+      ],
+      "ctaTitle": "Let's get to work.",
+      "ctaButton": "Set Up MIRA"
     }
   },
   "TextMiraFlow": {
@@ -4956,32 +5495,46 @@
       }
     },
     "billing": {
+      "notice": "Everything's set. Just save your card and let MIRA handle the rest.",
       "summary": {
-        "title": "Simple monthly billing",
-        "description": "No plan selection is needed. Billing is based on active provider seats plus booking usage.",
+        "badge": "Provider-seat billing",
+        "title": "Save your card once. MIRA handles the rest.",
+        "description": "",
         "items": {
           "base": {
-            "label": "Active provider seat",
+            "label": "Active Provider",
             "value": "$50 / provider"
           },
           "usage": {
-            "label": "Confirmed/completed booking",
+            "label": "Confirmed & Completed Bookings",
             "value": "$0.75 each"
           },
           "monthly": {
-            "label": "Charge schedule",
-            "value": "Monthly auto-charge"
+            "label": "Billing Schedule",
+            "value": "Charged monthly"
           }
+        },
+        "includedTitle": "Included",
+        "included": {
+          "booking": "Automatic monthly billing",
+          "reschedules": "Billing handled securely through Stripe",
+          "waitlists": "See every booking included in your monthly bill",
+          "conversations": "Update your payment method anytime"
         }
+      },
+      "setup": {
+        "title": "Payment Setup",
+        "paymentMethodTitle": "Secure payment setup",
+        "paymentMethodDescription": "Your payment information is securely handled by Stripe. MIRA never stores your card details."
       },
       "card": {
         "cardholder": "Cardholder name",
         "cardholderPlaceholder": "Sara Ali",
-        "cardholderHelp": "This name is sent to Stripe with the saved payment method.",
+        "cardholderHelp": "Used to verify your payment method through Stripe.",
         "businessId": "Business ID",
         "businessIdPlaceholder": "business_123",
-        "placeholderTitle": "Stripe payment setup",
-        "placeholderDescription": "Click below to create the Stripe SetupIntent. Then the secure card fields will appear here.",
+        "placeholderTitle": "Secure payment setup",
+        "placeholderDescription": "Your payment information is securely handled by Stripe. MIRA never stores your card details.",
         "save": "Load Secure Card Form",
         "saved": "Stripe Ready",
         "placeholderEmpty": "Use the button below to load the secure Stripe card form.",
@@ -4996,12 +5549,13 @@
         "confirm": "Confirm Card",
         "confirming": "Confirming Card...",
         "confirmError": "Stripe could not confirm this card. Please check the details and try again.",
+        "securityNote": "Your payment information is securely stored through Stripe during setup.",
         "testBadge": "Card Test",
         "testTitle": "Test Stripe card save first",
         "testDescription": "Use an existing business ID to load the secure Stripe card form here before you reach the billing step.",
         "incomplete": "Please save and confirm the card before continuing."
       },
-      "acknowledgement": "I understand MIRA billing: $50/month for each active bookable provider plus $0.75 per confirmed or completed booking, charged monthly to my saved card."
+      "acknowledgement": "I've reviewed how MIRA bills my account and understand the monthly provider fee and booking charges."
     },
     "user": {
       "fields": {
@@ -5049,7 +5603,8 @@
       },
       "help": {
         "phone": "Include the country code so MIRA can use this number correctly for messaging and business setup."
-      }
+      },
+      "defaultHoursNote": "Default business hours will be created automatically when your business is set up. You can adjust them later from the dashboard."
     },
     "resume": {
       "inProgress": "We found an existing setup in progress for this account. You can continue updating the details below."
@@ -5060,7 +5615,8 @@
       "services": "Services",
       "providers": "Providers",
       "calendar": "Calendar",
-      "phoneNumber": "Phone number"
+      "phoneNumber": "Phone number",
+      "businessHours": "Business hours"
     }
   },
   "ExploreMira": {
@@ -5107,6 +5663,18 @@
         {
           "title": "Business Insights",
           "description": "Track bookings, cancellations, waitlist conversions, and client activity."
+        },
+        {
+          "title": "Cost Per Guest Analysis",
+          "badge": "Stage 2",
+          "description": "Estimate the average operating cost per guest by combining recurring business expenses with usage-based costs. This becomes the base layer for smarter pricing and profit tools.",
+          "items": [
+            "Automatic Price Adjustment",
+            "Margin Protection",
+            "Recommended Service Pricing",
+            "Profit Per Service",
+            "Monthly Profit Insights"
+          ]
         },
         {
           "title": "LFBER | Barber Essentials",
@@ -5164,6 +5732,540 @@
       "title": "Thank you for exploring MIRA.",
       "message": "I hope this gave you a clearer picture of what I'm building and how I can support your business.\n\nWhenever you're ready, I'd love to be part of your journey.",
       "action": "Set Up MIRA"
+    },
+    "experience": {
+      "hero": {
+        "eyebrow": "Explore MIRA",
+        "title": "What happens after you start using MIRA?",
+        "description": "The landing page shows why the scheduling problem matters. This is the part where MIRA starts growing from a text-based assistant into the operating system around the business.",
+        "cta": "Set Up MIRA",
+        "tagline": "MIRA starts by protecting your schedule. It keeps getting smarter from there."
+      },
+      "memory": {
+        "label": "Built to Remember",
+        "title": "MIRA keeps track, so you can keep cutting.",
+        "description": "Every conversation builds on the last, so your clients never feel like they're starting from scratch.",
+        "feedTitle": "What MIRA does behind the scenes",
+        "steps": [
+          {
+            "label": "Recognizes a returning guest",
+            "value": "Marcus Rojas"
+          },
+          {
+            "label": "Remembers previous visits",
+            "value": "June 12 - Haircut + Beard ($75)\nMay 22 - Haircut + Beard ($75)"
+          },
+          {
+            "label": "Learns preferred booking times",
+            "value": "Fridays & Saturdays\nAfter 2 PM"
+          },
+          {
+            "label": "Identifies favorite service",
+            "value": "Haircut + Beard ($75)"
+          },
+          {
+            "label": "Checks today's availability",
+            "value": "Friday\n4:30 PM open"
+          },
+          {
+            "label": "Response ready",
+            "value": "Context prepared for the reply."
+          }
+        ],
+        "phone": {
+          "title": "What Your Client Sees",
+          "subtitle": "Text conversation",
+          "inputPlaceholder": "iMessage",
+          "customerMessage": "Hey, can I come in Friday after work?",
+          "aiMessage": "Absolutely. I have availability for your usual haircut and beard ($75).\nFriday July 24th\n4:30pm, 5pm, 7pm\n\nWhich time would you want me to lock in?"
+        }
+      },
+      "schedule": {
+        "label": "Always Working",
+        "title": "While you're with one client, MIRA is already helping the next.",
+        "description": "Appointments move. Clients cancel. New requests come in. MIRA keeps everything moving so your day doesn't slow down.",
+        "feedTitle": "What MIRA does behind the scenes",
+        "panelEyebrow": "What You See",
+        "panelTitle": "Today's schedule",
+        "metrics": {
+          "occupancy": "Occupancy",
+          "revenue": "Revenue"
+        },
+        "status": {
+          "booked": "Booked",
+          "holding": "Holding",
+          "blocked": "Blocked",
+          "open": "Open"
+        },
+        "steps": [
+          {
+            "label": "Cancellation detected",
+            "value": "Friday - 2:00 PM just opened."
+          },
+          {
+            "label": "Reviews the waitlist",
+            "value": "3 guests are waiting."
+          },
+          {
+            "label": "Finds the best match",
+            "value": "Sarah Lopez\nUsually available afternoons\nPreferred service: Haircut + Beard ($75)"
+          },
+          {
+            "label": "Reserves the appointment",
+            "value": "The 2:00 PM slot is held while MIRA waits for confirmation."
+          },
+          {
+            "label": "Sends confirmation",
+            "value": "Hey Sarah, we found an earlier appointment for you. Reply YES within 3 minutes to claim it."
+          },
+          {
+            "label": "Sarah replies",
+            "value": "YES"
+          },
+          {
+            "label": "Appointment finalized",
+            "value": "Great! You're all set. We'll see you Friday at 2:00 PM."
+          },
+          {
+            "label": "Schedule updated",
+            "value": "Appointment confirmed\nRevenue updated"
+          }
+        ],
+        "slots": [
+          {
+            "time": "9:00 AM",
+            "guest": "Marcus Rojas",
+            "service": "Haircut + Beard",
+            "state": "confirmed"
+          },
+          {
+            "time": "10:30 AM",
+            "guest": "James Cole",
+            "service": "Haircut",
+            "state": "confirmed"
+          },
+          {
+            "time": "12:00 PM",
+            "guest": "Lunch break",
+            "service": "Blocked",
+            "state": "break"
+          },
+          {
+            "time": "3:30 PM",
+            "guest": "Daniel Cruz",
+            "service": "Haircut + Beard",
+            "state": "confirmed"
+          },
+          {
+            "time": "5:00 PM",
+            "guest": "Chris Warren",
+            "service": "Haircut",
+            "state": "confirmed"
+          }
+        ],
+        "dynamicSlot": {
+          "time": "2:00 PM",
+          "filledGuest": "Sarah Lopez",
+          "openGuest": "Open slot",
+          "filledService": "Haircut + Beard",
+          "pendingService": "Reserving for Sarah",
+          "openService": "Cancelled appointment"
+        }
+      },
+      "dashboardLayer": {
+        "label": "Built around connected dashboards",
+        "title": "The booking assistant is just the beginning.",
+        "description": "MIRA starts by protecting the schedule. From there, it expands into the operating system around the business.",
+        "items": [
+          {
+            "title": "Admin Dashboard",
+            "description": "Used by the MIRA team to see platform health, business performance, analytics, and AI operations across every account."
+          },
+          {
+            "title": "Business Dashboard",
+            "description": "Used by the owner or manager to run the operation - providers, conversations, bookings, reports, revenue, and business performance."
+          },
+          {
+            "title": "Provider Dashboard",
+            "description": "Used by each provider to stay focused on the day - schedule, guests, conversations, appointments, performance, and personal insights."
+          }
+        ]
+      },
+      "numbers": {
+        "label": "Know Your Numbers",
+        "title": "Know what every client actually costs.",
+        "description": "Revenue tells you what came in. Cost per guest shows you what it takes to earn it. MIRA breaks down the operating cost behind each guest so better decisions come from something real.",
+        "feedTitle": "What MIRA does behind the scenes",
+        "panelEyebrow": "What You See",
+        "panelTitle": "Cost per guest analytics",
+        "modes": {
+          "provider": "Provider",
+          "business": "Business"
+        },
+        "providerSteps": [
+          {
+            "label": "Provider selected",
+            "value": "Lucien Faber"
+          },
+          {
+            "label": "Total client list",
+            "value": "200 active clients"
+          },
+          {
+            "label": "Monthly rent",
+            "value": "$2,400 allocated across 200 clients"
+          },
+          {
+            "label": "Electricity",
+            "value": "$350 allocated across 200 clients"
+          },
+          {
+            "label": "Clippers",
+            "value": "$200 purchase price allocated across 200 clients"
+          },
+          {
+            "label": "Scissors",
+            "value": "$1,000 purchase price allocated across 200 clients"
+          },
+          {
+            "label": "Feather blades",
+            "value": "$80 per box\n100 blades\n200 usable edges"
+          },
+          {
+            "label": "Cape",
+            "value": "$50 purchase price allocated across 200 clients"
+          },
+          {
+            "label": "Card processing",
+            "value": "Calculated automatically"
+          },
+          {
+            "label": "Cost per guest calculated",
+            "value": "Provider cost per guest ready"
+          }
+        ],
+        "businessSteps": [
+          {
+            "label": "Business selected",
+            "value": "Lucien Faber\n5 providers"
+          },
+          {
+            "label": "Total client list",
+            "value": "1,000 active clients"
+          },
+          {
+            "label": "Monthly rent",
+            "value": "$8,500 allocated across 1,000 clients"
+          },
+          {
+            "label": "Electricity",
+            "value": "$950 allocated across 1,000 clients"
+          },
+          {
+            "label": "Clippers",
+            "value": "5 x $200\n$1,000 allocated across 1,000 clients"
+          },
+          {
+            "label": "Scissors",
+            "value": "5 x $1,000\n$5,000 allocated across 1,000 clients"
+          },
+          {
+            "label": "Feather blades",
+            "value": "5 x $80\n500 blades\n1,000 usable edges"
+          },
+          {
+            "label": "Capes",
+            "value": "5 x $50\n$250 allocated across 1,000 clients"
+          },
+          {
+            "label": "Card processing",
+            "value": "Calculated automatically"
+          },
+          {
+            "label": "Business cost per guest calculated",
+            "value": "$18.58 total cost per guest"
+          }
+        ],
+        "providerCard": [
+          {
+            "label": "Total Active Clients",
+            "value": "200"
+          },
+          {
+            "label": "Monthly Rent",
+            "value": "$12.00"
+          },
+          {
+            "label": "Electricity",
+            "value": "$1.75"
+          },
+          {
+            "label": "Clippers",
+            "value": "$1.00"
+          },
+          {
+            "label": "Scissors",
+            "value": "$5.00"
+          },
+          {
+            "label": "Feather Blades",
+            "value": "$0.40"
+          },
+          {
+            "label": "Cape",
+            "value": "$0.25"
+          },
+          {
+            "label": "Card Processing",
+            "value": "$2.48"
+          },
+          {
+            "label": "Provider Cost Per Guest",
+            "value": "$22.88"
+          }
+        ],
+        "businessCard": [
+          {
+            "label": "Total Active Clients",
+            "value": "1,000"
+          },
+          {
+            "label": "Monthly Rent",
+            "value": "$8.50"
+          },
+          {
+            "label": "Electricity",
+            "value": "$0.95"
+          },
+          {
+            "label": "Clippers",
+            "value": "$1.00"
+          },
+          {
+            "label": "Scissors",
+            "value": "$5.00"
+          },
+          {
+            "label": "Feather Blades",
+            "value": "$0.40"
+          },
+          {
+            "label": "Cape",
+            "value": "$0.25"
+          },
+          {
+            "label": "Card Processing",
+            "value": "$2.48"
+          },
+          {
+            "label": "Business Cost Per Guest",
+            "value": "$18.58"
+          }
+        ]
+      },
+      "intelligence": {
+        "label": "Built to Grow",
+        "title": "The better MIRA understands your business, the better it can help you grow.",
+        "description": "MIRA learns from your bookings, clients, numbers, goals, and business profile to help you see where money is being left behind, who your best clients really are, and what your business should do next.",
+        "feedTitle": "What MIRA is learning behind the scenes",
+        "panelEyebrow": "What You See",
+        "steps": [
+          {
+            "label": "Business activity analyzed",
+            "value": "Lucien Faber\nProvider profile active"
+          },
+          {
+            "label": "Booking history reviewed",
+            "value": "7 months of appointments analyzed\n1,075 completed appointments reviewed"
+          },
+          {
+            "label": "Active client list calculated",
+            "value": "200 active clients identified\nClients with repeat booking behavior"
+          },
+          {
+            "label": "Tuesday capacity analyzed",
+            "value": "Tuesday averages 2 hours and 34 minutes of unused appointment time"
+          },
+          {
+            "label": "Projected appointment gap calculated",
+            "value": "190 appointments projected to be left unfilled this year"
+          },
+          {
+            "label": "Average ticket calculated",
+            "value": "$75 average ticket identified"
+          },
+          {
+            "label": "Projected revenue loss calculated",
+            "value": "190 projected unfilled appointments x $75 average ticket\n$14,250 projected annual revenue loss identified"
+          },
+          {
+            "label": "Business profile reviewed",
+            "value": "82% complete\nBusiness goals, schedule, pricing, and services partially understood"
+          },
+          {
+            "label": "Client profiles reviewed",
+            "value": "43% complete\nLifestyle and preference data still incomplete"
+          },
+          {
+            "label": "Client archetypes analyzed",
+            "value": "2 client archetypes identified\nThe Career Professional\nThe Entrepreneur"
+          },
+          {
+            "label": "Recommendation available",
+            "value": "10 new or reactivated recurring clients needed\nMore clients like the strongest client archetype"
+          },
+          {
+            "label": "Confidence score calculated",
+            "value": "56%\nUseful direction available, more business and client data needed."
+          }
+        ],
+        "opportunity": {
+          "title": "Business Opportunity",
+          "headline": "You're on pace to lose approximately $14,250 this year.",
+          "points": [
+            "Tuesday averages 2 hours and 34 minutes of unused appointment time every week.",
+            "That equals approximately 190 unbooked appointments per year.",
+            "Average ticket: $75",
+            "Projected annual revenue loss: $14,250"
+          ]
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "headline": "You don't need more random clients. You need more of the right clients.",
+          "description": "I found 5 high-value clients who match the type of client your business should attract more of. To fill Tuesday, I'd focus on bringing in approximately 10 new or reactivated recurring clients who match that same pattern."
+        },
+        "actionPathsTitle": "Action Paths",
+        "actions": {
+          "open": "Open",
+          "hide": "Hide",
+          "whatToDo": "What to do",
+          "suggestedMessage": "Suggested message"
+        },
+        "actionPaths": [
+          {
+            "title": "Ask your strongest clients for referrals",
+            "summary": "MIRA found clients who already match the kind of client your business should attract more of.",
+            "action": "View Recommended Referral Clients",
+            "details": [
+              "Open the recommended referral list.",
+              "Contact each client personally.",
+              "Offer a referral incentive based on what MIRA knows about that client."
+            ],
+            "message": "Marcus, you're one of the clients I'd love to build more around. If you know someone who values consistency, good service, and staying sharp, send them my way."
+          },
+          {
+            "title": "Build a Tuesday growth list",
+            "summary": "MIRA identifies the clients most likely to help fill Tuesday without guessing.",
+            "action": "View Tuesday Growth List",
+            "details": [
+              "Review the clients MIRA selected.",
+              "Approve the outreach message.",
+              "Move the right people into Tuesday availability."
+            ]
+          },
+          {
+            "title": "Create recurring appointments",
+            "summary": "Turn strong existing booking behavior into predictable revenue.",
+            "action": "View Clients Ready for Recurring Appointments",
+            "details": [
+              "Open the recurring appointment list.",
+              "Review clients already booking every few weeks.",
+              "Offer them a consistent Tuesday slot."
+            ],
+            "message": "I can keep you on a consistent Tuesday rotation every 4 weeks so you don't have to think about booking last minute. Want me to set that up?"
+          },
+          {
+            "title": "Reactivate similar past clients",
+            "summary": "Focus on past clients who still fit the business and show real potential.",
+            "action": "View Clients to Reactivate",
+            "details": [
+              "Open the reactivation list.",
+              "Review clients who match the right pattern.",
+              "Send a focused message to bring them back into the schedule."
+            ]
+          },
+          {
+            "title": "Create targeted content",
+            "summary": "Create content around the kind of client the business actually wants more of.",
+            "action": "Create Content Direction",
+            "details": [
+              "Build content around the strongest client archetype.",
+              "Use the themes MIRA already sees in booking behavior.",
+              "Sharpen the message as profiles become more complete."
+            ]
+          },
+          {
+            "title": "Run paid ads with better targeting",
+            "summary": "Paid ads should not be based on guesswork. MIRA helps define who to target and why.",
+            "action": "Build Paid Ad Strategy",
+            "details": [
+              "Review the recommended campaign direction.",
+              "Confirm the ideal client profile.",
+              "Complete missing business and client information first."
+            ]
+          }
+        ],
+        "confidence": {
+          "title": "Confidence Score",
+          "description": "Useful direction available, but more context will sharpen it.",
+          "items": [
+            {
+              "label": "Business Profile",
+              "value": "82% complete"
+            },
+            {
+              "label": "Client Profiles",
+              "value": "43% complete"
+            },
+            {
+              "label": "Client Archetypes",
+              "value": "2 identified"
+            },
+            {
+              "label": "Marketing Intelligence",
+              "value": "Limited"
+            }
+          ]
+        }
+      },
+      "bridges": {
+        "memoryToSchedule": [
+          "One conversation doesn't tell you much.",
+          "Hundreds of them do.",
+          "That's when MIRA starts seeing the bigger picture."
+        ],
+        "scheduleToNumbers": [
+          "Protecting one appointment is helpful.",
+          "Protecting an entire day changes everything.",
+          "Then the numbers start telling a bigger story."
+        ],
+        "numbersToIntelligence": [
+          "Knowing your numbers is powerful.",
+          "Knowing what to do with them changes everything.",
+          "That's where the intelligence layer starts to matter."
+        ]
+      },
+      "demoDashboards": {
+        "eyebrow": "Try the demos",
+        "title": "Want to see the workflow in a live mock dashboard?",
+        "description": "You can explore both sides of the experience with sample data. Open the business demo to see operations, or jump into the provider demo to see the day from the chair.",
+        "business": {
+          "title": "Business demo",
+          "description": "Browse the owner-side dashboard with bookings, conversations, waitlist flow, earnings, services, and settings in a guided mock environment.",
+          "action": "Open business demo"
+        },
+        "provider": {
+          "title": "Provider demo",
+          "description": "Step into the provider workspace to see schedule management, guests, earnings, services, availability, and the provider-side daily flow.",
+          "action": "Open provider demo"
+        },
+        "note": "These demos are interactive mock environments designed to show how MIRA feels in day-to-day use."
+      },
+      "ending": {
+        "eyebrow": "Still growing",
+        "title": "The booking assistant is just the beginning.",
+        "description": "MIRA grows with the business over time. The more it understands your guests, your schedule, your numbers, and your goals, the more useful the system becomes."
+      }
     }
   }
 }

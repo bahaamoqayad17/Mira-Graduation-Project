@@ -9,6 +9,7 @@ export * from "./waitlist";
 export * from "./feedback";
 export * from "./intelligence";
 export * from "./settings";
+export * from "./mira-central";
 export * from "./system";
 export * from "./health";
 export * from "./logs";

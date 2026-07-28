@@ -137,9 +137,10 @@ export default function AdminSystemWebhooksClient({
                   toast.error("Webhook retry is unavailable because this row is missing an id.");
                   return;
                 }
+                const webhookId = pendingHook.id;
 
                 startTransition(async () => {
-                  const result = await retryAdminSystemWebhook(pendingHook.id);
+                  const result = await retryAdminSystemWebhook(webhookId);
 
                   if ("error" in result) {
                     toast.error(result.error);

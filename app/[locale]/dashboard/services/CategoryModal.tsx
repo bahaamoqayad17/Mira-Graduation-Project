@@ -56,7 +56,7 @@ export default function CategoryModal({
           <DialogHeader>
             <DialogTitle>
               {isEditing
-                ? t("title.edit", { name: editingCategoryName })
+                ? t("title.edit", { name: editingCategoryName ?? "" })
                 : t("title.add")}
             </DialogTitle>
           </DialogHeader>

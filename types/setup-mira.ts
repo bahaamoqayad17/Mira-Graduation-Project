@@ -1,14 +1,6 @@
-import type { ApiDaySchedule } from "@/types/availability";
-
-export type SetupMiraAvailabilityPreset =
-  | "standard"
-  | "extended"
-  | "weekend_friendly"
-  | "custom";
-
 export interface SetupMiraStatusTasks {
   billing: boolean;
-  availability: boolean;
+  businessHours: boolean;
   aiSettings: boolean;
   services: boolean;
   providers: boolean;
@@ -43,12 +35,6 @@ export interface SetupMiraUserResponse {
   };
 }
 
-export interface SetupMiraAvailabilityInput {
-  preset: SetupMiraAvailabilityPreset;
-  timezone: string;
-  weekly?: ApiDaySchedule[];
-}
-
 export interface SetupMiraBusinessInput {
   business_name: string;
   business_type: string;
@@ -60,7 +46,6 @@ export interface SetupMiraBusinessInput {
   ownerRole?: string;
   website?: string;
   social_media_urls?: string[];
-  availability: SetupMiraAvailabilityInput;
 }
 
 export interface SetupMiraBusinessResponse {
@@ -72,7 +57,12 @@ export interface SetupMiraBusinessResponse {
     timezone?: string;
     currency?: string;
   };
-  availability: SetupMiraAvailabilityInput;
+  businessHours: {
+    seeded: boolean;
+    source: string;
+    timezone: string;
+    summary: string;
+  };
   aiSettings: {
     created: boolean;
     tone?: string;

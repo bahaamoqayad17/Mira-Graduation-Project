@@ -16,13 +16,13 @@ const calendarProviders = [
   //     "Use our powerful built-in calendar with all features included",
   //   // recommended: true,
   // },
-  {
-    id: "square",
-    name: "Square",
-    icon: <Image src="/square.png" width={32} height={32} alt="Square" />,
-    description: "Connect your existing Square account",
-    requiresOAuth: true,
-  },
+  // {
+  //   id: "square",
+  //   name: "Square",
+  //   icon: <Image src="/square.png" width={32} height={32} alt="Square" />,
+  //   description: "Connect your existing Square account",
+  //   requiresOAuth: true,
+  // },
   {
     id: "native",
     name: "Native Calendar",
@@ -69,9 +69,7 @@ export default function CalendarStep({
         <h1 className="text-2xl font-semibold text-foreground mb-2">
           {t("title")}
         </h1>
-        <p className="text-muted-foreground">
-          {t("subtitle")}
-        </p>
+        <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
 
       {error && (

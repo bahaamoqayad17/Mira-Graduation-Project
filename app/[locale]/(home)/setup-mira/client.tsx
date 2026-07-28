@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  CardElement,
   Elements,
+  PaymentElement,
   useElements,
   useStripe,
 } from "@stripe/react-stripe-js";
@@ -13,7 +13,6 @@ import PhoneInputWithCountrySelect from "react-phone-number-input";
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
   Check,
   CheckCircle2,
   Clock,
@@ -55,7 +54,6 @@ type SetupStep =
   | "user"
   | "business"
   | "role"
-  | "availability"
   | "preferences"
   | "standard"
   | "billing"
@@ -75,7 +73,7 @@ type SetupMiraStatus = {
   liveBookingReady: boolean;
   tasks: {
     billing: boolean;
-    availability: boolean;
+    businessHours: boolean;
     aiSettings: boolean;
     services: boolean;
     providers: boolean;
@@ -104,7 +102,6 @@ type SetupForm = {
   role: string;
   website: string;
   social_media_urls: string[];
-  availabilityPreset: string;
   preferences: string[];
   acceptedStandard: boolean;
   cardholderName: string;
@@ -127,7 +124,6 @@ const steps: SetupStep[] = [
   "user",
   "business",
   "role",
-  "availability",
   "preferences",
   "standard",
   "billing",
@@ -152,12 +148,6 @@ const standardPoints = [
   "natural",
   "hospitality",
 ];
-const availabilityPresets = ["standard", "extended", "weekend_friendly"];
-const availabilityPreviewDays: Record<string, string[]> = {
-  standard: ["monFri", "sat", "sun"],
-  extended: ["monThu", "fri", "sat", "sun"],
-  weekend_friendly: ["tueFri", "sat", "sun", "mon"],
-};
 const timezones = [
   "America/New_York",
   "America/Chicago",
@@ -198,7 +188,6 @@ const initialForm: SetupForm = {
   role: "",
   website: "",
   social_media_urls: [""],
-  availabilityPreset: "standard",
   preferences: [],
   acceptedStandard: false,
   cardholderName: "",
@@ -250,12 +239,10 @@ function ToggleCard({
 
 function SetupMiraStripeForm({
   cardholderName,
-  setupIntentClientSecret,
   onError,
   onReady,
 }: {
   cardholderName: string;
-  setupIntentClientSecret: string;
   onError: (message: string | null) => void;
   onReady: (paymentMethodId: string) => void;
 }) {
@@ -267,20 +254,17 @@ function SetupMiraStripeForm({
   const confirmCard = async () => {
     if (!stripe || !elements) return;
 
-    const cardElement = elements.getElement(CardElement);
-    if (!cardElement) {
-      onError(t("billing.card.confirmError"));
-      return;
-    }
-
     setIsConfirming(true);
     onError(null);
 
-    const result = await stripe.confirmCardSetup(setupIntentClientSecret, {
-      payment_method: {
-        card: cardElement,
-        billing_details: {
-          name: cardholderName,
+    const result = await stripe.confirmSetup({
+      elements,
+      redirect: "if_required",
+      confirmParams: {
+        payment_method_data: {
+          billing_details: {
+            name: cardholderName,
+          },
         },
       },
     });
@@ -309,21 +293,12 @@ function SetupMiraStripeForm({
   return (
     <div className="space-y-4">
       <div className="rounded-md border border-border/70 bg-background px-4 py-3">
-        <CardElement
+        <PaymentElement
           options={{
-            style: {
-              base: {
-                color: "#f5f7fb",
-                fontSize: "16px",
-                fontFamily: "inherit",
-                iconColor: "#94a3b8",
-                "::placeholder": {
-                  color: "#7c8597",
-                },
-              },
-              invalid: {
-                color: "#f87171",
-                iconColor: "#f87171",
+            layout: "tabs",
+            defaultValues: {
+              billingDetails: {
+                name: cardholderName,
               },
             },
           }}
@@ -420,10 +395,12 @@ function BillingCardSetupPanel({
                 <p>paymentMethodId: {setupIntent.paymentMethodId}</p>
               </div>
             ) : (
-              <Elements stripe={stripePromise}>
+              <Elements
+                stripe={stripePromise}
+                options={{ clientSecret: setupIntent.clientSecret }}
+              >
                 <SetupMiraStripeForm
                   cardholderName={cardholderName}
-                  setupIntentClientSecret={setupIntent.clientSecret}
                   onError={onError}
                   onReady={onReady}
                 />
@@ -568,9 +545,6 @@ export default function SetupMiraClient({
       );
     }
     if (currentStep === "role") return Boolean(form.role);
-    if (currentStep === "availability") {
-      return Boolean(form.availabilityPreset && form.timezone);
-    }
     if (currentStep === "preferences") return form.preferences.length > 0;
     if (currentStep === "standard") return form.acceptedStandard;
     if (currentStep === "billing") {
@@ -591,22 +565,38 @@ export default function SetupMiraClient({
     return true;
   }, [billingSetupIntent, businessId, currentStep, form]);
 
-  useEffect(() => {
-    if (currentStep !== "billing" || !stripePromise) return;
+  const billingSetupRequestCandidate = useMemo(() => {
+    if (currentStep !== "billing" || !stripePromise) return null;
+
     const resolvedBusinessId = (businessId ?? "").trim();
     const resolvedCardholderName = form.cardholderName.trim();
 
-    if (!resolvedBusinessId || !resolvedCardholderName) return;
-    if (billingSetupIntent || form.cardSaved || isPreparingBilling) return;
+    if (!resolvedBusinessId || !resolvedCardholderName) return null;
+    if (billingSetupIntent || form.cardSaved || isPreparingBilling) return null;
 
-    const requestKey = `${resolvedBusinessId}:${resolvedCardholderName}`;
-    if (billingSetupRequestKey === requestKey) return;
+    return {
+      businessId: resolvedBusinessId,
+      cardholderName: resolvedCardholderName,
+      requestKey: `${resolvedBusinessId}:${resolvedCardholderName}`,
+    };
+  }, [
+    billingSetupIntent,
+    businessId,
+    currentStep,
+    form.cardSaved,
+    form.cardholderName,
+    isPreparingBilling,
+  ]);
+
+  useEffect(() => {
+    if (!billingSetupRequestCandidate) return;
+    if (billingSetupRequestKey === billingSetupRequestCandidate.requestKey) return;
 
     const timeoutId = window.setTimeout(() => {
-      setBillingSetupRequestKey(requestKey);
+      setBillingSetupRequestKey(billingSetupRequestCandidate.requestKey);
       void requestBillingSetupIntent({
-        targetBusinessId: resolvedBusinessId,
-        targetCardholderName: resolvedCardholderName,
+        targetBusinessId: billingSetupRequestCandidate.businessId,
+        targetCardholderName: billingSetupRequestCandidate.cardholderName,
         setPreparing: setIsPreparingBilling,
         setIntent: setBillingSetupIntent,
         setRequestKey: setBillingSetupRequestKey,
@@ -614,15 +604,7 @@ export default function SetupMiraClient({
     }, 2500);
 
     return () => window.clearTimeout(timeoutId);
-  }, [
-    billingSetupIntent,
-    billingSetupRequestKey,
-    currentStep,
-    businessId,
-    form.cardSaved,
-    form.cardholderName,
-    isPreparingBilling,
-  ]);
+  }, [billingSetupRequestCandidate, billingSetupRequestKey]);
 
   const goNext = async () => {
     if (!canContinue) return;
@@ -647,7 +629,7 @@ export default function SetupMiraClient({
       }
     }
 
-    if (currentStep === "availability") {
+    if (currentStep === "role") {
       setIsSubmitting(true);
       setError(null);
 
@@ -670,14 +652,6 @@ export default function SetupMiraClient({
         social_media_urls: form.social_media_urls
           .map((url) => url.trim())
           .filter(Boolean),
-        availability: {
-          preset: form.availabilityPreset as
-            | "standard"
-            | "extended"
-            | "weekend_friendly"
-            | "custom",
-          timezone: form.timezone,
-        },
       });
 
       setIsSubmitting(false);
@@ -754,7 +728,7 @@ export default function SetupMiraClient({
           tasks:
             current?.tasks ?? {
               billing: true,
-              availability: true,
+              businessHours: true,
               aiSettings: true,
               services: false,
               providers: false,
@@ -1020,6 +994,12 @@ export default function SetupMiraClient({
                     </div>
                   </div>
 
+                  <div className="rounded-lg border border-border bg-background/60 p-4">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t("business.defaultHoursNote")}
+                    </p>
+                  </div>
+
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {(["street", "city", "state", "zip", "country"] as const).map((field) => (
                       <div key={field} className="space-y-2">
@@ -1110,63 +1090,6 @@ export default function SetupMiraClient({
                 </div>
               )}
 
-              {currentStep === "availability" && (
-                <div className="mx-auto max-w-4xl space-y-6">
-                  <div className="grid gap-3 md:grid-cols-3">
-                    {availabilityPresets.map((preset) => (
-                      <ToggleCard
-                        key={preset}
-                        selected={form.availabilityPreset === preset}
-                        title={t(`availability.presets.${preset}.title`)}
-                        description={t(`availability.presets.${preset}.description`)}
-                        onClick={() => updateField("availabilityPreset", preset)}
-                      />
-                    ))}
-                  </div>
-                  <div className="grid gap-4 rounded-lg border border-border bg-background/60 p-4 sm:grid-cols-[1fr_1.2fr]">
-                    <div className="space-y-2">
-                      <Label>{t("availability.timezone")}</Label>
-                      <Select
-                        value={form.timezone}
-                        onValueChange={(value) => updateField("timezone", value)}
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {timezones.map((timezone) => (
-                            <SelectItem key={timezone} value={timezone}>
-                              {timezone}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="rounded-lg border border-border bg-card/80 p-4">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-medium">
-                        <CalendarDays className="h-4 w-4 text-primary" />
-                        {t("availability.preview.title")}
-                      </div>
-                      <div className="space-y-2 text-sm text-muted-foreground">
-                        {availabilityPreviewDays[form.availabilityPreset].map((item) => (
-                          <div key={item} className="flex justify-between gap-3">
-                            <span>
-                              {t(`availability.preview.${form.availabilityPreset}.${item}.label`)}
-                            </span>
-                            <span className="font-medium text-foreground">
-                              {t(`availability.preview.${form.availabilityPreset}.${item}.value`)}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {t("availability.note")}
-                  </p>
-                </div>
-              )}
-
               {currentStep === "standard" && (
                 <div className="mx-auto max-w-3xl">
                   <div className="rounded-lg border border-primary/20 bg-primary/10 p-5">
@@ -1197,15 +1120,25 @@ export default function SetupMiraClient({
 
               {currentStep === "billing" && (
                 <div className="mx-auto max-w-4xl">
+                  <div className="mb-4 rounded-lg border border-primary/20 bg-primary/10 p-4">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t("billing.notice")}
+                    </p>
+                  </div>
                   <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
                     <div className="rounded-lg border border-primary/20 bg-primary/10 p-5">
+                      <div className="mb-4 inline-flex items-center rounded-full border border-primary/20 bg-background/70 px-3 py-1 text-xs font-medium text-primary">
+                        {t("billing.summary.badge")}
+                      </div>
                       <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-background/70">
                         <CreditCard className="h-5 w-5 text-primary" />
                       </div>
                       <h2 className="text-2xl font-semibold">{t("billing.summary.title")}</h2>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        {t("billing.summary.description")}
-                      </p>
+                      {t("billing.summary.description") ? (
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {t("billing.summary.description")}
+                        </p>
+                      ) : null}
                       <div className="mt-5 space-y-3">
                         {["base", "usage", "monthly"].map((item) => (
                           <div
@@ -1221,28 +1154,59 @@ export default function SetupMiraClient({
                           </div>
                         ))}
                       </div>
+                      <div className="mt-5 rounded-lg border border-border/70 bg-background/60 p-4">
+                        <p className="text-sm font-medium text-foreground">
+                          {t("billing.summary.includedTitle")}
+                        </p>
+                        <div className="mt-3 space-y-3">
+                          {["booking", "reschedules", "waitlists", "conversations", "monthly", "stripe"].map(
+                            (item) => (
+                              <div key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
+                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                                <span>{t(`billing.summary.included.${item}`)}</span>
+                              </div>
+                            ),
+                          )}
+                        </div>
+                      </div>
                     </div>
                     <div className="rounded-lg border border-border bg-background/60 p-5">
-                      <BillingCardSetupPanel
-                        cardholderName={form.cardholderName}
-                        onCardholderChange={(value) => {
-                          updateField("cardholderName", value);
-                          setBillingSetupIntent(null);
-                          setBillingSetupRequestKey(null);
-                          updateField("cardSaved", false);
-                        }}
-                        businessId={businessId ?? ""}
-                        setupIntent={billingSetupIntent}
-                        isPreparing={isPreparingBilling}
-                        isSaved={form.cardSaved}
-                        onError={setError}
-                        onReady={(paymentMethodId) => {
-                          setBillingSetupIntent((current) =>
-                            current ? { ...current, paymentMethodId } : current,
-                          );
-                          updateField("cardSaved", true);
-                        }}
-                      />
+                      <div className="mb-5">
+                        <h3 className="text-xl font-semibold text-foreground">
+                          {t("billing.setup.title")}
+                        </h3>
+                      </div>
+                      <div className="rounded-lg border border-border/70 bg-card/70 p-4">
+                        <p className="text-sm font-medium text-foreground">
+                          {t("billing.setup.paymentMethodTitle")}
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {t("billing.setup.paymentMethodDescription")}
+                        </p>
+                      </div>
+
+                      <div id="setup-mira-card-form" className="mt-5">
+                        <BillingCardSetupPanel
+                          cardholderName={form.cardholderName}
+                          onCardholderChange={(value) => {
+                            updateField("cardholderName", value);
+                            setBillingSetupIntent(null);
+                            setBillingSetupRequestKey(null);
+                            updateField("cardSaved", false);
+                          }}
+                          businessId={businessId ?? ""}
+                          setupIntent={billingSetupIntent}
+                          isPreparing={isPreparingBilling}
+                          isSaved={form.cardSaved}
+                          onError={setError}
+                          onReady={(paymentMethodId) => {
+                            setBillingSetupIntent((current) =>
+                              current ? { ...current, paymentMethodId } : current,
+                            );
+                            updateField("cardSaved", true);
+                          }}
+                        />
+                      </div>
                       <div className="mt-4 flex items-start gap-3 rounded-lg border border-border bg-card/70 p-4">
                         <Checkbox
                           id="billingAcknowledged"
@@ -1258,6 +1222,9 @@ export default function SetupMiraClient({
                           {t("billing.acknowledgement")}
                         </Label>
                       </div>
+                      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                        {t("billing.card.securityNote")}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -1307,7 +1274,7 @@ export default function SetupMiraClient({
                         {(
                           [
                             "billing",
-                            "availability",
+                            "businessHours",
                             "services",
                             "providers",
                             "calendar",

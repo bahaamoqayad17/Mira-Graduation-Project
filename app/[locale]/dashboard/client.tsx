@@ -4,23 +4,18 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Calendar,
-  CheckCircle2,
   MessageSquare,
   Clock,
   DollarSign,
   TrendingUp,
   Sparkles,
   Activity,
-  AlertCircle,
   CreditCard,
 } from "lucide-react";
 import { ApiDashboardOverview } from "@/types/dashboard";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type {
-  ApiBusinessBillingSummary,
-  ApiBusinessSetupStatus,
-} from "@/types/business";
+import type { ApiBusinessBillingSummary } from "@/types/business";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -106,19 +101,21 @@ const getStatusDotClass = (status?: string) => {
 
 export default function Overview({
   data,
-  setupStatus,
   billingSummary,
+  routeBase = "/dashboard",
 }: {
   data: ApiDashboardOverview;
-  setupStatus: ApiBusinessSetupStatus | null;
   billingSummary: ApiBusinessBillingSummary | null;
+  routeBase?: string;
 }) {
   const t = useTranslations("DashboardOverview");
   const locale = useLocale();
+  const currentPeriod = billingSummary?.currentPeriod;
+  const plan = billingSummary?.plan;
 
   const billableBookingCount =
-    billingSummary?.currentPeriod.completedBookings ??
-    billingSummary?.currentPeriod.confirmedBookings ??
+    currentPeriod?.completedBookings ??
+    currentPeriod?.confirmedBookings ??
     0;
 
   const stats = [
@@ -182,97 +179,6 @@ export default function Overview({
         </p>
       </motion.div>
 
-      {setupStatus && !setupStatus.liveBookingReady ? (
-        <motion.div
-          variants={fadeInUp}
-          transition={{ duration: 0.4, delay: 0.05 }}
-          className="rounded-xl border border-warning/25 bg-warning/10 p-5"
-        >
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <div className="mb-2 flex items-center gap-2 text-foreground">
-                <AlertCircle className="h-4 w-4 text-warning" />
-                <p className="font-medium">{t("setup.title")}</p>
-              </div>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {t("setup.description")}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {!setupStatus.tasks.services ? (
-                <Link
-                  href="/dashboard/services"
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/30"
-                >
-                  {t("setup.actions.services")}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : null}
-              {!setupStatus.tasks.providers ? (
-                <Link
-                  href="/dashboard/team"
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/30"
-                >
-                  {t("setup.actions.providers")}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : null}
-              {!setupStatus.tasks.calendar ? (
-                <Link
-                  href="/dashboard/settings"
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/30"
-                >
-                  {t("setup.actions.settings")}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {(
-              [
-                "billing",
-                "availability",
-                "services",
-                "providers",
-                "calendar",
-                "phoneNumber",
-              ] as const
-            ).map((taskKey) => {
-              const complete = setupStatus.tasks[taskKey];
-
-              return (
-                <div
-                  key={taskKey}
-                  className="flex items-center gap-3 rounded-lg border border-border/60 bg-background/70 px-4 py-3"
-                >
-                  <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full ${
-                      complete
-                        ? "bg-primary/10 text-primary"
-                        : "bg-warning/15 text-warning"
-                    }`}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium text-foreground">
-                      {t(`setup.tasks.${taskKey}.label`)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {complete
-                        ? t("setup.status.complete")
-                        : t(`setup.tasks.${taskKey}.pending`)}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </motion.div>
-      ) : null}
-
       {billingSummary ? (
         <motion.div
           className="grid gap-4 lg:grid-cols-3"
@@ -285,7 +191,7 @@ export default function Overview({
               <h2 className="font-medium">{t("billing.title")}</h2>
             </div>
             <p className="text-sm text-muted-foreground">
-              {billingSummary.plan.name}
+              {plan?.name || t("billing.notAvailable")}
             </p>
             <div className="mt-4 space-y-2 text-sm">
               <div className="flex items-center justify-between gap-4">
@@ -293,7 +199,7 @@ export default function Overview({
                   {t("billing.seats")}
                 </span>
                 <span className="font-medium text-foreground">
-                  {billingSummary.currentPeriod.billableProvidersCount ??
+                  {currentPeriod?.billableProvidersCount ??
                     t("billing.notAvailable")}
                 </span>
               </div>
@@ -310,7 +216,7 @@ export default function Overview({
                   {t("billing.status")}
                 </span>
                 <span className="font-medium capitalize text-foreground">
-                  {billingSummary.billingStatus}
+                  {billingSummary.billingStatus || t("billing.notAvailable")}
                 </span>
               </div>
             </div>
@@ -322,9 +228,9 @@ export default function Overview({
             </p>
             <p className="mt-2 text-3xl font-medium text-foreground">
               {formatCurrencyFromCents(
-                billingSummary.currentPeriod.estimatedTotalCents,
+                currentPeriod?.estimatedTotalCents,
                 locale,
-                billingSummary.plan.currency,
+                plan?.currency,
               )}
             </p>
             <div className="mt-4 space-y-2 text-sm">
@@ -334,10 +240,10 @@ export default function Overview({
                 </span>
                 <span className="font-medium text-foreground">
                   {formatCurrencyFromCents(
-                    billingSummary.currentPeriod.providerSeatAmountCents ??
-                      billingSummary.plan.providerSeatAmountCents,
+                    currentPeriod?.providerSeatAmountCents ??
+                      plan?.providerSeatAmountCents,
                     locale,
-                    billingSummary.plan.currency,
+                    plan?.currency,
                   )}
                 </span>
               </div>
@@ -347,9 +253,9 @@ export default function Overview({
                 </span>
                 <span className="font-medium text-foreground">
                   {formatCurrencyFromCents(
-                    billingSummary.currentPeriod.usageAmountCents,
+                    currentPeriod?.usageAmountCents,
                     locale,
-                    billingSummary.plan.currency,
+                    plan?.currency,
                   )}
                 </span>
               </div>
@@ -375,7 +281,7 @@ export default function Overview({
                 : t("billing.nextBillingUnavailable")}
             </p>
             <Link
-              href="/dashboard/payments"
+              href={`${routeBase}/payments`}
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary"
             >
               {t("billing.openPayments")}

@@ -5,7 +5,7 @@ import AdminSettingsClient from "./client";
 const fallbackData: AdminSettingsPageData = {
   platform: {
     defaultLocale: "en",
-    supportEmail: "support@lucien.ai",
+    supportEmail: "support@textmira.com",
     defaultTimezone: "America/New_York",
     signupEnabled: true,
     adminSearchIndexing: true,
@@ -36,7 +36,7 @@ const fallbackData: AdminSettingsPageData = {
     criticalSupportTickets: true,
     failedBillingRetries: true,
     miraDegradationThreshold: true,
-    supportEmail: "ops@lucien.ai",
+    supportEmail: "support@textmira.com",
     billingEmail: "billing@lucien.ai",
     securityEmail: "security@lucien.ai",
   },

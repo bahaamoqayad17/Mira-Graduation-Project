@@ -76,6 +76,14 @@ const statusColors: Record<WaitlistStatus, string> = {
   expired: "bg-destructive/10 text-destructive",
 };
 
+function getResultErrorMessage(result: unknown): string | null {
+  if (!result || typeof result !== "object" || !("error" in result)) {
+    return null;
+  }
+
+  return typeof result.error === "string" ? result.error : "Something went wrong.";
+}
+
 function getCustomerName(entry: ApiWaitlistEntry, fallback: string): string {
   const c = entry.customer;
   if (c && typeof c === "object" && "name" in c)
@@ -113,9 +121,30 @@ const formatTime = (isoString: string, locale: string) => {
 
 export interface WaitlistClientProps {
   data: ApiWaitlistEntry[];
+  availableCustomers?: ApiCustomer[];
+  availableServices?: ApiService[];
+  availableTeamMembers?: ApiTeamMember[];
+  onAddEntry?: (input: {
+    customer: string;
+    service: string;
+    provider?: string;
+  }) => Promise<ApiWaitlistEntry | void>;
+  onUpdateEntryStatus?: (
+    id: string,
+    status: WaitlistStatus,
+  ) => Promise<ApiWaitlistEntry | void>;
+  onUpdateEntryOrder?: (id: string, order: number) => Promise<void>;
 }
 
-function Waitlist({ data = [] }: WaitlistClientProps) {
+function Waitlist({
+  data = [],
+  availableCustomers,
+  availableServices,
+  availableTeamMembers,
+  onAddEntry,
+  onUpdateEntryStatus,
+  onUpdateEntryOrder,
+}: WaitlistClientProps) {
   const t = useTranslations("DashboardWaitlist");
   const locale = useLocale();
   const initialList = Array.isArray(data) ? data : [];
@@ -142,6 +171,12 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
 
   useEffect(() => {
     if (!isAddDialogOpen) return;
+    if (availableCustomers && availableServices && availableTeamMembers) {
+      setCustomers(availableCustomers);
+      setServices(availableServices);
+      setTeamMembers(availableTeamMembers);
+      return;
+    }
     (async () => {
       const [custRes, svcRes, teamRes] = await Promise.all([
         getCustomers(),
@@ -155,7 +190,7 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
       if ("data" in teamRes && Array.isArray(teamRes.data))
         setTeamMembers(teamRes.data as ApiTeamMember[]);
     })();
-  }, [isAddDialogOpen]);
+  }, [availableCustomers, availableServices, availableTeamMembers, isAddDialogOpen]);
 
   const filteredWaitlist = waitlist.filter((entry) => {
     const name = getCustomerName(entry, t("fallback.unknown")).toLowerCase();
@@ -173,15 +208,30 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
     if (index <= 0) return;
     const newOrder = index - 1;
     setIsUpdatingOrder(entry._id);
-    const result = await updateWaitlistOrder(entry._id, newOrder);
+    const result = onUpdateEntryOrder
+      ? await onUpdateEntryOrder(entry._id, newOrder)
+      : await updateWaitlistOrder(entry._id, newOrder);
     setIsUpdatingOrder(null);
-    if ("error" in result) {
-      toast.error(result.error);
+    const errorMessage = getResultErrorMessage(result);
+    if (errorMessage) {
+      toast.error(errorMessage);
       return;
     }
-    const listRes = await getWaitlist();
-    if ("data" in listRes)
-      setWaitlist(Array.isArray(listRes.data) ? listRes.data : []);
+    if (onUpdateEntryOrder) {
+      setWaitlist((prev) => {
+        const next = [...prev];
+        const currentIndex = next.findIndex((item) => item._id === entry._id);
+        if (currentIndex < 0) return prev;
+        const [moved] = next.splice(currentIndex, 1);
+        next.splice(newOrder, 0, moved);
+        return next.map((item, index) => ({ ...item, order: index + 1 }));
+      });
+    } else {
+      const listRes = await getWaitlist();
+      if ("data" in listRes) {
+        setWaitlist(Array.isArray(listRes.data) ? listRes.data : []);
+      }
+    }
     toast.success(t("toast.orderUpdated"));
   };
 
@@ -190,29 +240,62 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
     if (index < 0 || index >= activeWaitlist.length - 1) return;
     const newOrder = index + 1;
     setIsUpdatingOrder(entry._id);
-    const result = await updateWaitlistOrder(entry._id, newOrder);
+    const result = onUpdateEntryOrder
+      ? await onUpdateEntryOrder(entry._id, newOrder)
+      : await updateWaitlistOrder(entry._id, newOrder);
     setIsUpdatingOrder(null);
-    if ("error" in result) {
-      toast.error(result.error);
+    const errorMessage = getResultErrorMessage(result);
+    if (errorMessage) {
+      toast.error(errorMessage);
       return;
     }
-    const listRes = await getWaitlist();
-    if ("data" in listRes)
-      setWaitlist(Array.isArray(listRes.data) ? listRes.data : []);
+    if (onUpdateEntryOrder) {
+      setWaitlist((prev) => {
+        const next = [...prev];
+        const currentIndex = next.findIndex((item) => item._id === entry._id);
+        if (currentIndex < 0) return prev;
+        const [moved] = next.splice(currentIndex, 1);
+        next.splice(newOrder, 0, moved);
+        return next.map((item, index) => ({ ...item, order: index + 1 }));
+      });
+    } else {
+      const listRes = await getWaitlist();
+      if ("data" in listRes) {
+        setWaitlist(Array.isArray(listRes.data) ? listRes.data : []);
+      }
+    }
     toast.success(t("toast.orderUpdated"));
   };
 
   const handleUpdateStatus = async (id: string, status: WaitlistStatus) => {
     setIsUpdatingStatus(id);
-    const result = await updateWaitlistStatus(id, status);
+    const result = onUpdateEntryStatus
+      ? await onUpdateEntryStatus(id, status)
+      : await updateWaitlistStatus(id, status);
     setIsUpdatingStatus(null);
-    if ("error" in result) {
-      toast.error(result.error);
+    const errorMessage = getResultErrorMessage(result);
+    if (errorMessage) {
+      toast.error(errorMessage);
       return;
     }
     setWaitlist((prev) =>
       prev.map((e) =>
-        e._id === id ? { ...e, status: result.data.status } : e,
+        e._id === id
+          ? {
+              ...e,
+              status:
+                result && typeof result === "object" && "status" in result
+                  ? ((result.status as WaitlistStatus | undefined) ?? status)
+                  : result &&
+                    typeof result === "object" &&
+                    "data" in result &&
+                    result.data &&
+                    typeof result.data === "object" &&
+                    "status" in result.data
+                      ? ((result.data.status as WaitlistStatus | undefined) ?? status)
+                  : status,
+            }
+          : e,
       ),
     );
     toast.success(t("toast.statusUpdated"));
@@ -224,7 +307,16 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
       return;
     }
     setIsAdding(true);
-    const result = await addToWaitlist({
+    const result = onAddEntry
+      ? await onAddEntry({
+          customer: newEntry.customer,
+          service: newEntry.service,
+          provider:
+            newEntry.provider && newEntry.provider !== NO_PROVIDER
+              ? newEntry.provider
+              : undefined,
+        })
+      : await addToWaitlist({
       customer: newEntry.customer,
       service: newEntry.service,
       provider:
@@ -233,11 +325,16 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
           : undefined,
     });
     setIsAdding(false);
-    if ("error" in result) {
-      toast.error(result.error);
+    const addErrorMessage = getResultErrorMessage(result);
+    if (addErrorMessage) {
+      toast.error(addErrorMessage);
       return;
     }
-    setWaitlist((prev) => [...prev, result.data]);
+    if (result && typeof result === "object" && "_id" in result) {
+      setWaitlist((prev) => [...prev, result as ApiWaitlistEntry]);
+    } else if (result && typeof result === "object" && "data" in result && result.data) {
+      setWaitlist((prev) => [...prev, result.data]);
+    }
     setIsAddDialogOpen(false);
     setNewEntry({ customer: "", service: "", provider: "" });
     toast.success(t("toast.added"));
@@ -401,11 +498,19 @@ function Waitlist({ data = [] }: WaitlistClientProps) {
                   </div>
                   <p className="text-sm text-muted-foreground">
                     {getServiceName(entry)}
-                    {getProviderName(entry) &&
-                      t("withProvider", { provider: getProviderName(entry) })}
+                    {(() => {
+                      const providerName = getProviderName(entry);
+                      return providerName
+                        ? t("withProvider", { provider: providerName })
+                        : "";
+                    })()}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {t("addedAt", { time: formatTime(entry.createdAt, locale) })}
+                    {t("addedAt", {
+                      time: entry.createdAt
+                        ? formatTime(entry.createdAt, locale)
+                        : "--",
+                    })}
                   </p>
                 </div>
 

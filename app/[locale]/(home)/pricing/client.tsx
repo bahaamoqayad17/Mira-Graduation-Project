@@ -7,6 +7,7 @@ import {
   Check,
   CreditCard,
   ReceiptText,
+  ShieldCheck,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -57,34 +58,10 @@ export default function Pricing() {
     },
   ];
 
-  const fallbackFaqs = [
-    {
-      question: "How does MIRA pricing work?",
-      answer:
-        "MIRA bills $50/month for each active bookable provider seat, plus $0.75 for each confirmed or completed booking.",
-    },
-    {
-      question: "How is my card saved?",
-      answer:
-        "Card details are saved securely through Stripe. MIRA stores the Stripe customer and payment method references, not raw card data.",
-    },
-    {
-      question: "Can I cancel anytime?",
-      answer:
-        "Yes. There are no long-term contracts. Cancel anytime from your dashboard and you won't be charged for the next period.",
-    },
-    {
-      question: "Do SMS messages cost extra?",
-      answer:
-        "No. The usage fee is tied to confirmed or completed bookings, not every message.",
-    },
-    {
-      question: "When will I be charged?",
-      answer:
-        "Your saved card is charged monthly for active provider seats plus booking usage from the billing period.",
-    },
-  ];
-  const faqs = (t.raw("faqs.items") as typeof fallbackFaqs) ?? fallbackFaqs;
+  const faqs = t.raw("faqs.items") as Array<{
+    question: string;
+    answer: string;
+  }>;
 
   return (
     <>
@@ -146,23 +123,16 @@ export default function Pricing() {
                 </p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border border-border bg-background/70 p-5">
-                  <p className="text-sm text-muted-foreground">
-                    {t("model.base.label")}
-                  </p>
-                  <p className="mt-2 text-4xl font-medium gradient-text">
-                    {t("model.base.value")}
-                  </p>
-                </div>
-                <div className="rounded-lg border border-border bg-background/70 p-5">
-                  <p className="text-sm text-muted-foreground">
-                    {t("model.usage.label")}
-                  </p>
-                  <p className="mt-2 text-4xl font-medium gradient-text">
-                    {t("model.usage.value")}
-                  </p>
-                </div>
+              <div className="rounded-xl border border-border bg-background/70 p-6">
+                <p className="text-sm text-muted-foreground">
+                  {t("model.base.label")}
+                </p>
+                <p className="mt-2 text-4xl font-medium gradient-text">
+                  {t("model.base.value")}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {t("model.base.caption")}
+                </p>
               </div>
 
               <motion.ul
@@ -228,9 +198,14 @@ export default function Pricing() {
               </div>
 
               <div className="rounded-2xl border border-primary/20 bg-primary/10 p-6">
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {t("billing.note")}
-                </p>
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background/70 text-primary">
+                    <ShieldCheck className="h-4 w-4" />
+                  </span>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {t("billing.note")}
+                  </p>
+                </div>
               </div>
             </motion.div>
           </motion.div>

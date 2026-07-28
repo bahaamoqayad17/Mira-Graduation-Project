@@ -7,21 +7,29 @@ import {
   ChevronLeft,
   ChevronRight,
   Plus,
-  Clock,
-  DollarSign,
-  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BookingModal from "./BookingModal";
-import { getBookings } from "@/actions/booking-actions";
+import BookingsListView from "./BookingsListView";
+import BookingsCalendarView from "./BookingsCalendarView";
+import BookingsSummaryCards from "./BookingsSummaryCards";
+import {
+  checkInBooking,
+  checkOutBooking,
+  getBookings,
+} from "@/actions/booking-actions";
 import { DisplayBooking, transformBookings } from "./utils";
 import { ApiAvailability, ApiDaySchedule } from "@/types/availability";
 import { addDays, format, parse, startOfWeek } from "date-fns";
+import { toast } from "sonner";
 
 interface BookingsProps {
   initialData: DisplayBooking[];
   initialDate: string;
   availability: ApiAvailability | null;
+  onCheckInBooking?: (booking: DisplayBooking) => Promise<DisplayBooking | null | void>;
+  onCheckOutBooking?: (booking: DisplayBooking) => Promise<DisplayBooking | null | void>;
+  allowCreateBooking?: boolean;
 }
 
 // Convert 24-hour time (HH:MM) to localized 12-hour format
@@ -93,12 +101,12 @@ const timeLabelToMinutes = (time12: string): number => {
   const match = time12.match(/(\d+):(\d+)\s*(.*)/);
   if (!match) return 0;
 
-  let [, hourStr, minuteStr, period] = match;
+  const [, hourStr, minuteStr, rawPeriod] = match;
   let hours = Number(hourStr);
   const minutes = Number(minuteStr);
 
   // Period handling (rough fallback, ideally we use 24h keys or store minutes)
-  period = period.trim().toLowerCase();
+  const period = rawPeriod.trim().toLowerCase();
   if ((period.includes("p") || period.includes("م")) && hours !== 12) {
     hours += 12;
   } else if ((period.includes("a") || period.includes("ص")) && hours === 12) {
@@ -112,6 +120,9 @@ export default function Bookings({
   initialData,
   initialDate,
   availability: initialAvailability,
+  onCheckInBooking,
+  onCheckOutBooking,
+  allowCreateBooking = true,
 }: BookingsProps) {
   const t = useTranslations("DashboardBookings");
   const locale = useLocale();
@@ -125,6 +136,10 @@ export default function Bookings({
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [allBookings, setAllBookings] = useState<DisplayBooking[]>(initialData);
   const [availability] = useState<ApiAvailability | null>(initialAvailability);
+  const [activeBookingAction, setActiveBookingAction] = useState<{
+    id: string;
+    type: "checkIn" | "checkOut";
+  } | null>(null);
 
   // Refresh all bookings (called after successful booking creation)
   const refreshBookings = useCallback(async () => {
@@ -387,10 +402,15 @@ export default function Bookings({
     switch (status) {
       case "completed":
         return "bg-muted text-muted-foreground";
+      case "in_progress":
+        return "bg-success/10 text-success border border-success/20";
       case "confirmed":
         return "bg-gradient-to-r from-primary/10 to-accent/10 text-primary border border-primary/20";
       case "pending":
         return "bg-warning/10 text-warning border border-warning/20";
+      case "cancelled":
+      case "no_show":
+        return "bg-destructive/10 text-destructive border border-destructive/20";
       default:
         return "bg-secondary text-secondary-foreground";
     }
@@ -399,13 +419,78 @@ export default function Bookings({
   const getStatusLabel = (status: string) => {
     switch (status) {
       case "completed":
+      case "in_progress":
       case "confirmed":
       case "pending":
+      case "cancelled":
+      case "no_show":
         return t(`status.${status}`);
       default:
         return status;
     }
   };
+
+  const handleBookingAction = useCallback(
+    async (booking: DisplayBooking, action: "checkIn" | "checkOut") => {
+      try {
+        setActiveBookingAction({ id: booking.id, type: action });
+
+        const result =
+          action === "checkIn"
+            ? onCheckInBooking
+              ? await onCheckInBooking(booking)
+              : await checkInBooking(booking.id)
+            : onCheckOutBooking
+              ? await onCheckOutBooking(booking)
+              : await checkOutBooking(booking.id);
+
+        if (result && typeof result === "object" && "error" in result) {
+          toast.error(result.error);
+          return;
+        }
+
+        if (
+          result &&
+          typeof result === "object" &&
+          "id" in result &&
+          "customer" in result
+        ) {
+          setAllBookings((current) =>
+            current.map((item) => (item.id === booking.id ? result : item)),
+          );
+        } else if (result && typeof result === "object" && "data" in result) {
+          const updatedBooking = transformBookings([result.data])[0];
+          if (!updatedBooking) {
+            await refreshBookings();
+            return;
+          }
+
+          setAllBookings((current) =>
+            current.map((item) => (item.id === booking.id ? updatedBooking : item)),
+          );
+        } else {
+          await refreshBookings();
+          return;
+        }
+
+        toast.success(
+          action === "checkIn"
+            ? t("actions.checkInSuccess")
+            : t("actions.checkOutSuccess"),
+        );
+      } catch (error) {
+        console.error(`Error running ${action} for booking:`, error);
+        toast.error(
+          action === "checkIn"
+            ? t("errors.checkInFailed")
+            : t("errors.checkOutFailed"),
+        );
+      } finally {
+        setActiveBookingAction(null);
+      }
+    },
+    [onCheckInBooking, onCheckOutBooking, refreshBookings, t],
+  );
 
   const handleDateChange = (direction: "prev" | "next") => {
     const dateStep = view === "calendar" && calendarPreview === "week" ? 7 : 1;
@@ -436,6 +521,7 @@ export default function Bookings({
         <Button
           onClick={() => setIsBookingModalOpen(true)}
           className="bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity"
+          disabled={!allowCreateBooking}
         >
           <Plus size={18} className="mr-2" />
           {t("actions.addBooking")}
@@ -515,259 +601,53 @@ export default function Bookings({
         </div>
       )}
 
-      {/* Bookings list */}
-      {view === "list" && (
-        <div className="bg-card rounded-xl border border-border overflow-hidden">
-          {displayBookings.length === 0 ? (
-            <div className="p-12 text-center text-muted-foreground">
-              <p>{t("empty.noBookingsForDate")}</p>
-            </div>
-          ) : (
-            <div className="divide-y divide-border">
-              {displayBookings.map((booking) => (
-                <div
-                  key={booking.id}
-                  className="px-6 py-4 flex items-center gap-6 hover:bg-secondary/30 transition-colors cursor-pointer"
-                >
-                  {/* Time */}
-                  <div className="w-24 flex-shrink-0">
-                    <p className="font-medium text-foreground">
-                      {booking.time}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {formatDuration(booking.duration)}
-                    </p>
-                  </div>
+      {view === "list" ? (
+        <BookingsListView
+          bookings={displayBookings}
+          activeBookingAction={activeBookingAction}
+          formatDuration={formatDuration}
+          formatCurrency={formatCurrency}
+          getStatusColor={getStatusColor}
+          getStatusLabel={getStatusLabel}
+          onBookingAction={(booking, type) => {
+            void handleBookingAction(booking, type);
+          }}
+        />
+      ) : null}
 
-                  {/* Customer & Service */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3">
-                      <div>
-                        <p className="font-medium text-foreground">
-                          {booking.customer}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {booking.service}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+      {view === "calendar" ? (
+        <BookingsCalendarView
+          calendarPreview={calendarPreview}
+          timeSlots={timeSlots}
+          displayBookings={displayBookings}
+          weekDayConfigs={weekDayConfigs}
+          weeklyBookingsByDate={weeklyBookingsByDate}
+          weekGridSlots={weekGridSlots}
+          weekBookingsByDateAndTime={weekBookingsByDateAndTime}
+          formatDuration={formatDuration}
+          formatShortDay={formatShortDay}
+        />
+      ) : null}
 
-                  {/* Status */}
-                  <div
-                    className={`px-2.5 py-1 rounded-full text-xs font-medium capitalize ${getStatusColor(
-                      booking.status,
-                    )}`}
-                  >
-                    {getStatusLabel(booking.status)}
-                  </div>
-
-                  {/* Price */}
-                  <div className="w-20 text-right flex-shrink-0">
-                    <p className="font-medium text-foreground">
-                      {formatCurrency(booking.price)}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Calendar view */}
-      {view === "calendar" && (
-        <div className="bg-card rounded-xl border border-border overflow-hidden">
-          {calendarPreview === "day" ? (
-            <div className="divide-y divide-border">
-              {timeSlots.length === 0 ? (
-                <div className="p-8 text-center text-muted-foreground">
-                  <p>{t("empty.noAvailabilityForDay")}</p>
-                </div>
-              ) : (
-                timeSlots.map((slot) => {
-                  const slotBookings = displayBookings.filter(
-                    (b) => b.time === slot,
-                  );
-                  return (
-                    <div key={slot} className="flex">
-                      <div className="w-24 px-4 py-3 text-sm text-muted-foreground border-r border-border flex-shrink-0">
-                        {slot}
-                      </div>
-                      <div className="flex-1 px-4 py-2 min-h-[3rem] space-y-2">
-                        {slotBookings.map((booking) => (
-                          <div
-                            key={booking.id}
-                            className={`px-3 py-2 rounded-md ${
-                              booking.status === "completed"
-                                ? "bg-muted/50"
-                                : booking.status === "confirmed"
-                                  ? "bg-success/10 border border-success/20"
-                                  : "bg-warning/10 border border-warning/20"
-                            }`}
-                          >
-                            <p className="text-sm font-medium text-foreground">
-                              {booking.customer}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {booking.service} - {formatDuration(booking.duration)}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <div className="min-w-[980px]">
-                <div
-                  className="grid border-b border-border bg-secondary/20"
-                  style={{ gridTemplateColumns: "6rem repeat(7, minmax(0, 1fr))" }}
-                >
-                  <div className="px-3 py-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    {t("calendar.time")}
-                  </div>
-                  {weekDayConfigs.map((day) => {
-                    const dayBookingCount =
-                      weeklyBookingsByDate[day.dateKey]?.length ?? 0;
-
-                    return (
-                      <div key={day.dateKey} className="border-l border-border px-3 py-3">
-                        <p className="text-sm font-medium text-foreground">
-                          {formatShortDay(day.date)}
-                        </p>
-                        <p className="text-xs text-muted-foreground">{day.openingHours}</p>
-                        <p className="text-[11px] text-muted-foreground">
-                          {t("dateNav.bookingCount", { count: dayBookingCount })}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {weekGridSlots.length === 0 ? (
-                   <div className="p-8 text-center text-muted-foreground">
-                     <p>{t("empty.noOpeningHoursForWeek")}</p>
-                   </div>
-                ) : (
-                  <div className="divide-y divide-border">
-                    {weekGridSlots.map((slot) => (
-                      <div
-                        key={slot}
-                        className="grid"
-                        style={{ gridTemplateColumns: "6rem repeat(7, minmax(0, 1fr))" }}
-                      >
-                        <div className="px-3 py-3 text-xs text-muted-foreground border-r border-border">
-                          {slot}
-                        </div>
-                        {weekDayConfigs.map((day) => {
-                          const bookingsForCell =
-                            weekBookingsByDateAndTime[day.dateKey]?.[slot] ?? [];
-                          const isOpenSlot = day.daySlots.includes(slot);
-
-                          return (
-                            <div
-                              key={`${day.dateKey}-${slot}`}
-                              className={`min-h-[4.5rem] border-l border-border p-2 ${isOpenSlot ? "" : "bg-muted/30"}`}
-                            >
-                              {bookingsForCell.length > 0 ? (
-                                <div className="space-y-1.5">
-                                  {bookingsForCell.map((booking) => (
-                                    <div
-                                      key={booking.id}
-                                      className={`rounded-md px-2 py-1.5 ${booking.status === "completed"
-                                        ? "bg-muted/50"
-                                        : booking.status === "confirmed"
-                                          ? "bg-success/10 border border-success/20"
-                                          : "bg-warning/10 border border-warning/20"
-                                        }`}
-                                    >
-                                      <p className="text-xs font-medium text-foreground truncate">
-                                        {booking.customer}
-                                      </p>
-                                      <p className="text-[11px] text-muted-foreground truncate">
-                                        {booking.service} - {formatDuration(booking.duration)}
-                                      </p>
-                                    </div>
-                                  ))}
-                                </div>
-                              ) : (
-                                !isOpenSlot &&
-                                day.isClosed && (
-                                  <p className="text-[11px] text-muted-foreground">{t("closed")}</p>
-                                )
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Summary */}
-      <div className="grid grid-cols-3 gap-4">
-        <motion.div
-          className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors"
-          whileHover={{ y: -2 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-              <User className="w-5 h-5 text-primary" strokeWidth={1.5} />
-            </div>
-          </div>
-          <p className="text-2xl font-medium text-foreground">
-            {summaryStats.totalBookings}
-          </p>
-          <p className="text-sm text-muted-foreground">{t("summary.totalBookings")}</p>
-        </motion.div>
-        <motion.div
-          className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors"
-          whileHover={{ y: -2 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-primary" strokeWidth={1.5} />
-            </div>
-          </div>
-          <p className="text-2xl font-medium text-foreground">
-            {formatDuration(summaryStats.totalDuration)}
-          </p>
-          <p className="text-sm text-muted-foreground">{t("summary.bookedTime")}</p>
-        </motion.div>
-        <motion.div
-          className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors"
-          whileHover={{ y: -2 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-              <DollarSign className="w-5 h-5 text-primary" strokeWidth={1.5} />
-            </div>
-          </div>
-          <p className="text-2xl font-medium text-foreground">
-            {formatCurrency(summaryStats.totalRevenue)}
-          </p>
-          <p className="text-sm text-muted-foreground">{t("summary.expectedRevenue")}</p>
-        </motion.div>
-      </div>
+      <BookingsSummaryCards
+        summaryStats={summaryStats}
+        formatDuration={formatDuration}
+        formatCurrency={formatCurrency}
+        labels={{
+          totalBookings: t("summary.totalBookings"),
+          bookedTime: t("summary.bookedTime"),
+          expectedRevenue: t("summary.expectedRevenue"),
+        }}
+      />
 
       {/* Booking Modal */}
-      <BookingModal
-        isOpen={isBookingModalOpen}
-        onClose={() => setIsBookingModalOpen(false)}
-        onSuccess={refreshBookings}
-      />
+      {allowCreateBooking ? (
+        <BookingModal
+          isOpen={isBookingModalOpen}
+          onClose={() => setIsBookingModalOpen(false)}
+          onSuccess={refreshBookings}
+        />
+      ) : null}
     </motion.div>
   );
 }

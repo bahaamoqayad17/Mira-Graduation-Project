@@ -101,3 +101,86 @@ export interface ApiBusinessBillingSummary {
   billingStatus: string;
   nextBillingAt?: string;
 }
+
+export interface ApiBusinessBillingInvoiceSummary {
+  id: string;
+  subscriptionId: string | null;
+  billingMonthKey: string;
+  status: string;
+  currency: string;
+  periodStart: string | null;
+  periodEnd: string | null;
+  dueAt: string | null;
+  finalizedAt: string | null;
+  paidAt: string | null;
+  totals: {
+    baseChargeUsd: number;
+    providerSeatChargeUsd: number;
+    usageChargeUsd: number;
+    subtotalUsd: number;
+    discountUsd?: number;
+    taxUsd?: number;
+    totalUsd: number;
+  } | null;
+  summary: {
+    billableProvidersCount: number;
+    billableBookingsCount: number;
+    providerSeatAmountUsd: number;
+    bookingUsageAmountUsd: number;
+    baseChargeUsd: number;
+    providerSeatChargeUsd: number;
+    usageChargeUsd: number;
+    totalUsd: number;
+  } | null;
+  paymentLinkUrl: string | null;
+  paymentLinkExpiresAt: string | null;
+  lastSentAt: string | null;
+  smsReminderSentAt: string | null;
+  smsReminderCount: number;
+  payment: {
+    retryCount: number;
+    attemptedAt: string | null;
+    failedAt: string | null;
+    lastFailureCode: string | null;
+    lastFailureMessage: string | null;
+    nextRetryAt: string | null;
+  };
+}
+
+export interface ApiBusinessBillingInvoiceDetail
+  extends ApiBusinessBillingInvoiceSummary {
+  seatSnapshot: {
+    billableProvidersCount: number;
+    providerSeatAmountUsd: number;
+    providerSeatChargeUsd: number;
+    countedMemberIds: string[];
+  };
+  usageSnapshot: {
+    billableBookingsCount: number;
+    usageAmountPerBookingUsd: number;
+    usageAmountUsd: number;
+    countedUsageEventIds: string[];
+  };
+  providerBreakdown: Array<{
+    memberId?: string | null;
+    providerUserId?: string | null;
+    providerName: string;
+    billableBookings: number;
+    seatChargeUsd: number;
+    usageChargeUsd: number;
+    totalAmountUsd: number;
+  }>;
+  attempts: Array<{
+    id: string;
+    attemptNumber: number;
+    status: string;
+    amountUsd: number;
+    currency: string;
+    paymentIntentId: string | null;
+    paymentMethodId: string | null;
+    failureCode: string | null;
+    failureMessage: string | null;
+    attemptedAt: string | null;
+    completedAt: string | null;
+  }>;
+}

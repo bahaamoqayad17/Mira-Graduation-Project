@@ -14,6 +14,9 @@ import {
   MoreVertical,
   Trash2,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { ApiService, ApiServiceCategory, Service } from "@/types/service";
 import ServiceModal from "./Modal";
@@ -557,160 +560,196 @@ export default function Services({
         </motion.div>
       </motion.div>
 
-      <motion.div
-        className="bg-card rounded-xl border border-border overflow-hidden"
-        variants={fadeInUp}
-      >
-        <div className="px-4 py-4 border-b border-border">
-          <h2 className="font-bold text-foreground text-xl">{t("heading")}</h2>
-        </div>
+      {error && (
+        <motion.div
+          className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3"
+          variants={fadeInUp}
+        >
+          <p className="text-sm text-destructive">{error}</p>
+        </motion.div>
+      )}
 
-        {error && (
-          <div className="px-5 py-3 bg-destructive/10 border-b border-destructive/20">
-            <p className="text-sm text-destructive">{error}</p>
-          </div>
-        )}
-
-        <div className="divide-y divide-border">
-          {groupedCategories.length > 0 ? (
-            groupedCategories.map((category) => (
-              <div key={category._id}>
-                <div className="px-5 py-3 bg-secondary/30 border-b border-border flex items-center justify-between">
+      {groupedCategories.length > 0 ? (
+        <motion.div className="space-y-6" variants={staggerContainer}>
+          {groupedCategories.map((category) => (
+            <motion.div
+              key={category._id}
+              className="rounded-2xl border border-border bg-card"
+              variants={fadeInUp}
+            >
+              <div className="flex flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-medium text-foreground">
+                    <h3 className="text-lg font-semibold text-foreground">
                       {category.name}
                     </h3>
-                    {!category.isSynthetic && (
-                      <button
+                    <Badge variant="outline" className="text-xs">
+                      {t("categoryServiceCount", {
+                        count: category.services.length,
+                      })}
+                    </Badge>
+                    {!category.isSynthetic ? (
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="sm"
                         onClick={() => handleEditCategory(category)}
-                        className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                        className="h-7 gap-1 text-xs"
                       >
                         <Edit size={12} />
                         {t("actions.edit")}
-                      </button>
-                    )}
+                      </Button>
+                    ) : null}
                   </div>
-                  <span className="text-xs text-muted-foreground">
-                    {t("categoryServiceCount", {
-                      count: category.services.length,
-                    })}
-                  </span>
+                  <p className="text-sm text-muted-foreground">
+                    {category.description || t("description")}
+                  </p>
                 </div>
+              </div>
 
-                {category.services.length > 0 ? (
-                  category.services.map((service, index) => (
+              {category.services.length > 0 ? (
+                <div className="grid gap-4 p-5 md:grid-cols-2 xl:grid-cols-3">
+                  {category.services.map((service, index) => (
                     <motion.div
                       key={`${category._id}-${service._id}`}
-                      className={`px-5 py-4 flex items-center gap-6 hover:bg-secondary/30 transition-colors ${
-                        !service.isActive ? "opacity-60" : ""
-                      }`}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.04 }}
                     >
-                      <div className="flex-1 min-w-0 pl-4">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-medium text-foreground">
-                            {service.name}
-                          </h4>
-                          {!service.isActive && (
-                            <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs">
-                              {t("status.inactive")}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-sm text-muted-foreground truncate">
-                          {service.description}
-                        </p>
-                      </div>
+                      <Card
+                        className={`h-full border-border/80 transition-all hover:border-primary/30 ${
+                          !service.isActive ? "opacity-60" : ""
+                        }`}
+                      >
+                        <CardContent className="flex h-full flex-col gap-4 p-5">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2">
+                                <h4 className="truncate text-base font-semibold text-foreground">
+                                  {service.name}
+                                </h4>
+                                {!service.isActive ? (
+                                  <Badge variant="outline" className="text-xs">
+                                    {t("status.inactive")}
+                                  </Badge>
+                                ) : null}
+                              </div>
+                              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                                {service.description || t("empty.noServicesInCategory")}
+                              </p>
+                            </div>
 
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground w-24">
-                        <Clock size={16} className="text-primary/60" />
-                        {t("duration", { count: service.durationMins })}
-                      </div>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <button className="rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground">
+                                  <MoreVertical size={16} />
+                                </button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem
+                                  onClick={() => handleEditService(service)}
+                                  className="gap-2"
+                                >
+                                  <Edit size={14} />
+                                  {t("actions.edit")}
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() => handleToggleActive(service._id)}
+                                  className="gap-2"
+                                  disabled={actionLoading === service._id}
+                                >
+                                  {actionLoading === service._id ? (
+                                    <Loader2 size={14} className="animate-spin" />
+                                  ) : service.isActive ? (
+                                    <EyeOff size={14} />
+                                  ) : (
+                                    <Eye size={14} />
+                                  )}
+                                  {service.isActive
+                                    ? t("actions.deactivate")
+                                    : t("actions.activate")}
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() => handleDelete(service._id)}
+                                  className="gap-2 text-destructive"
+                                  disabled={actionLoading === service._id}
+                                >
+                                  {actionLoading === service._id ? (
+                                    <Loader2 size={14} className="animate-spin" />
+                                  ) : (
+                                    <Trash2 size={14} />
+                                  )}
+                                  {t("actions.delete")}
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
 
-                      <div className="flex items-center gap-2 text-sm font-medium text-foreground w-20">
-                        <DollarSign size={16} className="text-success/60" />
-                        {new Intl.NumberFormat(locale, {
-                          style: "currency",
-                          currency: "USD",
-                        }).format(service.price)}
-                      </div>
+                          <div className="grid grid-cols-3 gap-3">
+                            <div className="rounded-xl border border-border/70 p-3">
+                              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                <Clock size={14} className="text-primary/60" />
+                                {t("duration", { count: service.durationMins })}
+                              </div>
+                              <p className="mt-2 text-sm font-semibold text-foreground">
+                                {service.durationMins} min
+                              </p>
+                            </div>
+                            <div className="rounded-xl border border-border/70 p-3">
+                              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                <DollarSign size={14} className="text-success/60" />
+                                {t("stats.activeServices")}
+                              </div>
+                              <p className="mt-2 text-sm font-semibold text-foreground">
+                                {new Intl.NumberFormat(locale, {
+                                  style: "currency",
+                                  currency: "USD",
+                                }).format(service.price)}
+                              </p>
+                            </div>
+                            <div className="rounded-xl border border-border/70 p-3">
+                              <div className="text-xs text-muted-foreground">
+                                {t("stats.bookingsThisMonth")}
+                              </div>
+                              <p className="mt-2 text-sm font-semibold text-foreground">
+                                {service.bookingsCounts}
+                              </p>
+                            </div>
+                          </div>
 
-                      <div className="text-sm text-muted-foreground w-32 text-right">
-                        <span className="text-primary">
-                          {service.bookingsCounts}
-                        </span>{" "}
-                        {t("bookings", { count: service.bookingsCounts })}
-                      </div>
-
-                      <Switch
-                        checked={service.isActive}
-                        onCheckedChange={() => handleToggleActive(service._id)}
-                        disabled={actionLoading === service._id}
-                      />
-
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button className="p-1 text-muted-foreground hover:text-foreground transition-colors">
-                            <MoreVertical size={16} />
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem
-                            onClick={() => handleEditService(service)}
-                            className="gap-2"
-                          >
-                            <Edit size={14} />
-                            {t("actions.edit")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => handleToggleActive(service._id)}
-                            className="gap-2"
-                            disabled={actionLoading === service._id}
-                          >
-                            {actionLoading === service._id ? (
-                              <Loader2 size={14} className="animate-spin" />
-                            ) : service.isActive ? (
-                              <EyeOff size={14} />
-                            ) : (
-                              <Eye size={14} />
-                            )}
-                            {service.isActive ? t("actions.deactivate") : t("actions.activate")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => handleDelete(service._id)}
-                            className="gap-2 text-destructive"
-                            disabled={actionLoading === service._id}
-                          >
-                            {actionLoading === service._id ? (
-                              <Loader2 size={14} className="animate-spin" />
-                            ) : (
-                              <Trash2 size={14} />
-                            )}
-                            {t("actions.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                          <div className="mt-auto flex items-center justify-between gap-3">
+                            <div className="text-sm text-muted-foreground">
+                              {service.isActive
+                                ? t("actions.deactivate")
+                                : t("actions.activate")}
+                            </div>
+                            <Switch
+                              checked={service.isActive}
+                              onCheckedChange={() => handleToggleActive(service._id)}
+                              disabled={actionLoading === service._id}
+                            />
+                          </div>
+                        </CardContent>
+                      </Card>
                     </motion.div>
-                  ))
-                ) : (
-                  <div className="px-5 py-4 text-sm text-muted-foreground">
-                    {t("empty.noServicesInCategory")}
-                  </div>
-                )}
-              </div>
-            ))
-          ) : (
-            <motion.div className="p-12 text-center" variants={fadeInUp}>
-              <p className="text-muted-foreground">
-                {t("empty.noCategories")}
-              </p>
+                  ))}
+                </div>
+              ) : (
+                <div className="px-5 py-5 text-sm text-muted-foreground">
+                  {t("empty.noServicesInCategory")}
+                </div>
+              )}
             </motion.div>
-          )}
-        </div>
-      </motion.div>
+          ))}
+        </motion.div>
+      ) : (
+        <motion.div
+          className="rounded-2xl border border-border bg-card p-12 text-center"
+          variants={fadeInUp}
+        >
+          <p className="text-muted-foreground">{t("empty.noCategories")}</p>
+        </motion.div>
+      )}
     </motion.div>
   );
 }

@@ -81,6 +81,37 @@ const toAbsoluteUrl = (url: string) => {
     return `${window.location.origin}${url.startsWith("/") ? url : `/${url}`}`;
 };
 
+function getResultErrorMessage(result: unknown): string | null {
+    if (!result || typeof result !== "object" || !("error" in result)) {
+        return null;
+    }
+
+    return typeof result.error === "string" ? result.error : "Something went wrong.";
+}
+
+function getResultDisableAi(result: unknown): boolean | null {
+    if (result && typeof result === "object" && "disable_ai_agent" in result) {
+        return typeof result.disable_ai_agent === "boolean"
+            ? result.disable_ai_agent
+            : null;
+    }
+
+    if (
+        result &&
+        typeof result === "object" &&
+        "data" in result &&
+        result.data &&
+        typeof result.data === "object" &&
+        "disable_ai_agent" in result.data
+    ) {
+        return typeof result.data.disable_ai_agent === "boolean"
+            ? result.data.disable_ai_agent
+            : null;
+    }
+
+    return null;
+}
+
 function formatRelativeTime(iso: string | undefined, locale: string): string {
     if (!iso) return "";
     try {
@@ -126,9 +157,28 @@ function messageSender(msg: ApiMessage): "customer" | "ai" | "user" {
 
 interface ConversationsClientProps {
     data: ApiConversation[];
+    onToggleAi?: (
+        conversationId: string,
+        currentConversation: ApiConversation,
+    ) => Promise<ApiConversation | { disable_ai_agent: boolean } | void>;
+    onSendMessage?: (
+        conversationId: string,
+        message: {
+            content: string;
+            direction: "outbound";
+            sender: { kind: "user"; label: string };
+        },
+        currentConversation: ApiConversation,
+    ) => Promise<ApiMessage | ApiConversation | void>;
+    disableFeedbackLink?: boolean;
 }
 
-export default function Conversations({ data = [] }: ConversationsClientProps) {
+export default function Conversations({
+    data = [],
+    onToggleAi,
+    onSendMessage,
+    disableFeedbackLink = false,
+}: ConversationsClientProps) {
     const t = useTranslations("DashboardConversations");
     const locale = useLocale();
     const initialList = Array.isArray(data) ? data : [];
@@ -196,16 +246,23 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
 
     const handleToggleAI = async (id: string) => {
         setIsTogglingAi(true);
-        const result = await toggleConversationAi(id);
+        const currentConversation = conversations.find((conversation) => conversation._id === id);
+        const result = currentConversation && onToggleAi
+            ? await onToggleAi(id, currentConversation)
+            : await toggleConversationAi(id);
         setIsTogglingAi(false);
-        if ("error" in result) {
-            toast.error(result.error);
+        const errorMessage = getResultErrorMessage(result);
+        if (errorMessage) {
+            toast.error(errorMessage);
             return;
         }
         setConversations((prev) =>
             prev.map((c) =>
                 c._id === id
-                    ? { ...c, disable_ai_agent: result.data.disable_ai_agent }
+                    ? {
+                        ...c,
+                        disable_ai_agent: getResultDisableAi(result) ?? !c.disable_ai_agent,
+                    }
                     : c
             )
         );
@@ -215,14 +272,19 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
         const content = newMessage.trim();
         if (!content || !selectedId) return;
         setIsSending(true);
-        const result = await sendConversationMessage(selectedId, {
+        const currentConversation = conversations.find((conversation) => conversation._id === selectedId);
+        const payload = {
             content,
             direction: "outbound",
             sender: { kind: "user", label: t("sender.staff") },
-        });
+        } as const;
+        const result = currentConversation && onSendMessage
+            ? await onSendMessage(selectedId, payload, currentConversation)
+            : await sendConversationMessage(selectedId, payload);
         setIsSending(false);
-        if ("error" in result) {
-            toast.error(result.error);
+        const errorMessage = getResultErrorMessage(result);
+        if (errorMessage) {
+            toast.error(errorMessage);
             return;
         }
         setNewMessage("");
@@ -238,9 +300,21 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
                     createdAt: new Date().toISOString(),
                     updatedAt: new Date().toISOString(),
                 };
+                const nextMessage =
+                    result && typeof result === "object" && "_id" in result && "content" in result
+                        ? (result as ApiMessage)
+                        : optimisticMessage;
+                const nextConversation =
+                    result && typeof result === "object" && "_id" in result && "messages" in result
+                        ? (result as ApiConversation)
+                        : null;
+
+                if (nextConversation) {
+                    return nextConversation;
+                }
                 return {
                     ...c,
-                    messages: [...(c.messages ?? []), optimisticMessage],
+                    messages: [...(c.messages ?? []), nextMessage],
                     lastMessagePreview: content,
                     lastMessageAt: new Date().toISOString(),
                 };
@@ -270,7 +344,7 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
         setIsGeneratingFeedbackLink(false);
 
         if ("error" in result) {
-            toast.error(result.error);
+            toast.error(typeof result.error === "string" ? result.error : "Something went wrong.");
             setFeedbackLinkModalOpen(false);
             return;
         }
@@ -349,7 +423,7 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
                             const isSelected = selectedId === conv._id;
                             const convAiEnabled = !conv.disable_ai_agent;
                             return (
-                                <motion.button
+                            <motion.button
                                     key={conv._id}
                                     onClick={() => selectConversation(conv._id)}
                                     className={`w-full px-4 py-4 text-left border-b border-border hover:bg-secondary/50 transition-colors ${isSelected
@@ -375,13 +449,15 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
                                                     </span>
                                                     {!convAiEnabled && (
                                                         <Tooltip>
-                                                            <TooltipTrigger>
+                                                            <TooltipTrigger asChild>
+                                                                <span>
                                                                 <Badge
                                                                     variant="outline"
                                                                     className="text-[10px] px-1.5 py-0 h-4 border-warning text-warning"
                                                                 >
                                                                     {t("badges.manual")}
                                                                 </Badge>
+                                                                </span>
                                                             </TooltipTrigger>
                                                             <TooltipContent>
                                                                 {t("tooltips.aiDisabled")}
@@ -474,7 +550,7 @@ export default function Conversations({ data = [] }: ConversationsClientProps) {
                                             </DropdownMenuItem>
                                             <DropdownMenuItem
                                                 onClick={handleGenerateCustomerFeedbackLink}
-                                                disabled={isGeneratingFeedbackLink}
+                                                disabled={isGeneratingFeedbackLink || disableFeedbackLink}
                                             >
                                                 <QrCode size={14} className="mr-2" />
                                                 {t("menu.feedbackLink")}

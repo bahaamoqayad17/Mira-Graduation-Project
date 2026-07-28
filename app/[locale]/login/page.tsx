@@ -12,6 +12,7 @@ import { Loader2 } from "lucide-react";
 import Logo from "@/components/Logo";
 import { login } from "@/actions/auth-actions";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { resolvePostLoginRoute } from "@/lib/auth/access";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -27,10 +28,6 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const isAdminRole = (role?: string | null) =>
-    typeof role === "string" &&
-    ["admin", "super_admin", "superadmin"].includes(role.toLowerCase());
-
   const nextPath = searchParams.get("next");
   const requestedPath =
     nextPath &&
@@ -56,18 +53,10 @@ export default function Login() {
         setIsLoading(false);
         return;
       }
-      const role =
-        typeof result.data?.role === "string"
-          ? result.data.role
-          : typeof result.data?.user?.role === "string"
-            ? result.data.user.role
-            : undefined;
-      const defaultPath = isAdminRole(role) ? "/admin" : "/dashboard";
-      const redirectPath =
-        requestedPath &&
-        (!requestedPath.startsWith("/admin") || isAdminRole(role))
-          ? requestedPath
-          : defaultPath;
+      const redirectPath = resolvePostLoginRoute(
+        result.data?.access,
+        requestedPath,
+      );
 
       router.push(redirectPath);
     } catch {
@@ -240,7 +229,7 @@ export default function Login() {
           >
             {t("access.prompt")}{" "}
             <Link
-              href="/register"
+              href="/setup-mira"
               className="text-foreground hover:text-primary transition-colors font-medium"
             >
               {t("access.link")}

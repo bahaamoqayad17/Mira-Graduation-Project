@@ -6,18 +6,19 @@ import {
   KnowledgeBaseType,
 } from "@/types/knowledge-base";
 import { revalidateSettingsPages } from "@/actions/revalidate";
+import { getActionErrorMessage } from "@/lib/admin/data";
 
 // Get All Knowledge Base Items
 export async function getKnowledgeBaseItems() {
   try {
     const response = await axios.get("knowledge-base");
     return { success: true, data: response.data as ApiKnowledgeBaseItem[] };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get knowledge base items error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch knowledge base items";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to fetch knowledge base items",
+    );
     return { error: errorMessage };
   }
 }
@@ -40,12 +41,12 @@ export async function createKnowledgeBaseItem(data: {
     });
     revalidateSettingsPages();
     return { success: true, data: response.data as ApiKnowledgeBaseItem };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Create knowledge base item error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to create knowledge base item";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to create knowledge base item",
+    );
     return { error: errorMessage };
   }
 }
@@ -65,12 +66,12 @@ export async function updateKnowledgeBaseItem(
     const response = await axios.patch(`knowledge-base/${id}`, data);
     revalidateSettingsPages();
     return { success: true, data: response.data as ApiKnowledgeBaseItem };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Update knowledge base item error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to update knowledge base item";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to update knowledge base item",
+    );
     return { error: errorMessage };
   }
 }
@@ -81,12 +82,12 @@ export async function deleteKnowledgeBaseItem(id: string) {
     await axios.delete(`knowledge-base/${id}`);
     revalidateSettingsPages();
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Delete knowledge base item error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to delete knowledge base item";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to delete knowledge base item",
+    );
     return { error: errorMessage };
   }
 }
@@ -97,12 +98,12 @@ export async function toggleKnowledgeBaseItem(id: string) {
     const response = await axios.patch(`knowledge-base/${id}/toggle`);
     revalidateSettingsPages();
     return { success: true, data: response.data as ApiKnowledgeBaseItem };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Toggle knowledge base item error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to toggle knowledge base item status";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to toggle knowledge base item status",
+    );
     return { error: errorMessage };
   }
 }

@@ -31,8 +31,18 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import type { ApiProfileUser } from "@/types/auth";
 import type { ApiBusiness } from "@/types/business";
 import { logout } from "@/actions/auth-actions";
+import type { LucideIcon } from "lucide-react";
+import { isActiveRoute } from "@/lib/routing/is-active-route";
+import { DASHBOARD_EXACT_ROUTES } from "@/lib/routing/routes";
 
-const navigation = [
+type DashboardNavItem = {
+  key: string;
+  href: string;
+  icon: LucideIcon;
+  label?: string;
+};
+
+const defaultNavigation: DashboardNavItem[] = [
   { key: "overview", href: "/dashboard", icon: LayoutDashboard },
   {
     key: "conversations",
@@ -50,7 +60,7 @@ const navigation = [
   // { name: "Reports", href: "/dashboard/reports", icon: FileText },
 ];
 
-const secondaryNav = [
+const defaultSecondaryNav: DashboardNavItem[] = [
   { key: "exploreMira", href: "/dashboard/explore-mira", icon: Sparkles },
   { key: "aiTraining", href: "/dashboard/ai-training", icon: Bot },
   { key: "myAvailability", href: "/dashboard/availability", icon: Clock },
@@ -64,10 +74,20 @@ const DashboardLayout = ({
   business,
   user,
   children,
+  navigationItems = defaultNavigation,
+  secondaryNavigationItems = defaultSecondaryNav,
+  onLogout,
+  profileHref = "/dashboard/profile",
+  contextBanner,
 }: {
   business?: ApiBusiness;
   user?: ApiProfileUser & { avatar?: string };
   children: React.ReactNode;
+  navigationItems?: DashboardNavItem[];
+  secondaryNavigationItems?: DashboardNavItem[];
+  onLogout?: () => Promise<void> | void;
+  profileHref?: string | null;
+  contextBanner?: React.ReactNode;
 }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
@@ -75,15 +95,11 @@ const DashboardLayout = ({
   const locale = useLocale();
   const t = useTranslations("DashboardLayout");
   const isRtl = locale === "ar";
-
-  const isActive = (href: string) => {
-    if (href === "/dashboard") {
-      return pathname === "/dashboard";
-    }
-    return pathname.startsWith(href);
-  };
-
   const handleLogout = async () => {
+    if (onLogout) {
+      await onLogout();
+      return;
+    }
     const result = await logout();
     if ("error" in result) return;
     router.push("/");
@@ -149,42 +165,42 @@ const DashboardLayout = ({
 
           {/* Main navigation */}
           <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto message-scrollbar">
-            {navigation.map((item) => (
+            {navigationItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 className={`
                   flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-all
                   ${
-                    isActive(item.href)
+                    isActiveRoute(pathname, item.href, DASHBOARD_EXACT_ROUTES)
                       ? "bg-gradient-to-r from-primary/15 to-accent/10 text-sidebar-foreground border-s-2 border-primary"
                       : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                   }
                 `}
               >
                 <item.icon size={18} strokeWidth={1.5} />
-                {t(`navigation.${item.key}`)}
+                {item.label ?? t(`navigation.${item.key}`)}
               </Link>
             ))}
           </nav>
 
           {/* Secondary navigation */}
           <div className="px-4 py-4 border-t border-sidebar-border space-y-1">
-            {secondaryNav.map((item) => (
+            {secondaryNavigationItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 className={`
                   flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-all
                   ${
-                    isActive(item.href)
+                    isActiveRoute(pathname, item.href, DASHBOARD_EXACT_ROUTES)
                       ? "bg-gradient-to-r from-primary/15 to-accent/10 text-sidebar-foreground border-s-2 border-primary"
                       : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                   }
                 `}
               >
                 <item.icon size={18} strokeWidth={1.5} />
-                {t(`secondaryNavigation.${item.key}`)}
+                {item.label ?? t(`secondaryNavigation.${item.key}`)}
               </Link>
             ))}
           </div>
@@ -252,11 +268,11 @@ const DashboardLayout = ({
             <ThemeToggle />
 
             {/* Profile Avatar */}
-            <Link
-              href="/dashboard/profile"
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-sm font-medium text-foreground hover:from-primary/30 hover:to-accent/30 transition-colors border border-border hover:border-primary/30"
-            >
-              <button className="focus:outline-none">
+            {profileHref ? (
+              <Link
+                href={profileHref}
+                className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-sm font-medium text-foreground hover:from-primary/30 hover:to-accent/30 transition-colors border border-border hover:border-primary/30"
+              >
                 <Avatar className="h-9 w-9 cursor-pointer">
                   <AvatarImage src={user?.avatar || ""} />
                   <AvatarFallback>
@@ -264,8 +280,18 @@ const DashboardLayout = ({
                       t("profile.fallbackInitial")}
                   </AvatarFallback>
                 </Avatar>
-              </button>
-            </Link>
+              </Link>
+            ) : (
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-sm font-medium text-foreground border border-border">
+                <Avatar className="h-9 w-9 cursor-pointer">
+                  <AvatarImage src={user?.avatar || ""} />
+                  <AvatarFallback>
+                    {user?.name?.charAt(0)?.toUpperCase() ||
+                      t("profile.fallbackInitial")}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+            )}
           </div>
         </header>
 
@@ -277,6 +303,7 @@ const DashboardLayout = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
           >
+            {contextBanner}
             {children}
           </motion.div>
         </main>

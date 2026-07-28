@@ -4,6 +4,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import IPhoneMockup from "./IPhoneMockup";
+import { IPHONE_MESSAGE_THEME } from "./iphoneMessageTheme";
 import Logo from "@/components/Logo";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { CheckCheck, Send } from "lucide-react";
@@ -81,7 +82,7 @@ const PhoneContent = () => {
   }, [conversation, visibleMessages]);
 
   return (
-    <>
+    <div className="flex h-full flex-col">
       <div className="bg-secondary/30 px-4 py-3 pt-14 flex items-center gap-3 border-b border-border/50">
         <div className="relative">
           <Logo size={40} className="w-10 h-10" />
@@ -97,7 +98,7 @@ const PhoneContent = () => {
         </div>
       </div>
 
-      <div className="h-[460px] p-4 pb-20 space-y-3 overflow-hidden overflow-y-auto message-scrollbar">
+      <div className="message-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
         {conversation.slice(0, visibleMessages).map((msg, index) => (
           <div
             key={`${msg.type}-${index}-${msg.time}`}
@@ -114,14 +115,18 @@ const PhoneContent = () => {
             <div
               className={`max-w-[88%] rounded-2xl px-4 py-2.5 ${
                 msg.type === "customer"
-                  ? "text-white rounded-br-md"
-                  : "bg-muted/80 text-foreground rounded-bl-md"
+                  ? "rounded-br-md text-white"
+                  : "rounded-bl-md border text-white"
               }`}
               style={{
                 background:
                   msg.type === "customer"
-                    ? "linear-gradient(135deg, hsl(var(--cyan)) 0%, hsl(var(--purple)) 100%)"
-                    : undefined,
+                    ? IPHONE_MESSAGE_THEME.sentBubble.background
+                    : IPHONE_MESSAGE_THEME.receivedBubble.background,
+                borderColor:
+                  msg.type === "customer"
+                    ? "transparent"
+                    : IPHONE_MESSAGE_THEME.receivedBubble.borderColor,
               }}
             >
               <p className="text-start text-sm leading-relaxed whitespace-pre-line">
@@ -154,19 +159,28 @@ const PhoneContent = () => {
               isRtl ? "justify-end" : "justify-start"
             }`}
           >
-            <div className="bg-secondary/60 rounded-2xl rounded-bl-md px-4 py-3">
+            <div
+              className="rounded-2xl rounded-bl-md border px-4 py-3"
+              style={{
+                background: IPHONE_MESSAGE_THEME.typingBubble.background,
+                borderColor: IPHONE_MESSAGE_THEME.typingBubble.borderColor,
+              }}
+            >
               <div className="flex gap-1">
                 <span
-                  className="w-2 h-2 bg-muted-foreground/40 rounded-full animate-bounce"
-                  style={{ animationDelay: "0ms" }}
+                  className="h-2 w-2 rounded-full animate-bounce"
+                  style={{
+                    background: IPHONE_MESSAGE_THEME.typingDot,
+                    animationDelay: "0ms",
+                  }}
                 />
                 <span
-                  className="w-2 h-2 bg-muted-foreground/40 rounded-full animate-bounce"
-                  style={{ animationDelay: "150ms" }}
+                  className="h-2 w-2 rounded-full animate-bounce"
+                  style={{ background: IPHONE_MESSAGE_THEME.typingDot, animationDelay: "150ms" }}
                 />
                 <span
-                  className="w-2 h-2 bg-muted-foreground/40 rounded-full animate-bounce"
-                  style={{ animationDelay: "300ms" }}
+                  className="h-2 w-2 rounded-full animate-bounce"
+                  style={{ background: IPHONE_MESSAGE_THEME.typingDot, animationDelay: "300ms" }}
                 />
               </div>
             </div>
@@ -174,19 +188,22 @@ const PhoneContent = () => {
         )}
       </div>
 
-      <div className="px-4 py-3 border-t border-border/50 bg-card/30">
+      <div className="shrink-0 border-t border-border/50 bg-card/30 px-4 py-3">
         <div className="flex items-center gap-2">
-          <div className="flex-1 bg-secondary/50 rounded-full px-4 py-2">
+          <div className="flex h-10 flex-1 items-center rounded-full bg-secondary/50 px-4">
             <span className="block text-start text-sm text-muted-foreground">
               {t("hero.inputPlaceholder")}
             </span>
           </div>
-          <button className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan to-purple flex items-center justify-center text-white">
+          <button
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white"
+            style={{ background: IPHONE_MESSAGE_THEME.sendButton }}
+          >
             <Send className={`w-4 h-4 ${isRtl ? "-scale-x-100" : ""}`} />
           </button>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

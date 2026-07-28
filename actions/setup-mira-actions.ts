@@ -15,6 +15,7 @@ import type {
   SetupMiraUserInput,
   SetupMiraUserResponse,
 } from "@/types/setup-mira";
+import { setBusinessCookie } from "@/lib/auth/business-context";
 
 interface ApiActionError {
   message?: string;
@@ -71,13 +72,7 @@ const setAuthCookies = async (accessToken: string, businessId?: string) => {
   });
 
   if (businessId) {
-    cookieStore.set("business_id", businessId, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      maxAge: 60 * 60 * 24 * 30,
-      path: "/",
-      sameSite: "lax",
-    });
+    await setBusinessCookie(businessId);
   }
 };
 
@@ -147,7 +142,6 @@ export async function createSetupMiraBusiness(
         ownerRole: data.ownerRole || "owner",
         website: data.website,
         social_media_urls: data.social_media_urls,
-        availability: data.availability,
       },
     );
 
@@ -156,14 +150,7 @@ export async function createSetupMiraBusiness(
     );
 
     if (businessId) {
-      const cookieStore = await cookies();
-      cookieStore.set("business_id", businessId, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        maxAge: 60 * 60 * 24 * 30,
-        path: "/",
-        sameSite: "lax",
-      });
+      await setBusinessCookie(businessId);
     }
 
     return {
@@ -211,14 +198,7 @@ export async function activateSetupMira(
 
     const businessId = response.data.business?.id;
     if (businessId) {
-      const cookieStore = await cookies();
-      cookieStore.set("business_id", businessId, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        maxAge: 60 * 60 * 24 * 30,
-        path: "/",
-        sameSite: "lax",
-      });
+      await setBusinessCookie(businessId);
     }
 
     return { success: true, data: response.data };

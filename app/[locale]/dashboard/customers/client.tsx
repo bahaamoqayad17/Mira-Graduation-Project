@@ -29,7 +29,32 @@ import {
   deleteCustomer,
 } from "@/actions/customer-actions";
 
-export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
+type CustomerInput = {
+  name: string;
+  mobile_number: string;
+  email: string;
+  vip: boolean;
+};
+
+export default function CustomersClient({
+  data,
+  onCreateCustomer,
+  onUpdateCustomer,
+  onDeleteCustomer,
+  onSaveCustomerNotes,
+}: {
+  data: ApiCustomer[];
+  onCreateCustomer?: (input: CustomerInput) => Promise<ApiCustomer | void>;
+  onUpdateCustomer?: (
+    customerId: string,
+    input: CustomerInput,
+  ) => Promise<ApiCustomer | void>;
+  onDeleteCustomer?: (customerId: string) => Promise<void>;
+  onSaveCustomerNotes?: (
+    customerId: string,
+    notes: string,
+  ) => Promise<ApiCustomer | void>;
+}) {
   const t = useTranslations("DashboardCustomers");
   const locale = useLocale();
   const [customers, setCustomers] = useState<ApiCustomer[]>(data);
@@ -127,15 +152,26 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
     try {
       if (editingCustomer) {
         // Update existing customer
-        const result = await updateCustomer(editingCustomer._id, {
-          name: formData.name,
-          mobile_number: formData.mobile_number,
-          email: formData.email,
-          vip: formData.vip,
-        });
+        const result = onUpdateCustomer
+          ? await onUpdateCustomer(editingCustomer._id, {
+              name: formData.name,
+              mobile_number: formData.mobile_number,
+              email: formData.email,
+              vip: formData.vip,
+            })
+          : await updateCustomer(editingCustomer._id, {
+              name: formData.name,
+              mobile_number: formData.mobile_number,
+              email: formData.email,
+              vip: formData.vip,
+            });
 
-        if (result.error) {
-          setError(result.error);
+        if (result && typeof result === "object" && "error" in result) {
+          setError(
+            typeof result.error === "string"
+              ? result.error
+              : t("errors.unexpected"),
+          );
           setIsLoading(false);
           return;
         }
@@ -143,27 +179,49 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
         // Update local state
         setCustomers(
           customers.map((c) =>
-            c._id === editingCustomer._id ? { ...c, ...formData } : c,
+            c._id === editingCustomer._id
+              ? result && typeof result === "object" && "_id" in result
+                ? (result as ApiCustomer)
+                : { ...c, ...formData }
+              : c,
           ),
         );
       } else {
         // Create new customer
-        const result = await createCustomer({
-          name: formData.name,
-          mobile_number: formData.mobile_number,
-          email: formData.email,
-          vip: formData.vip,
-        });
+        const result = onCreateCustomer
+          ? await onCreateCustomer({
+              name: formData.name,
+              mobile_number: formData.mobile_number,
+              email: formData.email,
+              vip: formData.vip,
+            })
+          : await createCustomer({
+              name: formData.name,
+              mobile_number: formData.mobile_number,
+              email: formData.email,
+              vip: formData.vip,
+            });
 
-        if (result.error) {
-          setError(result.error);
+        if (result && typeof result === "object" && "error" in result) {
+          setError(
+            typeof result.error === "string"
+              ? result.error
+              : t("errors.unexpected"),
+          );
           setIsLoading(false);
           return;
         }
 
         // Add new customer to local state
-        if (result.data) {
+        if (
+          result &&
+          typeof result === "object" &&
+          "data" in result &&
+          result.data
+        ) {
           setCustomers([...customers, result.data]);
+        } else if (result && typeof result === "object" && "_id" in result) {
+          setCustomers([...customers, result as ApiCustomer]);
         }
       }
 
@@ -186,10 +244,16 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
     setError(null);
 
     try {
-      const result = await deleteCustomer(id);
+      const result = onDeleteCustomer
+        ? await onDeleteCustomer(id)
+        : await deleteCustomer(id);
 
-      if (result.error) {
-        setError(result.error);
+      if (result && typeof result === "object" && "error" in result) {
+        setError(
+          typeof result.error === "string"
+            ? result.error
+            : t("errors.deleteFailed"),
+        );
         setActionLoading(null);
         return;
       }
@@ -228,10 +292,10 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-medium text-foreground">{t("heading")}</h1>
-          <p className="text-muted-foreground mt-1">
-            {t("description")}
-          </p>
+          <h1 className="text-2xl font-medium text-foreground">
+            {t("heading")}
+          </h1>
+          <p className="text-muted-foreground mt-1">{t("description")}</p>
         </div>
 
         <CustomerFormModal
@@ -270,7 +334,9 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
           <div className="text-2xl font-medium text-foreground">
             {customers.length}
           </div>
-          <p className="text-sm text-muted-foreground">{t("stats.totalCustomers")}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("stats.totalCustomers")}
+          </p>
         </motion.div>
         <motion.div
           className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors"
@@ -286,7 +352,9 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
               ).length
             }
           </div>
-          <p className="text-sm text-muted-foreground">{t("stats.active30Days")}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("stats.active30Days")}
+          </p>
         </motion.div>
         <motion.div
           className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors"
@@ -300,7 +368,9 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
                 )
               : 0}
           </div>
-          <p className="text-sm text-muted-foreground">{t("stats.avgVisits")}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("stats.avgVisits")}
+          </p>
         </motion.div>
         <motion.div
           className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors"
@@ -318,7 +388,9 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
                 : 0,
             )}
           </div>
-          <p className="text-sm text-muted-foreground">{t("stats.avgLifetimeValue")}</p>
+          <p className="text-sm text-muted-foreground">
+            {t("stats.avgLifetimeValue")}
+          </p>
         </motion.div>
       </div>
 
@@ -504,6 +576,11 @@ export default function CustomersClient({ data }: { data: ApiCustomer[] }) {
           setSelectedCustomerId(null);
         }}
         customerId={selectedCustomerId}
+        customer={
+          customers.find((customer) => customer._id === selectedCustomerId) ??
+          null
+        }
+        onSaveNotes={onSaveCustomerNotes}
       />
     </motion.div>
   );

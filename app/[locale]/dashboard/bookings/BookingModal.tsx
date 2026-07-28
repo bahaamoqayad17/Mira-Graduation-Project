@@ -33,12 +33,12 @@ import { ApiService } from "@/types/service";
 import { ApiProvider, ApiAvailabilityResponse } from "@/types/booking";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
-import { format } from "date-fns";
+import { format, type Locale } from "date-fns";
 import { enUS, es, arSA } from "date-fns/locale";
 
-const dateLocales: Record<string, any> = {
+const dateLocales: Record<string, Locale> = {
   en: enUS,
-  es: es,
+  es,
   ar: arSA,
 };
 
@@ -73,7 +73,7 @@ export default function BookingModal({
   const [formData, setFormData] = useState({
     customerId: "",
     providerId: undefined as string | undefined,
-    date: new Date(format(new Date(), "yyyy-MM-dd")),
+    date: format(new Date(), "yyyy-MM-dd"),
     time: "", // startTime in HH:MM format
     notes: "",
   });

@@ -60,7 +60,9 @@ const PricingPreview = () => {
 
           <h2 className="text-headline text-foreground mb-4">
             {t("pricing.headingPrefix")}{" "}
-            <span className="gradient-text">{t("pricing.headingHighlight")}</span>{" "}
+            <span className="gradient-text">
+              {t("pricing.headingHighlight")}
+            </span>{" "}
             {t("pricing.headingSuffix")}
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
@@ -92,23 +94,16 @@ const PricingPreview = () => {
               </p>
             </div>
 
-            <div className="mb-8 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-border bg-background/70 p-4 text-center">
-                <p className="text-xs text-muted-foreground">
-                  {t("pricing.baseLabel")}
-                </p>
-                <p className="mt-2 text-3xl font-medium gradient-text">
-                  {t("pricing.baseValue")}
-                </p>
-              </div>
-              <div className="rounded-lg border border-border bg-background/70 p-4 text-center">
-                <p className="text-xs text-muted-foreground">
-                  {t("pricing.usageLabel")}
-                </p>
-                <p className="mt-2 text-3xl font-medium gradient-text">
-                  {t("pricing.usageValue")}
-                </p>
-              </div>
+            <div className="mb-8 rounded-lg border border-border bg-background/70 p-5 text-center">
+              <p className="text-xs text-muted-foreground">
+                {t("pricing.baseLabel")}
+              </p>
+              <p className="mt-2 text-3xl font-medium gradient-text">
+                {t("pricing.baseValue")}
+              </p>
+              <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
+                {t("pricing.baseCaption")}
+              </p>
             </div>
 
             <ul className="mb-8 space-y-3">
@@ -127,7 +122,7 @@ const PricingPreview = () => {
               className="w-full btn-gradient group"
               onClick={() => router.push("/setup-mira")}
             >
-              {t("common.requestAccess")}
+              {t("pricing.cta")}
               <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </Button>
             <p className="mt-3 text-center text-xs text-muted-foreground">

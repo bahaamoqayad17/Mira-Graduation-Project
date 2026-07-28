@@ -9,6 +9,7 @@ import {
 } from "react";
 
 type Theme = "dark" | "light";
+const THEME_STORAGE_KEY = "lucien-theme";
 
 interface ThemeContextType {
   theme: Theme;
@@ -17,23 +18,53 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+const isTheme = (value: string | null | undefined): value is Theme =>
+  value === "dark" || value === "light";
+
+const readThemeCookie = () => {
+  if (typeof document === "undefined") return null;
+
+  const cookieValue = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith(`${THEME_STORAGE_KEY}=`))
+    ?.split("=")[1];
+
+  return isTheme(cookieValue) ? cookieValue : null;
+};
+
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: ReactNode;
+  initialTheme?: Theme;
+}) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("lucien-theme") as Theme;
-      if (stored) return stored;
+      const cookieTheme = readThemeCookie();
+      if (cookieTheme) return cookieTheme;
+
+      const stored = localStorage.getItem(THEME_STORAGE_KEY) as Theme;
+      if (isTheme(stored)) return stored;
+
+      if (isTheme(initialTheme)) return initialTheme;
+
       return window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light";
     }
-    return "dark";
+    return initialTheme ?? "dark";
   });
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    localStorage.setItem("lucien-theme", theme);
+
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (storedTheme !== theme) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
   }, [theme]);
 
   return (

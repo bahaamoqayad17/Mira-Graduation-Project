@@ -17,7 +17,6 @@ import {
   Search,
   MoreHorizontal,
   Mail,
-  Phone,
   Calendar,
   Clock,
   Star,
@@ -27,22 +26,11 @@ import {
   Scissors,
   CalendarDays,
   LayoutGrid,
-  Save,
-  Plus,
-  X,
-  Coffee,
   QrCode,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -56,13 +44,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TeamScheduleTab from "./TeamScheduleTab";
 import TeamAvailabilityTab from "./TeamAvailabilityTab";
+import TeamMemberDetailDialog from "./TeamMemberDetailDialog";
+import TeamMemberFormDialog from "./TeamMemberFormDialog";
+import TeamAvailabilityDialog from "./TeamAvailabilityDialog";
 import type { Break, DaySchedule, TeamMemberSchedule } from "./types";
 import { toast } from "sonner";
 import FeedbackLinkModal from "@/components/dashboard/FeedbackLinkModal";
@@ -997,198 +985,29 @@ export default function Team({
         </Tabs>
       </motion.div>
 
-      {/* Member Detail Dialog */}
-      <Dialog
-        open={!!selectedMember}
-        onOpenChange={() => setSelectedMember(null)}
-      >
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          {selectedMember && (
-            <>
-              <DialogHeader>
-                <div className="flex items-center gap-4">
-                  <Avatar className="w-16 h-16 border-2 border-primary/30">
-                    <AvatarImage src={selectedMember.avatar} />
-                    <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/10 text-foreground text-xl">
-                      {selectedMember.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <DialogTitle className="text-xl">
-                      {selectedMember.name}
-                    </DialogTitle>
-                    <DialogDescription className="flex items-center gap-2 mt-1">
-                      <Badge
-                        variant="outline"
-                        className={roleColors[selectedMember.role]}
-                      >
-                        {getRoleLabel(selectedMember.role)}
-                      </Badge>
-                      <Badge className={getStatusColor(selectedMember.status)}>
-                        {getStatusLabel(selectedMember.status)}
-                      </Badge>
-                    </DialogDescription>
-                  </div>
-                  <Button
-                    variant="outline"
-                    className="ml-auto"
-                    onClick={() => openEditMemberForm(selectedMember)}
-                  >
-                    <Edit2 className="w-4 h-4 mr-2" />
-                    {t("actions.edit")}
-                  </Button>
-                </div>
-              </DialogHeader>
+      <TeamMemberDetailDialog
+        selectedMember={selectedMember}
+        formatCurrency={formatCurrency}
+        getRoleLabel={getRoleLabel}
+        getStatusLabel={getStatusLabel}
+        getStatusColor={getStatusColor}
+        getRoleColor={getRoleColor}
+        serviceNameById={serviceNameById}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedMember(null);
+          }
+        }}
+        onEditMember={openEditMemberForm}
+      />
 
-              <div className="space-y-6 mt-4">
-                {/* Bio */}
-                <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">
-                    {t("detail.about")}
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedMember.bio}
-                  </p>
-                </div>
-
-                {/* Contact */}
-                <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">
-                    {t("detail.contactInformation")}
-                  </h4>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Mail className="w-4 h-4" />
-                      {selectedMember.email}
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Phone className="w-4 h-4" />
-                      {selectedMember.phone}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="p-4 bg-gradient-to-br from-primary/10 to-transparent rounded-lg text-center">
-                    <p className="text-2xl font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                      {selectedMember.totalBookings}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {t("detail.totalBookings")}
-                    </p>
-                  </div>
-                  <div className="p-4 bg-secondary rounded-lg text-center">
-                    <p className="text-2xl font-semibold text-foreground">
-                       {formatCurrency(selectedMember.revenue)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t("detail.revenue")}</p>
-                  </div>
-                  <div className="p-4 bg-secondary rounded-lg text-center">
-                    <p className="text-2xl font-semibold text-foreground flex items-center justify-center gap-1">
-                      <Star className="w-5 h-5 text-primary fill-primary" />
-                      {selectedMember.rating}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{t("detail.rating")}</p>
-                  </div>
-                </div>
-
-                {/* Schedule */}
-                <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">
-                    {t("detail.workSchedule")}
-                  </h4>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
-                      (day) => (
-                        <Badge
-                          key={day}
-                          variant="outline"
-                          className={
-                            selectedMember.workingDays.includes(day)
-                              ? "bg-primary/10 text-primary border-primary/20"
-                              : "text-muted-foreground"
-                          }
-                        >
-                          {t(`days.${day}`)}
-                        </Badge>
-                      ),
-                    )}
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {t("detail.workingHours", {
-                      start: selectedMember.workingHours.start,
-                      end: selectedMember.workingHours.end,
-                    })}
-                  </p>
-                </div>
-
-                {/* Provider Settings */}
-                <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">
-                    {t("detail.providerSettings")}
-                  </h4>
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-lg border border-border bg-secondary/30 p-3">
-                      <p className="text-xs text-muted-foreground">{t("detail.bookable")}</p>
-                      <p className="text-sm font-medium text-foreground">
-                         {selectedMember.isBookableProvider ? t("yes") : t("no")}
-                      </p>
-                    </div>
-                    <div className="rounded-lg border border-border bg-secondary/30 p-3">
-                      <p className="text-xs text-muted-foreground">
-                        {t("detail.displayName")}
-                      </p>
-                      <p className="text-sm font-medium text-foreground truncate">
-                        {selectedMember.providerDisplayName || selectedMember.name}
-                      </p>
-                    </div>
-                    <div className="rounded-lg border border-border bg-secondary/30 p-3">
-                      <p className="text-xs text-muted-foreground">{t("detail.priority")}</p>
-                      <p className="text-sm font-medium text-foreground">
-                        {selectedMember.bookingPriority}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Services */}
-                <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">
-                    {t("detail.services")}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedMember.serviceIds.length > 0 ? (
-                      selectedMember.serviceIds.map((serviceId) => (
-                          <Badge
-                            key={serviceId}
-                            variant="secondary"
-                            className="bg-secondary"
-                          >
-                            <Scissors className="w-3 h-3 mr-1" />
-                            {serviceNameById.get(serviceId) || serviceId}
-                          </Badge>
-                        ))
-                    ) : (
-                      <Badge variant="secondary" className="bg-secondary">
-                        <Scissors className="w-3 h-3 mr-1" />
-                        {t("services.allServices")}
-                      </Badge>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-
-      {/* Member Form Dialog */}
-      <Dialog
+      <TeamMemberFormDialog
         open={isMemberFormOpen}
+        editingMember={editingMember}
+        isMemberSubmitting={isMemberSubmitting}
+        memberForm={memberForm}
+        roleOptions={ROLE_OPTIONS}
+        serviceGroups={serviceGroups}
         onOpenChange={(open) => {
           setIsMemberFormOpen(open);
           if (!open) {
@@ -1196,510 +1015,30 @@ export default function Team({
             setMemberForm(emptyMemberForm);
           }
         }}
-      >
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>
-              {editingMember ? t("form.editTitle") : t("form.addTitle")}
-            </DialogTitle>
-            <DialogDescription>
-              {t("form.description")}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 pt-4">
-            <div className="space-y-2">
-              <Label>{t("form.fullName")}</Label>
-              <Input
-                placeholder={t("form.fullNamePlaceholder")}
-                value={memberForm.name}
-                onChange={(e) => updateMemberForm("name", e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t("form.providerDisplayName")}</Label>
-              <Input
-                placeholder={t("form.providerDisplayNamePlaceholder")}
-                value={memberForm.providerDisplayName}
-                onChange={(e) =>
-                  updateMemberForm("providerDisplayName", e.target.value)
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t("form.email")}</Label>
-              <Input
-                type="email"
-                placeholder={t("form.emailPlaceholder")}
-                value={memberForm.email}
-                onChange={(e) => updateMemberForm("email", e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t("form.phone")}</Label>
-              <Input
-                placeholder={t("form.phonePlaceholder")}
-                value={memberForm.mobile_number}
-                onChange={(e) =>
-                  updateMemberForm("mobile_number", e.target.value)
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>{t("form.role")}</Label>
-              <Select
-                value={memberForm.role}
-                onValueChange={(value) => updateMemberForm("role", value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder={t("form.selectRole")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {ROLE_OPTIONS.map((opt) => (
-                    <SelectItem key={opt.value} value={opt.value}>
-                      {getRoleLabel(opt.value)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
-                <Label>{t("form.status")}</Label>
-                <Select
-                  value={memberForm.status}
-                  onValueChange={(value) => updateMemberForm("status", value)}
-                  disabled={!editingMember}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder={t("form.selectStatus")} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="active">{t("statuses.active")}</SelectItem>
-                    <SelectItem value="inactive">{t("statuses.inactive")}</SelectItem>
-                    <SelectItem value="on-leave">{t("statuses.onLeave")}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>{t("form.bookingPriority")}</Label>
-                <Input
-                  type="number"
-                  min="0"
-                  step="1"
-                  value={memberForm.bookingPriority}
-                  onChange={(e) =>
-                    updateMemberForm("bookingPriority", e.target.value)
-                  }
-                />
-              </div>
-            </div>
-            <div className="rounded-lg border border-border p-4">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <Label htmlFor="isBookableProvider">{t("form.bookableProvider")}</Label>
-                  <p className="text-sm text-muted-foreground">
-                    {t("form.bookableProviderDescription")}
-                  </p>
-                </div>
-                <Switch
-                  id="isBookableProvider"
-                  checked={memberForm.isBookableProvider}
-                  onCheckedChange={(checked) =>
-                    updateMemberForm("isBookableProvider", checked)
-                  }
-                />
-              </div>
-            </div>
-            <div className="space-y-3">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <Label>{t("form.providerServices")}</Label>
-                  <p className="text-sm text-muted-foreground">
-                    {t("form.providerServicesDescription")}
-                  </p>
-                </div>
-                {memberForm.serviceIds.length > 0 && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => updateMemberForm("serviceIds", [])}
-                  >
-                    {t("actions.clearSelection")}
-                  </Button>
-                )}
-              </div>
+        onUpdateMemberForm={updateMemberForm}
+        onToggleServiceSelection={toggleServiceSelection}
+        onToggleCategoryServices={toggleCategoryServices}
+        onSaveMember={handleSaveMember}
+        getRoleLabel={getRoleLabel}
+        formatDuration={formatDuration}
+        formatCurrency={formatCurrency}
+      />
 
-              <div className="rounded-lg border border-border overflow-hidden">
-                {serviceGroups.length > 0 ? (
-                  <div className="divide-y divide-border">
-                    {serviceGroups.map((category) => {
-                      const categoryServiceIds = category.services.map(
-                        (service) => service._id,
-                      );
-                      const selectedCount = categoryServiceIds.filter((id) =>
-                        memberForm.serviceIds.includes(id),
-                      ).length;
-                      const allSelected =
-                        categoryServiceIds.length > 0 &&
-                        selectedCount === categoryServiceIds.length;
-
-                      return (
-                        <div key={category._id}>
-                          <div className="flex items-center justify-between gap-3 bg-secondary/30 px-4 py-3">
-                            <div>
-                              <h4 className="text-sm font-medium text-foreground">
-                                {category.name}
-                              </h4>
-                              <p className="text-xs text-muted-foreground">
-                                {t("services.selectedCount", {
-                                  selected: selectedCount,
-                                  total: category.services.length,
-                                })}
-                              </p>
-                            </div>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() =>
-                                toggleCategoryServices(category.services)
-                              }
-                              disabled={category.services.length === 0}
-                            >
-                              {allSelected
-                                ? t("actions.clearCategory")
-                                : t("actions.selectAll")}
-                            </Button>
-                          </div>
-
-                          {category.services.length > 0 ? (
-                            <div className="grid gap-2 p-4 sm:grid-cols-2">
-                              {category.services.map((service) => {
-                                const checked = memberForm.serviceIds.includes(
-                                  service._id,
-                                );
-
-                                return (
-                                  <label
-                                    key={service._id}
-                                    className="flex min-h-12 cursor-pointer items-start gap-3 rounded-md border border-border bg-background px-3 py-2 transition-colors hover:border-primary/30 hover:bg-secondary/30"
-                                  >
-                                    <Checkbox
-                                      checked={checked}
-                                      onCheckedChange={() =>
-                                        toggleServiceSelection(service._id)
-                                      }
-                                      className="mt-0.5"
-                                    />
-                                    <span className="min-w-0">
-                                      <span className="block text-sm font-medium text-foreground">
-                                        {service.name}
-                                      </span>
-                                      <span className="block text-xs text-muted-foreground">
-                                        {formatDuration(service.durationMins)} -{" "}
-                                        {formatCurrency(service.price)}
-                                        {!service.isActive
-                                          ? ` - ${t("statuses.inactive").toLowerCase()}`
-                                          : ""}
-                                      </span>
-                                    </span>
-                                  </label>
-                                );
-                              })}
-                            </div>
-                          ) : (
-                            <div className="px-4 py-3 text-sm text-muted-foreground">
-                              {t("services.noneInCategory")}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="px-4 py-6 text-sm text-muted-foreground">
-                    {t("services.noneFound")}
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="flex justify-end gap-3 pt-4">
-              <Button
-                variant="outline"
-                onClick={() => setIsMemberFormOpen(false)}
-                disabled={isMemberSubmitting}
-              >
-                {t("actions.cancel")}
-              </Button>
-              <Button
-                className="bg-gradient-to-r from-primary to-accent"
-                onClick={handleSaveMember}
-                disabled={isMemberSubmitting}
-              >
-                {isMemberSubmitting
-                  ? t("actions.saving")
-                  : editingMember
-                    ? t("actions.saveChanges")
-                    : t("actions.addMember")}
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Staff Availability Dialog */}
-      <Dialog
+      <TeamAvailabilityDialog
         open={isAvailabilityDialogOpen}
+        editingMemberAvailability={editingMemberAvailability}
+        memberAvailability={memberAvailability}
+        daysOfWeek={daysOfWeek}
+        timeSlots={timeSlots}
+        isAvailabilitySaving={isAvailabilitySaving}
+        isAvailabilityLoading={isAvailabilityLoading}
         onOpenChange={setIsAvailabilityDialogOpen}
-      >
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <div className="flex items-center gap-3">
-              {editingMemberAvailability && (
-                <Avatar className="w-12 h-12 border-2 border-primary/30">
-                  <AvatarImage src={editingMemberAvailability.avatar} />
-                  <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/10 text-foreground">
-                    {editingMemberAvailability.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </AvatarFallback>
-                </Avatar>
-              )}
-              <div>
-                <DialogTitle>
-                  {t("availability.memberTitle", {
-                    name: editingMemberAvailability?.name ?? "",
-                  })}
-                </DialogTitle>
-                <DialogDescription>
-                  {t("availability.memberDescription")}
-                </DialogDescription>
-              </div>
-            </div>
-          </DialogHeader>
-
-          <div className="space-y-3 mt-4 max-h-[450px] overflow-y-auto pr-1">
-            {daysOfWeek.map((day) => (
-              <div
-                key={day}
-                className={`rounded-lg border transition-colors overflow-hidden ${
-                  memberAvailability[day]?.enabled
-                    ? "border-primary/20"
-                    : "border-border bg-muted/30"
-                }`}
-              >
-                {/* Day Header */}
-                <div
-                  className={`flex items-center gap-3 p-3 ${
-                    memberAvailability[day]?.enabled
-                      ? "bg-gradient-to-r from-primary/5 to-transparent"
-                      : ""
-                  }`}
-                >
-                  <Switch
-                    checked={memberAvailability[day]?.enabled || false}
-                    onCheckedChange={(checked) =>
-                      setMemberAvailability((prev) => ({
-                        ...prev,
-                        [day]: {
-                          ...prev[day],
-                          enabled: checked,
-                          breaks: checked ? prev[day]?.breaks || [] : [],
-                        },
-                      }))
-                    }
-                  />
-                  <div className="w-12 font-medium text-sm text-foreground">
-                    {t(`days.${day}`)}
-                  </div>
-
-                  {memberAvailability[day]?.enabled ? (
-                    <div className="flex items-center gap-2 flex-1">
-                      <Select
-                        value={memberAvailability[day]?.openTime || "09:00"}
-                        onValueChange={(value) =>
-                          setMemberAvailability((prev) => ({
-                            ...prev,
-                            [day]: { ...prev[day], openTime: value },
-                          }))
-                        }
-                      >
-                        <SelectTrigger className="w-24 h-8 text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {timeSlots.map((time) => (
-                            <SelectItem key={time} value={time}>
-                              {time}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <span className="text-muted-foreground text-sm">{t("availability.to")}</span>
-                      <Select
-                        value={memberAvailability[day]?.closeTime || "18:00"}
-                        onValueChange={(value) =>
-                          setMemberAvailability((prev) => ({
-                            ...prev,
-                            [day]: { ...prev[day], closeTime: value },
-                          }))
-                        }
-                      >
-                        <SelectTrigger className="w-24 h-8 text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {timeSlots.map((time) => (
-                            <SelectItem key={time} value={time}>
-                              {time}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-
-                      {memberAvailability[day]?.breaks?.length > 0 && (
-                        <Badge
-                          variant="outline"
-                          className="text-xs bg-accent/10 text-accent border-accent/20 ml-2"
-                        >
-                          <Coffee className="w-3 h-3 mr-1" />
-                          {memberAvailability[day].breaks.length}
-                        </Badge>
-                      )}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-muted-foreground italic">
-                      {t("availability.notWorking")}
-                    </p>
-                  )}
-                </div>
-
-                {/* Breaks Section for enabled days */}
-                {memberAvailability[day]?.enabled && (
-                  <div className="px-3 pb-3 pt-1 bg-secondary/20 border-t border-border/50">
-                    <div className="flex items-center justify-between mb-2">
-                      <Label className="text-xs text-muted-foreground flex items-center gap-1.5">
-                        <Coffee className="w-3 h-3" />
-                        {t("availability.breaks")}
-                      </Label>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => addBreakToMember(day)}
-                        className="h-6 text-xs px-2"
-                      >
-                        <Plus className="w-3 h-3 mr-1" />
-                        {t("actions.add")}
-                      </Button>
-                    </div>
-
-                    {memberAvailability[day]?.breaks?.length === 0 ? (
-                      <p className="text-[11px] text-muted-foreground italic">
-                        {t("availability.noBreaks")}
-                      </p>
-                    ) : (
-                      <div className="space-y-1.5">
-                        {memberAvailability[day]?.breaks?.map((brk) => (
-                          <div
-                            key={brk.id}
-                            className="flex items-center gap-2 p-2 rounded bg-background border border-border"
-                          >
-                            <Input
-                              value={brk.name}
-                              onChange={(e) =>
-                                updateMemberBreak(
-                                  day,
-                                  brk.id,
-                                  "name",
-                                  e.target.value,
-                                )
-                              }
-                              className="w-20 h-6 text-xs px-2"
-                              placeholder={t("availability.breakNamePlaceholder")}
-                            />
-                            <Select
-                              value={brk.startTime}
-                              onValueChange={(value) =>
-                                updateMemberBreak(
-                                  day,
-                                  brk.id,
-                                  "startTime",
-                                  value,
-                                )
-                              }
-                            >
-                              <SelectTrigger className="w-20 h-6 text-xs">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {timeSlots.map((time) => (
-                                  <SelectItem key={time} value={time}>
-                                    {time}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <span className="text-muted-foreground text-xs">
-                              -
-                            </span>
-                            <Select
-                              value={brk.endTime}
-                              onValueChange={(value) =>
-                                updateMemberBreak(day, brk.id, "endTime", value)
-                              }
-                            >
-                              <SelectTrigger className="w-20 h-6 text-xs">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {timeSlots.map((time) => (
-                                  <SelectItem key={time} value={time}>
-                                    {time}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-6 w-6 text-muted-foreground hover:text-destructive"
-                              onClick={() => removeBreakFromMember(day, brk.id)}
-                            >
-                              <X className="w-3 h-3" />
-                            </Button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="flex justify-end gap-3 pt-4 border-t border-border mt-4">
-            <Button
-              variant="outline"
-              onClick={() => setIsAvailabilityDialogOpen(false)}
-              disabled={isAvailabilitySaving}
-            >
-              {t("actions.cancel")}
-            </Button>
-            <Button
-              className="bg-gradient-to-r from-primary to-accent hover:opacity-90"
-              onClick={handleSaveAvailability}
-              disabled={isAvailabilitySaving || isAvailabilityLoading}
-            >
-              <Save className="w-4 h-4 mr-2" />
-              {isAvailabilitySaving
-                ? t("actions.saving")
-                : t("actions.saveAvailability")}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+        setMemberAvailability={setMemberAvailability}
+        addBreakToMember={addBreakToMember}
+        removeBreakFromMember={removeBreakFromMember}
+        updateMemberBreak={updateMemberBreak}
+        handleSaveAvailability={handleSaveAvailability}
+      />
     </motion.div>
   );
 }

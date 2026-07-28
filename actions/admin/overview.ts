@@ -8,7 +8,7 @@ import {
 } from "@/lib/admin/data";
 import {
   mapOverviewData,
-} from "./core";
+} from "./core-analytics";
 export async function getAdminOverviewPageData(): Promise<
   ActionResult<AdminOverviewPageData>
 > {

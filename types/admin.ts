@@ -32,6 +32,10 @@ export interface AdminListQuery {
   from?: string;
   to?: string;
   status?: string;
+  flow?: string;
+  channel?: string;
+  source?: string;
+  phoneNumber?: string;
   businessId?: string;
   providerId?: string;
   customerId?: string;
@@ -1089,6 +1093,143 @@ export interface AdminMiraSummaryPageData {
   expensiveConversations: MiraConversationCost[];
   toolUsage: MiraToolUsage[];
   languageUsage: MiraLanguageUsage[];
+}
+
+export type MiraCentralFlow =
+  | "guest_marketplace"
+  | "business_setup"
+  | "support"
+  | "provider_help"
+  | "unknown";
+
+export type MiraCentralConversationStatus = "active" | "resolved" | "archived";
+export type MiraCentralConversationChannel = "sms" | "admin_test";
+export type MiraCentralConversationSource =
+  | "twilio_central"
+  | "admin_dashboard";
+
+export interface AdminMiraCentralSummary {
+  generatedAt: string;
+  periodStart: string;
+  periodEnd: string;
+  totalConversations: number;
+  activeConversations: number;
+  totalMessages: number;
+  totalLeads: number;
+  qualifiedLeads: number;
+  totalSupportIntakes: number;
+  recommendationReadyConversations: number;
+}
+
+export interface AdminMiraCentralFlowMetric {
+  flow: MiraCentralFlow;
+  conversations: number;
+}
+
+export interface AdminMiraCentralAnalytics {
+  generatedAt: string;
+  periodStart: string;
+  periodEnd: string;
+  conversationsStarted: number;
+  flowDistribution: AdminMiraCentralFlowMetric[];
+  leadCaptureRate: number;
+  supportEscalationRate: number;
+  recommendationRate: number;
+  averageLatencyMs: number;
+  averageCostUsd: number;
+}
+
+export interface AdminMiraCentralConversationRow {
+  id: string;
+  phoneNumber: string;
+  displayName: string;
+  channel: MiraCentralConversationChannel;
+  status: MiraCentralConversationStatus;
+  flow: MiraCentralFlow;
+  currentAgent: string;
+  source: MiraCentralConversationSource;
+  messageCount: number;
+  lastMessageAt: string;
+  lastMessagePreview: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminMiraCentralDebugSummary {
+  totalMessages: number;
+  inboundMessages: number;
+  outboundMessages: number;
+  aiResponses: number;
+  modelCallCount: number;
+  toolCallCount: number;
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+  estimatedCostUsd: number;
+  totalDurationMs: number;
+  averageDurationMs: number;
+  modelsUsed: string[];
+  agentsUsed: string[];
+  lastAiStatus: string;
+  lastAiFinishedAt: string;
+}
+
+export interface AdminMiraCentralMessage {
+  id: string;
+  direction: string;
+  senderKind: string;
+  senderLabel: string;
+  content: string;
+  responseKey: string;
+  meta: Record<string, unknown> | null;
+  aiUsage: Record<string, unknown> | null;
+  toolCalls: Array<Record<string, unknown>>;
+  createdAt: string;
+}
+
+export interface AdminMiraCentralConversationDetail {
+  id: string;
+  phoneNumber: string;
+  displayName: string;
+  channel: MiraCentralConversationChannel;
+  status: MiraCentralConversationStatus;
+  flow: MiraCentralFlow;
+  currentAgent: string;
+  source: MiraCentralConversationSource;
+  aiState: Record<string, unknown> | null;
+  selectedBusinessId: string;
+  selectedProviderId: string;
+  handoffTarget: string;
+  lastMessageAt: string;
+  lastMessagePreview: string;
+  createdAt: string;
+  updatedAt: string;
+  debugSummary: AdminMiraCentralDebugSummary;
+  messages: AdminMiraCentralMessage[];
+}
+
+export interface AdminMiraCentralTestResponse {
+  sessionId: string;
+  channel: MiraCentralConversationChannel;
+  flow: string;
+  responseKey: string;
+  message: string;
+  trace: {
+    runtime: string;
+    scope: string;
+    step: string;
+    agent: string;
+  };
+}
+
+export interface AdminMiraCentralPageData {
+  summary: AdminMiraCentralSummary;
+  analytics: AdminMiraCentralAnalytics;
+  conversations: AdminMiraCentralConversationRow[];
+}
+
+export interface AdminMiraCentralDetailPageData {
+  conversation: AdminMiraCentralConversationDetail;
 }
 
 export interface AdminBusinessesPageData {

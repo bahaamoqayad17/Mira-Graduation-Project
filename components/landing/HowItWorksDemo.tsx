@@ -4,7 +4,6 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
   type ComponentType,
 } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,9 +15,15 @@ import {
   CheckCircle2,
   Sparkles,
   LayoutDashboard,
+  Send,
 } from "lucide-react";
 import IPhoneMockup from "./IPhoneMockup";
+import { IPHONE_MESSAGE_THEME } from "./iphoneMessageTheme";
 import Logo from "@/components/Logo";
+import {
+  useScriptedConversationLoop,
+  type ScriptedConversationItem,
+} from "./use-scripted-conversation-loop";
 
 type TypingSide = "customer" | "ai";
 
@@ -37,10 +42,10 @@ type DemoMessage = {
   text: string;
 };
 
-const sleep = (ms: number) =>
-  new Promise<void>((resolve) => {
-    setTimeout(resolve, ms);
-  });
+type DemoConversationItem = ScriptedConversationItem<TypingSide> & {
+  id: number;
+  stepIndex: number;
+};
 
 const DEMO_TIMING = {
   loopStartDelay: 1500,
@@ -77,17 +82,29 @@ const TypingIndicator = ({
     <div
       className={`rounded-2xl px-4 py-3 ${
         type === "customer"
-          ? "bg-gradient-to-br from-cyan/80 to-purple/80 rounded-br-md"
-          : "bg-secondary rounded-bl-md"
+          ? "rounded-br-md text-white"
+          : "rounded-bl-md border text-white"
       }`}
+      style={{
+        background:
+          type === "customer"
+            ? IPHONE_MESSAGE_THEME.sentBubble.background
+            : IPHONE_MESSAGE_THEME.typingBubble.background,
+        borderColor:
+          type === "customer"
+            ? "transparent"
+            : IPHONE_MESSAGE_THEME.typingBubble.borderColor,
+      }}
     >
       <div className="flex gap-1">
         {[0, 0.15, 0.3].map((delay, i) => (
           <motion.span
             key={i}
-            className={`w-2 h-2 rounded-full ${
-              type === "customer" ? "bg-white/60" : "bg-muted-foreground/50"
-            }`}
+            className="h-2 w-2 rounded-full"
+            style={{
+              background:
+                type === "customer" ? "rgba(255,255,255,0.7)" : IPHONE_MESSAGE_THEME.typingDot,
+            }}
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 0.6, repeat: Infinity, delay }}
           />
@@ -140,12 +157,64 @@ export default function HowItWorksDemo() {
     ],
     [t],
   );
-  const [currentStep, setCurrentStep] = useState(0);
-  const [messages, setMessages] = useState<DemoMessage[]>([]);
-  const [typingSide, setTypingSide] = useState<TypingSide | null>(null);
-  const messageIdRef = useRef(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const conversationItems = useMemo<DemoConversationItem[]>(() => {
+    let id = 0;
+
+    return demoSteps.flatMap((step, stepIndex) => {
+      const items: DemoConversationItem[] = [];
+
+      if (step.customerMessage) {
+        id += 1;
+        items.push({
+          id,
+          kind: "customer",
+          text: step.customerMessage,
+          stepIndex,
+          typingMs: DEMO_TIMING.customerTyping,
+          holdMs: DEMO_TIMING.customerHold,
+        });
+      }
+
+      if (step.aiResponse) {
+        id += 1;
+        items.push({
+          id,
+          kind: "ai",
+          text: step.aiResponse,
+          stepIndex,
+          typingMs: DEMO_TIMING.aiTyping,
+          holdMs: DEMO_TIMING.aiHold,
+        });
+      }
+
+      return items;
+    });
+  }, [demoSteps]);
+  const {
+    activeStep: currentStep,
+    typingKind: typingSide,
+    visibleCount,
+  } = useScriptedConversationLoop<TypingSide>({
+    items: conversationItems,
+    startDelay: DEMO_TIMING.loopStartDelay,
+    loopPause: DEMO_TIMING.loopEndDelay,
+    getTypingDuration: (item) => item.typingMs ?? 0,
+    getHoldDuration: (item, index) =>
+      index < conversationItems.length - 1
+        ? (item.holdMs ?? 0) + DEMO_TIMING.betweenSteps
+        : item.holdMs ?? 0,
+  });
+  const messages = useMemo<DemoMessage[]>(
+    () =>
+      conversationItems.slice(0, visibleCount).map((item) => ({
+        id: item.id,
+        kind: item.kind,
+        text: item.text,
+      })),
+    [conversationItems, visibleCount],
+  );
 
   useEffect(() => {
     if (!messagesContainerRef.current) return;
@@ -157,69 +226,11 @@ export default function HowItWorksDemo() {
   }, [messages, typingSide]);
 
   useEffect(() => {
-    let cancelled = false;
+    const container = messagesContainerRef.current;
+    if (!container || visibleCount !== 0 || typingSide !== null) return;
 
-    const runLoop = async () => {
-      while (!cancelled) {
-        const container = messagesContainerRef.current;
-        if (container) {
-          container.scrollTo({ top: 0, behavior: "auto" });
-        }
-
-        messageIdRef.current = 0;
-        setMessages([]);
-        setTypingSide(null);
-        setCurrentStep(0);
-
-        await sleep(DEMO_TIMING.loopStartDelay);
-
-        for (let index = 0; index < demoSteps.length; index++) {
-          if (cancelled) return;
-
-          const step = demoSteps[index];
-          setCurrentStep(index);
-
-          const pushMessage = (message: Omit<DemoMessage, "id">) => {
-            messageIdRef.current += 1;
-            setMessages((prev) => [
-              ...prev,
-              { id: messageIdRef.current, ...message },
-            ]);
-          };
-
-          if (step.customerMessage) {
-            setTypingSide("customer");
-            await sleep(DEMO_TIMING.customerTyping);
-            if (cancelled) return;
-            setTypingSide(null);
-            pushMessage({ kind: "customer", text: step.customerMessage });
-            await sleep(DEMO_TIMING.customerHold);
-          }
-
-          if (step.aiResponse) {
-            setTypingSide("ai");
-            await sleep(DEMO_TIMING.aiTyping);
-            if (cancelled) return;
-            setTypingSide(null);
-            pushMessage({ kind: "ai", text: step.aiResponse });
-            await sleep(DEMO_TIMING.aiHold);
-          }
-
-          if (index < demoSteps.length - 1) {
-            await sleep(DEMO_TIMING.betweenSteps);
-          }
-        }
-
-        await sleep(DEMO_TIMING.loopEndDelay);
-      }
-    };
-
-    runLoop();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [demoSteps]);
+    container.scrollTo({ top: 0, behavior: "auto" });
+  }, [typingSide, visibleCount]);
 
   return (
     <section className="py-24 md:py-32 bg-card relative overflow-hidden">
@@ -249,6 +260,7 @@ export default function HowItWorksDemo() {
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div className="flex justify-center">
               <IPhoneMockup>
+                <div className="flex h-full flex-col">
                 <div className="bg-secondary/30 px-4 py-3 pt-14 flex items-center gap-3 border-b border-border/50">
                   <div className="relative w-10 h-10 flex items-center justify-center">
                     <div
@@ -274,7 +286,7 @@ export default function HowItWorksDemo() {
 
                 <div
                   ref={messagesContainerRef}
-                  className="h-[440px] p-4 pb-24 space-y-3 overflow-y-auto message-scrollbar"
+                  className="message-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4"
                   style={{
                     scrollbarWidth: "thin",
                     scrollbarColor: "hsl(var(--border)) transparent",
@@ -295,16 +307,20 @@ export default function HowItWorksDemo() {
                           )}`}
                         >
                           <div
-                            className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${
-                              msg.kind === "customer"
-                                ? "text-white rounded-br-md"
-                                : "bg-muted/80 text-foreground rounded-bl-md"
+                          className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${
+                            msg.kind === "customer"
+                                ? "rounded-br-md text-white"
+                                : "rounded-bl-md border text-white"
                             }`}
                             style={{
                               background:
                                 msg.kind === "customer"
-                                  ? "linear-gradient(135deg, hsl(var(--cyan)) 0%, hsl(var(--purple)) 100%)"
-                                  : undefined,
+                                  ? IPHONE_MESSAGE_THEME.sentBubble.background
+                                  : IPHONE_MESSAGE_THEME.receivedBubble.background,
+                              borderColor:
+                                msg.kind === "customer"
+                                  ? "transparent"
+                                  : IPHONE_MESSAGE_THEME.receivedBubble.borderColor,
                             }}
                           >
                             <p className="text-start text-sm leading-relaxed whitespace-pre-line">
@@ -321,6 +337,23 @@ export default function HowItWorksDemo() {
                   </AnimatePresence>
 
                   <div ref={messagesEndRef} />
+                </div>
+                <div className="shrink-0 border-t border-border/50 bg-card/30 px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-10 flex-1 items-center rounded-full bg-secondary/50 px-4">
+                      <span className="block text-start text-sm text-muted-foreground">
+                        {t("hero.inputPlaceholder")}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-white"
+                      style={{ background: IPHONE_MESSAGE_THEME.sendButton }}
+                    >
+                      <Send className={`h-4 w-4 ${isRtl ? "-scale-x-100" : ""}`} />
+                    </button>
+                  </div>
+                </div>
                 </div>
               </IPhoneMockup>
             </div>

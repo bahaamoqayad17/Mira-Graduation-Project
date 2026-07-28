@@ -2,6 +2,7 @@
 
 import axios from "@/lib/axios";
 import { revalidateBookingsPages } from "@/actions/revalidate";
+import { getActionErrorMessage } from "@/lib/admin/data";
 import {
   ApiBooking,
   ApiAvailabilityResponse,
@@ -9,18 +10,25 @@ import {
   BookingFormData,
 } from "@/types/booking";
 
+type CreateBookingPayload = {
+  customer: string;
+  startAt: string;
+  source: "dashboard";
+  service?: string;
+  services?: string[];
+  provider?: string;
+  notes?: string;
+};
+
 // Get All Bookings
 export async function getBookings(date?: string) {
   try {
     const url = date ? `bookings?date=${date}` : `bookings`;
     const response = await axios.get(url);
     return { success: true, data: response.data as ApiBooking[] };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get bookings error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch bookings";
+    const errorMessage = getActionErrorMessage(error, "Failed to fetch bookings");
     return { error: errorMessage };
   }
 }
@@ -30,12 +38,9 @@ export async function getBookingById(id: string) {
   try {
     const response = await axios.get(`bookings/${id}`);
     return { success: true, data: response.data as ApiBooking };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get booking error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch booking";
+    const errorMessage = getActionErrorMessage(error, "Failed to fetch booking");
     return { error: errorMessage };
   }
 }
@@ -46,7 +51,7 @@ export async function createBooking(data: BookingFormData) {
     // Convert date and time to ISO datetime
     const startDateTime = new Date(`${data.date}T${data.time}:00`);
 
-    const payload: any = {
+    const payload: CreateBookingPayload = {
       customer: data.customerId,
       startAt: startDateTime.toISOString(),
       source: "dashboard",
@@ -76,12 +81,9 @@ export async function createBooking(data: BookingFormData) {
 
     // API returns array for multiple services, single object for single service
     return { success: true, data: response.data as ApiBooking | ApiBooking[] };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Create booking error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to create booking";
+    const errorMessage = getActionErrorMessage(error, "Failed to create booking");
     return { error: errorMessage };
   }
 }
@@ -92,7 +94,13 @@ export async function updateBooking(
   data: {
     startAt?: string;
     endAt?: string;
-    status?: "pending" | "confirmed" | "completed" | "cancelled" | "no_show";
+    status?:
+      | "pending"
+      | "confirmed"
+      | "in_progress"
+      | "completed"
+      | "cancelled"
+      | "no_show";
     notes?: string;
   },
 ) {
@@ -100,12 +108,35 @@ export async function updateBooking(
     const response = await axios.patch(`bookings/${id}`, data);
     revalidateBookingsPages();
     return { success: true, data: response.data as ApiBooking };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Update booking error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to update booking";
+    const errorMessage = getActionErrorMessage(error, "Failed to update booking");
+    return { error: errorMessage };
+  }
+}
+
+// Check In Booking
+export async function checkInBooking(id: string) {
+  try {
+    const response = await axios.patch(`bookings/${id}/check-in`, {});
+    revalidateBookingsPages();
+    return { success: true, data: response.data as ApiBooking };
+  } catch (error: unknown) {
+    console.error("Check in booking error:", error);
+    const errorMessage = getActionErrorMessage(error, "Failed to check in booking");
+    return { error: errorMessage };
+  }
+}
+
+// Check Out Booking
+export async function checkOutBooking(id: string) {
+  try {
+    const response = await axios.patch(`bookings/${id}/check-out`, {});
+    revalidateBookingsPages();
+    return { success: true, data: response.data as ApiBooking };
+  } catch (error: unknown) {
+    console.error("Check out booking error:", error);
+    const errorMessage = getActionErrorMessage(error, "Failed to check out booking");
     return { error: errorMessage };
   }
 }
@@ -116,12 +147,9 @@ export async function deleteBooking(id: string) {
     await axios.delete(`bookings/${id}`);
     revalidateBookingsPages();
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Delete booking error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to delete booking";
+    const errorMessage = getActionErrorMessage(error, "Failed to delete booking");
     return { error: errorMessage };
   }
 }
@@ -157,15 +185,13 @@ export async function getAvailableSlots(
       `bookings/availability?${params.toString()}`,
     );
 
-    console.log(response.data);
-
     return { success: true, data: response.data as ApiAvailabilityResponse };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get available slots error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch available slots";
+    const errorMessage = getActionErrorMessage(
+      error,
+      "Failed to fetch available slots",
+    );
     return { error: errorMessage };
   }
 }
@@ -185,12 +211,9 @@ export async function getProviders(date?: string, serviceId?: string) {
       : `bookings/providers`;
     const response = await axios.get(url);
     return { success: true, data: response.data as ApiProvidersResponse };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Get providers error:", error);
-    const errorMessage =
-      error.response?.data?.message ||
-      error.response?.data?.error ||
-      "Failed to fetch providers";
+    const errorMessage = getActionErrorMessage(error, "Failed to fetch providers");
     return { error: errorMessage };
   }
 }

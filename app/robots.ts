@@ -29,7 +29,6 @@ export default function robots(): MetadataRoute.Robots {
           "/login",
           "/onboarding",
           "/register",
-          "/register-old",
           "/reset-password",
         ],
       },

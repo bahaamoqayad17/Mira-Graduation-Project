@@ -1,15 +1,13 @@
 import {
   getBusinessBillingSummary,
-  getBusinessSetupStatus,
   getDashboardData,
 } from "@/actions/business-actions";
 import Client from "./client";
 import { getTranslations } from "next-intl/server";
 
 export default async function Dashboard() {
-  const [result, setupStatusResult, billingSummaryResult] = await Promise.all([
+  const [result, billingSummaryResult] = await Promise.all([
     getDashboardData(),
-    getBusinessSetupStatus(),
     getBusinessBillingSummary(),
   ]);
   const t = await getTranslations("DashboardOverview.errors");
@@ -27,7 +25,6 @@ export default async function Dashboard() {
   return (
     <Client
       data={result.data}
-      setupStatus={"error" in setupStatusResult ? null : setupStatusResult.data}
       billingSummary={
         "error" in billingSummaryResult ? null : billingSummaryResult.data
       }

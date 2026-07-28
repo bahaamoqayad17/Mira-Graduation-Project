@@ -18,7 +18,6 @@ import {
 import {
   Mail,
   Phone,
-  MapPin,
   Clock,
   Send,
   MessageSquare,
@@ -168,10 +167,10 @@ export default function Contact() {
                   description: t("info.email.description"),
                   content: (
                     <a
-                      href="mailto:lucien@lucienfaber.ai"
+                      href="mailto:hello@textmira.com"
                       className="text-primary hover:underline"
                     >
-                      lucien@lucienfaber.ai
+                      hello@textmira.com
                     </a>
                   ),
                 },
@@ -181,25 +180,11 @@ export default function Contact() {
                   description: t("info.phone.description"),
                   content: (
                     <a
-                      href="tel:+1-800-LUCIEN"
+                      href="tel:+18482665994"
                       className="text-primary hover:underline"
                     >
-                      +1 (800) LUCIEN-AI
+                      +1 (848) 266 - 5994
                     </a>
-                  ),
-                },
-                {
-                  icon: MapPin,
-                  title: t("info.address.title"),
-                  description: null,
-                  content: (
-                    <p className="text-sm text-muted-foreground">
-                      {t("info.address.line1")}
-                      <br />
-                      {t("info.address.line2")}
-                      <br />
-                      {t("info.address.line3")}
-                    </p>
                   ),
                 },
                 {

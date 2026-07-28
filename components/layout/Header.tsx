@@ -10,6 +10,14 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { ApiProfile, ApiProfileUser } from "@/types/auth";
 import { useTranslations } from "next-intl";
 import {
+  getDefaultAccessRoute,
+  hasOwnerAccess,
+  hasProviderAccess,
+  isSuperAdminAccess,
+} from "@/lib/auth/access";
+import { isActiveRoute } from "@/lib/routing/is-active-route";
+import { PUBLIC_ROUTES } from "@/lib/routing/routes";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -30,22 +38,23 @@ const Header = ({ data }: { data?: HeaderData }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const isAdminRole = (role?: string | null) =>
-    typeof role === "string" &&
-    ["admin", "super_admin", "superadmin"].includes(role.toLowerCase());
-  const dashboardHref = isAdminRole(data?.role) ? "/admin" : "/dashboard";
-  const profileHref = isAdminRole(data?.role)
+  const access = data?.access;
+  const dashboardHref = getDefaultAccessRoute(access);
+  const profileHref = isSuperAdminAccess(access)
     ? "/admin/settings"
-    : "/dashboard/profile";
+    : hasOwnerAccess(access)
+      ? "/dashboard/profile"
+      : hasProviderAccess(access)
+        ? "/provider/profile"
+        : "/dashboard/profile";
   const navLinks = [
-    { href: "/", label: t("navigation.home") },
-    { href: "/home", label: t("navigation.exploreMira") },
-    { href: "/pricing", label: t("navigation.pricing") },
-    { href: "/faq", label: t("navigation.faq") },
-    { href: "/contact", label: t("navigation.contact") },
+    { href: PUBLIC_ROUTES.home, label: t("navigation.home") },
+    { href: PUBLIC_ROUTES.exploreMira, label: t("navigation.exploreMira") },
+    { href: PUBLIC_ROUTES.pricing, label: t("navigation.pricing") },
+    { href: PUBLIC_ROUTES.faq, label: t("navigation.faq") },
+    { href: PUBLIC_ROUTES.contact, label: t("navigation.contact") },
   ];
-
-  const isActive = (path: string) => pathname === path;
+  const exactOnlyRoutes = navLinks.map((link) => link.href);
 
   const handleLogout = async () => {
     try {
@@ -77,13 +86,13 @@ const Header = ({ data }: { data?: HeaderData }) => {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium transition-colors duration-300 relative ${
-                  isActive(link.href)
+                  isActiveRoute(pathname, link.href, exactOnlyRoutes)
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {link.label}
-                {isActive(link.href) && (
+                {isActiveRoute(pathname, link.href, exactOnlyRoutes) && (
                   <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary/60 rounded-full" />
                 )}
               </Link>
@@ -167,14 +176,18 @@ const Header = ({ data }: { data?: HeaderData }) => {
             </div>
           )}
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={t("actions.toggleMenu")}
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile Actions */}
+          <div className="flex items-center gap-2 md:hidden">
+            <LanguageSwitcher />
+            <ThemeToggle />
+            <button
+              className="p-2 text-foreground"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={t("actions.toggleMenu")}
+            >
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </nav>
 
         {/* Mobile Navigation */}
@@ -186,7 +199,7 @@ const Header = ({ data }: { data?: HeaderData }) => {
                   key={link.href}
                   href={link.href}
                   className={`text-sm py-2 transition-colors duration-300 ${
-                    isActive(link.href)
+                    isActiveRoute(pathname, link.href, exactOnlyRoutes)
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
@@ -196,12 +209,6 @@ const Header = ({ data }: { data?: HeaderData }) => {
                 </Link>
               ))}
               <div className="flex flex-col gap-3 pt-4 border-t border-border/30">
-                <div className="flex justify-start">
-                  <LanguageSwitcher />
-                </div>
-                <div className="flex justify-start">
-                  <ThemeToggle />
-                </div>
                 {data?.user ? (
                   <>
                     <Link href={dashboardHref} onClick={() => setIsMenuOpen(false)}>

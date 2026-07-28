@@ -10,6 +10,7 @@ type TimelineFeature = {
   title: string;
   description?: string;
   items?: string[];
+  badge?: string;
 };
 
 const sections = [
@@ -82,7 +83,14 @@ export default function ExploreMiraClient() {
                         <Boxes className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                       )}
                       <div>
-                        <p className="font-medium">{feature.title}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-medium">{feature.title}</p>
+                          {feature.badge ? (
+                            <Badge variant="outline" className="text-[10px] uppercase tracking-[0.14em]">
+                              {feature.badge}
+                            </Badge>
+                          ) : null}
+                        </div>
                         {feature.description && (
                           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                             {feature.description}

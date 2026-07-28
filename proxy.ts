@@ -2,17 +2,12 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import {
-  localeCookieMaxAge,
-  localeCookieName,
   routing,
 } from "./i18n/routing";
+import { PROVIDER_MOCK_BUSINESS_COOKIE_NAME } from "./lib/provider/mock-business-context";
 
 type JwtPayload = {
   exp?: number;
-  role?: string;
-  user?: {
-    role?: string;
-  };
 };
 
 const decodeJwtPayload = (token: string): JwtPayload | null => {
@@ -39,15 +34,6 @@ const isExpired = (token: string) => {
   return payload.exp <= nowSec;
 };
 
-const getRoleFromToken = (token: string) => {
-  const payload = decodeJwtPayload(token);
-  return payload?.role ?? payload?.user?.role ?? null;
-};
-
-const isAdminRole = (role: string | null | undefined) =>
-  typeof role === "string" &&
-  ["admin", "super_admin", "superadmin"].includes(role.toLowerCase());
-
 const handleI18nRouting = createMiddleware(routing);
 
 const getPathLocale = (pathname: string) =>
@@ -64,12 +50,6 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  response.cookies.set(localeCookieName, locale, {
-    maxAge: localeCookieMaxAge,
-    sameSite: "lax",
-    path: "/",
-  });
-
   const pathnameWithoutLocale =
     pathname.slice(locale.length + 1) || "/";
   const isDashboardPath =
@@ -78,8 +58,11 @@ export function proxy(request: NextRequest) {
   const isAdminPath =
     pathnameWithoutLocale === "/admin" ||
     pathnameWithoutLocale.startsWith("/admin/");
+  const isProviderPath =
+    pathnameWithoutLocale === "/provider" ||
+    pathnameWithoutLocale.startsWith("/provider/");
 
-  if (!isDashboardPath && !isAdminPath) {
+  if (!isDashboardPath && !isAdminPath && !isProviderPath) {
     return response;
   }
 
@@ -93,29 +76,9 @@ export function proxy(request: NextRequest) {
     );
 
     const redirectResponse = NextResponse.redirect(loginUrl);
-    redirectResponse.cookies.set(localeCookieName, locale, {
-      maxAge: localeCookieMaxAge,
-      sameSite: "lax",
-      path: "/",
-    });
     redirectResponse.cookies.delete("session");
     redirectResponse.cookies.delete("business_id");
-    return redirectResponse;
-  }
-
-  if (isAdminPath && !isAdminRole(getRoleFromToken(token))) {
-    const loginUrl = new URL(`/${locale}/login`, request.url);
-    loginUrl.searchParams.set(
-      "next",
-      `${pathnameWithoutLocale}${request.nextUrl.search}`,
-    );
-
-    const redirectResponse = NextResponse.redirect(loginUrl);
-    redirectResponse.cookies.set(localeCookieName, locale, {
-      maxAge: localeCookieMaxAge,
-      sameSite: "lax",
-      path: "/",
-    });
+    redirectResponse.cookies.delete(PROVIDER_MOCK_BUSINESS_COOKIE_NAME);
     return redirectResponse;
   }
 

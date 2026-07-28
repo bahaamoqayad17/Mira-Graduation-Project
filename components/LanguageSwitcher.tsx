@@ -5,8 +5,6 @@ import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import {
-  localeCookieMaxAge,
-  localeCookieName,
   routing,
   type Locale,
 } from "@/i18n/routing";
@@ -50,7 +48,6 @@ export default function LanguageSwitcher({
     const queryString = searchParams.toString();
     const href = queryString ? `${pathname}?${queryString}` : pathname;
 
-    document.cookie = `${localeCookieName}=${nextLocale}; path=/; max-age=${localeCookieMaxAge}; SameSite=Lax`;
     router.replace(href, { locale: nextLocale as Locale, scroll: false });
   };
 

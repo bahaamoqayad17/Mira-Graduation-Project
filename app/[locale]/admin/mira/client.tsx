@@ -41,7 +41,7 @@ const staggerContainer = {
   },
 };
 
-interface AdminMiraOpsClientProps extends AdminMiraSummaryPageData {}
+type AdminMiraOpsClientProps = AdminMiraSummaryPageData;
 
 const metricIcons: Record<MiraMetricIcon, typeof MessageSquare> = {
   messages: MessageSquare,

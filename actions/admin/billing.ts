@@ -17,7 +17,7 @@ import {
   mapBillingPaymentRow,
   mapBillingPlanRow,
   mapBillingSubscriptionRow,
-} from "./core";
+} from "./core-analytics";
 export async function getAdminBillingPageData(
   query?: AdminListQuery,
 ): Promise<ActionResult<AdminBillingPageData>> {
